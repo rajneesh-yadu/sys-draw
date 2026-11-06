@@ -32,6 +32,34 @@ async function start(dbName: string, path = '/javalab') {
 const tabs = () => screen.getByTestId('board-tabs').querySelectorAll('[role="tab"]');
 
 describe('JavaLab at /javalab', () => {
+  it('palette lists registry entries with search and a filter', async () => {
+    const { stop } = await start(`palette-${dbCount++}`);
+    const tablist = screen.getByRole('tablist', { name: 'Palette sections' });
+    const clickTab = (label: string) =>
+      fireEvent.click(
+        [...tablist.querySelectorAll('[role="tab"]')].find((t) => t.textContent === label)!,
+      );
+    clickTab('Lessons');
+    const panel = screen.getByRole('tabpanel', { name: 'Lessons' });
+    expect(panel.textContent).toContain('Pass-by-value');
+    fireEvent.change(screen.getByRole('searchbox', { name: 'Search' }), {
+      target: { value: 'no such lesson' },
+    });
+    expect(panel.textContent).toContain('Nothing matches.');
+    fireEvent.change(screen.getByRole('searchbox', { name: 'Search' }), { target: { value: '' } });
+    fireEvent.change(screen.getByRole('combobox', { name: 'Track' }), { target: { value: 'oop' } });
+    expect(panel.textContent).not.toContain('Pass-by-value');
+
+    clickTab('Patterns');
+    expect(screen.getByRole('tabpanel', { name: 'Patterns' }).textContent).toContain('Strategy');
+    clickTab('LLD');
+    expect(screen.getByRole('tabpanel', { name: 'LLD' }).textContent).toContain(
+      'Design a parking lot',
+    );
+    clickTab('Sandbox'); // prefs persist: leave the default section for later tests
+    stop();
+  });
+
   it('shows the shell: projects, palette, code | diagram, inspector, bottom drawer', async () => {
     const app = await start(`test-mount-${++dbCount}`);
     expect(screen.getByTestId('javalab-shell')).toBeInTheDocument();

@@ -1,2 +1,5 @@
-/** registry / lessons — public API. Lesson entries, one folder per lesson under `<track>/<id>/` (core, oop, collections, concurrency, jvm, modern). See README.md. */
-export {};
+/** registry / lessons — discovery: every `<track>/<slug>/entry.ts` in this folder and the trace.json files beside them. Adding a folder is all it takes. See README.md. */
+export const modules: Record<string, unknown> = import.meta.glob('./**/entry.ts', { eager: true });
+export const traces: Record<string, () => Promise<unknown>> = import.meta.glob('./**/trace.json', {
+  import: 'default',
+});

@@ -4,6 +4,6 @@ Lesson entries, one folder per lesson under `<track>/<id>/` (core, oop, collecti
 
 - **Depends on:** registry.
 - **Public API:** `index.ts` only.
-- **Status:** Empty.
+- **Status:** Discovery live (J03). Seed: `core/pass-by-value`. Layout and checks: ../README.md.
 - **Built in:** J03 (seed), J16–J17 (content).
 - **Registry ids:** `lesson.<track>.<id>`.

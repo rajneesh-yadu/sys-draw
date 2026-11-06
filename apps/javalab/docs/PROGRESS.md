@@ -82,3 +82,44 @@ Changed:
 - Tests were run on a Linux copy of the repo: the Mac's node_modules has macOS-only native
   binaries (rolldown), so run `pnpm -r test` locally to double-check.
   Next suggested session: J03
+
+## J03 — Registry kinds — 2026-11-06
+
+Status: done
+Changed:
+
+- apps/javalab/src/registry: new `kit.ts`, `build.ts`, `registry.ts`, `palette.ts`, `registry.test.ts`;
+  `index.ts`, README.md; each subfolder's `index.ts` (its own `import.meta.glob`) and README.md.
+- Seed folders: `lessons/core/pass-by-value/`, `patterns/strategy/`, `lld/parking-lot/`,
+  `rules/switch-on-type/` (entry.ts + files/**/*.java + trace.json where needed).
+- apps/javalab/src/app/shell/Palette.tsx (registry lists, search, filter), src/app/mount.test.tsx.
+  Public APIs added/changed:
+- `defineLesson`, `definePattern`, `defineLldProblem`, `defineRule`, `defineRenderer`, `defineQuiz`,
+  `registryKit`, `REGISTRY_KINDS`, `RegistryKind` (`'lesson' | 'pattern' | 'lldProblem' | 'rule' |
+  'renderer' | 'quiz'`), `javaFiles(globResult, under = 'files') → SourceFile[]`.
+- `buildRegistry(folders: RegistryFolder[]) → JavaLabRegistry` (platform `RegistryIndex` plus
+  `lessons()`/`patterns()`/`lldProblems()`/`rules()`/`renderers()`/`quizzes()`, `folderOf(id)`,
+  `loadTrace(id, path?) → Promise<Trace>`), `folderPathOf(id)`, `registry`, `REGISTRY_FOLDERS`.
+- `allPaletteItems(registry, section)`, `filterPaletteItems(items, { query, group })`,
+  `PALETTE_FILTERS`, `LESSON_TRACK_LABELS`, `PATTERN_CATEGORY_LABELS`, `PaletteItem`.
+- `Palette` takes an optional `registry` prop (tests).
+  Registry entries added: `lesson.core.pass-by-value`, `pattern.strategy`, `lld.parking-lot`,
+  `rule.switch-on-type`.
+  Tests: 15 added (14 registry, 1 palette UI); `pnpm -r test`, `pnpm -r build` and javalab lint green.
+  Done-when verified by adding a probe lesson folder on disk (appeared in the palette list with no
+  other edits), then removing it.
+  Known gaps / follow-ups:
+- Folder conventions are enforced at load: an entry must sit at the folder its id implies, and a
+  named `trace` must exist beside it. Cross-references (`related`, `detect`, `suggestPattern`) must
+  resolve (registry test), so content sessions link only to entries that exist.
+- The two seed `trace.json` files are hand-written (valid Trace, files identical to the entry's
+  code). J10 must re-record them with the runner; line numbers were checked by hand.
+- Vite only accepts inline literal glob options, so each entry.ts spells out
+  `{ query: '?raw', import: 'default', eager: true }`.
+- Palette rows are not clickable yet: opening a lesson/pattern/problem belongs to Learn mode and
+  the problem engine (J15, J20). Search/filter state is per section and not persisted.
+- `lld.parking-lot` has empty steps/starter/tests/rubric (allowed by the schema); J15 fills them.
+  `rule.switch-on-type.check` returns `[]` until J14.
+- Kind key is `lldProblem` (so kit messages say `defineLldProblem`); the folder is still `lld/`.
+- Tests ran on a Linux copy again (Mac node_modules has macOS-only rolldown binaries).
+  Next suggested session: J04

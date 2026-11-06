@@ -1,2 +1,2 @@
-/** registry / rules — public API. Design review rules on the CodeModel, each with a passing and a failing Java fixture. See README.md. */
-export {};
+/** registry / rules — discovery: every `<slug>/entry.ts` in this folder. Adding a folder is all it takes. See README.md. */
+export const modules: Record<string, unknown> = import.meta.glob('./**/entry.ts', { eager: true });

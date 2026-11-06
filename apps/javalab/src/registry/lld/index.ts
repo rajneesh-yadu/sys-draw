@@ -1,2 +1,2 @@
-/** registry / lld — public API. LLD problems: requirements, clarifying questions, guided steps, starter code, visible/hidden tests, rubric, follow-ups, reference solutions. See README.md. */
-export {};
+/** registry / lld — discovery: every `<slug>/entry.ts` in this folder. Adding a folder is all it takes. See README.md. */
+export const modules: Record<string, unknown> = import.meta.glob('./**/entry.ts', { eager: true });

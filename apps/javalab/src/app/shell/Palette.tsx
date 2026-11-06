@@ -1,8 +1,18 @@
 /**
- * Palette: Lessons, Patterns, LLD problems and Sandbox. The lists come from the registry
- * (J03 onward); in J01 only Sandbox does something — it creates a new code board.
+ * Palette: Lessons, Patterns, LLD problems and Sandbox. Lists come from the registry with a
+ * search box and one filter per section (track, category, level). Opening an item arrives with
+ * Learn mode / the problem engine (J15, J20); Sandbox creates a new code board.
  */
+import { useMemo, useState } from 'react';
 import { uiClasses } from '@repo/platform/ui';
+import {
+  allPaletteItems,
+  filterPaletteItems,
+  PALETTE_FILTERS,
+  registry as defaultRegistry,
+  type JavaLabRegistry,
+  type PaletteListSection,
+} from '@/registry';
 import type { PaletteSection } from '../prefs';
 import { useWorkspace } from '../workspace';
 
@@ -10,17 +20,17 @@ const SECTIONS: { id: PaletteSection; label: string; empty: string }[] = [
   {
     id: 'lessons',
     label: 'Lessons',
-    empty: 'No lessons yet. Core Java and OOP lessons arrive with the registry (J03, J16).',
+    empty: 'No lessons yet. Add a folder under src/registry/lessons/<track>/.',
   },
   {
     id: 'patterns',
     label: 'Patterns',
-    empty: 'No patterns yet. The design pattern catalog starts with Strategy (J03, J18).',
+    empty: 'No patterns yet. Add a folder under src/registry/patterns/.',
   },
   {
     id: 'lld',
     label: 'LLD',
-    empty: 'No LLD problems yet. "Design a parking lot" comes first (J03, J15).',
+    empty: 'No LLD problems yet. Add a folder under src/registry/lld/.',
   },
   { id: 'sandbox', label: 'Sandbox', empty: '' },
 ];
@@ -29,10 +39,13 @@ export function Palette({
   section,
   onSection,
   onError,
+  registry = defaultRegistry,
 }: {
   section: PaletteSection;
   onSection: (s: PaletteSection) => void;
   onError: (message: string) => void;
+  /** Tests pass their own registry. */
+  registry?: JavaLabRegistry;
 }) {
   const createBoard = useWorkspace((s) => s.createBoard);
   const current = SECTIONS.find((s) => s.id === section) ?? SECTIONS[3]!;
@@ -79,9 +92,74 @@ export function Palette({
             </button>
           </div>
         ) : (
-          <p className="text-slate-500 dark:text-slate-400">{current.empty}</p>
+          <RegistryList
+            key={current.id}
+            registry={registry}
+            section={current.id}
+            empty={current.empty}
+          />
         )}
       </div>
     </aside>
+  );
+}
+
+function RegistryList({
+  registry,
+  section,
+  empty,
+}: {
+  registry: JavaLabRegistry;
+  section: PaletteListSection;
+  empty: string;
+}) {
+  const [query, setQuery] = useState('');
+  const [group, setGroup] = useState('');
+  const all = useMemo(() => allPaletteItems(registry, section), [registry, section]);
+  const items = filterPaletteItems(all, { query, group });
+  const filter = PALETTE_FILTERS[section];
+
+  if (all.length === 0) return <p className="text-slate-500 dark:text-slate-400">{empty}</p>;
+  return (
+    <div className="flex flex-col gap-1.5">
+      <input
+        type="search"
+        aria-label="Search"
+        placeholder="Search…"
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+        className={uiClasses.field}
+      />
+      <select
+        aria-label={filter.label}
+        value={group}
+        onChange={(e) => setGroup(e.target.value)}
+        className={uiClasses.field}
+      >
+        <option value="">All</option>
+        {filter.options.map((o) => (
+          <option key={o.value} value={o.value}>
+            {o.label}
+          </option>
+        ))}
+      </select>
+      {items.length === 0 ? (
+        <p className="text-slate-500 dark:text-slate-400">Nothing matches.</p>
+      ) : (
+        <ul aria-label="Items" className="flex flex-col gap-0.5">
+          {items.map((item) => (
+            <li
+              key={item.id}
+              data-id={item.id}
+              title={item.id}
+              className="rounded px-1.5 py-1 hover:bg-slate-100 dark:hover:bg-slate-900"
+            >
+              <div className="font-medium text-slate-800 dark:text-slate-100">{item.title}</div>
+              <div className="text-[11px] text-slate-500 dark:text-slate-400">{item.subtitle}</div>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
   );
 }
