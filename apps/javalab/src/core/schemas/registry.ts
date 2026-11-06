@@ -195,6 +195,8 @@ export const StepCheckSchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('no-findings'), rules: z.array(RuleIdSchema).min(1) }),
   z.object({ kind: z.literal('pattern-used'), pattern: PatternIdSchema }),
   z.object({ kind: z.literal('tests-pass'), tests: z.enum(['visible', 'hidden', 'all']) }),
+  /** At least `min` follow-ups started, with their tests passing (J15). */
+  z.object({ kind: z.literal('follow-ups'), min: z.number().int().min(1) }),
   z.object({ kind: z.literal('manual') }),
 ]);
 export type StepCheck = z.infer<typeof StepCheckSchema>;
@@ -209,62 +211,138 @@ export const GuidedStepSchema = z.object({
 export type GuidedStep = z.infer<typeof GuidedStepSchema>;
 
 /**
- * Rubric checks: 'tests' (visible + hidden), 'tests:hidden', 'tests:concurrency',
- * 'clarified', 'rules:no-errors', 'followup-files:<max files changed>', a rule id, or
- * 'pattern:<slug>'.
+ * Rubric checks: 'tests' (visible + hidden + concurrency), 'tests:hidden', 'tests:concurrency',
+ * 'clarified', 'rules:no-errors', 'followup-files:<max files changed>[:<follow-up id>]' (without
+ * an id: every follow-up), a rule id (no findings of that rule), or 'pattern:<slug>' (detected).
  */
 export const RubricCheckSchema = z
   .string()
   .regex(
     new RegExp(
-      `^(tests|tests:hidden|tests:concurrency|clarified|rules:no-errors|followup-files:\\d+|rule\\.${SLUG}|pattern:${SLUG})$`,
+      `^(tests|tests:hidden|tests:concurrency|clarified|rules:no-errors|followup-files:\\d+(?::${SLUG})?|rule\\.${SLUG}|pattern:${SLUG})$`,
     ),
-    'must be "tests", "tests:hidden", "tests:concurrency", "clarified", "rules:no-errors", "followup-files:<n>", a rule id or "pattern:<slug>"',
+    'must be "tests", "tests:hidden", "tests:concurrency", "clarified", "rules:no-errors", "followup-files:<n>[:<follow-up id>]", a rule id or "pattern:<slug>"',
   );
 
-export const LldProblemSchema = z.object({
-  id: LldProblemIdSchema,
-  title: nonEmpty('title'),
-  level: LevelSchema,
-  tags: z.array(z.string().min(1)),
-  requirements: z.object({
-    functional: z.array(z.string().min(1)),
-    nonFunctional: z.array(z.string().min(1)),
-    outOfScope: z.array(z.string().min(1)),
-  }),
-  clarifyingQuestions: z.array(z.object({ q: nonEmpty('question'), defaultAnswer: z.string() })),
-  steps: z.array(GuidedStepSchema).superRefine((steps, ctx) => {
-    uniqueBy<GuidedStep>((s) => s.id, 'step')(steps, ctx);
-    const order = steps.map((s) => LLD_STEP_IDS.indexOf(s.id));
-    if (order.some((o, i) => i > 0 && o < order[i - 1]!)) {
+const slugSchema = (what: string) =>
+  z.string().regex(new RegExp(`^${SLUG}$`), `${what} must be a slug like "new-vehicle"`);
+
+export const ClarifyingQuestionSchema = z
+  .object({
+    q: nonEmpty('question'),
+    defaultAnswer: z.string(),
+    /** Answers to pick from (J15); the default must be one of them. Free text when absent. */
+    options: z.array(z.string().min(1)).min(2).optional(),
+  })
+  .superRefine((c, ctx) => {
+    if (c.options && !c.options.includes(c.defaultAnswer)) {
       ctx.addIssue({
         code: 'custom',
-        message: `Steps must follow the order ${LLD_STEP_IDS.join(' → ')}`,
+        path: ['defaultAnswer'],
+        message: `Default "${c.defaultAnswer}" is not one of the options`,
       });
     }
-  }),
-  starter: SourceFilesSchema,
-  tests: z.object({ visible: SourceFilesSchema, hidden: SourceFilesSchema }),
-  rubric: z
+  });
+export type ClarifyingQuestion = z.infer<typeof ClarifyingQuestionSchema>;
+
+export const FollowUpSchema = z.object({
+  /** Slug, used by rubric checks (`followup-files:2:new-vehicle`) and saved progress. */
+  id: slugSchema('follow-up id'),
+  title: nonEmpty('title'),
+  prompt: nonEmpty('prompt'),
+  /** JUnit tests the follow-up adds (copied onto the board when it starts). */
+  tests: SourceFilesSchema.refine((f) => f.length > 0, 'A follow-up needs at least one test'),
+});
+export type FollowUp = z.infer<typeof FollowUpSchema>;
+
+export const ReferenceSolutionSchema = z.object({
+  name: nonEmpty('name'),
+  /** The solution before any follow-up. */
+  files: SourceFilesSchema,
+  notes: z.string(),
+  /** What the solution adds or replaces for each follow-up, applied in this order (J15). */
+  followUps: z
     .array(
-      z.object({
-        id: nonEmpty('rubric id'),
-        weight: z.number().positive(),
-        check: RubricCheckSchema,
-      }),
+      z.object({ id: slugSchema('follow-up id'), files: SourceFilesSchema, notes: z.string() }),
     )
-    .superRefine((items, ctx) => {
-      uniqueBy<{ id: string }>((r) => r.id, 'rubric item')(items, ctx);
-      const total = items.reduce((sum, r) => sum + r.weight, 0);
-      if (items.length > 0 && Math.abs(total - 100) > 1e-9) {
-        ctx.addIssue({ code: 'custom', message: `Rubric weights add up to ${total}, not 100` });
+    .optional(),
+});
+export type ReferenceSolution = z.infer<typeof ReferenceSolutionSchema>;
+
+export const LldProblemSchema = z
+  .object({
+    id: LldProblemIdSchema,
+    title: nonEmpty('title'),
+    level: LevelSchema,
+    tags: z.array(z.string().min(1)),
+    requirements: z.object({
+      functional: z.array(z.string().min(1)),
+      nonFunctional: z.array(z.string().min(1)),
+      outOfScope: z.array(z.string().min(1)),
+    }),
+    clarifyingQuestions: z.array(ClarifyingQuestionSchema),
+    /** Suggestions for step 2 (actors and use cases), J15. */
+    actors: z.array(z.string().min(1)).optional(),
+    useCases: z.array(z.string().min(1)).optional(),
+    steps: z.array(GuidedStepSchema).superRefine((steps, ctx) => {
+      uniqueBy<GuidedStep>((s) => s.id, 'step')(steps, ctx);
+      const order = steps.map((s) => LLD_STEP_IDS.indexOf(s.id));
+      if (order.some((o, i) => i > 0 && o < order[i - 1]!)) {
+        ctx.addIssue({
+          code: 'custom',
+          message: `Steps must follow the order ${LLD_STEP_IDS.join(' → ')}`,
+        });
       }
     }),
-  followUps: z.array(z.object({ prompt: nonEmpty('prompt'), tests: SourceFilesSchema })),
-  referenceSolutions: z.array(
-    z.object({ name: nonEmpty('name'), files: SourceFilesSchema, notes: z.string() }),
-  ),
-});
+    starter: SourceFilesSchema,
+    tests: z.object({
+      visible: SourceFilesSchema,
+      hidden: SourceFilesSchema,
+      /** Hidden tests that check thread safety (rubric `tests:concurrency`), J15. */
+      concurrency: SourceFilesSchema.optional(),
+    }),
+    rubric: z
+      .array(
+        z.object({
+          id: nonEmpty('rubric id'),
+          weight: z.number().positive(),
+          check: RubricCheckSchema,
+        }),
+      )
+      .superRefine((items, ctx) => {
+        uniqueBy<{ id: string }>((r) => r.id, 'rubric item')(items, ctx);
+        const total = items.reduce((sum, r) => sum + r.weight, 0);
+        if (items.length > 0 && Math.abs(total - 100) > 1e-9) {
+          ctx.addIssue({ code: 'custom', message: `Rubric weights add up to ${total}, not 100` });
+        }
+      }),
+    followUps: z.array(FollowUpSchema).superRefine(uniqueBy((f) => f.id, 'follow-up')),
+    referenceSolutions: z.array(ReferenceSolutionSchema),
+  })
+  .superRefine((p, ctx) => {
+    const ids = new Set(p.followUps.map((f) => f.id));
+    p.rubric.forEach((r, i) => {
+      const m = /^followup-files:\d+:(.+)$/.exec(r.check);
+      if (m && !ids.has(m[1]!)) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['rubric', i, 'check'],
+          message: `No follow-up "${m[1]}"`,
+        });
+      }
+    });
+    p.referenceSolutions.forEach((s, i) =>
+      (s.followUps ?? []).forEach((f, j) => {
+        if (!ids.has(f.id)) {
+          ctx.addIssue({
+            code: 'custom',
+            path: ['referenceSolutions', i, 'followUps', j, 'id'],
+            message: `No follow-up "${f.id}"`,
+          });
+        }
+      }),
+    );
+  });
 export type LldProblem = z.infer<typeof LldProblemSchema>;
 
 // ---------- Rule ----------

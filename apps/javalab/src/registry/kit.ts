@@ -61,3 +61,18 @@ export function javaFiles(modules: Record<string, unknown>, under = 'files'): So
   if (!res.ok) throw new Error(`javaFiles:\n  - ${res.errors.join('\n  - ')}`);
   return res.value;
 }
+
+/**
+ * `javaFiles` for one sub-folder of a glob that covers several (J15): keeps only the modules under
+ * `under` and strips that prefix. `javaFilesUnder(all, 'files/hidden')`. Empty when none match.
+ */
+export function javaFilesUnder(modules: Record<string, unknown>, under: string): SourceFile[] {
+  const marker = `${under.replace(/^\.?\/|\/$/g, '')}/`;
+  const picked = Object.fromEntries(
+    Object.entries(modules).filter(([key]) => {
+      const rel = key.replace(/^\.\//, '');
+      return rel.startsWith(marker) || rel.includes(`/${marker}`);
+    }),
+  );
+  return Object.keys(picked).length === 0 ? [] : javaFiles(picked, under);
+}

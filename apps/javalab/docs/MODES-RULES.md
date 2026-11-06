@@ -56,3 +56,7 @@ Progress (attempts, scores, time, weak topics) is stored locally and shown on a 
   diagram", which colours the roles on the class diagram (also from the diagram's "Patterns"
   selector); types without a role are dimmed and a legend says it is a heuristic. Boxes also
   carry a badge with the number of findings on that type.
+- **Calibration (J15).** `god-class` no longer counts enums, records and exceptions as
+  dependencies (a parking lot returning tickets and receipts is not a god class), and
+  record-style accessors (`id()` returning the field `id`) count as accessors in every rule that
+  uses `accessorOf`, like `getId()`.

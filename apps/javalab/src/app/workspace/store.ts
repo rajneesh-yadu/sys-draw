@@ -22,6 +22,9 @@ import {
   type DiagramLayout,
   type JavaLabData,
   type JavaVersion,
+  type FollowUp,
+  type LldProblem,
+  type ProblemProgress,
   type SourceFile,
   type TestResult,
   type TraceRef,
@@ -38,6 +41,7 @@ import {
   typeNameOf,
 } from '@/editor';
 import { editCode, ModelSession, type DiagramEdit } from '@/model';
+import { isStarterCode, newProgress, problemBoardFiles } from '@/problems';
 
 export type SaveState = 'saved' | 'unsaved' | 'saving' | 'error' | 'off';
 
@@ -106,6 +110,24 @@ export interface WorkspaceState {
     boardId: string,
     run: { lastTrace?: TraceRef; lastTests?: TestResult[] },
   ): DispatchResult;
+  /**
+   * New board for an LLD problem (J15) in the active project: the starter code and visible tests,
+   * Guided LLD mode, fresh progress with these answers. `confirmed` = the answers were reviewed
+   * on the start screen (counts as clarified before coding). The board becomes active.
+   */
+  startProblem(problem: LldProblem, answers: readonly string[], confirmed: boolean): DispatchResult;
+  /** Change a problem board's progress. Not undoable: progress is not code. */
+  updateProblem(boardId: string, update: (p: ProblemProgress) => ProblemProgress): DispatchResult;
+  /**
+   * Confirm the clarifying answers: 'before-coding' while the code is still the starter, else
+   * 'after-coding' (a first 'before-coding' is kept).
+   */
+  confirmAnswers(boardId: string, problem: LldProblem, answers: readonly string[]): DispatchResult;
+  /**
+   * Start a follow-up: snapshot the code just before (the rubric diffs against it), then add the
+   * follow-up's tests to the board. Not undoable (undo would desynchronise the snapshot).
+   */
+  startFollowUp(boardId: string, followUp: FollowUp): DispatchResult;
   setSaveState(state: SaveState, error?: string): void;
 }
 
@@ -404,6 +426,75 @@ export function createWorkspaceStore(
             if (next !== undefined && next !== f.content) f.content = next;
           }
           for (const path of r.created) b.files.push({ path, content: content.get(path)! });
+        });
+      },
+      startProblem(problem, answers, confirmed) {
+        return attempt(() => {
+          const pid = activeBoard(get()).projectId;
+          const r = kit.createBoard(get().data, deps, pid, problem.title);
+          const board = kit.requireBoard(r.data, r.boardId);
+          const progress = newProgress(problem, deps.now(), answers);
+          set({
+            data: kit.putBoard(r.data, deps, {
+              ...board,
+              files: problemBoardFiles(problem),
+              mode: 'guided-lld',
+              problemId: problem.id,
+              problem: confirmed ? { ...progress, clarified: 'before-coding' } : progress,
+            }),
+            activeBoardId: r.boardId,
+          });
+        });
+      },
+      updateProblem(boardId, update) {
+        return attempt(() => {
+          const board = kit.requireBoard(get().data, boardId);
+          if (!board.problem) throw new WorkspaceError('This board is not an LLD problem board');
+          const next = update(board.problem);
+          if (next !== board.problem) putBoard({ ...board, problem: next });
+        });
+      },
+      confirmAnswers(boardId, problem, answers) {
+        const board = get().data.boards[boardId];
+        const before = board ? isStarterCode(problem, board.files) : false;
+        return get().updateProblem(boardId, (p) => ({
+          ...p,
+          answers: [...answers],
+          clarified: p.clarified === 'before-coding' || before ? 'before-coding' : 'after-coding',
+        }));
+      },
+      startFollowUp(boardId, followUp) {
+        return attempt(() => {
+          const board = kit.requireBoard(get().data, boardId);
+          const progress = board.problem;
+          if (!progress) throw new WorkspaceError('This board is not an LLD problem board');
+          if (progress.followUps.some((f) => f.id === followUp.id)) {
+            throw new WorkspaceError(`Follow-up "${followUp.title}" has already started`);
+          }
+          const at = deps.now();
+          const snapshot = {
+            id: `snapshot-${board.snapshots.length + 1}`,
+            label: `Before follow-up: ${followUp.title}`,
+            at,
+            files: board.files.map((f) => ({ ...f })),
+          };
+          const have = new Set(board.files.map((f) => f.path));
+          putBoard({
+            ...board,
+            files: [
+              ...board.files,
+              ...followUp.tests.filter((t) => !have.has(t.path)).map((t) => ({ ...t })),
+            ],
+            snapshots: [...board.snapshots, snapshot],
+            problem: {
+              ...progress,
+              currentStep: 'extend',
+              followUps: [
+                ...progress.followUps,
+                { id: followUp.id, startedAt: at, snapshotId: snapshot.id },
+              ],
+            },
+          });
         });
       },
       setSaveState(saveState, error) {

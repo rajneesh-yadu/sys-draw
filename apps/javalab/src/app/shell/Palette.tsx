@@ -1,7 +1,7 @@
 /**
  * Palette: Lessons, Patterns, LLD problems and Sandbox. Lists come from the registry with a
- * search box and one filter per section (track, category, level). Opening an item arrives with
- * Learn mode / the problem engine (J15, J20); Sandbox creates a new code board.
+ * search box and one filter per section (track, category, level). An LLD problem opens its start
+ * screen (J15); lessons and patterns open with Learn mode (J20). Sandbox creates a new code board.
  */
 import { useMemo, useState } from 'react';
 import { uiClasses } from '@repo/platform/ui';
@@ -39,11 +39,14 @@ export function Palette({
   section,
   onSection,
   onError,
+  onOpenProblem,
   registry = defaultRegistry,
 }: {
   section: PaletteSection;
   onSection: (s: PaletteSection) => void;
   onError: (message: string) => void;
+  /** Open an LLD problem's start screen (J15). */
+  onOpenProblem?: (id: string) => void;
   /** Tests pass their own registry. */
   registry?: JavaLabRegistry;
 }) {
@@ -97,6 +100,7 @@ export function Palette({
             registry={registry}
             section={current.id}
             empty={current.empty}
+            onOpen={current.id === 'lld' ? onOpenProblem : undefined}
           />
         )}
       </div>
@@ -108,10 +112,13 @@ function RegistryList({
   registry,
   section,
   empty,
+  onOpen,
 }: {
   registry: JavaLabRegistry;
   section: PaletteListSection;
   empty: string;
+  /** Items can be opened (LLD problems, J15); lessons and patterns open in J20. */
+  onOpen?: ((id: string) => void) | undefined;
 }) {
   const [query, setQuery] = useState('');
   const [group, setGroup] = useState('');
@@ -154,8 +161,26 @@ function RegistryList({
               title={item.id}
               className="rounded px-1.5 py-1 hover:bg-slate-100 dark:hover:bg-slate-900"
             >
-              <div className="font-medium text-slate-800 dark:text-slate-100">{item.title}</div>
-              <div className="text-[11px] text-slate-500 dark:text-slate-400">{item.subtitle}</div>
+              {onOpen ? (
+                <button
+                  type="button"
+                  className="w-full text-left"
+                  onClick={() => onOpen(item.id)}
+                  title={`Open ${item.title}`}
+                >
+                  <div className="font-medium text-slate-800 dark:text-slate-100">{item.title}</div>
+                  <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                    {item.subtitle}
+                  </div>
+                </button>
+              ) : (
+                <>
+                  <div className="font-medium text-slate-800 dark:text-slate-100">{item.title}</div>
+                  <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                    {item.subtitle}
+                  </div>
+                </>
+              )}
             </li>
           ))}
         </ul>

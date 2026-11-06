@@ -4,6 +4,7 @@
  */
 import { useEffect, useState } from 'react';
 import { ErrorBoundary, THEME_LABEL, useThemePreference, type ThemePref } from '@repo/platform/ui';
+import { registry } from '@/registry';
 import { boardPath } from '../routes';
 import {
   createRunnerClient,
@@ -16,6 +17,7 @@ import {
   activeBoard,
   BoardModelProvider,
   CodeLinksContext,
+  problemOf,
   createCodeLinksStore,
   createRunsStore,
   createTraceSessionsStore,
@@ -31,6 +33,7 @@ import { CodePane } from './CodePane';
 import { DiagramPane } from './DiagramPane';
 import { Inspector } from './Inspector';
 import { Palette } from './Palette';
+import { ProblemColumn, ProblemStartDialog } from './ProblemColumn';
 import { ProjectsPanel } from './ProjectsPanel';
 import { RunBar } from './RunBar';
 import { RunnerStatusDot } from './RunnerStatus';
@@ -58,6 +61,32 @@ function BreakpointSync() {
   return null;
 }
 
+/** The LLD guide for a problem board (J15), else the board inspector. */
+function RightColumn({
+  theme,
+  onError,
+  onResult,
+}: {
+  theme: 'light' | 'dark';
+  onError: (message: string) => void;
+  onResult: (tab: DrawerTab) => void;
+}) {
+  const board = useWorkspace(activeBoard);
+  const problem = problemOf(board);
+  if (board.problem && problem) {
+    return (
+      <ProblemColumn
+        board={{ ...board, problem: board.problem }}
+        problem={problem}
+        theme={theme}
+        onError={onError}
+        onResult={onResult}
+      />
+    );
+  }
+  return <Inspector onError={onError} />;
+}
+
 const NEXT_THEME: Record<ThemePref, ThemePref> = { system: 'light', light: 'dark', dark: 'system' };
 
 const SAVE_LABEL = {
@@ -83,6 +112,11 @@ export function AppShell({
 }) {
   const [prefs, setPrefsState] = useState(initialPrefs);
   const [notice, setNotice] = useState<string | null>(null);
+  /** LLD problem whose start screen is open (J15). */
+  const [startProblem, setStartProblem] = useState<string | null>(null);
+  const startingProblem = startProblem
+    ? registry.lldProblems().find((p) => p.id === startProblem)
+    : undefined;
   const [links] = useState(createCodeLinksStore);
   const [traces] = useState(createTraceSessionsStore);
   const [services] = useState(() => createRunnerServices(runner));
@@ -166,17 +200,18 @@ export function AppShell({
               section={prefs.palette}
               onSection={(palette) => setPrefs({ palette })}
               onError={setNotice}
+              onOpenProblem={(id) => setStartProblem(id)}
             />
           </ErrorBoundary>
           <TraceSessionsContext.Provider value={traces}>
             <BreakpointSync />
-            <main className="flex min-w-0 flex-1 flex-col">
-              <BoardTabs onError={setNotice} />
-              <ErrorBoundary name="Run" app="javalab" compact resetKey={activeBoardId}>
-                <RunBar onResult={showTab} />
-              </ErrorBoundary>
-              <CodeLinksContext.Provider value={links}>
-                <BoardModelProvider>
+            <CodeLinksContext.Provider value={links}>
+              <BoardModelProvider>
+                <main className="flex min-w-0 flex-1 flex-col">
+                  <BoardTabs onError={setNotice} />
+                  <ErrorBoundary name="Run" app="javalab" compact resetKey={activeBoardId}>
+                    <RunBar onResult={showTab} />
+                  </ErrorBoundary>
                   <div className="grid min-h-0 flex-1 grid-cols-2">
                     <ErrorBoundary name="Code" app="javalab" resetKey={activeBoardId}>
                       <CodePane onError={setNotice} theme={theme} />
@@ -193,14 +228,22 @@ export function AppShell({
                     onTab={(drawerTab) => setPrefs({ drawerTab })}
                     onError={setNotice}
                   />
-                </BoardModelProvider>
-              </CodeLinksContext.Provider>
-            </main>
+                </main>
+                {/* right column: the LLD guide on problem boards (J15), else the inspector */}
+                <ErrorBoundary name="Inspector" app="javalab" compact resetKey={activeBoardId}>
+                  <RightColumn theme={theme} onError={setNotice} onResult={showTab} />
+                </ErrorBoundary>
+              </BoardModelProvider>
+            </CodeLinksContext.Provider>
           </TraceSessionsContext.Provider>
-          <ErrorBoundary name="Inspector" app="javalab" compact resetKey={activeBoardId}>
-            <Inspector onError={setNotice} />
-          </ErrorBoundary>
         </div>
+        {startingProblem && (
+          <ProblemStartDialog
+            problem={startingProblem}
+            onClose={() => setStartProblem(null)}
+            onError={setNotice}
+          />
+        )}
       </div>
     </RunnerContext.Provider>
   );

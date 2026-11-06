@@ -825,3 +825,92 @@ Known gaps / follow-ups:
 - J15 can use `errorFindings` for `rules:no-errors`, `rule.<id>` rubric checks via `runRules`, and
   `detectPatterns` for `pattern:<slug>` checks and the `pattern-used` step check.
 - Next suggested session: J15
+
+## J15 — Problems with tests and rubric — 2026-11-06
+
+Status: done
+Changed:
+
+- core: `schemas/registry.ts` (clarifying `options`, problem `actors`/`useCases` suggestions,
+  `tests.concurrency`, follow-ups with `id`/`title`, reference `followUps`, step check
+  `follow-ups`, rubric `followup-files:<n>[:<id>]` + id checks), `schemas/board.ts`
+  (`ProblemProgress`, `CodeBoard.problem`, `Snapshot` type), `migrations.ts` (v2→v3),
+  `schemas.test.ts`.
+- registry: `kit.ts` (`javaFilesUnder`), `lld/parking-lot/entry.ts` (complete problem) +
+  `files/` (starter, visible, hidden, concurrency, followups/{new-vehicle,monthly-pass,
+  ev-charging}, reference/{rate-card,atomic-claim}/{base,followups/*}), `lld/README.md`;
+  `rules/rule-kit.ts` (record-style accessors), `rules/god-class/entry.ts` (value types aren't
+  dependencies).
+- problems (new code): `files.ts`, `tests.ts`, `progress.ts`, `evaluate.ts`, `nouns.ts`,
+  `ProblemStart.tsx`, `ProblemPanel.tsx`, `index.ts`, `problems.test.ts`, README.
+- app: `workspace/store.ts` (problem actions), `workspace/problem-runs.ts` (new),
+  `workspace/index.ts`, `workspace/problems.test.ts` (new), `shell/ProblemColumn.tsx` (new),
+  `shell/ReferenceCompare.tsx` (new), `shell/AppShell.tsx` (right column inside the
+  model/links providers; problem column vs inspector; start dialog), `shell/Palette.tsx` (LLD
+  items open), `shell/Problem.test.tsx` (new), `testing/lld.ts` (new test kit),
+  `problems.runner.test.ts` (new), README.
+- docs: DATA-MODEL.md (ProblemProgress, schema v3, LLD fields), LLD-WORKFLOW.md
+  ("Implementation (J15)"), MODES-RULES.md (calibration note), rules/README.md.
+
+Public APIs added/changed:
+
+- problems: `changedFiles`, `touchedCount`, `overlayFiles`, `referenceStages`, `sameCode`,
+  `testClassOf`; `testGroups`, `problemTestRequest(problem, progress, files, javaVersion, skip?)`,
+  `groupResults`, `allPass`, `groupOfFile`, `uncompiledFollowUps`, `notCompiledResults`;
+  `newProgress`, `problemBoardFiles`, `isStarterCode`, `changedAnswers`, `nextFollowUp`,
+  `followUpWindow`; `checkStep`, `checkSteps`, `scoreRubric`, `followUpStatus`, `runGroups`,
+  `runIsStale` over `ProblemInputs`; `extractNouns`, `highlightNouns`, `singular`; components
+  `ProblemStart`, `Requirements`, `ProblemPanel`, `ListEditor`, `NounHelper`, `Rubric`.
+- core: `ProblemProgressSchema`/`ProblemProgress`, `CodeBoard.problem?`, `Snapshot`,
+  `ClarifyingQuestionSchema`, `FollowUpSchema`, `ReferenceSolutionSchema` (+ types),
+  `CURRENT_SCHEMA_VERSION` = 3.
+- registry: `javaFilesUnder(modules, under)`.
+- app/workspace: store `startProblem(problem, answers, confirmed)`, `updateProblem(boardId, fn)`,
+  `confirmAnswers(boardId, problem, answers)`, `startFollowUp(boardId, followUp)`;
+  `runProblemTests(ctx, boardId, problem)`, `problemOf(board)`.
+- app/shell: `Palette` prop `onOpenProblem`.
+
+Registry entries added: `lld.parking-lot` completed (9 steps, 6 rubric items, 3 follow-ups,
+2 reference solutions).
+Tests: +30 javalab (problems 15, store/runs 10, shell 2, real-runner 3 skipped without
+`JAVALAB_RUNNER_URL`). javalab 401 + 4 skipped without a runner, 405 with one; sysdraw 1380,
+platform 18, host 2. lint, typecheck, prettier, builds green. **But** the existing
+`model.test.ts` "parses 2,000 lines in under 300 ms" failed in this session's (cloud) machine at
+313–399 ms — also on an untouched copy of HEAD, so it's the machine, not this change (the model
+module is unchanged). Re-run it on the Mac.
+Done-when:
+
+- J-F11: "Design a parking lot" from blank to all hidden tests: `app/problems.runner.test.ts`
+  on a real runner (JDK 21) starts a problem board from the start screen's defaults, types each
+  reference solution in, runs the problem tests, then starts each follow-up and types the
+  reference's changes: 0 failures at every stage (21 → 25 → 29 → 33 tests), every step done,
+  rubric 85 → 100 → 100 → 100 for both references. The starter compiles and fails all 16 hidden
+  tests (score 20 = answers + no error findings). An unsynchronised version fails the
+  concurrency test every run (checked 3×). Same play-through with a fake runner in
+  `workspace/problems.test.ts`; the UI flow (palette → answers → actors → noun helper → run →
+  follow-up → compare → reload) in `shell/Problem.test.tsx`. Seen in headless Chrome on the
+  built host app (start screen, guide, noun helper, comparison diagrams).
+
+Known gaps / follow-ups:
+
+- **Answers don't select tests yet.** The spec says answers set which hidden tests apply; here
+  the tests always check the defaults and a changed answer is recorded and flagged as such. Real
+  answer-dependent tests need per-answer test sets (a later problem session can add
+  `appliesWhen` to tests).
+- Noun helper: click a noun to create the class (in the starter's package); drag-and-drop onto
+  the diagram is not done. Extraction is a stop-word heuristic tuned on the parking-lot text.
+- Interview mode (timer, timed follow-ups) and the Guided/Interview mode switch are J20; the board
+  is simply in `guided-lld`. Hidden tests can't be traced (on purpose); visible and follow-up
+  tests trace from the Tests tab as before.
+- Follow-up tests are copied onto the board (so Test and Trace work on them); scoring always uses
+  the registry copies. Deleting a follow-up's test file from the board doesn't un-start it.
+- The rubric's "files changed" counts code files changed or deleted after the follow-up's
+  snapshot; whitespace-only edits don't count. Undo across a follow-up start isn't possible
+  (the start isn't undoable, by design).
+- After the monthly-pass/EV follow-ups both references get a `god-class` _warning_ on ParkingLot
+  (≥ 8 collaborators). Left as is and mentioned in the reference notes as the next refactor.
+- J14 rule calibration done here (see MODES-RULES.md): god-class ignores enums/records/exceptions
+  as dependencies; `accessorOf` knows record-style accessors.
+- The concurrency test runs 40 rounds × 2 tests with 8 threads; on a slow machine the 30 s run
+  limit is plenty (whole run ~2 s here), but it is a probabilistic test by nature.
+- Next suggested session: J16

@@ -9,93 +9,251 @@ These types are JavaLab's contract; J02 implements them as Zod schemas in `apps/
 ```ts
 // ---------- Saved board ----------
 interface CodeBoard {
-  id: string; projectId: string; kind: 'code'; name: string;
+  id: string;
+  projectId: string;
+  kind: 'code';
+  name: string;
   javaVersion: 17 | 21;
-  files: SourceFile[];                         // source of truth
-  layout: Record<string, { x: number; y: number; collapsed?: boolean }>;  // keyed by type FQN
-  mode: ModeId; problemId?: string; lessonId?: string;
+  files: SourceFile[]; // source of truth
+  layout: Record<string, { x: number; y: number; collapsed?: boolean }>; // keyed by type FQN
+  mode: ModeId;
+  problemId?: string;
+  lessonId?: string;
   breakpoints: { file: string; line: number }[];
-  lastTrace?: TraceRef; lastTests?: TestResult[];
+  lastTrace?: TraceRef;
+  lastTests?: TestResult[];
   snapshots: { id: string; label: string; at: string; files: SourceFile[] }[];
+  problem?: ProblemProgress; // LLD problem boards only (J15, schema v3)
 }
-interface SourceFile { path: string; content: string }   // e.g. 'parking/ParkingLot.java'
+interface ProblemProgress {
+  // everything a step check / the rubric needs besides code
+  problemId: string;
+  startedAt: string;
+  answers: string[]; // one per clarifying question
+  clarified?: 'before-coding' | 'after-coding';
+  actors: string[];
+  useCases: string[];
+  currentStep: LldStepId;
+  ticked: LldStepId[];
+  hints: Partial<Record<LldStepId, number>>;
+  followUps: { id: string; startedAt: string; snapshotId: string }[]; // snapshot = code just before
+  lastRun?: {
+    at: string;
+    outcome: 'ok' | 'compile-error' | 'timeout';
+    results: TestResult[];
+    files: SourceFile[];
+  }; // the code exactly as tested
+}
+interface SourceFile {
+  path: string;
+  content: string;
+} // e.g. 'parking/ParkingLot.java'
 
 // ---------- Parsed structure (derived, never saved) ----------
-interface CodeModel { types: TypeModel[]; relations: Relation[]; diagnostics: Diagnostic[] }
+interface CodeModel {
+  types: TypeModel[];
+  relations: Relation[];
+  diagnostics: Diagnostic[];
+}
 interface TypeModel {
-  fqn: string; name: string; pkg: string; file: string; range: Range;
+  fqn: string;
+  name: string;
+  pkg: string;
+  file: string;
+  range: Range;
   kind: 'class' | 'abstract' | 'interface' | 'enum' | 'record' | 'sealed';
-  modifiers: string[]; typeParams: string[]; annotations: string[];
-  extends?: string; implements: string[]; permits?: string[];
-  fields: { name: string; type: string; visibility: Vis; static: boolean; final: boolean; range: Range }[];
-  methods: { name: string; params: { name: string; type: string }[]; returns: string;
-             visibility: Vis; static: boolean; abstract: boolean; override: boolean;
-             calls: string[]; instantiates: string[]; range: Range }[];
+  modifiers: string[];
+  typeParams: string[];
+  annotations: string[];
+  extends?: string;
+  implements: string[];
+  permits?: string[];
+  fields: {
+    name: string;
+    type: string;
+    visibility: Vis;
+    static: boolean;
+    final: boolean;
+    range: Range;
+  }[];
+  methods: {
+    name: string;
+    params: { name: string; type: string }[];
+    returns: string;
+    visibility: Vis;
+    static: boolean;
+    abstract: boolean;
+    override: boolean;
+    calls: string[];
+    instantiates: string[];
+    range: Range;
+  }[];
 }
 interface Relation {
-  from: string; to: string;
-  kind: 'inheritance' | 'realization' | 'composition' | 'aggregation' | 'association' | 'dependency';
-  label?: string; multiplicity?: { from?: string; to?: string };   // '1', '0..1', '1..*'
+  from: string;
+  to: string;
+  kind:
+    'inheritance' | 'realization' | 'composition' | 'aggregation' | 'association' | 'dependency';
+  label?: string;
+  multiplicity?: { from?: string; to?: string }; // '1', '0..1', '1..*'
 }
 
 // ---------- Execution ----------
 interface Trace {
-  version: 1; source: 'runner' | 'recorded';
-  files: SourceFile[]; mainClass: string;
-  steps: Step[];                 // stored as diffs; player rebuilds full state
-  stdout: string; stderr: string;
+  version: 1;
+  source: 'runner' | 'recorded';
+  files: SourceFile[];
+  mainClass: string;
+  steps: Step[]; // stored as diffs; player rebuilds full state
+  stdout: string;
+  stderr: string;
   outcome: 'ok' | 'exception' | 'timeout' | 'step-limit' | 'compile-error';
   error?: { type: string; message: string; file?: string; line?: number };
 }
 interface Step {
-  i: number; threadId: number; file: string; line: number;
-  event: 'line' | 'call' | 'return' | 'exception' | 'thread-start' | 'thread-end'
-       | 'lock-acquire' | 'lock-wait' | 'lock-release' | 'gc';
-  frames?: Frame[];                       // full on snapshot steps, else diff
-  heapChanges?: Record<string, HeapObject | null>;   // null = collected
-  threads?: ThreadState[]; stdoutAppend?: string; note?: string;   // note: lesson narration
+  i: number;
+  threadId: number;
+  file: string;
+  line: number;
+  event:
+    | 'line'
+    | 'call'
+    | 'return'
+    | 'exception'
+    | 'thread-start'
+    | 'thread-end'
+    | 'lock-acquire'
+    | 'lock-wait'
+    | 'lock-release'
+    | 'gc';
+  frames?: Frame[]; // full on snapshot steps, else diff
+  heapChanges?: Record<string, HeapObject | null>; // null = collected
+  threads?: ThreadState[];
+  stdoutAppend?: string;
+  note?: string; // note: lesson narration
 }
-interface Frame { method: string; cls: string; line: number;
-                  locals: { name: string; type: string; value: Value }[]; thisRef?: string }
-type Value = { k: 'prim'; type: string; v: string | number | boolean }
-           | { k: 'ref'; id: string } | { k: 'null' };
+interface Frame {
+  method: string;
+  cls: string;
+  line: number;
+  locals: { name: string; type: string; value: Value }[];
+  thisRef?: string;
+}
+type Value =
+  | { k: 'prim'; type: string; v: string | number | boolean }
+  | { k: 'ref'; id: string }
+  | { k: 'null' };
 interface HeapObject {
-  id: string; cls: string;
+  id: string;
+  cls: string;
   kind: 'object' | 'array' | 'string' | 'boxed' | 'lambda' | 'class-static';
-  fields?: Record<string, Value>; elements?: Value[]; text?: string; interned?: boolean;
-  renderHint?: string;          // e.g. 'java.util.HashMap' -> renderer registry
+  fields?: Record<string, Value>;
+  elements?: Value[];
+  text?: string;
+  interned?: boolean;
+  renderHint?: string; // e.g. 'java.util.HashMap' -> renderer registry
 }
-interface ThreadState { id: number; name: string;
+interface ThreadState {
+  id: number;
+  name: string;
   state: 'NEW' | 'RUNNABLE' | 'BLOCKED' | 'WAITING' | 'TIMED_WAITING' | 'TERMINATED';
-  holds: string[]; waitingOn?: string }
-interface TestResult { name: string; status: 'pass' | 'fail' | 'error'; message?: string;
-                       hidden: boolean; durationMs: number }
+  holds: string[];
+  waitingOn?: string;
+}
+interface TestResult {
+  name: string;
+  status: 'pass' | 'fail' | 'error';
+  message?: string;
+  hidden: boolean;
+  durationMs: number;
+}
 
 // ---------- Registry entries ----------
-interface Lesson { id; title; track: 'core' | 'oop' | 'collections' | 'concurrency' | 'jvm' | 'modern';
-  level: 1|2|3|4|5; files: SourceFile[]; trace: string /* path to trace.json */;
-  narration: { step: number; text: string }[]; predict?: Quiz[]; interviewQs: string[] }
-interface Pattern { id; name; category: 'creational' | 'structural' | 'behavioral' | 'microservice-java' | 'principle';
-  intent; problem; roles: { name: string; responsibility: string }[];
-  structure: SourceFile[];      // minimal code, diagram derived from it
-  example: SourceFile[]; trace: string; whenToUse: string[]; whenNotToUse: string[];
-  javaVariants: { name: string; note: string; files: SourceFile[] }[];   // e.g. enum singleton
-  related: string[]; detect?: RuleId; interviewQs: string[] }
-interface LldProblem { id; title; level: 1|2|3|4|5; tags: string[];
+interface Lesson {
+  id;
+  title;
+  track: 'core' | 'oop' | 'collections' | 'concurrency' | 'jvm' | 'modern';
+  level: 1 | 2 | 3 | 4 | 5;
+  files: SourceFile[];
+  trace: string /* path to trace.json */;
+  narration: { step: number; text: string }[];
+  predict?: Quiz[];
+  interviewQs: string[];
+}
+interface Pattern {
+  id;
+  name;
+  category: 'creational' | 'structural' | 'behavioral' | 'microservice-java' | 'principle';
+  intent;
+  problem;
+  roles: { name: string; responsibility: string }[];
+  structure: SourceFile[]; // minimal code, diagram derived from it
+  example: SourceFile[];
+  trace: string;
+  whenToUse: string[];
+  whenNotToUse: string[];
+  javaVariants: { name: string; note: string; files: SourceFile[] }[]; // e.g. enum singleton
+  related: string[];
+  detect?: RuleId;
+  interviewQs: string[];
+}
+interface LldProblem {
+  id;
+  title;
+  level: 1 | 2 | 3 | 4 | 5;
+  tags: string[];
   requirements: { functional: string[]; nonFunctional: string[]; outOfScope: string[] };
-  clarifyingQuestions: { q: string; defaultAnswer: string }[];
-  steps: GuidedStep[]; starter: SourceFile[];
-  tests: { visible: SourceFile[]; hidden: SourceFile[] };
-  rubric: { id: string; weight: number; check: 'tests' | RuleId | 'pattern:' + string }[];
-  followUps: { prompt: string; tests: SourceFile[] }[];      // "add EV charging"
-  referenceSolutions: { name: string; files: SourceFile[]; notes: string }[] }
-interface Rule { id; title; severity: 'info' | 'warn' | 'error'; principle?: 'SRP'|'OCP'|'LSP'|'ISP'|'DIP'|'encapsulation'|'java'|'oop';
-  check(model: CodeModel): Finding[]; explain: string; fixHint: string; suggestPattern?: string;
-  fixtures?: { failing: SourceFile[]; passing: SourceFile[]; expect: string[] /* 'path:line' */ } }
-interface Finding { ruleId; severity; message; file; range: Range; types: string[]; suggestPattern?: string }
-interface Renderer { id; matches: string[] /* class names */; component: string; description: string }
-interface Quiz { id; kind: 'predict-output' | 'mcq' | 'spot-the-bug'; prompt; files?: SourceFile[];
-  options?: string[]; answer: string; explanation: string; trace?: string }
+  clarifyingQuestions: { q: string; defaultAnswer: string; options?: string[] }[];
+  actors?: string[];
+  useCases?: string[]; // suggestions for step 2 (J15)
+  steps: GuidedStep[];
+  starter: SourceFile[];
+  tests: { visible: SourceFile[]; hidden: SourceFile[]; concurrency?: SourceFile[] };
+  rubric: { id: string; weight: number; check: RubricCheck }[];
+  followUps: { id: string; title: string; prompt: string; tests: SourceFile[] }[]; // "add EV charging"
+  referenceSolutions: {
+    name: string;
+    files: SourceFile[];
+    notes: string;
+    followUps?: { id: string; files: SourceFile[]; notes: string }[];
+  }[];
+} // added/replaced per follow-up
+interface Rule {
+  id;
+  title;
+  severity: 'info' | 'warn' | 'error';
+  principle?: 'SRP' | 'OCP' | 'LSP' | 'ISP' | 'DIP' | 'encapsulation' | 'java' | 'oop';
+  check(model: CodeModel): Finding[];
+  explain: string;
+  fixHint: string;
+  suggestPattern?: string;
+  fixtures?: { failing: SourceFile[]; passing: SourceFile[]; expect: string[] /* 'path:line' */ };
+}
+interface Finding {
+  ruleId;
+  severity;
+  message;
+  file;
+  range: Range;
+  types: string[];
+  suggestPattern?: string;
+}
+interface Renderer {
+  id;
+  matches: string[] /* class names */;
+  component: string;
+  description: string;
+}
+interface Quiz {
+  id;
+  kind: 'predict-output' | 'mcq' | 'spot-the-bug';
+  prompt;
+  files?: SourceFile[];
+  options?: string[];
+  answer: string;
+  explanation: string;
+  trace?: string;
+}
 ```
 
 ## Implementation notes (J01)
@@ -145,9 +303,14 @@ error|warning|info, message, source: parser|compiler }`. Constructors are method
   `pattern.<slug>`, `lld.<slug>`, `rule.<slug>`, `renderer.<slug>`, `quiz.<slug>`.
 - **GuidedStep** = `{ id: one of the nine LLD steps, title, instructions, hints, check }`; `check`
   is one of `clarified`, `use-cases`, `types-exist`, `relations-exist`, `methods-exist`,
-  `no-findings`, `pattern-used`, `tests-pass`, `manual`. Steps must follow the workflow order.
+  `no-findings`, `pattern-used`, `tests-pass`, `follow-ups` (J15: at least `min` started with
+  passing tests), `manual`. Steps must follow the workflow order.
 - **Rubric check** = `tests | tests:hidden | tests:concurrency | clarified | rules:no-errors |
-followup-files:<n> | rule.<slug> | pattern:<slug>`; weights must add up to 100.
+followup-files:<n>[:<follow-up id>] | rule.<slug> | pattern:<slug>`; weights must add up to 100.
+  Follow-up ids are slugs and must be unique; ids named by the rubric and by reference solutions
+  must exist. A clarifying question's default must be one of its `options`.
+- **Schema v3** (J15): `CodeBoard.problem` (ProblemProgress). Migration v2→v3 converts nothing,
+  like v1→v2.
 - **Finding** = `{ ruleId, severity, message, file, range, types, suggestPattern? }`; `Rule.check`
   is validated as a function. `Rule.principle` also allows `oop` (for inheritance-for-reuse,
   anemic-domain).

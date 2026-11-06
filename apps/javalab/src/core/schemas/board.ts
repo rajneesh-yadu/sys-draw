@@ -6,6 +6,7 @@
  */
 import { z } from 'zod';
 import { SourceFilesSchema } from './source';
+import { LLD_STEP_IDS } from './registry';
 import { TestResultSchema, TraceRefSchema } from './trace';
 
 export const JAVA_VERSIONS = [17, 21] as const;
@@ -36,6 +37,47 @@ export const SnapshotSchema = z.object({
   at: z.string(),
   files: SourceFilesSchema,
 });
+export type Snapshot = z.infer<typeof SnapshotSchema>;
+
+/**
+ * Progress on an LLD problem (J15, schema v3), saved on the problem's board. Everything the step
+ * checks and the rubric need that is not in the code: answers, actors/use cases, follow-ups
+ * started (with the snapshot taken just before), the latest full test run.
+ */
+export const ProblemProgressSchema = z.object({
+  problemId: z.string().min(1),
+  startedAt: z.string(),
+  /** Answer per clarifying question, same order as the problem's questions. */
+  answers: z.array(z.string()),
+  /**
+   * When the answers were confirmed: 'before-coding' (the code was still the starter) or
+   * 'after-coding'. Absent = not yet.
+   */
+  clarified: z.enum(['before-coding', 'after-coding']).optional(),
+  actors: z.array(z.string().min(1)),
+  useCases: z.array(z.string().min(1)),
+  /** The step shown open in the guide. */
+  currentStep: z.enum(LLD_STEP_IDS),
+  /** Steps with a manual check that the user ticked. */
+  ticked: z.array(z.enum(LLD_STEP_IDS)),
+  /** How many hints are revealed per step. */
+  hints: z.partialRecord(z.enum(LLD_STEP_IDS), z.number().int().min(0)),
+  /** Follow-ups started, in order; `snapshotId` is the board snapshot taken just before. */
+  followUps: z.array(
+    z.object({ id: z.string().min(1), startedAt: z.string(), snapshotId: z.string().min(1) }),
+  ),
+  /** Latest run of every problem test (visible, hidden, concurrency, follow-ups). */
+  lastRun: z
+    .object({
+      at: z.string(),
+      outcome: z.enum(['ok', 'compile-error', 'timeout']),
+      results: z.array(TestResultSchema),
+      /** The code exactly as tested, so the panel can say "code changed since". */
+      files: SourceFilesSchema,
+    })
+    .optional(),
+});
+export type ProblemProgress = z.infer<typeof ProblemProgressSchema>;
 
 export const CodeBoardSchema = z.object({
   id: z.string().min(1),
@@ -53,6 +95,8 @@ export const CodeBoardSchema = z.object({
   /** The most recent run of this board (J02, schema v2). */
   lastTrace: TraceRefSchema.optional(),
   lastTests: z.array(TestResultSchema).optional(),
+  /** LLD problem progress (J15, schema v3); only on boards started from a problem. */
+  problem: ProblemProgressSchema.optional(),
 });
 export type CodeBoard = z.infer<typeof CodeBoardSchema>;
 

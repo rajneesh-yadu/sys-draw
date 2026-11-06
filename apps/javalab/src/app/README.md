@@ -19,6 +19,11 @@ Composition root: wires every module into the running app. May import any module
   `shell/RunBar.tsx` (Run / Trace / Test / Cancel, main class picker, status line with the offline
   guidance), `shell/RunnerStatus.tsx` (header dot). Store action `recordRun` saves `lastTrace` /
   `lastTests` on the board.
+- LLD problems (J15): store actions `startProblem`, `updateProblem`, `confirmAnswers`,
+  `startFollowUp`; `workspace/problem-runs.ts` — `runProblemTests(ctx, boardId, problem)`,
+  `problemOf(board)`; `shell/ProblemColumn.tsx` (right column on problem boards, start dialog
+  from the palette), `shell/ReferenceCompare.tsx`; `testing/lld.ts` — test kit that plays a problem
+  with a reference solution (`solveWith`, `passingClient`, `evaluateBoard`).
 - `record/cli.ts` — `runRecord(argv, deps)` behind `pnpm javalab:record` (scripts/record.mjs).
 - `routes.ts` — `/javalab/board/<id>` URLs (`basePath`, `boardIdFromPath`, `boardPath`).
 - `prefs.ts` — per-device UI prefs in localStorage `javalab.ui` (theme, drawer, palette section).

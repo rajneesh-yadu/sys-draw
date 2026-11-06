@@ -21,6 +21,14 @@ export const MIGRATIONS: readonly Migration[] = [
     description: 'code boards remember their last trace and test results',
     up: (doc) => ({ ...doc, schemaVersion: 2 }),
   },
+  {
+    // Boards started from an LLD problem carry `problem` (answers, steps, follow-ups, last run).
+    // Optional, so nothing converts; the bump protects it from older JavaLabs (see 1 → 2).
+    from: 2,
+    to: 3,
+    description: 'LLD problem boards remember their progress',
+    up: (doc) => ({ ...doc, schemaVersion: 3 }),
+  },
 ];
 
 export const CURRENT_SCHEMA_VERSION = MIGRATIONS.length;

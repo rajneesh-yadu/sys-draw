@@ -28,3 +28,35 @@ Every LLD problem follows the same nine steps an interviewer expects; Guided mod
 | Clarifying questions answered before coding                            | 5%     |
 
 At the end, the app shows your design next to one or two reference solutions with notes on the trade-offs, so you can explain your choices the way an interviewer wants to hear them.
+
+## Implementation (J15)
+
+- **Content** is one registry folder per problem: `entry.ts` + `files/starter`, `files/visible`,
+  `files/hidden`, `files/concurrency`, `files/followups/<id>`, `files/reference/<name>/base` and
+  `files/reference/<name>/followups/<id>` (what each follow-up adds or replaces). Load sub-folders
+  with `javaFilesUnder(glob, 'files/hidden')`.
+- **The starter is the test contract**: the classes and signatures the tests call, with `TODO`
+  bodies, and the clarified rules written in the main class's Javadoc. Everything else is the
+  user's design. The starter must compile and fail every hidden test.
+- **Start screen** (palette → LLD): requirements and the clarifying questions with their defaults
+  (selects when the question has `options`). "Confirm answers and start" = clarified before
+  coding; "Skip questions" starts without. Answers differing from the default are recorded and
+  flagged: the hidden tests always check the defaults. Answering later counts as `after-coding`
+  once the code differs from the starter.
+- **Board**: starter + visible tests, mode `guided-lld`, `problem` progress. The right column
+  becomes the guide (steps with live checks, hints one at a time, step helpers: actors/use-case
+  editor, noun helper that creates classes, pattern overlay button, test groups, follow-ups),
+  the rubric, and the reference comparison.
+- **Run problem tests** sends the board's code (its own test files left out) with the problem's
+  copies of the visible tests and started follow-up tests (visible) and the hidden + concurrency
+  tests (hidden), 30 s limit. If the only compile errors are in follow-up tests (they name classes
+  not written yet), it runs again without them and reports those as `Class.(does not compile)`.
+- **Follow-ups** start one at a time: snapshot of the code, then the follow-up's tests are added
+  to the board. `followup-files:<n>[:<id>]` counts existing code files changed or deleted between
+  that snapshot and the next follow-up's snapshot (or now); new files and tests don't count. It
+  scores only once the follow-up's tests pass.
+- **Rubric** items are `pass | partial | fail | pending` (pending = tests not run / follow-up not
+  started); tests give partial credit (passed / total).
+- **Reference comparison**: your class diagram (tests left out) next to the reference's at the
+  stage matching your progress, trade-off notes per stage, files the reference changed per
+  follow-up, classes only one side has, "open as a board".

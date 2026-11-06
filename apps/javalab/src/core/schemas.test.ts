@@ -297,14 +297,17 @@ describe('registry entries', () => {
 
 describe('migrations', () => {
   it('v1 workspaces migrate to the current version', () => {
-    expect(CURRENT_SCHEMA_VERSION).toBe(2);
+    expect(CURRENT_SCHEMA_VERSION).toBe(3);
     const res = migrateWorkspaceDoc({
       schemaVersion: 1,
       settings: { defaultJavaVersion: 21 },
       projects: [],
     });
-    expect(res.doc.schemaVersion).toBe(2);
-    expect(res.applied).toEqual(['v1→v2: code boards remember their last trace and test results']);
+    expect(res.doc.schemaVersion).toBe(3);
+    expect(res.applied).toEqual([
+      'v1→v2: code boards remember their last trace and test results',
+      'v2→v3: LLD problem boards remember their progress',
+    ]);
   });
 });
 
@@ -348,12 +351,19 @@ function parkingProblem() {
     rubric: [
       { id: 'functional', weight: 40, check: 'tests:hidden' },
       { id: 'concurrency', weight: 15, check: 'tests:concurrency' },
-      { id: 'extend', weight: 15, check: 'followup-files:2' },
+      { id: 'extend', weight: 15, check: 'followup-files:2:ev-charging' },
       { id: 'clean', weight: 15, check: 'rules:no-errors' },
       { id: 'pricing', weight: 10, check: 'pattern:strategy' },
       { id: 'clarified', weight: 5, check: 'clarified' },
     ],
-    followUps: [{ prompt: 'Add EV charging spots', tests: [] }],
+    followUps: [
+      {
+        id: 'ev-charging',
+        title: 'EV charging',
+        prompt: 'Add EV charging spots',
+        tests: [{ path: 'parking/EvTest.java', content: 'class EvTest {}' }],
+      },
+    ],
     referenceSolutions: [{ name: 'Strategy pricing', files: fixtures.parkingLotFiles, notes: '' }],
   };
 }

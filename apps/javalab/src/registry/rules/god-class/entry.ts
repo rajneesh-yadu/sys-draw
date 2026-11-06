@@ -38,6 +38,16 @@ function groups(fqn: string, methods: MethodModel[]): MethodModel[][] {
   return [...out.values()];
 }
 
+/**
+ * Enums, records and exceptions are values a class passes around, not collaborators: they don't
+ * count as dependencies (J15: a parking lot returning tickets and receipts is not a god class).
+ */
+function isValueType(model: CodeModel, fqn: string): boolean {
+  const t = model.types.find((x) => x.fqn === fqn);
+  if (/(Exception|Error)$/.test(t?.name ?? fqn)) return true;
+  return t?.kind === 'enum' || t?.kind === 'record';
+}
+
 function check(model: CodeModel): Finding[] {
   const out: Finding[] = [];
   for (const t of model.types) {
@@ -53,7 +63,13 @@ function check(model: CodeModel): Finding[] {
     const fields = t.fields.filter((f) => !f.static);
     const deps = new Set(
       model.relations
-        .filter((r) => r.from === t.fqn && r.kind !== 'inheritance' && r.kind !== 'realization')
+        .filter(
+          (r) =>
+            r.from === t.fqn &&
+            r.kind !== 'inheritance' &&
+            r.kind !== 'realization' &&
+            !isValueType(model, r.to),
+        )
         .map((r) => r.to),
     );
     // only methods that touch state or each other count for cohesion

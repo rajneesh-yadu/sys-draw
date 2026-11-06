@@ -105,6 +105,10 @@ export function accessorOf(
   if (/^(get|is)[A-Z]/.test(m.name) && m.params.length === 0 && b.returnsFields.length === 1) {
     return { kind: 'get', field: b.returnsFields[0]! };
   }
+  // record-style accessor: `id()` returning the field `id` (J15)
+  if (m.params.length === 0 && b.returnsFields.length === 1 && b.returnsFields[0] === m.name) {
+    return { kind: 'get', field: m.name };
+  }
   if (/^set[A-Z]/.test(m.name) && m.params.length === 1 && b.writes.length === 1) {
     return { kind: 'set', field: b.writes[0]! };
   }
