@@ -9,7 +9,14 @@ import { afterEach, describe, expect, it } from 'vitest';
 import type { Trace, Value } from '@/core';
 import { registry } from '@/registry';
 import { prepareTrace, stateAt, type ExecState } from '@/trace';
-import { ConsoleView, MemoryView, memoryModel } from './index';
+import {
+  CollectionsView,
+  ConsoleView,
+  MemoryView,
+  memoryModel,
+  renderCollection,
+  type CollectionModel,
+} from './index';
 
 afterEach(cleanup);
 
@@ -71,6 +78,7 @@ describe('every lesson plays', () => {
         <>
           <MemoryView exec={exec} />
           <ConsoleView trace={t} exec={exec} />
+          {lesson.track === 'collections' && <CollectionsView exec={exec} />}
         </>,
       );
       expect(getByTestId('memory-arrows')).toBeTruthy();
@@ -212,5 +220,231 @@ describe('Core narration matches the trace', () => {
     expect((await at(id, 25)).step.event).toBe('exception');
     expect((await at(id, 32)).step.event).toBe('exception');
     expect(balance(await at(id, 36))).toBe(20);
+  });
+});
+
+// ---------- Collections track (J17a) ----------
+
+/** A local of the bottom (main) frame of the main thread, wherever the program currently is. */
+function mainLocal(s: ExecState, name: string): Value {
+  const frames = s.stacks.get(s.step.threadId) ?? [];
+  const v = frames[frames.length - 1]?.locals.find((l) => l.name === name)?.value;
+  if (!v) throw new Error(`no main local ${name} at step ${s.index}`);
+  return v;
+}
+/** The renderer model of the collection a main local refers to. */
+function model<K extends CollectionModel['kind']>(
+  s: ExecState,
+  name: string,
+  kind: K,
+): Extract<CollectionModel, { kind: K }> {
+  const o = s.heap.get(ref(mainLocal(s, name))!);
+  const m = o ? renderCollection(s.heap, o)?.model : undefined;
+  if (m?.kind !== kind) throw new Error(`${name} is not drawn as ${kind} at step ${s.index}`);
+  return m as Extract<CollectionModel, { kind: K }>;
+}
+/** A boxed Integer/Double's value, or a String's text. */
+function num(s: ExecState, v: Value | undefined): unknown {
+  if (v?.k === 'prim') return v.v;
+  const o = v?.k === 'ref' ? s.heap.get(v.id) : undefined;
+  return o?.text ?? prim(o?.fields?.value);
+}
+/** The element values of an ArrayList-like object (elementData up to size). */
+function elements(s: ExecState, listId: string | undefined): Value[] {
+  const list = listId ? s.heap.get(listId) : undefined;
+  const data = list && s.heap.get(ref(list.fields!.elementData!)!);
+  return (data?.elements ?? []).slice(0, Number(prim(list?.fields?.size) ?? 0));
+}
+/** Keys of a LinkedHashMap in its linked (iteration) order. */
+function linkedKeys(s: ExecState, mapId: string | undefined): unknown[] {
+  const keys: unknown[] = [];
+  const map = mapId ? s.heap.get(mapId) : undefined;
+  for (let n = map?.fields?.head; n?.k === 'ref' && keys.length < 50;) {
+    const e = s.heap.get(n.id);
+    keys.push(num(s, e?.fields?.key));
+    n = e?.fields?.after;
+  }
+  return keys;
+}
+const topMethod = (s: ExecState) => s.stacks.get(s.step.threadId)?.[0]?.method;
+
+describe('Collections narration matches the trace', () => {
+  it('arraylist-vs-linkedlist: capacity 0 → 10 → 15, front insert shifts, addFirst relinks', async () => {
+    const id = 'lesson.collections.arraylist-vs-linkedlist';
+    expect(model(await at(id, 1), 'array', 'arraylist').capacity).toBe(0);
+    expect(model(await at(id, 3), 'array', 'arraylist')).toMatchObject({ size: 1, capacity: 10 });
+    expect(model(await at(id, 21), 'array', 'arraylist')).toMatchObject({ size: 10, capacity: 10 });
+    expect(model(await at(id, 23), 'array', 'arraylist')).toMatchObject({ size: 11, capacity: 15 });
+    expect(model(await at(id, 25), 'linked', 'linkedlist').size).toBe(0);
+    const s29 = await at(id, 29);
+    expect(model(s29, 'linked', 'linkedlist').nodes.map((n) => num(s29, n.item.value))).toEqual([
+      0, 1, 2, 3,
+    ]);
+    const s30 = await at(id, 30);
+    expect(elements(s30, ref(mainLocal(s30, 'array'))).map((v) => num(s30, v))).toEqual([
+      0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11,
+    ]);
+  });
+
+  it('hashmap-internals: lazy table, replace, collision, resize at 13, treeify at 9 collisions', async () => {
+    const id = 'lesson.collections.hashmap-internals';
+    expect(model(await at(id, 1), 'stock', 'hash').capacity).toBe(0);
+    const s2 = model(await at(id, 2), 'stock', 'hash');
+    expect(s2).toMatchObject({ capacity: 16, threshold: 12, size: 1 });
+    expect(s2.buckets.map((b) => b.index)).toEqual([1]);
+    expect(model(await at(id, 4), 'stock', 'hash').size).toBe(2);
+    expect(
+      model(await at(id, 10), 'stock', 'hash').buckets.some((b) => b.entries.length === 2),
+    ).toBe(true);
+    expect(model(await at(id, 25), 'stock', 'hash')).toMatchObject({ capacity: 16, size: 12 });
+    expect(model(await at(id, 26), 'stock', 'hash')).toMatchObject({
+      capacity: 32,
+      threshold: 24,
+      size: 13,
+    });
+    const one = model(await at(id, 43), 'owners', 'hash');
+    expect(one.capacity).toBe(64);
+    expect(one.buckets.map((b) => [b.index, b.kind, b.entries.length])).toEqual([[42, 'chain', 1]]);
+    const eight = model(await at(id, 211), 'owners', 'hash');
+    expect(eight.buckets.map((b) => [b.index, b.kind, b.entries.length])).toEqual([
+      [42, 'chain', 8],
+    ]);
+    const nine = model(await at(id, 245), 'owners', 'hash');
+    expect(nine.buckets.map((b) => [b.index, b.kind, b.entries.length])).toEqual([[42, 'tree', 9]]);
+    expect(nine.capacity).toBe(64);
+  });
+
+  it('hashset: duplicates rejected; Point lookup calls equals, Pixel lookup never does', async () => {
+    const id = 'lesson.collections.hashset';
+    expect(local(await at(id, 2), 'first')).toMatchObject({ v: true });
+    expect(local(await at(id, 3), 'again')).toMatchObject({ v: false });
+    const s28 = await at(id, 28);
+    expect([s28.step.file, topMethod(s28)]).toEqual(['sets/Point.java', 'equals']);
+    for (let i = 41; i <= 49; i++)
+      expect(topMethod(await at(id, i)), `step ${i}`).not.toBe('equals');
+    expect(local(await at(id, 49), 'lost')).toMatchObject({ v: false });
+  });
+
+  it('linkedhashmap-lru: get moves a to the tail, b is evicted, insertion order ignores get', async () => {
+    const id = 'lesson.collections.linkedhashmap-lru';
+    const entries = (s: ExecState) => ref(field(s, ref(mainLocal(s, 'cache')), 'entries')!);
+    const s26 = await at(id, 26);
+    expect(linkedKeys(s26, entries(s26))).toEqual(['a', 'b', 'c']);
+    const s30 = await at(id, 30);
+    expect(linkedKeys(s30, entries(s30))).toEqual(['b', 'c', 'a']);
+    expect(num(await at(id, 36), local(await at(id, 36), 'eldest'))).toBe('b');
+    const s39 = await at(id, 39);
+    expect(linkedKeys(s39, entries(s39))).toEqual(['c', 'a', 'd']);
+    const s50 = await at(id, 50);
+    expect(linkedKeys(s50, ref(mainLocal(s50, 'insertion')))).toEqual(['z', 'y', 'x']);
+  });
+
+  it('treemap: 900 is the first root, rotation makes 1000 the root, 7 keys stay shallow', async () => {
+    const id = 'lesson.collections.treemap';
+    const rootKey = (s: ExecState) => {
+      const m = model(s, 'slots', 'treemap');
+      return num(s, field(s, m.rootId ?? undefined, 'key'));
+    };
+    expect(rootKey(await at(id, 4))).toBe(900);
+    expect(rootKey(await at(id, 6))).toBe(900);
+    expect(rootKey(await at(id, 8))).toBe(1000);
+    const s16 = await at(id, 16);
+    const m = model(s16, 'slots', 'treemap');
+    expect(m.size).toBe(7);
+    expect(m.tree.height).toBeLessThanOrEqual(4);
+    const inOrder = [...m.tree.nodes].sort((a, b) => a.x - b.x).map((n) => num(s16, n.key.value));
+    expect(inOrder).toEqual([900, 1000, 1100, 1200, 1300, 1400, 1500]);
+  });
+
+  it('priorityqueue: heap array is not sorted, poll sifts, reverse order is a max-heap', async () => {
+    const id = 'lesson.collections.priorityqueue';
+    const heapArray = (s: ExecState, name: string) => {
+      const m = model(s, name, 'priorityqueue');
+      return m.slots.slice(0, m.size).map((x) => num(s, x.slot.value));
+    };
+    expect(heapArray(await at(id, 6), 'tickets')).toEqual([3, 5]);
+    expect(heapArray(await at(id, 14), 'tickets')).toEqual([1, 3, 2, 5, 9, 8]);
+    const s19 = await at(id, 19);
+    expect(heapArray(s19, 'tickets')[0]).toBe(2);
+    expect(model(s19, 'tickets', 'priorityqueue').size).toBe(5);
+    expect(heapArray(await at(id, 36), 'largest')[0]).toBe(8);
+  });
+
+  it('arraydeque: push wraps head to the end, tail wraps to 0, a full ring grows', async () => {
+    const id = 'lesson.collections.arraydeque';
+    expect(model(await at(id, 1), 'history', 'arraydeque')).toMatchObject({
+      capacity: 17,
+      head: 0,
+    });
+    expect(model(await at(id, 2), 'history', 'arraydeque').head).toBe(16);
+    expect(model(await at(id, 4), 'history', 'arraydeque').head).toBe(14);
+    expect(model(await at(id, 6), 'queue', 'arraydeque').capacity).toBe(5);
+    expect(model(await at(id, 17), 'queue', 'arraydeque')).toMatchObject({ head: 2, tail: 4 });
+    expect(model(await at(id, 18), 'queue', 'arraydeque')).toMatchObject({ head: 2, tail: 0 });
+    expect(model(await at(id, 20), 'queue', 'arraydeque')).toMatchObject({
+      capacity: 12,
+      size: 5,
+    });
+  });
+
+  it('fail-fast-iterators: modCount runs ahead, next() throws, iterator remove is safe', async () => {
+    const id = 'lesson.collections.fail-fast-iterators';
+    const orders = (s: ExecState) => s.heap.get(ref(mainLocal(s, 'orders'))!)!;
+    expect(prim(orders(await at(id, 5)).fields!.modCount)).toBe(4);
+    const s11 = await at(id, 11);
+    expect([prim(orders(s11).fields!.modCount), prim(orders(s11).fields!.size)]).toEqual([5, 3]);
+    expect((await at(id, 13)).step.event).toBe('exception');
+    expect((await at(id, 15)).stdout).toBe('CME with 3 left\n');
+    const s23 = await at(id, 23);
+    expect(elements(s23, orders(s23).id).map((v) => num(s23, v))).toEqual(['paid', 'paid']);
+    const s37 = await at(id, 37);
+    expect(elements(s37, ref(mainLocal(s37, 'refunds'))).map((v) => num(s37, v))).toEqual([
+      'paid',
+      'refunded',
+    ]);
+  });
+
+  it('comparable-vs-comparator: sort calls compareTo, then the comparator calls salary()', async () => {
+    const id = 'lesson.collections.comparable-vs-comparator';
+    expect(topMethod(await at(id, 30))).toBe('compareTo');
+    expect((await at(id, 77)).stdout).toBe('Ravi Meera Asha\n');
+    expect(ofClass(await at(id, 78), 'sorting.Employee')).toHaveLength(3);
+    expect(topMethod(await at(id, 79))).toBe('salary');
+    expect(topMethod(await at(id, 85))).toBe('name');
+    expect((await at(id, 125)).stdout).toBe('Ravi Meera Asha\nAsha Meera Ravi\n');
+  });
+
+  it('generics-type-erasure: one ArrayList class, an Integer inside List<String>, CCE at the cast', async () => {
+    const id = 'lesson.collections.generics-type-erasure';
+    const s4 = await at(id, 4);
+    const cls = (n: string) => s4.heap.get(ref(mainLocal(s4, n))!)!.cls;
+    expect([cls('names'), cls('scores')]).toEqual(['java.util.ArrayList', 'java.util.ArrayList']);
+    const s12 = await at(id, 12);
+    expect(num(s12, field(s12, ref(mainLocal(s12, 'parcel')), 'value'))).toBe('books');
+    const s19 = await at(id, 19);
+    const els = elements(s19, ref(mainLocal(s19, 'names')));
+    expect(els.map((v) => s19.heap.get(ref(v)!)?.cls)).toEqual([
+      'java.lang.String',
+      'java.lang.Integer',
+    ]);
+    expect((await at(id, 22)).step.event).toBe('exception');
+  });
+
+  it('wildcards-pecs: copy is shallow, the same total() reads Integers and Doubles', async () => {
+    const id = 'lesson.collections.wildcards-pecs';
+    const s30 = await at(id, 30);
+    const ints = elements(s30, ref(mainLocal(s30, 'ints'))).map(ref);
+    const all = elements(s30, ref(mainLocal(s30, 'all'))).map(ref);
+    expect(ints).toHaveLength(3);
+    expect(all).toEqual(ints);
+    const s52 = await at(id, 52);
+    expect([topMethod(s52), ref(local(s52, 'amounts'))]).toEqual([
+      'total',
+      ref(mainLocal(s52, 'ints')),
+    ]);
+    const s67 = await at(id, 67);
+    expect(ref(local(s67, 'amounts'))).toBe(ref(mainLocal(s67, 'prices')));
+    const s80 = await at(id, 80);
+    expect(elements(s80, ref(mainLocal(s80, 'objects'))).map((v) => num(s80, v))).toEqual([1, 2]);
   });
 });

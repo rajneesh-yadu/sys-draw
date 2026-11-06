@@ -196,16 +196,24 @@ describe('rule engine', () => {
   });
 
   it('reviews every seeded registry program without rule errors', () => {
+    // Lessons whose bug is the lesson: the finding must fire there, and nothing else may.
+    const intentional: Record<string, string[]> = {
+      'lesson.collections.hashset': ['rule.equals-without-hashcode'],
+    };
     const programs = [
-      ...registry.lessons().map((l) => l.files),
-      ...registry
-        .patterns()
-        .flatMap((p) => [p.structure, p.example, ...p.javaVariants.map((v) => v.files)]),
+      ...registry.lessons().map((l) => ({ id: l.id, files: l.files })),
+      ...registry.patterns().flatMap((p) =>
+        [p.structure, p.example, ...p.javaVariants.map((v) => v.files)].map((files) => ({
+          id: p.id,
+          files,
+        })),
+      ),
     ];
-    for (const files of programs) {
+    for (const { id, files } of programs) {
       const r = reviewModel(parseProject(files));
       expect(r.errors).toEqual([]);
-      expect(errorFindings(r.findings)).toEqual([]);
+      const ids = errorFindings(r.findings).map((f) => f.ruleId);
+      expect(ids, id).toEqual(intentional[id] ?? []);
     }
   });
 

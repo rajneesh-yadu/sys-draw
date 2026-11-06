@@ -17,8 +17,10 @@ Content ships as registry entries in five tracks plus patterns and LLD problems;
 | JVM         | Memory areas, class loading and initialization, GC basics and generations, JIT, bytecode basics, memory leaks (static collections, listeners)                                                                                                                                                                                                                                                 |
 | Modern Java | Lambdas and functional interfaces, streams (lazy evaluation shown in the trace), Optional, records, sealed classes, switch and pattern matching, text blocks                                                                                                                                                                                                                                  |
 
-Status: **Core** shipped in J16 (all 11 lessons; list and authoring steps in
-`src/registry/lessons/README.md`). **OOP** is next (J16b), then J17 for the remaining tracks.
+Status: **Core** shipped in J16 and **Collections** in J17a (11 lessons each; list and authoring
+steps in `src/registry/lessons/README.md`). Next: **OOP** (J16b), **Concurrency** (J17b),
+**JVM** + **Modern Java** (J17c; JVM topics that can't be traced use authored step animations
+labelled "illustration").
 
 **Design patterns**
 

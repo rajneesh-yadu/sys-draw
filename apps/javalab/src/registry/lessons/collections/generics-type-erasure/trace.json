@@ -1,0 +1,1551 @@
+{
+  "version": 1,
+  "source": "recorded",
+  "files": [
+    {
+      "path": "erasure/Box.java",
+      "content": "package erasure;\n\n/** After compilation T is just Object: the field and get() work on Object, callers get a cast. */\npublic class Box<T> {\n    private final T value;\n\n    Box(T value) {\n        this.value = value;\n    }\n\n    T get() {\n        return value;\n    }\n}\n"
+    },
+    {
+      "path": "erasure/Main.java",
+      "content": "package erasure;\n\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class Main {\n    @SuppressWarnings({\"rawtypes\", \"unchecked\"})\n    public static void main(String[] args) {\n        List<String> names = new ArrayList<>();\n        names.add(\"asha\");\n        List<Integer> scores = new ArrayList<>();\n        scores.add(42);\n        System.out.println(names.getClass() == scores.getClass());\n\n        Box<String> parcel = new Box<>(\"books\");\n        String label = parcel.get();\n\n        List raw = names;\n        raw.add(7);\n        Object second = names.get(1);\n        System.out.println(label + \" \" + second.getClass().getSimpleName());\n        try {\n            String broken = names.get(1);\n            System.out.println(broken);\n        } catch (ClassCastException e) {\n            System.out.println(\"ClassCastException\");\n        }\n    }\n}\n"
+    }
+  ],
+  "mainClass": "erasure.Main",
+  "steps": [
+    {
+      "i": 0,
+      "threadId": 1,
+      "file": "erasure/Main.java",
+      "line": 9,
+      "event": "thread-start",
+      "snapshot": true,
+      "stacks": [
+        {
+          "threadId": 1,
+          "frames": [
+            {
+              "method": "main",
+              "cls": "erasure.Main",
+              "line": 9,
+              "locals": [
+                {
+                  "name": "args",
+                  "type": "String[]",
+                  "value": {
+                    "k": "ref",
+                    "id": "@1"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@1": {
+          "id": "@1",
+          "cls": "java.lang.String[]",
+          "kind": "array",
+          "elements": []
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 1,
+      "threadId": 1,
+      "file": "erasure/Main.java",
+      "line": 10,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "erasure.Main",
+          "line": 10,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "names",
+              "type": "List<String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.ArrayList",
+          "kind": "object",
+          "fields": {
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            },
+            "elementData": {
+              "k": "ref",
+              "id": "@3"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            }
+          },
+          "renderHint": "java.util.ArrayList"
+        },
+        "@3": {
+          "id": "@3",
+          "cls": "java.lang.Object[]",
+          "kind": "array",
+          "elements": []
+        }
+      }
+    },
+    {
+      "i": 2,
+      "threadId": 1,
+      "file": "erasure/Main.java",
+      "line": 11,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "erasure.Main",
+          "line": 11,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "names",
+              "type": "List<String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.ArrayList",
+          "kind": "object",
+          "fields": {
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 1
+            },
+            "elementData": {
+              "k": "ref",
+              "id": "@4"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 1
+            }
+          },
+          "renderHint": "java.util.ArrayList"
+        },
+        "@4": {
+          "id": "@4",
+          "cls": "java.lang.Object[]",
+          "kind": "array",
+          "elements": [
+            {
+              "k": "ref",
+              "id": "@5"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            }
+          ]
+        },
+        "@5": {
+          "id": "@5",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "asha",
+          "interned": true
+        }
+      }
+    },
+    {
+      "i": 3,
+      "threadId": 1,
+      "file": "erasure/Main.java",
+      "line": 12,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "erasure.Main",
+          "line": 12,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "names",
+              "type": "List<String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "scores",
+              "type": "List<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@6"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@6": {
+          "id": "@6",
+          "cls": "java.util.ArrayList",
+          "kind": "object",
+          "fields": {
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            },
+            "elementData": {
+              "k": "ref",
+              "id": "@3"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            }
+          },
+          "renderHint": "java.util.ArrayList"
+        }
+      }
+    },
+    {
+      "i": 4,
+      "threadId": 1,
+      "file": "erasure/Main.java",
+      "line": 13,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "erasure.Main",
+          "line": 13,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "names",
+              "type": "List<String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "scores",
+              "type": "List<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@6"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@6": {
+          "id": "@6",
+          "cls": "java.util.ArrayList",
+          "kind": "object",
+          "fields": {
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 1
+            },
+            "elementData": {
+              "k": "ref",
+              "id": "@7"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 1
+            }
+          },
+          "renderHint": "java.util.ArrayList"
+        },
+        "@7": {
+          "id": "@7",
+          "cls": "java.lang.Object[]",
+          "kind": "array",
+          "elements": [
+            {
+              "k": "ref",
+              "id": "@8"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            }
+          ]
+        },
+        "@8": {
+          "id": "@8",
+          "cls": "java.lang.Integer",
+          "kind": "boxed",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 42
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 5,
+      "threadId": 1,
+      "file": "erasure/Main.java",
+      "line": 15,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "erasure.Main",
+          "line": 15,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "names",
+              "type": "List<String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "scores",
+              "type": "List<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@6"
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "true\n"
+    },
+    {
+      "i": 6,
+      "threadId": 1,
+      "file": "erasure/Box.java",
+      "line": 7,
+      "event": "call",
+      "frames": [
+        {
+          "method": "<init>",
+          "cls": "erasure.Box",
+          "line": 7,
+          "locals": [
+            {
+              "name": "value",
+              "type": "T",
+              "value": {
+                "k": "ref",
+                "id": "@10"
+              }
+            }
+          ],
+          "thisRef": "@9"
+        },
+        {
+          "method": "main",
+          "cls": "erasure.Main",
+          "line": 15,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "names",
+              "type": "List<String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "scores",
+              "type": "List<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@6"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@9": {
+          "id": "@9",
+          "cls": "erasure.Box",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "null"
+            }
+          }
+        },
+        "@10": {
+          "id": "@10",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "books",
+          "interned": true
+        }
+      }
+    },
+    {
+      "i": 7,
+      "threadId": 1,
+      "file": "erasure/Box.java",
+      "line": 7,
+      "event": "line"
+    },
+    {
+      "i": 8,
+      "threadId": 1,
+      "file": "erasure/Box.java",
+      "line": 8,
+      "event": "line",
+      "frames": [
+        {
+          "method": "<init>",
+          "cls": "erasure.Box",
+          "line": 8,
+          "locals": [
+            {
+              "name": "value",
+              "type": "T",
+              "value": {
+                "k": "ref",
+                "id": "@10"
+              }
+            }
+          ],
+          "thisRef": "@9"
+        },
+        {
+          "method": "main",
+          "cls": "erasure.Main",
+          "line": 15,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "names",
+              "type": "List<String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "scores",
+              "type": "List<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@6"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 9,
+      "threadId": 1,
+      "file": "erasure/Box.java",
+      "line": 9,
+      "event": "line",
+      "frames": [
+        {
+          "method": "<init>",
+          "cls": "erasure.Box",
+          "line": 9,
+          "locals": [
+            {
+              "name": "value",
+              "type": "T",
+              "value": {
+                "k": "ref",
+                "id": "@10"
+              }
+            }
+          ],
+          "thisRef": "@9"
+        },
+        {
+          "method": "main",
+          "cls": "erasure.Main",
+          "line": 15,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "names",
+              "type": "List<String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "scores",
+              "type": "List<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@6"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@9": {
+          "id": "@9",
+          "cls": "erasure.Box",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "ref",
+              "id": "@10"
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 10,
+      "threadId": 1,
+      "file": "erasure/Box.java",
+      "line": 9,
+      "event": "return"
+    },
+    {
+      "i": 11,
+      "threadId": 1,
+      "file": "erasure/Main.java",
+      "line": 15,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "erasure.Main",
+          "line": 15,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "names",
+              "type": "List<String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "scores",
+              "type": "List<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@6"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 12,
+      "threadId": 1,
+      "file": "erasure/Main.java",
+      "line": 16,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "erasure.Main",
+          "line": 16,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "names",
+              "type": "List<String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "scores",
+              "type": "List<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@6"
+              }
+            },
+            {
+              "name": "parcel",
+              "type": "Box<String>",
+              "value": {
+                "k": "ref",
+                "id": "@9"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 13,
+      "threadId": 1,
+      "file": "erasure/Box.java",
+      "line": 12,
+      "event": "call",
+      "frames": [
+        {
+          "method": "get",
+          "cls": "erasure.Box",
+          "line": 12,
+          "locals": [],
+          "thisRef": "@9"
+        },
+        {
+          "method": "main",
+          "cls": "erasure.Main",
+          "line": 16,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "names",
+              "type": "List<String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "scores",
+              "type": "List<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@6"
+              }
+            },
+            {
+              "name": "parcel",
+              "type": "Box<String>",
+              "value": {
+                "k": "ref",
+                "id": "@9"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 14,
+      "threadId": 1,
+      "file": "erasure/Box.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 15,
+      "threadId": 1,
+      "file": "erasure/Box.java",
+      "line": 12,
+      "event": "return",
+      "returnValue": {
+        "k": "ref",
+        "id": "@10"
+      }
+    },
+    {
+      "i": 16,
+      "threadId": 1,
+      "file": "erasure/Main.java",
+      "line": 16,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "erasure.Main",
+          "line": 16,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "names",
+              "type": "List<String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "scores",
+              "type": "List<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@6"
+              }
+            },
+            {
+              "name": "parcel",
+              "type": "Box<String>",
+              "value": {
+                "k": "ref",
+                "id": "@9"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 17,
+      "threadId": 1,
+      "file": "erasure/Main.java",
+      "line": 18,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "erasure.Main",
+          "line": 18,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "names",
+              "type": "List<String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "scores",
+              "type": "List<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@6"
+              }
+            },
+            {
+              "name": "parcel",
+              "type": "Box<String>",
+              "value": {
+                "k": "ref",
+                "id": "@9"
+              }
+            },
+            {
+              "name": "label",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@10"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 18,
+      "threadId": 1,
+      "file": "erasure/Main.java",
+      "line": 19,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "erasure.Main",
+          "line": 19,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "names",
+              "type": "List<String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "scores",
+              "type": "List<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@6"
+              }
+            },
+            {
+              "name": "parcel",
+              "type": "Box<String>",
+              "value": {
+                "k": "ref",
+                "id": "@9"
+              }
+            },
+            {
+              "name": "label",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@10"
+              }
+            },
+            {
+              "name": "raw",
+              "type": "List",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 19,
+      "threadId": 1,
+      "file": "erasure/Main.java",
+      "line": 20,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "erasure.Main",
+          "line": 20,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "names",
+              "type": "List<String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "scores",
+              "type": "List<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@6"
+              }
+            },
+            {
+              "name": "parcel",
+              "type": "Box<String>",
+              "value": {
+                "k": "ref",
+                "id": "@9"
+              }
+            },
+            {
+              "name": "label",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@10"
+              }
+            },
+            {
+              "name": "raw",
+              "type": "List",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.ArrayList",
+          "kind": "object",
+          "fields": {
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 2
+            },
+            "elementData": {
+              "k": "ref",
+              "id": "@4"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 2
+            }
+          },
+          "renderHint": "java.util.ArrayList"
+        },
+        "@4": {
+          "id": "@4",
+          "cls": "java.lang.Object[]",
+          "kind": "array",
+          "elements": [
+            {
+              "k": "ref",
+              "id": "@5"
+            },
+            {
+              "k": "ref",
+              "id": "@11"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            }
+          ]
+        },
+        "@11": {
+          "id": "@11",
+          "cls": "java.lang.Integer",
+          "kind": "boxed",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 7
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 20,
+      "threadId": 1,
+      "file": "erasure/Main.java",
+      "line": 21,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "erasure.Main",
+          "line": 21,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "names",
+              "type": "List<String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "scores",
+              "type": "List<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@6"
+              }
+            },
+            {
+              "name": "parcel",
+              "type": "Box<String>",
+              "value": {
+                "k": "ref",
+                "id": "@9"
+              }
+            },
+            {
+              "name": "label",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@10"
+              }
+            },
+            {
+              "name": "raw",
+              "type": "List",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "second",
+              "type": "Object",
+              "value": {
+                "k": "ref",
+                "id": "@11"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 21,
+      "threadId": 1,
+      "file": "erasure/Main.java",
+      "line": 23,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "erasure.Main",
+          "line": 23,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "names",
+              "type": "List<String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "scores",
+              "type": "List<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@6"
+              }
+            },
+            {
+              "name": "parcel",
+              "type": "Box<String>",
+              "value": {
+                "k": "ref",
+                "id": "@9"
+              }
+            },
+            {
+              "name": "label",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@10"
+              }
+            },
+            {
+              "name": "raw",
+              "type": "List",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "second",
+              "type": "Object",
+              "value": {
+                "k": "ref",
+                "id": "@11"
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "books Integer\n"
+    },
+    {
+      "i": 22,
+      "threadId": 1,
+      "file": "erasure/Main.java",
+      "line": 23,
+      "event": "exception",
+      "note": "ClassCastException: class java.lang.Integer cannot be cast to class java.lang.String (java.lang.Integer and java.lang.String are in module java.base of loader 'bootstrap') — caught in main (line 25)"
+    },
+    {
+      "i": 23,
+      "threadId": 1,
+      "file": "erasure/Main.java",
+      "line": 25,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "erasure.Main",
+          "line": 25,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "names",
+              "type": "List<String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "scores",
+              "type": "List<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@6"
+              }
+            },
+            {
+              "name": "parcel",
+              "type": "Box<String>",
+              "value": {
+                "k": "ref",
+                "id": "@9"
+              }
+            },
+            {
+              "name": "label",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@10"
+              }
+            },
+            {
+              "name": "raw",
+              "type": "List",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "second",
+              "type": "Object",
+              "value": {
+                "k": "ref",
+                "id": "@11"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 24,
+      "threadId": 1,
+      "file": "erasure/Main.java",
+      "line": 26,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "erasure.Main",
+          "line": 26,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "names",
+              "type": "List<String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "scores",
+              "type": "List<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@6"
+              }
+            },
+            {
+              "name": "parcel",
+              "type": "Box<String>",
+              "value": {
+                "k": "ref",
+                "id": "@9"
+              }
+            },
+            {
+              "name": "label",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@10"
+              }
+            },
+            {
+              "name": "raw",
+              "type": "List",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "second",
+              "type": "Object",
+              "value": {
+                "k": "ref",
+                "id": "@11"
+              }
+            },
+            {
+              "name": "e",
+              "type": "ClassCastException",
+              "value": {
+                "k": "ref",
+                "id": "@12"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@12": {
+          "id": "@12",
+          "cls": "java.lang.ClassCastException",
+          "kind": "object",
+          "fields": {
+            "message": {
+              "k": "ref",
+              "id": "@13"
+            }
+          }
+        },
+        "@13": {
+          "id": "@13",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "class java.lang.Integer cannot be cast to class java.lang.String (java.lang.Integer and java.lang.String are in module java.base of loader 'bootstrap')",
+          "interned": true
+        }
+      }
+    },
+    {
+      "i": 25,
+      "threadId": 1,
+      "file": "erasure/Main.java",
+      "line": 28,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "erasure.Main",
+          "line": 28,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "names",
+              "type": "List<String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "scores",
+              "type": "List<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@6"
+              }
+            },
+            {
+              "name": "parcel",
+              "type": "Box<String>",
+              "value": {
+                "k": "ref",
+                "id": "@9"
+              }
+            },
+            {
+              "name": "label",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@10"
+              }
+            },
+            {
+              "name": "raw",
+              "type": "List",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "second",
+              "type": "Object",
+              "value": {
+                "k": "ref",
+                "id": "@11"
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "ClassCastException\n"
+    },
+    {
+      "i": 26,
+      "threadId": 1,
+      "file": "erasure/Main.java",
+      "line": 28,
+      "event": "return"
+    },
+    {
+      "i": 27,
+      "threadId": 1,
+      "file": "erasure/Main.java",
+      "line": 28,
+      "event": "thread-end",
+      "frames": [],
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "TERMINATED",
+          "holds": []
+        }
+      ]
+    }
+  ],
+  "stdout": "true\nbooks Integer\nClassCastException\n",
+  "stderr": "",
+  "outcome": "ok"
+}

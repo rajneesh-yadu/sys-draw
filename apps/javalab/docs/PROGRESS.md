@@ -966,3 +966,57 @@ Known gaps / follow-ups:
 - `static-vs-instance` will raise the `mutable-static-state` finding on its board, which is on
   purpose (interview Q 2 discusses it); J20 may want lessons to show findings as teaching notes.
 - Next suggested session: J16b
+
+## J17a — Lessons, Collections track — 2026-11-06
+
+Status: partial (J17 split as the task allows: Collections done here; Concurrency is J17b, JVM +
+Modern Java is J17c)
+Changed:
+
+- registry/lessons/collections (new folders, each `entry.ts` + `files/<pkg>/*.java` + recorded
+  `trace.json`): `arraylist-vs-linkedlist`, `hashmap-internals`, `hashset`, `linkedhashmap-lru`,
+  `treemap`, `priorityqueue`, `arraydeque`, `fail-fast-iterators`, `comparable-vs-comparator`,
+  `generics-type-erasure`, `wildcards-pecs`.
+- registry/lessons/README.md (status, Collections table, notes).
+- views/lessons.test.tsx: collections lessons also render the Collections view at every narrated
+  step; new "Collections narration matches the trace" block (renderer models, linked order,
+  modCount, shared refs).
+- rules/rules.test.ts: "every seeded program without rule errors" now takes a per-item list of
+  intentional error findings (`lesson.collections.hashset` → `rule.equals-without-hashcode`) and
+  asserts they fire.
+- docs: CURRICULUM.md (status line), PROGRESS.md.
+
+Public APIs added/changed: none.
+Registry entries added: `lesson.collections.{arraylist-vs-linkedlist, hashmap-internals, hashset,
+linkedhashmap-lru, treemap, priorityqueue, arraydeque, fail-fast-iterators,
+comparable-vs-comparator, generics-type-erasure, wildcards-pecs}`, each with `quiz.<slug>-01`
+(predict-output) and `quiz.<slug>-02` (mcq; `comparable-vs-comparator-02` is spot-the-bug).
+Collections track: 11/11 lessons.
+Tests: +33 (`views/lessons.test.tsx`: 11 replay, 11 content, 11 narration checks), all passing.
+javalab 472 passing with a runner (`JAVALAB_RUNNER_URL`), sysdraw 1380, platform 18, host 2;
+lint, typecheck, prettier, builds green. Same as J15/J16: `model.test.ts` "2,000 lines in under
+300 ms" fails on this (cloud) machine; the model module is untouched. Re-run on the Mac.
+Traces recorded with `runner/target/javalab-runner.jar` on JDK 21.0.12 (this Mac's sandbox VM has
+JDK 11, so recording ran in the cloud workspace).
+Done-when: as in J16, Learn mode is J20; every lesson replays through the player, memory, console
+and collections views, and the narrated claims are asserted at their steps.
+
+Known gaps / follow-ups:
+
+- **J17b: Concurrency track** (14 lessons). The threads view and lock events exist (J13); use the
+  same format and test pattern. Multi-thread traces are scheduling-dependent: assert on states
+  and outcomes, not exact step numbers, or force the interleaving (latches) before recording.
+- **J17c: JVM + Modern Java.** JVM topics that can't be traced (memory areas, class loading
+  internals, GC generations, JIT) need authored step animations labelled "illustration": there is
+  no schema for that yet (Lesson requires a recorded `trace`). J17c should add an optional
+  `illustration` (steps of captioned frames) to the Lesson schema, or a `kind: 'illustration'`
+  trace source, plus a renderer for it.
+- J16b (OOP track) is still open.
+- A user class that extends a JDK collection (e.g. `class LruCache extends LinkedHashMap`) is
+  drawn as a plain object with only its own fields: the runner takes the user-object path before
+  checking render hints. `linkedhashmap-lru` uses composition to sidestep it. A runner session
+  could send internals for user subclasses of hinted classes.
+- The memory view shows a just-constructed object as collectable for one step before it is
+  assigned to a local (e.g. `linkedhashmap-lru` step 7). Narration avoids that step.
+- `generics-type-erasure` uses a raw type on purpose (`@SuppressWarnings`); no rule fires on it.
+- Next suggested session: J16b or J17b

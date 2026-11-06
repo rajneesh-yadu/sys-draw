@@ -1,0 +1,3127 @@
+{
+  "version": 1,
+  "source": "recorded",
+  "files": [
+    {
+      "path": "heap/Main.java",
+      "content": "package heap;\n\nimport java.util.Comparator;\nimport java.util.PriorityQueue;\n\npublic class Main {\n    public static void main(String[] args) {\n        PriorityQueue<Integer> tickets = new PriorityQueue<>();\n        int[] severities = {5, 3, 8, 1, 9, 2};\n        for (int s : severities) {\n            tickets.offer(s);\n        }\n        System.out.println(tickets);\n\n        StringBuilder order = new StringBuilder();\n        while (!tickets.isEmpty()) {\n            order.append(tickets.poll()).append(' ');\n        }\n        System.out.println(order.toString().trim());\n\n        PriorityQueue<Integer> largest = new PriorityQueue<>(Comparator.reverseOrder());\n        largest.offer(5);\n        largest.offer(3);\n        largest.offer(8);\n        System.out.println(largest.peek());\n    }\n}\n"
+    }
+  ],
+  "mainClass": "heap.Main",
+  "steps": [
+    {
+      "i": 0,
+      "threadId": 1,
+      "file": "heap/Main.java",
+      "line": 8,
+      "event": "thread-start",
+      "snapshot": true,
+      "stacks": [
+        {
+          "threadId": 1,
+          "frames": [
+            {
+              "method": "main",
+              "cls": "heap.Main",
+              "line": 8,
+              "locals": [
+                {
+                  "name": "args",
+                  "type": "String[]",
+                  "value": {
+                    "k": "ref",
+                    "id": "@1"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@1": {
+          "id": "@1",
+          "cls": "java.lang.String[]",
+          "kind": "array",
+          "elements": []
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 1,
+      "threadId": 1,
+      "file": "heap/Main.java",
+      "line": 9,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "heap.Main",
+          "line": 9,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "tickets",
+              "type": "PriorityQueue<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.PriorityQueue",
+          "kind": "object",
+          "fields": {
+            "queue": {
+              "k": "ref",
+              "id": "@3"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            },
+            "comparator": {
+              "k": "null"
+            },
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            }
+          },
+          "renderHint": "java.util.PriorityQueue"
+        },
+        "@3": {
+          "id": "@3",
+          "cls": "java.lang.Object[]",
+          "kind": "array",
+          "elements": [
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "i": 2,
+      "threadId": 1,
+      "file": "heap/Main.java",
+      "line": 10,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "heap.Main",
+          "line": 10,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "tickets",
+              "type": "PriorityQueue<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "severities",
+              "type": "int[]",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@4": {
+          "id": "@4",
+          "cls": "int[]",
+          "kind": "array",
+          "elements": [
+            {
+              "k": "prim",
+              "type": "int",
+              "v": 5
+            },
+            {
+              "k": "prim",
+              "type": "int",
+              "v": 3
+            },
+            {
+              "k": "prim",
+              "type": "int",
+              "v": 8
+            },
+            {
+              "k": "prim",
+              "type": "int",
+              "v": 1
+            },
+            {
+              "k": "prim",
+              "type": "int",
+              "v": 9
+            },
+            {
+              "k": "prim",
+              "type": "int",
+              "v": 2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "i": 3,
+      "threadId": 1,
+      "file": "heap/Main.java",
+      "line": 11,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "heap.Main",
+          "line": 11,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "tickets",
+              "type": "PriorityQueue<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "severities",
+              "type": "int[]",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            },
+            {
+              "name": "s",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 5
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 4,
+      "threadId": 1,
+      "file": "heap/Main.java",
+      "line": 10,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "heap.Main",
+          "line": 10,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "tickets",
+              "type": "PriorityQueue<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "severities",
+              "type": "int[]",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.PriorityQueue",
+          "kind": "object",
+          "fields": {
+            "queue": {
+              "k": "ref",
+              "id": "@3"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 1
+            },
+            "comparator": {
+              "k": "null"
+            },
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 1
+            }
+          },
+          "renderHint": "java.util.PriorityQueue"
+        },
+        "@3": {
+          "id": "@3",
+          "cls": "java.lang.Object[]",
+          "kind": "array",
+          "elements": [
+            {
+              "k": "ref",
+              "id": "@5"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            }
+          ]
+        },
+        "@5": {
+          "id": "@5",
+          "cls": "java.lang.Integer",
+          "kind": "boxed",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 5
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 5,
+      "threadId": 1,
+      "file": "heap/Main.java",
+      "line": 11,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "heap.Main",
+          "line": 11,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "tickets",
+              "type": "PriorityQueue<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "severities",
+              "type": "int[]",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            },
+            {
+              "name": "s",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 3
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 6,
+      "threadId": 1,
+      "file": "heap/Main.java",
+      "line": 10,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "heap.Main",
+          "line": 10,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "tickets",
+              "type": "PriorityQueue<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "severities",
+              "type": "int[]",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.PriorityQueue",
+          "kind": "object",
+          "fields": {
+            "queue": {
+              "k": "ref",
+              "id": "@3"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 2
+            },
+            "comparator": {
+              "k": "null"
+            },
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 2
+            }
+          },
+          "renderHint": "java.util.PriorityQueue"
+        },
+        "@3": {
+          "id": "@3",
+          "cls": "java.lang.Object[]",
+          "kind": "array",
+          "elements": [
+            {
+              "k": "ref",
+              "id": "@6"
+            },
+            {
+              "k": "ref",
+              "id": "@5"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            }
+          ]
+        },
+        "@6": {
+          "id": "@6",
+          "cls": "java.lang.Integer",
+          "kind": "boxed",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 7,
+      "threadId": 1,
+      "file": "heap/Main.java",
+      "line": 11,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "heap.Main",
+          "line": 11,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "tickets",
+              "type": "PriorityQueue<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "severities",
+              "type": "int[]",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            },
+            {
+              "name": "s",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 8
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 8,
+      "threadId": 1,
+      "file": "heap/Main.java",
+      "line": 10,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "heap.Main",
+          "line": 10,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "tickets",
+              "type": "PriorityQueue<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "severities",
+              "type": "int[]",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.PriorityQueue",
+          "kind": "object",
+          "fields": {
+            "queue": {
+              "k": "ref",
+              "id": "@3"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 3
+            },
+            "comparator": {
+              "k": "null"
+            },
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 3
+            }
+          },
+          "renderHint": "java.util.PriorityQueue"
+        },
+        "@3": {
+          "id": "@3",
+          "cls": "java.lang.Object[]",
+          "kind": "array",
+          "elements": [
+            {
+              "k": "ref",
+              "id": "@6"
+            },
+            {
+              "k": "ref",
+              "id": "@5"
+            },
+            {
+              "k": "ref",
+              "id": "@7"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            }
+          ]
+        },
+        "@7": {
+          "id": "@7",
+          "cls": "java.lang.Integer",
+          "kind": "boxed",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 8
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 9,
+      "threadId": 1,
+      "file": "heap/Main.java",
+      "line": 11,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "heap.Main",
+          "line": 11,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "tickets",
+              "type": "PriorityQueue<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "severities",
+              "type": "int[]",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            },
+            {
+              "name": "s",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 10,
+      "threadId": 1,
+      "file": "heap/Main.java",
+      "line": 10,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "heap.Main",
+          "line": 10,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "tickets",
+              "type": "PriorityQueue<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "severities",
+              "type": "int[]",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.PriorityQueue",
+          "kind": "object",
+          "fields": {
+            "queue": {
+              "k": "ref",
+              "id": "@3"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 4
+            },
+            "comparator": {
+              "k": "null"
+            },
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 4
+            }
+          },
+          "renderHint": "java.util.PriorityQueue"
+        },
+        "@3": {
+          "id": "@3",
+          "cls": "java.lang.Object[]",
+          "kind": "array",
+          "elements": [
+            {
+              "k": "ref",
+              "id": "@8"
+            },
+            {
+              "k": "ref",
+              "id": "@6"
+            },
+            {
+              "k": "ref",
+              "id": "@7"
+            },
+            {
+              "k": "ref",
+              "id": "@5"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            }
+          ]
+        },
+        "@8": {
+          "id": "@8",
+          "cls": "java.lang.Integer",
+          "kind": "boxed",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 11,
+      "threadId": 1,
+      "file": "heap/Main.java",
+      "line": 11,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "heap.Main",
+          "line": 11,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "tickets",
+              "type": "PriorityQueue<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "severities",
+              "type": "int[]",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            },
+            {
+              "name": "s",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 9
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 12,
+      "threadId": 1,
+      "file": "heap/Main.java",
+      "line": 10,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "heap.Main",
+          "line": 10,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "tickets",
+              "type": "PriorityQueue<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "severities",
+              "type": "int[]",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.PriorityQueue",
+          "kind": "object",
+          "fields": {
+            "queue": {
+              "k": "ref",
+              "id": "@3"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 5
+            },
+            "comparator": {
+              "k": "null"
+            },
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 5
+            }
+          },
+          "renderHint": "java.util.PriorityQueue"
+        },
+        "@3": {
+          "id": "@3",
+          "cls": "java.lang.Object[]",
+          "kind": "array",
+          "elements": [
+            {
+              "k": "ref",
+              "id": "@8"
+            },
+            {
+              "k": "ref",
+              "id": "@6"
+            },
+            {
+              "k": "ref",
+              "id": "@7"
+            },
+            {
+              "k": "ref",
+              "id": "@5"
+            },
+            {
+              "k": "ref",
+              "id": "@9"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            }
+          ]
+        },
+        "@9": {
+          "id": "@9",
+          "cls": "java.lang.Integer",
+          "kind": "boxed",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 9
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 13,
+      "threadId": 1,
+      "file": "heap/Main.java",
+      "line": 11,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "heap.Main",
+          "line": 11,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "tickets",
+              "type": "PriorityQueue<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "severities",
+              "type": "int[]",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            },
+            {
+              "name": "s",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 2
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 14,
+      "threadId": 1,
+      "file": "heap/Main.java",
+      "line": 10,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "heap.Main",
+          "line": 10,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "tickets",
+              "type": "PriorityQueue<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "severities",
+              "type": "int[]",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.PriorityQueue",
+          "kind": "object",
+          "fields": {
+            "queue": {
+              "k": "ref",
+              "id": "@3"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 6
+            },
+            "comparator": {
+              "k": "null"
+            },
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 6
+            }
+          },
+          "renderHint": "java.util.PriorityQueue"
+        },
+        "@3": {
+          "id": "@3",
+          "cls": "java.lang.Object[]",
+          "kind": "array",
+          "elements": [
+            {
+              "k": "ref",
+              "id": "@8"
+            },
+            {
+              "k": "ref",
+              "id": "@6"
+            },
+            {
+              "k": "ref",
+              "id": "@10"
+            },
+            {
+              "k": "ref",
+              "id": "@5"
+            },
+            {
+              "k": "ref",
+              "id": "@9"
+            },
+            {
+              "k": "ref",
+              "id": "@7"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            }
+          ]
+        },
+        "@10": {
+          "id": "@10",
+          "cls": "java.lang.Integer",
+          "kind": "boxed",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 15,
+      "threadId": 1,
+      "file": "heap/Main.java",
+      "line": 13,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "heap.Main",
+          "line": 13,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "tickets",
+              "type": "PriorityQueue<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "severities",
+              "type": "int[]",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 16,
+      "threadId": 1,
+      "file": "heap/Main.java",
+      "line": 15,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "heap.Main",
+          "line": 15,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "tickets",
+              "type": "PriorityQueue<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "severities",
+              "type": "int[]",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "[1, 3, 2, 5, 9, 8]\n"
+    },
+    {
+      "i": 17,
+      "threadId": 1,
+      "file": "heap/Main.java",
+      "line": 16,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "heap.Main",
+          "line": 16,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "tickets",
+              "type": "PriorityQueue<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "severities",
+              "type": "int[]",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            },
+            {
+              "name": "order",
+              "type": "StringBuilder",
+              "value": {
+                "k": "ref",
+                "id": "@11"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@11": {
+          "id": "@11",
+          "cls": "java.lang.StringBuilder",
+          "kind": "object",
+          "fields": {},
+          "text": ""
+        }
+      }
+    },
+    {
+      "i": 18,
+      "threadId": 1,
+      "file": "heap/Main.java",
+      "line": 17,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "heap.Main",
+          "line": 17,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "tickets",
+              "type": "PriorityQueue<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "severities",
+              "type": "int[]",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            },
+            {
+              "name": "order",
+              "type": "StringBuilder",
+              "value": {
+                "k": "ref",
+                "id": "@11"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 19,
+      "threadId": 1,
+      "file": "heap/Main.java",
+      "line": 16,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "heap.Main",
+          "line": 16,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "tickets",
+              "type": "PriorityQueue<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "severities",
+              "type": "int[]",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            },
+            {
+              "name": "order",
+              "type": "StringBuilder",
+              "value": {
+                "k": "ref",
+                "id": "@11"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.PriorityQueue",
+          "kind": "object",
+          "fields": {
+            "queue": {
+              "k": "ref",
+              "id": "@3"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 5
+            },
+            "comparator": {
+              "k": "null"
+            },
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 7
+            }
+          },
+          "renderHint": "java.util.PriorityQueue"
+        },
+        "@11": {
+          "id": "@11",
+          "cls": "java.lang.StringBuilder",
+          "kind": "object",
+          "fields": {},
+          "text": "1 "
+        },
+        "@3": {
+          "id": "@3",
+          "cls": "java.lang.Object[]",
+          "kind": "array",
+          "elements": [
+            {
+              "k": "ref",
+              "id": "@10"
+            },
+            {
+              "k": "ref",
+              "id": "@6"
+            },
+            {
+              "k": "ref",
+              "id": "@7"
+            },
+            {
+              "k": "ref",
+              "id": "@5"
+            },
+            {
+              "k": "ref",
+              "id": "@9"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "i": 20,
+      "threadId": 1,
+      "file": "heap/Main.java",
+      "line": 17,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "heap.Main",
+          "line": 17,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "tickets",
+              "type": "PriorityQueue<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "severities",
+              "type": "int[]",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            },
+            {
+              "name": "order",
+              "type": "StringBuilder",
+              "value": {
+                "k": "ref",
+                "id": "@11"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 21,
+      "threadId": 1,
+      "file": "heap/Main.java",
+      "line": 16,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "heap.Main",
+          "line": 16,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "tickets",
+              "type": "PriorityQueue<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "severities",
+              "type": "int[]",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            },
+            {
+              "name": "order",
+              "type": "StringBuilder",
+              "value": {
+                "k": "ref",
+                "id": "@11"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.PriorityQueue",
+          "kind": "object",
+          "fields": {
+            "queue": {
+              "k": "ref",
+              "id": "@3"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 4
+            },
+            "comparator": {
+              "k": "null"
+            },
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 8
+            }
+          },
+          "renderHint": "java.util.PriorityQueue"
+        },
+        "@11": {
+          "id": "@11",
+          "cls": "java.lang.StringBuilder",
+          "kind": "object",
+          "fields": {},
+          "text": "1 2 "
+        },
+        "@3": {
+          "id": "@3",
+          "cls": "java.lang.Object[]",
+          "kind": "array",
+          "elements": [
+            {
+              "k": "ref",
+              "id": "@6"
+            },
+            {
+              "k": "ref",
+              "id": "@5"
+            },
+            {
+              "k": "ref",
+              "id": "@7"
+            },
+            {
+              "k": "ref",
+              "id": "@9"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "i": 22,
+      "threadId": 1,
+      "file": "heap/Main.java",
+      "line": 17,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "heap.Main",
+          "line": 17,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "tickets",
+              "type": "PriorityQueue<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "severities",
+              "type": "int[]",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            },
+            {
+              "name": "order",
+              "type": "StringBuilder",
+              "value": {
+                "k": "ref",
+                "id": "@11"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 23,
+      "threadId": 1,
+      "file": "heap/Main.java",
+      "line": 16,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "heap.Main",
+          "line": 16,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "tickets",
+              "type": "PriorityQueue<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "severities",
+              "type": "int[]",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            },
+            {
+              "name": "order",
+              "type": "StringBuilder",
+              "value": {
+                "k": "ref",
+                "id": "@11"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.PriorityQueue",
+          "kind": "object",
+          "fields": {
+            "queue": {
+              "k": "ref",
+              "id": "@3"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 3
+            },
+            "comparator": {
+              "k": "null"
+            },
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 9
+            }
+          },
+          "renderHint": "java.util.PriorityQueue"
+        },
+        "@11": {
+          "id": "@11",
+          "cls": "java.lang.StringBuilder",
+          "kind": "object",
+          "fields": {},
+          "text": "1 2 3 "
+        },
+        "@3": {
+          "id": "@3",
+          "cls": "java.lang.Object[]",
+          "kind": "array",
+          "elements": [
+            {
+              "k": "ref",
+              "id": "@5"
+            },
+            {
+              "k": "ref",
+              "id": "@9"
+            },
+            {
+              "k": "ref",
+              "id": "@7"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "i": 24,
+      "threadId": 1,
+      "file": "heap/Main.java",
+      "line": 17,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "heap.Main",
+          "line": 17,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "tickets",
+              "type": "PriorityQueue<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "severities",
+              "type": "int[]",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            },
+            {
+              "name": "order",
+              "type": "StringBuilder",
+              "value": {
+                "k": "ref",
+                "id": "@11"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 25,
+      "threadId": 1,
+      "file": "heap/Main.java",
+      "line": 16,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "heap.Main",
+          "line": 16,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "tickets",
+              "type": "PriorityQueue<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "severities",
+              "type": "int[]",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            },
+            {
+              "name": "order",
+              "type": "StringBuilder",
+              "value": {
+                "k": "ref",
+                "id": "@11"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.PriorityQueue",
+          "kind": "object",
+          "fields": {
+            "queue": {
+              "k": "ref",
+              "id": "@3"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 2
+            },
+            "comparator": {
+              "k": "null"
+            },
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 10
+            }
+          },
+          "renderHint": "java.util.PriorityQueue"
+        },
+        "@11": {
+          "id": "@11",
+          "cls": "java.lang.StringBuilder",
+          "kind": "object",
+          "fields": {},
+          "text": "1 2 3 5 "
+        },
+        "@3": {
+          "id": "@3",
+          "cls": "java.lang.Object[]",
+          "kind": "array",
+          "elements": [
+            {
+              "k": "ref",
+              "id": "@7"
+            },
+            {
+              "k": "ref",
+              "id": "@9"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "i": 26,
+      "threadId": 1,
+      "file": "heap/Main.java",
+      "line": 17,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "heap.Main",
+          "line": 17,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "tickets",
+              "type": "PriorityQueue<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "severities",
+              "type": "int[]",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            },
+            {
+              "name": "order",
+              "type": "StringBuilder",
+              "value": {
+                "k": "ref",
+                "id": "@11"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 27,
+      "threadId": 1,
+      "file": "heap/Main.java",
+      "line": 16,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "heap.Main",
+          "line": 16,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "tickets",
+              "type": "PriorityQueue<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "severities",
+              "type": "int[]",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            },
+            {
+              "name": "order",
+              "type": "StringBuilder",
+              "value": {
+                "k": "ref",
+                "id": "@11"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.PriorityQueue",
+          "kind": "object",
+          "fields": {
+            "queue": {
+              "k": "ref",
+              "id": "@3"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 1
+            },
+            "comparator": {
+              "k": "null"
+            },
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 11
+            }
+          },
+          "renderHint": "java.util.PriorityQueue"
+        },
+        "@11": {
+          "id": "@11",
+          "cls": "java.lang.StringBuilder",
+          "kind": "object",
+          "fields": {},
+          "text": "1 2 3 5 8 "
+        },
+        "@3": {
+          "id": "@3",
+          "cls": "java.lang.Object[]",
+          "kind": "array",
+          "elements": [
+            {
+              "k": "ref",
+              "id": "@9"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "i": 28,
+      "threadId": 1,
+      "file": "heap/Main.java",
+      "line": 17,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "heap.Main",
+          "line": 17,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "tickets",
+              "type": "PriorityQueue<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "severities",
+              "type": "int[]",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            },
+            {
+              "name": "order",
+              "type": "StringBuilder",
+              "value": {
+                "k": "ref",
+                "id": "@11"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 29,
+      "threadId": 1,
+      "file": "heap/Main.java",
+      "line": 16,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "heap.Main",
+          "line": 16,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "tickets",
+              "type": "PriorityQueue<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "severities",
+              "type": "int[]",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            },
+            {
+              "name": "order",
+              "type": "StringBuilder",
+              "value": {
+                "k": "ref",
+                "id": "@11"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.PriorityQueue",
+          "kind": "object",
+          "fields": {
+            "queue": {
+              "k": "ref",
+              "id": "@3"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            },
+            "comparator": {
+              "k": "null"
+            },
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 12
+            }
+          },
+          "renderHint": "java.util.PriorityQueue"
+        },
+        "@11": {
+          "id": "@11",
+          "cls": "java.lang.StringBuilder",
+          "kind": "object",
+          "fields": {},
+          "text": "1 2 3 5 8 9 "
+        },
+        "@3": {
+          "id": "@3",
+          "cls": "java.lang.Object[]",
+          "kind": "array",
+          "elements": [
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "i": 30,
+      "threadId": 1,
+      "file": "heap/Main.java",
+      "line": 19,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "heap.Main",
+          "line": 19,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "tickets",
+              "type": "PriorityQueue<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "severities",
+              "type": "int[]",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            },
+            {
+              "name": "order",
+              "type": "StringBuilder",
+              "value": {
+                "k": "ref",
+                "id": "@11"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 31,
+      "threadId": 1,
+      "file": "heap/Main.java",
+      "line": 21,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "heap.Main",
+          "line": 21,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "tickets",
+              "type": "PriorityQueue<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "severities",
+              "type": "int[]",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            },
+            {
+              "name": "order",
+              "type": "StringBuilder",
+              "value": {
+                "k": "ref",
+                "id": "@11"
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "1 2 3 5 8 9\n"
+    },
+    {
+      "i": 32,
+      "threadId": 1,
+      "file": "heap/Main.java",
+      "line": 22,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "heap.Main",
+          "line": 22,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "tickets",
+              "type": "PriorityQueue<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "severities",
+              "type": "int[]",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            },
+            {
+              "name": "order",
+              "type": "StringBuilder",
+              "value": {
+                "k": "ref",
+                "id": "@11"
+              }
+            },
+            {
+              "name": "largest",
+              "type": "PriorityQueue<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@12"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@12": {
+          "id": "@12",
+          "cls": "java.util.PriorityQueue",
+          "kind": "object",
+          "fields": {
+            "queue": {
+              "k": "ref",
+              "id": "@13"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            },
+            "comparator": {
+              "k": "ref",
+              "id": "@14"
+            },
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            }
+          },
+          "renderHint": "java.util.PriorityQueue"
+        },
+        "@13": {
+          "id": "@13",
+          "cls": "java.lang.Object[]",
+          "kind": "array",
+          "elements": [
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            }
+          ]
+        },
+        "@14": {
+          "id": "@14",
+          "cls": "java.util.Collections$ReverseComparator",
+          "kind": "object",
+          "fields": {}
+        }
+      }
+    },
+    {
+      "i": 33,
+      "threadId": 1,
+      "file": "heap/Main.java",
+      "line": 23,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "heap.Main",
+          "line": 23,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "tickets",
+              "type": "PriorityQueue<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "severities",
+              "type": "int[]",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            },
+            {
+              "name": "order",
+              "type": "StringBuilder",
+              "value": {
+                "k": "ref",
+                "id": "@11"
+              }
+            },
+            {
+              "name": "largest",
+              "type": "PriorityQueue<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@12"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@12": {
+          "id": "@12",
+          "cls": "java.util.PriorityQueue",
+          "kind": "object",
+          "fields": {
+            "queue": {
+              "k": "ref",
+              "id": "@13"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 1
+            },
+            "comparator": {
+              "k": "ref",
+              "id": "@14"
+            },
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 1
+            }
+          },
+          "renderHint": "java.util.PriorityQueue"
+        },
+        "@13": {
+          "id": "@13",
+          "cls": "java.lang.Object[]",
+          "kind": "array",
+          "elements": [
+            {
+              "k": "ref",
+              "id": "@5"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "i": 34,
+      "threadId": 1,
+      "file": "heap/Main.java",
+      "line": 24,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "heap.Main",
+          "line": 24,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "tickets",
+              "type": "PriorityQueue<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "severities",
+              "type": "int[]",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            },
+            {
+              "name": "order",
+              "type": "StringBuilder",
+              "value": {
+                "k": "ref",
+                "id": "@11"
+              }
+            },
+            {
+              "name": "largest",
+              "type": "PriorityQueue<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@12"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@12": {
+          "id": "@12",
+          "cls": "java.util.PriorityQueue",
+          "kind": "object",
+          "fields": {
+            "queue": {
+              "k": "ref",
+              "id": "@13"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 2
+            },
+            "comparator": {
+              "k": "ref",
+              "id": "@14"
+            },
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 2
+            }
+          },
+          "renderHint": "java.util.PriorityQueue"
+        },
+        "@13": {
+          "id": "@13",
+          "cls": "java.lang.Object[]",
+          "kind": "array",
+          "elements": [
+            {
+              "k": "ref",
+              "id": "@5"
+            },
+            {
+              "k": "ref",
+              "id": "@6"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "i": 35,
+      "threadId": 1,
+      "file": "heap/Main.java",
+      "line": 25,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "heap.Main",
+          "line": 25,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "tickets",
+              "type": "PriorityQueue<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "severities",
+              "type": "int[]",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            },
+            {
+              "name": "order",
+              "type": "StringBuilder",
+              "value": {
+                "k": "ref",
+                "id": "@11"
+              }
+            },
+            {
+              "name": "largest",
+              "type": "PriorityQueue<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@12"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@12": {
+          "id": "@12",
+          "cls": "java.util.PriorityQueue",
+          "kind": "object",
+          "fields": {
+            "queue": {
+              "k": "ref",
+              "id": "@13"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 3
+            },
+            "comparator": {
+              "k": "ref",
+              "id": "@14"
+            },
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 3
+            }
+          },
+          "renderHint": "java.util.PriorityQueue"
+        },
+        "@13": {
+          "id": "@13",
+          "cls": "java.lang.Object[]",
+          "kind": "array",
+          "elements": [
+            {
+              "k": "ref",
+              "id": "@7"
+            },
+            {
+              "k": "ref",
+              "id": "@6"
+            },
+            {
+              "k": "ref",
+              "id": "@5"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "i": 36,
+      "threadId": 1,
+      "file": "heap/Main.java",
+      "line": 26,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "heap.Main",
+          "line": 26,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "tickets",
+              "type": "PriorityQueue<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "severities",
+              "type": "int[]",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            },
+            {
+              "name": "order",
+              "type": "StringBuilder",
+              "value": {
+                "k": "ref",
+                "id": "@11"
+              }
+            },
+            {
+              "name": "largest",
+              "type": "PriorityQueue<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@12"
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "8\n"
+    },
+    {
+      "i": 37,
+      "threadId": 1,
+      "file": "heap/Main.java",
+      "line": 26,
+      "event": "return"
+    },
+    {
+      "i": 38,
+      "threadId": 1,
+      "file": "heap/Main.java",
+      "line": 26,
+      "event": "thread-end",
+      "frames": [],
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "TERMINATED",
+          "holds": []
+        }
+      ]
+    }
+  ],
+  "stdout": "[1, 3, 2, 5, 9, 8]\n1 2 3 5 8 9\n8\n",
+  "stderr": "",
+  "outcome": "ok"
+}

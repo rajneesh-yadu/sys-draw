@@ -4,7 +4,8 @@ Lesson entries, one folder per lesson under `<track>/<id>/` (core, oop, collecti
 
 - **Depends on:** registry.
 - **Public API:** `index.ts` only.
-- **Status:** Core track complete (J16): 11 lessons. OOP is J16b. Layout and checks: ../README.md.
+- **Status:** Core (J16, 11 lessons) and Collections (J17a, 11 lessons) complete. OOP is J16b;
+  Concurrency is J17b; JVM and Modern Java are J17c. Layout and checks: ../README.md.
 - **Built in:** J03 (seed), J16–J17 (content).
 - **Registry ids:** `lesson.<track>.<id>`; quiz ids `quiz.<id>-01`, `quiz.<id>-02`.
 
@@ -23,6 +24,29 @@ Lesson entries, one folder per lesson under `<track>/<id>/` (core, oop, collecti
 | `exceptions-finally`       | 2     | finally runs after the return value is computed, before return   |
 | `checked-vs-unchecked`     | 2     | checked vs unchecked throw/catch; state unchanged on failure     |
 | `initialization-order`     | 3     | statics once (parent first), then per object: parent, child      |
+
+## Collections track
+
+Recorded with render hints, so the Collections tab draws each structure's internals.
+
+| Folder                     | Level | Shows in the trace                                                       |
+| -------------------------- | ----- | ------------------------------------------------------------------------ |
+| `arraylist-vs-linkedlist`  | 1     | capacity 0 → 10 → 15; front insert shifts; addFirst relinks nodes        |
+| `hashset`                  | 2     | HashMap underneath; Point lookup calls equals, Pixel (no hashCode) never |
+| `arraydeque`               | 2     | push wraps head to the last slot; tail wraps to 0; full ring grows       |
+| `fail-fast-iterators`      | 2     | modCount runs ahead of the iterator; CME; `it.remove()`, `removeIf`      |
+| `comparable-vs-comparator` | 2     | sort calls compareTo; a comparator lambda calls salary()/name()          |
+| `hashmap-internals`        | 3     | lazy table, replace, collision, resize 16 → 32, 9 collisions → tree bin  |
+| `linkedhashmap-lru`        | 3     | access order moves a read key to the tail; the head is evicted           |
+| `treemap`                  | 3     | red-black inserts and a rotation; floor/ceiling/headMap                  |
+| `priorityqueue`            | 3     | sift up/down in the heap array; printed order is not sorted              |
+| `generics-type-erasure`    | 3     | one runtime ArrayList class; Integer inside List<String>; CCE at cast    |
+| `wildcards-pecs`           | 3     | `? super` consumer, `? extends` producer; shallow copy shares Integers   |
+
+`hashset` has an `equals-without-hashcode` error finding on purpose; `src/rules/rules.test.ts`
+lists it as intentional. A user subclass of a JDK collection is drawn as a plain object (the
+runner sends the user class's own fields), so `linkedhashmap-lru` wraps a LinkedHashMap instead
+of extending it.
 
 ## Adding a lesson
 
