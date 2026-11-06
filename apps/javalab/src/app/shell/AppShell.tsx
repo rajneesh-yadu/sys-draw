@@ -1,0 +1,145 @@
+/**
+ * The JavaLab shell (platform layout, same as SysDraw):
+ * projects | palette | centre (board tabs, code left / diagram right, bottom drawer) | inspector.
+ */
+import { useEffect, useState } from 'react';
+import { ErrorBoundary, THEME_LABEL, useThemePreference, type ThemePref } from '@repo/platform/ui';
+import { boardPath } from '../routes';
+import { savePrefs, type UiPrefs } from '../prefs';
+import { useWorkspace } from '../workspace';
+import { BoardTabs } from './BoardTabs';
+import { BottomDrawer } from './BottomDrawer';
+import { CodePane } from './CodePane';
+import { DiagramPane } from './DiagramPane';
+import { Inspector } from './Inspector';
+import { Palette } from './Palette';
+import { ProjectsPanel } from './ProjectsPanel';
+
+const NEXT_THEME: Record<ThemePref, ThemePref> = { system: 'light', light: 'dark', dark: 'system' };
+
+const SAVE_LABEL = {
+  saved: 'Saved',
+  unsaved: 'Unsaved changes',
+  saving: 'Saving…',
+  error: 'Save failed',
+  off: 'Not saving (storage unavailable)',
+} as const;
+
+export function AppShell({
+  base,
+  initialPrefs,
+  syncUrl = true,
+}: {
+  /** '/javalab' in the host, '' standalone. */
+  base: string;
+  initialPrefs: UiPrefs;
+  /** Keep the address bar on `/javalab/board/<id>` for the active board. */
+  syncUrl?: boolean;
+}) {
+  const [prefs, setPrefsState] = useState(initialPrefs);
+  const [notice, setNotice] = useState<string | null>(null);
+  const setPrefs = (patch: Partial<UiPrefs>) =>
+    setPrefsState((p) => {
+      const next = { ...p, ...patch };
+      savePrefs(next);
+      return next;
+    });
+  useThemePreference(prefs.theme);
+
+  const activeBoardId = useWorkspace((s) => s.activeBoardId);
+  const saveState = useWorkspace((s) => s.saveState);
+  const saveError = useWorkspace((s) => s.saveError);
+
+  useEffect(() => {
+    if (!syncUrl) return;
+    const path = boardPath(base, activeBoardId);
+    if (window.location.pathname !== path) {
+      window.history.replaceState(window.history.state, '', `${path}${window.location.search}`);
+    }
+  }, [base, activeBoardId, syncUrl]);
+
+  useEffect(() => {
+    if (notice === null) return;
+    const t = setTimeout(() => setNotice(null), 4000);
+    return () => clearTimeout(t);
+  }, [notice]);
+
+  return (
+    <div
+      data-testid="javalab-shell"
+      className="flex h-full flex-col bg-white text-slate-800 dark:bg-slate-950 dark:text-slate-100"
+    >
+      <header className="flex h-10 shrink-0 items-center gap-3 border-b border-slate-200 px-3 dark:border-slate-800">
+        <h1 className="text-sm font-semibold">JavaLab</h1>
+        <a href="/sysdraw" className="text-xs text-indigo-600 hover:underline dark:text-indigo-400">
+          SysDraw
+        </a>
+        {notice !== null && (
+          <p role="alert" className="text-xs text-red-700 dark:text-red-400">
+            {notice}
+          </p>
+        )}
+        <div className="ml-auto flex items-center gap-3 text-xs">
+          <span
+            data-testid="runner-status"
+            data-state="offline"
+            className="flex items-center gap-1 text-slate-500"
+            title="The local Java runner is connected in J10. Lessons and recorded traces work without it."
+          >
+            <span className="inline-block h-2 w-2 rounded-full bg-slate-400" aria-hidden />
+            Runner
+          </span>
+          <span
+            data-testid="save-status"
+            data-state={saveState}
+            title={saveError}
+            className={saveState === 'error' ? 'text-red-600' : 'text-slate-500'}
+          >
+            {SAVE_LABEL[saveState]}
+          </span>
+          <button
+            type="button"
+            className="rounded px-2 py-0.5 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
+            onClick={() => setPrefs({ theme: NEXT_THEME[prefs.theme] })}
+            title="Change theme"
+          >
+            Theme: {THEME_LABEL[prefs.theme]}
+          </button>
+        </div>
+      </header>
+
+      <div className="flex min-h-0 flex-1">
+        <ErrorBoundary name="Projects" app="javalab" compact>
+          <ProjectsPanel onError={setNotice} />
+        </ErrorBoundary>
+        <ErrorBoundary name="Palette" app="javalab" compact>
+          <Palette
+            section={prefs.palette}
+            onSection={(palette) => setPrefs({ palette })}
+            onError={setNotice}
+          />
+        </ErrorBoundary>
+        <main className="flex min-w-0 flex-1 flex-col">
+          <BoardTabs onError={setNotice} />
+          <div className="grid min-h-0 flex-1 grid-cols-2">
+            <ErrorBoundary name="Code" app="javalab" resetKey={activeBoardId}>
+              <CodePane onError={setNotice} />
+            </ErrorBoundary>
+            <ErrorBoundary name="Diagram" app="javalab" resetKey={activeBoardId}>
+              <DiagramPane />
+            </ErrorBoundary>
+          </div>
+          <BottomDrawer
+            open={prefs.drawerOpen}
+            tab={prefs.drawerTab}
+            onOpen={(drawerOpen) => setPrefs({ drawerOpen })}
+            onTab={(drawerTab) => setPrefs({ drawerTab })}
+          />
+        </main>
+        <ErrorBoundary name="Inspector" app="javalab" compact resetKey={activeBoardId}>
+          <Inspector onError={setNotice} />
+        </ErrorBoundary>
+      </div>
+    </div>
+  );
+}

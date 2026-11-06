@@ -6,7 +6,10 @@
     "module": "ESNext",
     "moduleResolution": "bundler",
     "types": ["vite/client", "node"],
-    "paths": { "@repo/sysdraw/mount": ["./src/sysdraw-mount.d.ts"] },
+    "paths": {
+      "@repo/sysdraw/mount": ["./src/sysdraw-mount.d.ts"],
+      "@repo/javalab/mount": ["./src/javalab-mount.d.ts"]
+    },
     "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": true,
     "moduleDetection": "force",

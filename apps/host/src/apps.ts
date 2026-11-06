@@ -12,6 +12,6 @@ export const ROUTES: readonly AppRoute[] = [
     id: 'javalab',
     prefix: '/javalab',
     title: 'JavaLab',
-    load: () => import('./coming-soon'),
+    load: () => import('@repo/javalab/mount'),
   },
 ];

@@ -1,0 +1,38 @@
+# JavaLab — Modes and review rules
+
+> Split from `docs/JAVALAB-SPEC.md` (Nov 6, 2026) in J01. This file is now the source of truth for its topic; update it, not the spec.
+
+## Modes and review rules
+
+JavaLab reuses the platform's `ModeController` from SysDraw and adds two Java-specific modes: Predict and Refactor.
+
+| Mode       | What you do                                                                                                                                          | Success                                     |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
+| Learn      | Play a lesson: code + trace + narration, pausing at predict points                                                                                   | Lesson quiz passed                          |
+| Sandbox    | Write any Java, see the diagram, run and trace it                                                                                                    | None; free play                             |
+| Guided LLD | Work through an LLD problem's nine steps with hints                                                                                                  | Each step's check passes                    |
+| Interview  | Same problem, 45-minute timer, no hints, follow-ups arrive at set times                                                                              | Rubric score                                |
+| Debug      | Get code with a hidden bug (NPE, broken `equals`/`hashCode`, ConcurrentModificationException, deadlock, memory leak, wrong pattern) plus its symptom | Failing test now passes                     |
+| Predict    | Read a snippet, choose the output or next state, then watch the trace                                                                                | Correct answer; streak tracked              |
+| Refactor   | Turn given code into a pattern ("replace this switch with Strategy") while keeping tests green                                                       | Tests pass and the target rule is satisfied |
+
+Progress (attempts, scores, time, weak topics) is stored locally and shown on a Progress page, shared with SysDraw's.
+
+**Initial review rules (on the CodeModel)**
+
+| Rule                    | Principle     | Detects                                                                                | Suggests                           |
+| ----------------------- | ------------- | -------------------------------------------------------------------------------------- | ---------------------------------- |
+| switch-on-type          | OCP           | `switch`/`if-else` chains on a type field or `instanceof`                              | Strategy, polymorphism             |
+| god-class               | SRP           | Too many methods/fields, low cohesion (LCOM), many unrelated dependencies              | Split by responsibility            |
+| refused-bequest         | LSP           | Override that throws `UnsupportedOperationException` or empties the parent's behaviour | Rethink the hierarchy, composition |
+| fat-interface           | ISP           | Interface whose implementers leave several methods empty                               | Split the interface                |
+| new-in-high-level       | DIP           | Service class creating concrete repositories/clients with `new`                        | Constructor injection              |
+| public-mutable-field    | Encapsulation | Non-final public fields, getters returning internal mutable collections                | Private fields, unmodifiable views |
+| equals-without-hashcode | Java          | `equals` overridden without `hashCode` (or the reverse)                                | Implement both, or use a record    |
+| mutable-static-state    | Java          | Non-final static fields mutated by instance methods                                    | Instance state, DI                 |
+| unsafe-singleton        | Java          | Lazy singleton without synchronisation                                                 | Holder idiom or enum               |
+| inheritance-for-reuse   | OOP           | Deep hierarchy (> 3) or subclass using few parent methods                              | Composition                        |
+| anemic-domain           | OOP           | Entities with only getters/setters and all logic in one service                        | Move behaviour to entities         |
+| catch-all-exception     | Java          | `catch (Exception e)` swallowing errors                                                | Specific exceptions, rethrow       |
+
+**Pattern detection** recognises roles structurally: an interface with several implementations injected into a class that calls it (Strategy), a class holding a list of listeners and calling them (Observer), a private constructor with a static instance (Singleton), a class wrapping the same interface it implements (Decorator/Proxy). It is a heuristic and labels its confidence.

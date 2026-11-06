@@ -56,3 +56,44 @@ describe('Dexie adapter (fake IndexedDB)', () => {
     a.db.close();
   });
 });
+
+describe('Dexie adapter scopes (J01: one database, one workspace per app)', () => {
+  it('keeps a scoped workspace invisible to the default one, and the reverse', async () => {
+    const sys = createDexieAdapter('test-scopes');
+    const lab = createDexieAdapter('test-scopes', { scope: 'javalab' });
+    await sys.write({
+      workspace: { schemaVersion: 2, app: 'sysdraw' },
+      put: [{ id: 'board_s', board: { kind: 'system' } }],
+      remove: [],
+      ui: { activeBoardId: 'board_s' },
+    });
+    expect(await lab.read()).toBeNull();
+    await lab.replaceAll({
+      workspace: { schemaVersion: 1, app: 'javalab' },
+      boards: [{ id: 'board_c', board: { kind: 'code' }, layout: {} }],
+      ui: { activeBoardId: 'board_c' },
+    });
+    expect(await sys.read()).toEqual({
+      workspace: { schemaVersion: 2, app: 'sysdraw' },
+      boards: [{ id: 'board_s', board: { kind: 'system' } }],
+      ui: { activeBoardId: 'board_s' },
+    });
+    expect(await lab.read()).toEqual({
+      workspace: { schemaVersion: 1, app: 'javalab' },
+      boards: [{ id: 'board_c', board: { kind: 'code' }, layout: {} }],
+      ui: { activeBoardId: 'board_c' },
+    });
+    // Neither can delete or clear the other's boards.
+    await sys.write({ workspace: { schemaVersion: 2 }, put: [], remove: ['board_c'], ui: {} });
+    await sys.replaceAll({ workspace: { schemaVersion: 2 }, boards: [], ui: {} });
+    expect((await lab.read())!.boards.map((b) => b.id)).toEqual(['board_c']);
+    await lab.write({ workspace: { schemaVersion: 1 }, put: [], remove: ['board_c'], ui: {} });
+    expect((await lab.read())!.boards).toEqual([]);
+    sys.db.close();
+    lab.db.close();
+  });
+
+  it('rejects odd scope names', () => {
+    expect(() => createDexieAdapter('test-scope-name', { scope: 'Java Lab' })).toThrow(/scope/);
+  });
+});

@@ -1,6 +1,8 @@
 /**
- * Board kinds: one shared workspace holds boards of every app. SysDraw boards are `system`,
+ * Board kinds: one shared database holds boards of every app. SysDraw boards are `system`,
  * JavaLab boards are `code`. Boards saved before kinds existed are `system` (migrated by SysDraw).
+ * Each app keeps its boards in its own workspace scope (see persistence `scope`, J01); links
+ * connect boards across scopes.
  */
 import { z } from 'zod';
 

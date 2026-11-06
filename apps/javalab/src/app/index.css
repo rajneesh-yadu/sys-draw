@@ -1,0 +1,23 @@
+@import 'tailwindcss';
+/* Scan explicitly, so classes are found when the host app (another Vite root) builds JavaLab,
+   and the shared platform UI kit is included. */
+@source '..';
+@source '../../../../packages/platform/src';
+
+/* The theme is a class on <html> (platform ui theme), not only the OS setting. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family:
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    sans-serif;
+}

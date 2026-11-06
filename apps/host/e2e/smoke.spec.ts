@@ -1,6 +1,9 @@
 import { expect, test, type Page } from '@playwright/test';
 
-/** M01 smoke: the host mounts SysDraw at /sysdraw and a board saved before the monorepo still opens. */
+/**
+ * M01 smoke: the host mounts SysDraw at /sysdraw and a board saved before the monorepo still opens.
+ * J01: JavaLab is mounted at /javalab and saves code boards next to SysDraw's without touching them.
+ */
 test.use({ viewport: { width: 1600, height: 900 } });
 
 const tabs = (page: Page) => page.getByTestId('board-tabs').getByRole('tab');
@@ -67,12 +70,29 @@ function stored(page: Page) {
   );
 }
 
-test('/ redirects to /sysdraw and /javalab says coming soon', async ({ page }) => {
+test('/ redirects to /sysdraw and /javalab shows the JavaLab shell', async ({ page }) => {
   await page.goto('/');
   await expect(page).toHaveURL(/\/sysdraw$/);
   await expect(tabs(page)).toHaveText(['Board 1']);
   await page.goto('/javalab');
-  await expect(page.getByTestId('javalab-coming-soon')).toContainText('JavaLab — coming soon');
+  await expect(page.getByTestId('javalab-shell')).toBeVisible();
+  await expect(page).toHaveURL(/\/javalab\/board\/board_/);
+});
+
+test('JavaLab code boards are saved and SysDraw boards are untouched', async ({ page }) => {
+  await page.goto('/sysdraw');
+  await expect(tabs(page)).toHaveText(['Board 1']);
+  await page.goto('/javalab');
+  const codeTabs = page.getByTestId('board-tabs').getByRole('tab');
+  await expect(codeTabs).toHaveText(['Board 1']);
+  await page.getByRole('button', { name: 'New sandbox board' }).click();
+  await page.getByLabel('Source of Main.java').fill('class Lot {}');
+  await expect(page.getByTestId('save-status')).toHaveAttribute('data-state', 'saved');
+  await page.reload();
+  await expect(codeTabs).toHaveText(['Board 1', 'Board 2']);
+  await expect(page.getByLabel('Source of Main.java')).toHaveValue('class Lot {}');
+  await page.goto('/sysdraw');
+  await expect(tabs(page)).toHaveText(['Board 1']);
 });
 
 test('a board saved before the monorepo opens unchanged at /sysdraw', async ({ page }) => {
