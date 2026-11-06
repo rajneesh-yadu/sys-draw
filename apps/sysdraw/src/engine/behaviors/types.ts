@@ -34,6 +34,19 @@ export interface RouteRestContext {
   /** The remaining steps of an explicit flow path after this node. */
   rest: Expr;
   options: EngineOptions;
+  /** M02: the compiled model (e.g. to find this node's edge to a later path step). */
+  model: Model;
+}
+
+/**
+ * M02: how callers reach this node, decided by the callee. `share` = fraction of the caller's
+ * requests that actually call it (a client-side cache answers the rest; only failed messages go
+ * to a dead-letter queue); `async` = the caller never waits for it (a relay polls, a projection
+ * catches up later).
+ */
+export interface Inbound {
+  share?: number | undefined;
+  async?: boolean | undefined;
 }
 
 export interface FinishContext {
@@ -72,6 +85,8 @@ export interface Behavior {
   routeOut?(ctx: RouteOutContext): Expr | undefined;
   /** Explicit flow paths: transform the rest of the path after this step. `undefined` = keep. */
   routeRest?(ctx: RouteRestContext): Expr | undefined;
+  /** M02: how callers reach this node (share of calls, async). `undefined` = every call, as drawn. */
+  inbound?(node: CompiledNode, op: Op, options: EngineOptions): Inbound | undefined;
   /** If this node is a cache used cache-aside by its caller: its hit rate. */
   cacheAsideHitRate?(node: CompiledNode, options: EngineOptions): number | undefined;
   /**

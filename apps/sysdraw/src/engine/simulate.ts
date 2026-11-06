@@ -19,7 +19,7 @@ import { buildGeoModel, type GeoModel } from './geo/places';
 import { compile, isDataStore, type ComponentSource } from './model/compile';
 import { engineFinding } from './model/findings';
 import { type Expr, isEmpty } from './model/expr';
-import { fmt } from './model/format';
+import { fmt, pct } from './model/format';
 import { percentiles } from './model/latency';
 import { generateLoad, inferFlow } from './model/load';
 import { route } from './model/route';
@@ -336,6 +336,28 @@ export function simulate(
       }
     }
 
+    // M02 resilience settings: bulkhead rejections and duplicate writes from retries.
+    const attempts = ev.edgeAttempts.get(id);
+    const pB = ev.bulkheadReject.get(id);
+    const k = e.config.bulkheadMaxConcurrent;
+    if (k !== undefined) {
+      const erl = (attempts?.busyMs ?? 0) / 1000;
+      explain.bulkhead =
+        `Bulkhead: ${fmt(k)} concurrent calls. Calls wanting a slot = attempts/s × mean call time = ${fmt(attempts?.w ?? 0)} × ${fmt(attempts && attempts.w > 0 ? attempts.busyMs / attempts.w : 0)} ms ÷ 1000 = ${fmt(erl)}; ` +
+        `rejected at once = ErlangB(${fmt(k)}, ${fmt(erl)}) = ${pct(pB ?? 0)}` +
+        ((pB ?? 0) > 0.001
+          ? ' — those calls fail fast and never reach the target, so a slow dependency cannot take every caller thread.'
+          : ' — enough slots for this load.');
+    }
+    const writeRetries = attempts ? Math.max(0, attempts.writeW - attempts.writeFirst) : 0;
+    if (writeRetries > 1e-9 && attempts) {
+      const dup = Math.min(writeRetries, attempts.writeTimedOut);
+      explain.idempotency = e.config.idempotencyKey
+        ? `${fmt(writeRetries)} retried writes/s carry an idempotency key: the target applies each write once (duplicates avoided ≈ ${fmt(dup)}/s).`
+        : `${fmt(writeRetries)} retried writes/s without an idempotency key. A retry after a timeout repeats a write the target may already have applied: ≈ min(retries, timed-out attempts) = ${fmt(dup)} duplicate writes/s` +
+          (dup > 0 ? ' (double charges, duplicate orders). Turn on "Idempotency key".' : '.');
+    }
+
     systemCost += cost;
     perEdge[id] = {
       rps,
@@ -345,7 +367,7 @@ export function simulate(
       coldLatencyMs: cold.totalMs,
       overheadBytes: overhead.overheadBytes,
       bytesPerSec: rps * bytesPerRequest,
-      errorRate: errors.get(e.target) ?? 0,
+      errorRate: 1 - (1 - (errors.get(e.target) ?? 0)) * (1 - (pB ?? 0)),
       costPerMonth: cost,
       explain,
     };

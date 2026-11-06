@@ -63,6 +63,9 @@ interface EdgeInstance {
     retries?: number;
     backoff?: 'none' | 'fixed' | 'exp';
     poolSize?: number;
+    // breakerErrorThreshold?, breakerOpenSec? (S11), newConnectionShare? (S14)
+    bulkheadMaxConcurrent?: number; // M02: call slots for this dependency (Erlang B rejections)
+    idempotencyKey?: boolean; // M02: retried writes are applied once
   };
 }
 interface Group {

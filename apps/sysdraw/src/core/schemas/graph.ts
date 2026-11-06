@@ -61,6 +61,17 @@ export const EdgeConfigSchema = z.object({
    * stack's handshake RTTs. Omit = 0 (every request reuses a warm connection).
    */
   newConnectionShare: RatioSchema.optional(),
+  /**
+   * M02 bulkhead: at most this many calls over this edge are in flight at once (a dedicated
+   * thread pool / semaphore for this dependency); calls beyond it are rejected at once
+   * (Erlang B). Omit = no bulkhead.
+   */
+  bulkheadMaxConcurrent: PositiveIntSchema.optional(),
+  /**
+   * M02: write calls carry an idempotency key, so the target applies a retried write once.
+   * Without it, a retry after a timeout can apply the same write twice. Omit = false.
+   */
+  idempotencyKey: z.boolean().optional(),
 });
 export type EdgeConfig = z.infer<typeof EdgeConfigSchema>;
 

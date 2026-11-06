@@ -36,6 +36,7 @@ Monorepo with two learning apps on one shared platform:
 - runner/       — local Java 21 service that compiles, runs and traces Java code.
 
 Rules:
+- Read /CLAUDE.md of the app you're working in for context,
 - Do ONLY the task given. Read docs/PROGRESS.md of the app you're working in, then only
   the folders the task lists. Never read the other app unless the task says so.
 - Apps import platform only via packages/platform/src/index.ts. Apps never import each other.

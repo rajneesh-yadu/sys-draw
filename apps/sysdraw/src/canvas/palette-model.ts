@@ -19,6 +19,7 @@ const CATEGORY_ORDER = [
   'database',
   'storage',
   'messaging',
+  'microservices',
   'security',
   'observability',
 ];

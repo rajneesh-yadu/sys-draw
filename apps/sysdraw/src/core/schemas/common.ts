@@ -25,6 +25,8 @@ export const CATEGORIES = [
   'messaging',
   'security',
   'observability',
+  /** M02: microservice patterns (saga, outbox relay, CQRS command side, discovery, BFF, …). */
+  'microservices',
 ] as const;
 export const CategorySchema = z.enum(CATEGORIES);
 export type Category = z.infer<typeof CategorySchema>;

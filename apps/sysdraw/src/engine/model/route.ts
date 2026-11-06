@@ -88,6 +88,35 @@ function cacheAsideRate(node: CompiledNode, options: EngineOptions): number | un
   return undefined;
 }
 
+/** M02: the callee's `inbound` hooks combined (shares multiply, any async wins). */
+export function inboundOf(
+  node: CompiledNode,
+  op: Op,
+  options: EngineOptions,
+): { share: number; async: boolean } {
+  let share = 1;
+  let isAsync = false;
+  for (const b of behaviorsOf(node.behaviors)) {
+    const i = b.inbound?.(node, op, options);
+    if (!i) continue;
+    if (i.share !== undefined) share *= Math.min(1, Math.max(0, i.share));
+    if (i.async) isAsync = true;
+  }
+  return { share, async: isAsync };
+}
+
+/** Applies a callee's `inbound` to the expression of a call to it. */
+export function withInbound(node: CompiledNode, op: Op, options: EngineOptions, expr: Expr): Expr {
+  const { share, async: isAsync } = inboundOf(node, op, options);
+  let e = isAsync ? asyncExpr(expr) : expr;
+  if (share < 1)
+    e = choice([
+      { p: share, expr: e },
+      { p: 1 - share, expr: EMPTY },
+    ]);
+  return e;
+}
+
 /**
  * Default combination of a node's calls: one after another (latencies add). Async edges run off
  * the critical path (except into a queue, whose enqueue is waited for). For reads, if one sync
@@ -105,7 +134,8 @@ export function combineCalls(calls: readonly Call[], op: Op, options: EngineOpti
   const items: Expr[] = [];
   const guarded: Expr[] = [];
   for (const c of calls) {
-    const expr = !c.edge.sync && !hasBehavior(c.target, 'queue') ? asyncExpr(c.expr) : c.expr;
+    const drawn = !c.edge.sync && !hasBehavior(c.target, 'queue') ? asyncExpr(c.expr) : c.expr;
+    const expr = withInbound(c.target, op, options, drawn);
     if (
       hit !== undefined &&
       c.edge.sync &&
@@ -271,12 +301,13 @@ function pathRoute(flow: Flow, model: Model, options: EngineOptions, geo?: GeoWa
       : undefined;
     let then: Expr | undefined;
     for (const b of behaviorsOf(node.behaviors)) {
-      then = b.routeRest?.({ node, op: step.op, step, rest, options });
+      then = b.routeRest?.({ node, op: step.op, step, rest, options, model });
       if (then !== undefined) break;
     }
     const net = geo && i > 0 ? withProtocol(netBetween(places[i - 1], places[i]), edge) : undefined;
     rest = visit(node.id, step.op, then ?? rest, edge?.id, net);
     if (edge && !edge.sync && !hasBehavior(node, 'queue')) rest = asyncExpr(rest);
+    if (i > 0) rest = withInbound(node, step.op, options, rest);
   }
   return rest;
 }

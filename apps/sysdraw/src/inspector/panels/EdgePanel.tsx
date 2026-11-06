@@ -56,6 +56,16 @@ const EDGE_OVERRIDES: FieldOverrides = {
     advanced: true,
     help: 'Fail fast this long before letting a trial through (default 30 s)',
   },
+  bulkheadMaxConcurrent: {
+    label: 'Bulkhead: max concurrent calls',
+    advanced: true,
+    help: 'Slots reserved for this dependency (thread pool / semaphore; Resilience4j Bulkhead); calls beyond it fail at once instead of piling up. Empty = no bulkhead',
+  },
+  idempotencyKey: {
+    label: 'Idempotency key',
+    advanced: true,
+    help: 'Writes carry a key (e.g. Idempotency-Key header) so the target applies a retried write once; without it a retry after a timeout can apply it twice',
+  },
 };
 
 /** Bottom-up stack → "TCP › TLS 1.3 › HTTP/2". */

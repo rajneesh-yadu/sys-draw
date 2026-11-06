@@ -40,6 +40,22 @@ const S13_COMPONENTS = [
   'observability.prometheus',
 ];
 /** Components that exist on one cloud only (S12). */
+/** M02: microservice patterns (+ event store, read model and DLQ in their storage categories). */
+const M02_COMPONENTS = [
+  'database.event-store',
+  'database.read-model',
+  'messaging.dead-letter-queue',
+  'microservices.bff',
+  'microservices.config-server',
+  'microservices.cqrs-command',
+  'microservices.outbox-relay',
+  'microservices.saga-choreography',
+  'microservices.saga-orchestrator',
+  'microservices.service-registry',
+  'microservices.sidecar',
+  'microservices.strangler-facade',
+];
+
 const PROVIDER_ONLY_COMPONENTS = ['database.aurora', 'database.spanner'];
 const SEEDED_PROTOCOLS = ['tcp', 'tls13', 'http1', 'http2', 'grpc', 'websocket'];
 /** S14: the full catalog from NETWORK-SECURITY.md (+ the wire protocols components already named). */
@@ -95,7 +111,7 @@ const S19_RULES = [
 describe('seeded registry', () => {
   const all = registry.list();
 
-  it('loads the 14 generic + 15 S13 + 7 S16 security + 2 provider-only components, 33 protocols, 4 providers, 8 security + 20 design rules and 14 problems (10 + S22, S23, S24 and S25 samples)', () => {
+  it('loads the 14 generic + 15 S13 + 7 S16 security + 12 M02 microservice + 2 provider-only components, 33 protocols, 4 providers, 8 security + 20 design rules and 14 problems (10 + S22, S23, S24 and S25 samples)', () => {
     expect(
       registry
         .list({ kind: 'component' })
@@ -106,6 +122,7 @@ describe('seeded registry', () => {
         ...SEEDED_COMPONENTS,
         ...S13_COMPONENTS,
         ...S16_COMPONENTS,
+        ...M02_COMPONENTS,
         ...PROVIDER_ONLY_COMPONENTS,
       ].sort(),
     );
@@ -128,7 +145,7 @@ describe('seeded registry', () => {
       'generic',
     ]);
     expect(registry.list({ kind: 'problem' })).toHaveLength(14); // S17 + S22, S23, S24 and S25 sample boards
-    expect(registry.size).toBe(122);
+    expect(registry.size).toBe(134);
   });
 
   it('has unique ids across all kinds', () => {
@@ -194,10 +211,12 @@ describe('registry API', () => {
       'database.clickhouse',
       'database.coordination',
       'database.elasticsearch',
+      'database.event-store',
       'database.kv-store',
       'database.mongodb',
       'database.nosql',
       'database.postgres',
+      'database.read-model',
       'database.spanner',
       'database.sql',
     ]);
@@ -217,7 +236,7 @@ describe('registry API', () => {
     const onAws = registry.list({ kind: 'component', provider: 'aws' }).map((c) => c.id);
     expect(onAws).toContain('storage.object');
     expect(onAws).toContain('client.app'); // provider-neutral
-    expect(registry.list({ kind: 'component', provider: 'generic' })).toHaveLength(36);
+    expect(registry.list({ kind: 'component', provider: 'generic' })).toHaveLength(48);
     expect(onAws).toContain('database.aurora');
     expect(onAws).not.toContain('database.spanner');
     expect(registry.list({ kind: 'provider', provider: 'aws' }).map((p) => p.id)).toEqual(['aws']);

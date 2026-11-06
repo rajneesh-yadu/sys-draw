@@ -1210,3 +1210,61 @@ Files touched:
   - `tests/boundaries.test.ts`
 - `apps/host` (new): `package.json`, `index.html`, `vite.config.ts`, `app-alias.ts`, `tsconfig.json`, `eslint.config.js`, `playwright.config.ts`, `src/{main,routes,apps,coming-soon,routes.test,coming-soon.test}.ts`, `src/{sysdraw-mount.d.ts,vite-env.d.ts}`, `e2e/smoke.spec.ts`
 - `packages/platform` (new): `package.json`, `README.md`, `tsconfig.json`, `vitest.config.ts`, `eslint.config.js`, `src/{index.ts, test-setup.ts, kits.test.ts}`, and `src/{validation,migrations,registry,commands,workspace,persistence,links,modes,problems,progress,ui}/`. Moved in from SysDraw: validation, dexie-adapter (+test), progress, Dialog, ErrorBoundary.
+
+## M02 — Microservice pattern components and behaviors — 2026-11-06
+
+Status: done
+
+**Components (12, all with full docs, security notes and scaling help)**
+
+- New category `microservices` (core `CATEGORIES`, palette order after messaging), folder `registry/components/microservices/`:
+  - `saga-orchestrator`, `saga-choreography`, `outbox-relay`, `cqrs-command`, `service-registry`, `config-server`, `bff`, `strangler-facade`, `sidecar`.
+- In their storage categories, so the engine treats them as data stores / queues:
+  - `database.event-store`, `database.read-model`, `messaging.dead-letter-queue`.
+- Spring Cloud / Resilience4j (and Axon, Debezium, Temporal…) equivalents are named in each entry's `docs.howItWorks` ("Java: …"). Cloud `providerNames` only where all three clouds have a product: orchestrator (Step Functions / Workflows / Durable Functions), choreography bus (EventBridge / Eventarc / Event Grid), DLQ.
+
+**Behaviors (12 files in `engine/behaviors/`, formulas in each header and in ENGINE.md → Microservice patterns)**
+
+- `sagaOrchestrator`, `sagaChoreography` (`lib/saga.ts`): steps in order; fail at k ⇒ compensations k−1..1 call the same services again. Orchestrator is on the caller's path, choreography async. Explicit paths: the chain after the node is flattened into its own steps on its own edges.
+- `outboxRelay`: off the request path; polling work S + 5 ms ÷ batch, delay interval/2 + Wq + S; log tailing.
+- `projection` (read model; writes are async) with staleness; `cqrsCommand` explain; `eventStore` replay cost with snapshots.
+- `discovery`, `configServer`: only client-cache misses reach them; stale window / propagation delay.
+- `bff` (round trips saved), `strangler` (legacy vs migrated split by `migratedShare`, legacy found by `legacyLabel`), `sidecar` (+ configPerf for mTLS/telemetry), `deadLetter` (failed share only, async, depth grows).
+
+**Edge settings (core `EdgeConfig`, additive, no migration)**
+
+- `bulkheadMaxConcurrent`: Erlang B rejection P_B = ErlangB(K, attempts × T̄ ÷ 1000), part of the evaluate fixed point; rejected calls never reach the target; edge `errorRate` includes them; explain `bulkhead`.
+- `idempotencyKey`: retried writes after timeouts ⇒ duplicates ≈ min(retried writes, timed-out write attempts) in explain `idempotency`.
+- Inspector field labels/help in `EdgePanel` (advanced).
+
+Public APIs added/changed:
+
+- Engine (internal behavior contract, additive): `Behavior.inbound?(node, op, options) → Inbound { share?, async? }`; `RouteRestContext.model`; route `inboundOf`, `withInbound`; evaluate `bulkheadRejection(k, erlangs)`, `Evaluation.bulkheadReject`, `EdgeAttempts.busyMs | writeW | writeFirst | writeTimedOut`. No `engine/index.ts` change.
+- Core: `CATEGORIES` + `'microservices'`; `EdgeConfigSchema.bulkheadMaxConcurrent?`, `.idempotencyKey?`.
+- **Behavior change (bug fix):** `evaluate` no longer stops after the first pass, and also waits for edge attempts to settle. Before, timeout-driven retry load was computed from empty stats and never reached its fixed point (ENGINE.md already promised λ × A). Boards with tight timeouts + retries now show the retry load (and can show a retry storm). All existing tests still pass unchanged.
+
+Registry entries added: the 12 component ids above (registry now 134 entries; generic components 48).
+
+Tests: 18 added in `src/engine/microservices.test.ts` (hand-computed: saga 3 steps p = 0.1 ⇒ 1171/981/810 calls; outbox off-path latency equality; event-store 3.5 / 2.225 ms; discovery 10 lookups/s; DLQ 10 msg/s and 600 parked; strangler 700/150/150; sidecar 0.483 ms; ErlangB(5,5) = 0.28487 and the bulkhead fixed point; duplicate writes formula). Updated: `registry.test.ts` (ids, counts), `engine.test.ts` (behavior list). sysdraw 1264, platform 16, host 3 — all passing; `tsc -b`, `eslint .`, Prettier and `vite build` (sysdraw, host) green.
+
+Known gaps / follow-ups:
+
+- No parallel fan-out in the routing `Expr` (BFF, scatter calls add up); a `par` node with max-of-distributions would fix it.
+- Bulkhead shows rejections and target protection, but caller threads held by slow calls are not modelled, so its main benefit (caller stays healthy) is explained, not simulated.
+- Saga business failures are independent of infrastructure errors; step timeouts (`stepTimeoutMs`) are not simulated.
+- Choreography and orchestrator step order = connection order on the canvas; strangler splitting applies to inferred flows only.
+- No sample/problem boards or review rules use the new components yet (rules for non-idempotent retried writes, missing DLQ, etc. are M04).
+- Not checked in a browser this session (palette section, inspector fields render from the registry and schema; covered by unit tests only).
+- This session ran tests in a Linux VM using Linux native bindings from a scratch folder; run `pnpm -r test` once on the Mac to confirm.
+
+Next suggested session: M03 (transaction and consistency timeline), or J01.
+
+Files touched:
+
+- `src/core/schemas/{common,graph}.ts`
+- `src/canvas/palette-model.ts`, `src/inspector/panels/EdgePanel.tsx`
+- `src/engine/{simulate.ts, README.md, engine.test.ts, microservices.test.ts (new)}`, `src/engine/model/{evaluate,route}.ts`, `src/engine/behaviors/{types,index}.ts`
+- `src/engine/behaviors/{sagaOrchestrator,sagaChoreography,outboxRelay,projection,cqrsCommand,eventStore,discovery,configServer,bff,strangler,sidecar,deadLetter}.ts`, `behaviors/lib/saga.ts` (new)
+- `src/registry/components/microservices/*.ts` (9 new), `components/database/{event-store,read-model}.ts`, `components/messaging/dead-letter-queue.ts` (new)
+- `src/registry/{README.md, registry.test.ts}`
+- `docs/{ENGINE,DATA-MODEL,PROGRESS}.md`

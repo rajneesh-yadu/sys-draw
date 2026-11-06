@@ -36,23 +36,35 @@ const g: Graph = {
 };
 
 describe('engine public API', () => {
-  it('ships the S07 behaviors, the S10 geo ones (cdn, dns) and the S13 deep-component ones', () => {
+  it('ships the S07 behaviors, the S10 geo ones (cdn, dns), the S13 deep-component ones and the M02 microservice ones', () => {
     expect([...BEHAVIORS.keys()].sort()).toEqual([
+      'bff',
       'cache',
       'cdn',
       'columnar',
       'configPerf',
+      'configServer',
       'consensus',
+      'cqrsCommand',
+      'deadLetter',
+      'discovery',
       'dns',
+      'eventStore',
       'loadBalancer',
       'metricsStore',
+      'outboxRelay',
       'partitionedKv',
       'podPacking',
+      'projection',
       'queue',
       'quorum',
       'relational',
       'replicaReads',
+      'sagaChoreography',
+      'sagaOrchestrator',
       'scatterGather',
+      'sidecar',
+      'strangler',
     ]);
   });
 

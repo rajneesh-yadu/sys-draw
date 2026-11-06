@@ -13,9 +13,19 @@
  *   target sees λ × A (retry storms), and success = 1 − (1 − a)^(r+1);
  * - latency of a retried call: a mixture over the attempt that finally answers, each failed
  *   attempt costing τ (timeouts) or T̄ (fast failures) plus backoff (fixed 100 ms, exp 100·2^(k−1)).
- * Timed-out work is not cancelled downstream (it still loads the target).
+ * Timed-out work is not cancelled downstream (it still loads the target). Timeouts depend on the
+ * target's latency, which depends on the retry load: the loop runs until node errors, bulkhead
+ * rejections AND edge attempts settle (M02; before, it could stop after the first pass).
+ *
+ * Bulkhead (M02, `bulkheadMaxConcurrent` = K): the edge has K call slots. Offered load in
+ * Erlangs = Σ attempts/s × mean attempt time T̄ ÷ 1000 (Little); an attempt finding all K busy is
+ * rejected at once with P_B = ErlangB(K, offered) and never reaches the target, so one attempt
+ * succeeds with a × (1 − P_B). P_B is part of the fixed point (it uses the previous iteration's
+ * load). Write retries (M02): an attempt that timed out may still have been applied by the target,
+ * so its retry can apply the write twice; `writeTimedOut` counts those attempts.
  */
 import type { NetHop } from '../geo/distance';
+import { erlangB } from '../queueing/mmc';
 import { nodeQueueing } from '../queueing/node';
 import type { RoutedFlow } from './route';
 import type { Expr } from './expr';
@@ -54,6 +64,12 @@ export interface EdgeAttempts {
   fail: number;
   /** Requests that wanted the edge before retries (to measure retry amplification). */
   first: number;
+  /** M02: Σ attempts × mean attempt time (ms per second) — in-flight calls × 1000 (Little). */
+  busyMs: number;
+  /** M02: write attempts / first write attempts / write attempts that timed out, per second. */
+  writeW: number;
+  writeFirst: number;
+  writeTimedOut: number;
 }
 
 export interface Unit {
@@ -71,11 +87,18 @@ export interface Evaluation {
   edgeRps: Map<string, number>;
   edgeAttempts: Map<string, EdgeAttempts>;
   units: Unit[];
+  /** M02: share of attempts rejected by each edge's bulkhead (edges with a bulkhead only). */
+  bulkheadReject: Map<string, number>;
   /** Effective error of a call to `nodeId` for `op` (down, disk full, rejections). */
   errOf(nodeId: string, op: Op): number;
 }
 
 const RETRY_EPS = 1e-12;
+
+/** M02: share of attempts a bulkhead of K slots rejects at `erlangs` offered load (Erlang B). */
+export function bulkheadRejection(k: number, erlangs: number): number {
+  return erlangB(Math.max(1, Math.round(k)), Math.max(0, erlangs));
+}
 
 function backoffMs(kind: string | undefined, k: number): number {
   if (kind === 'fixed') return RETRY_BACKOFF_BASE_MS;
@@ -201,6 +224,7 @@ export function evaluate(
       a = (1 - errOf(e.nodeId, e.op)) * succ(e.then);
       const tau = edge?.config.timeoutMs;
       if (tau !== undefined && a > 0) a *= 1 - timeoutProbability(tau, visitMean(e));
+      if (edge) a *= 1 - (bulkhead.get(edge.id) ?? 0);
     }
     attemptMemo.set(e, a);
     return a;
@@ -231,6 +255,17 @@ export function evaluate(
 
   let edgeRps = new Map<string, number>();
   let edgeAttempts = new Map<string, EdgeAttempts>();
+  /** Bulkhead rejection share per edge, from the previous iteration's load (fixed point). */
+  let bulkhead = new Map<string, number>();
+  const bulkheadOf = (attempts: ReadonlyMap<string, EdgeAttempts>) => {
+    const m = new Map<string, number>();
+    for (const [id, edge] of model.edges) {
+      const k = edge.config.bulkheadMaxConcurrent;
+      if (k === undefined) continue;
+      m.set(id, bulkheadRejection(k, (attempts.get(id)?.busyMs ?? 0) / 1000));
+    }
+    return m;
+  };
 
   const propagate = (e: Expr, lambda: number, nodeRps: Map<string, Rps>): void => {
     if (lambda <= 0) return;
@@ -241,18 +276,41 @@ export function evaluate(
         const a = attempt(e);
         const A = open ? 1 : expectedAttempts(a, edge?.config.retries ?? 0);
         const L = lambda * A;
+        const pB = edge ? (bulkhead.get(edge.id) ?? 0) : 0;
         if (edge) {
-          const rec = edgeAttempts.get(edge.id) ?? { w: 0, fail: 0, first: 0 };
+          const rec = edgeAttempts.get(edge.id) ?? {
+            w: 0,
+            fail: 0,
+            first: 0,
+            busyMs: 0,
+            writeW: 0,
+            writeFirst: 0,
+            writeTimedOut: 0,
+          };
           rec.w += L;
           rec.fail += L * (1 - a);
           rec.first += lambda;
+          if (!open && !hopCut(e)) {
+            const T = visitMean(e);
+            const tau = edge.config.timeoutMs;
+            rec.busyMs += L * (tau !== undefined ? Math.min(T, tau) : T);
+            if (e.op === 'write') {
+              rec.writeW += L;
+              rec.writeFirst += lambda;
+              if (tau !== undefined) {
+                rec.writeTimedOut +=
+                  L * (1 - pB) * (1 - errOf(e.nodeId, e.op)) * timeoutProbability(tau, T);
+              }
+            }
+          }
           edgeAttempts.set(edge.id, rec);
         }
         if (open || hopCut(e)) return; // never reaches the target
+        const reach = L * (1 - pB); // bulkhead rejections never reach the target
         const r = nodeRps.get(e.nodeId);
-        if (r) r[e.op] += L;
-        if (e.edgeId !== undefined) edgeRps.set(e.edgeId, (edgeRps.get(e.edgeId) ?? 0) + L);
-        propagate(e.then, L * (1 - errOf(e.nodeId, e.op)), nodeRps);
+        if (r) r[e.op] += reach;
+        if (e.edgeId !== undefined) edgeRps.set(e.edgeId, (edgeRps.get(e.edgeId) ?? 0) + reach);
+        propagate(e.then, reach * (1 - errOf(e.nodeId, e.op)), nodeRps);
         return;
       }
       case 'seq':
@@ -274,6 +332,7 @@ export function evaluate(
   for (let iter = 0; iter < 64; iter++) {
     const nodeRps = new Map<string, Rps>();
     for (const id of model.nodes.keys()) nodeRps.set(id, { read: 0, write: 0 });
+    const prevAttempts = edgeAttempts;
     edgeRps = new Map();
     edgeAttempts = new Map();
     for (const f of routed) propagate(f.expr, f.rps, nodeRps);
@@ -284,15 +343,27 @@ export function evaluate(
       stats.set(node.id, perturbStats(queue(node, rps), pert, down));
     }
     const next = new Map([...stats].map(([id, s]) => [id, s.errorRate]));
-    const converged = [...next].every(([id, x]) => Math.abs(x - (errors.get(id) ?? 0)) < 1e-12);
+    const nextBulkhead = bulkheadOf(edgeAttempts);
+    // Timeout, retry and bulkhead load use the previous iteration's stats, and the first pass has
+    // none: never stop there.
+    // Load-dependent timeouts (retry load ↔ latency) also need the edge load to settle.
+    const loadSettled = [...edgeAttempts].every(([id, x]) => {
+      const p = prevAttempts.get(id)?.w ?? 0;
+      return Math.abs(x.w - p) <= 1e-9 * Math.max(1, p);
+    });
+    const converged =
+      iter > 0 &&
+      loadSettled &&
+      [...next].every(([id, x]) => Math.abs(x - (errors.get(id) ?? 0)) < 1e-12) &&
+      [...nextBulkhead].every(([id, x]) => Math.abs(x - (bulkhead.get(id) ?? 0)) < 1e-9);
     if (converged) {
       errors = next;
       break;
     }
-    errors =
-      iter < 16
-        ? next
-        : new Map([...next].map(([id, x]) => [id, 0.5 * x + 0.5 * (errors.get(id) ?? 0)]));
+    const damp = (nx: Map<string, number>, prev: Map<string, number>) =>
+      iter < 16 ? nx : new Map([...nx].map(([id, x]) => [id, 0.5 * x + 0.5 * (prev.get(id) ?? 0)]));
+    errors = damp(next, errors);
+    bulkhead = damp(nextBulkhead, bulkhead);
     succMemo = new WeakMap();
     meanMemo = new WeakMap();
     attemptMemo = new WeakMap();
@@ -359,7 +430,7 @@ export function evaluate(
     netMs: netMean(f.expr),
   }));
 
-  return { stats, errors, edgeRps, edgeAttempts, units, errOf };
+  return { stats, errors, edgeRps, edgeAttempts, units, bulkheadReject: bulkhead, errOf };
 }
 
 /** Applies down / disk-full / backlog wait to a node's queueing result. */
