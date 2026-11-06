@@ -1,0 +1,680 @@
+{
+  "version": 1,
+  "source": "recorded",
+  "files": [
+    {
+      "path": "exceptions/Main.java",
+      "content": "package exceptions;\n\npublic class Main {\n    static int parse(String text) {\n        try {\n            int n = Integer.parseInt(text);\n            return n;\n        } catch (NumberFormatException e) {\n            System.out.println(\"bad: \" + text);\n            return -1;\n        } finally {\n            System.out.println(\"finally \" + text);\n        }\n    }\n\n    public static void main(String[] args) {\n        System.out.println(parse(\"42\"));\n        System.out.println(parse(\"x\"));\n    }\n}\n"
+    }
+  ],
+  "mainClass": "exceptions.Main",
+  "steps": [
+    {
+      "i": 0,
+      "threadId": 1,
+      "file": "exceptions/Main.java",
+      "line": 17,
+      "event": "thread-start",
+      "snapshot": true,
+      "stacks": [
+        {
+          "threadId": 1,
+          "frames": [
+            {
+              "method": "main",
+              "cls": "exceptions.Main",
+              "line": 17,
+              "locals": [
+                {
+                  "name": "args",
+                  "type": "String[]",
+                  "value": {
+                    "k": "ref",
+                    "id": "@1"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@1": {
+          "id": "@1",
+          "cls": "java.lang.String[]",
+          "kind": "array",
+          "elements": []
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 1,
+      "threadId": 1,
+      "file": "exceptions/Main.java",
+      "line": 6,
+      "event": "call",
+      "frames": [
+        {
+          "method": "parse",
+          "cls": "exceptions.Main",
+          "line": 6,
+          "locals": [
+            {
+              "name": "text",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        },
+        {
+          "method": "main",
+          "cls": "exceptions.Main",
+          "line": 17,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "42",
+          "interned": true
+        }
+      }
+    },
+    {
+      "i": 2,
+      "threadId": 1,
+      "file": "exceptions/Main.java",
+      "line": 6,
+      "event": "line"
+    },
+    {
+      "i": 3,
+      "threadId": 1,
+      "file": "exceptions/Main.java",
+      "line": 7,
+      "event": "line",
+      "frames": [
+        {
+          "method": "parse",
+          "cls": "exceptions.Main",
+          "line": 7,
+          "locals": [
+            {
+              "name": "text",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "n",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 42
+              }
+            }
+          ]
+        },
+        {
+          "method": "main",
+          "cls": "exceptions.Main",
+          "line": 17,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 4,
+      "threadId": 1,
+      "file": "exceptions/Main.java",
+      "line": 12,
+      "event": "line",
+      "frames": [
+        {
+          "method": "parse",
+          "cls": "exceptions.Main",
+          "line": 12,
+          "locals": [
+            {
+              "name": "text",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "n",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 42
+              }
+            }
+          ]
+        },
+        {
+          "method": "main",
+          "cls": "exceptions.Main",
+          "line": 17,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 5,
+      "threadId": 1,
+      "file": "exceptions/Main.java",
+      "line": 7,
+      "event": "line",
+      "frames": [
+        {
+          "method": "parse",
+          "cls": "exceptions.Main",
+          "line": 7,
+          "locals": [
+            {
+              "name": "text",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "n",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 42
+              }
+            }
+          ]
+        },
+        {
+          "method": "main",
+          "cls": "exceptions.Main",
+          "line": 17,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "finally 42\n"
+    },
+    {
+      "i": 6,
+      "threadId": 1,
+      "file": "exceptions/Main.java",
+      "line": 7,
+      "event": "return",
+      "returnValue": {
+        "k": "prim",
+        "type": "int",
+        "v": 42
+      }
+    },
+    {
+      "i": 7,
+      "threadId": 1,
+      "file": "exceptions/Main.java",
+      "line": 17,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "exceptions.Main",
+          "line": 17,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 8,
+      "threadId": 1,
+      "file": "exceptions/Main.java",
+      "line": 18,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "exceptions.Main",
+          "line": 18,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "42\n"
+    },
+    {
+      "i": 9,
+      "threadId": 1,
+      "file": "exceptions/Main.java",
+      "line": 6,
+      "event": "call",
+      "frames": [
+        {
+          "method": "parse",
+          "cls": "exceptions.Main",
+          "line": 6,
+          "locals": [
+            {
+              "name": "text",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            }
+          ]
+        },
+        {
+          "method": "main",
+          "cls": "exceptions.Main",
+          "line": 18,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@3": {
+          "id": "@3",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "x",
+          "interned": true
+        }
+      }
+    },
+    {
+      "i": 10,
+      "threadId": 1,
+      "file": "exceptions/Main.java",
+      "line": 6,
+      "event": "line"
+    },
+    {
+      "i": 11,
+      "threadId": 1,
+      "file": "exceptions/Main.java",
+      "line": 6,
+      "event": "exception",
+      "note": "NumberFormatException: For input string: \"x\" — caught in parse (line 8)"
+    },
+    {
+      "i": 12,
+      "threadId": 1,
+      "file": "exceptions/Main.java",
+      "line": 9,
+      "event": "line",
+      "frames": [
+        {
+          "method": "parse",
+          "cls": "exceptions.Main",
+          "line": 9,
+          "locals": [
+            {
+              "name": "text",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            },
+            {
+              "name": "e",
+              "type": "NumberFormatException",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            }
+          ]
+        },
+        {
+          "method": "main",
+          "cls": "exceptions.Main",
+          "line": 18,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@4": {
+          "id": "@4",
+          "cls": "java.lang.NumberFormatException",
+          "kind": "object",
+          "fields": {
+            "message": {
+              "k": "ref",
+              "id": "@5"
+            }
+          }
+        },
+        "@5": {
+          "id": "@5",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "For input string: \"x\"",
+          "interned": false
+        }
+      }
+    },
+    {
+      "i": 13,
+      "threadId": 1,
+      "file": "exceptions/Main.java",
+      "line": 10,
+      "event": "line",
+      "frames": [
+        {
+          "method": "parse",
+          "cls": "exceptions.Main",
+          "line": 10,
+          "locals": [
+            {
+              "name": "text",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            },
+            {
+              "name": "e",
+              "type": "NumberFormatException",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            }
+          ]
+        },
+        {
+          "method": "main",
+          "cls": "exceptions.Main",
+          "line": 18,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "bad: x\n"
+    },
+    {
+      "i": 14,
+      "threadId": 1,
+      "file": "exceptions/Main.java",
+      "line": 12,
+      "event": "line",
+      "frames": [
+        {
+          "method": "parse",
+          "cls": "exceptions.Main",
+          "line": 12,
+          "locals": [
+            {
+              "name": "text",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            },
+            {
+              "name": "e",
+              "type": "NumberFormatException",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            }
+          ]
+        },
+        {
+          "method": "main",
+          "cls": "exceptions.Main",
+          "line": 18,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 15,
+      "threadId": 1,
+      "file": "exceptions/Main.java",
+      "line": 10,
+      "event": "line",
+      "frames": [
+        {
+          "method": "parse",
+          "cls": "exceptions.Main",
+          "line": 10,
+          "locals": [
+            {
+              "name": "text",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            },
+            {
+              "name": "e",
+              "type": "NumberFormatException",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            }
+          ]
+        },
+        {
+          "method": "main",
+          "cls": "exceptions.Main",
+          "line": 18,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "finally x\n"
+    },
+    {
+      "i": 16,
+      "threadId": 1,
+      "file": "exceptions/Main.java",
+      "line": 10,
+      "event": "return",
+      "returnValue": {
+        "k": "prim",
+        "type": "int",
+        "v": -1
+      }
+    },
+    {
+      "i": 17,
+      "threadId": 1,
+      "file": "exceptions/Main.java",
+      "line": 18,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "exceptions.Main",
+          "line": 18,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 18,
+      "threadId": 1,
+      "file": "exceptions/Main.java",
+      "line": 19,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "exceptions.Main",
+          "line": 19,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "-1\n"
+    },
+    {
+      "i": 19,
+      "threadId": 1,
+      "file": "exceptions/Main.java",
+      "line": 19,
+      "event": "return"
+    },
+    {
+      "i": 20,
+      "threadId": 1,
+      "file": "exceptions/Main.java",
+      "line": 19,
+      "event": "thread-end",
+      "frames": [],
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "TERMINATED",
+          "holds": []
+        }
+      ]
+    }
+  ],
+  "stdout": "finally 42\n42\nbad: x\nfinally x\n-1\n",
+  "stderr": "",
+  "outcome": "ok"
+}

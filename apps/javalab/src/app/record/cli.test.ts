@@ -32,9 +32,17 @@ function deps(trace: (files: Trace['files']) => Trace | Promise<Trace>) {
   return { d, written, out, err };
 }
 
+/** Every registry item with a recorded trace (lessons and patterns), and where it lives. */
+const recorded = [
+  ...registry
+    .lessons()
+    .map((l) => ({ id: l.id, path: `lessons/${l.track}/${l.id.split('.')[2]}` })),
+  ...registry.patterns().map((p) => ({ id: p.id, path: `patterns/${p.id.split('.')[1]}` })),
+];
+
 /** The runner's answer for these files: the committed recording of the same code. */
 async function fakeTrace(files: Trace['files']): Promise<Trace> {
-  for (const id of ['lesson.core.pass-by-value', 'pattern.strategy']) {
+  for (const { id } of recorded) {
     const t = await registry.loadTrace(id);
     if (JSON.stringify(t.files) === JSON.stringify(files)) return { ...t, source: 'runner' };
   }
@@ -77,10 +85,10 @@ describe('record CLI', () => {
   it('--all records every trace; pattern traces run the example code', async () => {
     const { d, written } = deps(fakeTrace);
     expect(await runRecord(['--all'], d)).toBe(0);
-    expect(Object.keys(written).sort()).toEqual([
-      `${REG}/lessons/core/pass-by-value/trace.json`,
-      `${REG}/patterns/strategy/trace.json`,
-    ]);
+    expect(Object.keys(written).sort()).toEqual(
+      recorded.map((r) => `${REG}/${r.path}/trace.json`).sort(),
+    );
+    expect(Object.keys(written)).toContain(`${REG}/lessons/core/pass-by-value/trace.json`);
     const t = JSON.parse(written[`${REG}/patterns/strategy/trace.json`]!) as Trace;
     expect(t.files.map((f) => f.path)).toContain('fees/Checkout.java');
   });
@@ -108,6 +116,6 @@ describe('record CLI', () => {
       steps: [],
     }));
     expect(await runRecord(['--all'], bad.d)).toBe(1);
-    expect(bad.err).toHaveLength(2);
+    expect(bad.err).toHaveLength(recorded.length);
   });
 });

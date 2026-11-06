@@ -17,6 +17,9 @@ Content ships as registry entries in five tracks plus patterns and LLD problems;
 | JVM         | Memory areas, class loading and initialization, GC basics and generations, JIT, bytecode basics, memory leaks (static collections, listeners)                                                                                                                                                                                                                                                 |
 | Modern Java | Lambdas and functional interfaces, streams (lazy evaluation shown in the trace), Optional, records, sealed classes, switch and pattern matching, text blocks                                                                                                                                                                                                                                  |
 
+Status: **Core** shipped in J16 (all 11 lessons; list and authoring steps in
+`src/registry/lessons/README.md`). **OOP** is next (J16b), then J17 for the remaining tracks.
+
 **Design patterns**
 
 - **Creational (5):** Singleton (incl. thread-safe, Bill Pugh holder, enum variants), Factory Method, Abstract Factory, Builder, Prototype.

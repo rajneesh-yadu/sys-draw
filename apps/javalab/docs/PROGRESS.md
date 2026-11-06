@@ -914,3 +914,55 @@ Known gaps / follow-ups:
 - The concurrency test runs 40 rounds × 2 tests with 8 threads; on a slow machine the 30 s run
   limit is plenty (whole run ~2 s here), but it is a probabilistic test by nature.
 - Next suggested session: J16
+
+## J16 — Lessons, Core track — 2026-11-06
+
+Status: partial (Core track done; OOP track moved to J16b as the task allows)
+Changed:
+
+- registry/lessons/core (new folders, each `entry.ts` + `files/<pkg>/*.java` + recorded
+  `trace.json`): `primitives-vs-references`, `stack-vs-heap`, `string-pool`,
+  `equals-vs-identity`, `integer-cache`, `static-vs-instance`, `final-keyword`,
+  `initialization-order`, `exceptions-finally`, `checked-vs-unchecked`.
+  `pass-by-value/trace.json` re-recorded (byte-identical).
+- registry/lessons/README.md (track table, authoring steps, conventions).
+- views/lessons.test.tsx (new).
+- app/record/cli.test.ts: the `--all` tests derive the expected items from the registry instead
+  of assuming exactly two traces (they broke as soon as content was added).
+- docs: CURRICULUM.md (status line), PROGRESS.md.
+
+Public APIs added/changed: none.
+Registry entries added: `lesson.core.{primitives-vs-references, stack-vs-heap, string-pool,
+equals-vs-identity, integer-cache, static-vs-instance, final-keyword, initialization-order,
+exceptions-finally, checked-vs-unchecked}`, each with `quiz.<slug>-01` (predict-output) and
+`quiz.<slug>-02` (mcq; `checked-vs-unchecked-02` is spot-the-bug with its own non-compiling
+`Main.java`). Core track: 11/11 lessons.
+Tests: +34 (`views/lessons.test.tsx`): every lesson replays all steps with forward and
+from-scratch rebuilds giving the same memory model, memory and console views render at every
+narrated step; predict-output answers equal the recorded stdout; quiz ids unique; per-lesson
+narration claims asserted at their step (shared/unshared refs, collectable draft Order, pooled vs
+new String, Integer cache, static counter, finally-before-return, balance unchanged after
+exceptions, field defaults before constructors). javalab 435 + 4 skipped (+ the perf test below), sysdraw, platform, host
+green; lint, typecheck, prettier, builds green. Same as J15: `model.test.ts` "2,000 lines in under
+300 ms" fails on this (cloud) machine at ~340 ms, also on untouched HEAD; re-run on the Mac.
+Traces were recorded with the runner jar from `runner/target` on JDK 21.0.12 (Maven Central was not
+reachable to rebuild it).
+Done-when: "lessons play in Learn mode": Learn mode itself is J20 (the palette does not open
+lessons yet and lesson narration is not shown anywhere; PlayerBar shows only runner `note`s). What
+J16 can prove is that every lesson plays in the trace player and views, which the new test does.
+
+Known gaps / follow-ups:
+
+- **J16b: OOP track** (classes and objects, encapsulation, inheritance and constructor chaining,
+  polymorphism, abstraction, composition over inheritance, equals/hashCode/compareTo, immutability,
+  nested classes, SOLID ×5 with before/after). Use the same format and test pattern.
+- The Lesson schema has no `related` field, so lessons don't link to related lessons/patterns yet
+  (the "Add a lesson" template asks for it). Add it in a schema session with a registry check.
+- `pnpm javalab:record` can't record a brand-new item: the registry rejects an entry whose
+  trace.json is missing, so a `{}` placeholder is needed first (documented in the lessons README).
+  The recorder could tolerate missing traces for the folders it is asked to record.
+- Predict-output answers contain `\n` for multi-line output; J20's Predict/Learn UI should render
+  options with `white-space: pre`.
+- `static-vs-instance` will raise the `mutable-static-state` finding on its board, which is on
+  purpose (interview Q 2 discusses it); J20 may want lessons to show findings as teaching notes.
+- Next suggested session: J16b
