@@ -1,0 +1,3049 @@
+{
+  "version": 1,
+  "source": "recorded",
+  "files": [
+    {
+      "path": "demo/LockOrdering.java",
+      "content": "package demo;\n\n/** The deadlock fix: every thread takes the two locks in the same global order. */\npublic class LockOrdering {\n    record Account(int id) {}\n\n    static final Account accountA = new Account(1);\n    static final Account accountB = new Account(2);\n\n    public static void main(String[] args) throws InterruptedException {\n        Thread t1 = new Thread(() -> transfer(accountA, accountB), \"transfer-A-to-B\");\n        Thread t2 = new Thread(() -> transfer(accountB, accountA), \"transfer-B-to-A\");\n        t1.start();\n        t2.start();\n        t1.join();\n        t2.join();\n        System.out.println(\"both transfers done\");\n    }\n\n    static void transfer(Account from, Account to) {\n        Account first = from.id() < to.id() ? from : to;\n        Account second = first == from ? to : from;\n        synchronized (first) {\n            pause();\n            synchronized (second) {\n                System.out.println(Thread.currentThread().getName() + \" done\");\n            }\n        }\n    }\n\n    static void pause() {\n        try {\n            Thread.sleep(50);\n        } catch (InterruptedException e) {\n            Thread.currentThread().interrupt();\n        }\n    }\n}\n"
+    }
+  ],
+  "mainClass": "demo.LockOrdering",
+  "steps": [
+    {
+      "i": 0,
+      "threadId": 1,
+      "file": "demo/LockOrdering.java",
+      "line": 7,
+      "event": "thread-start",
+      "snapshot": true,
+      "stacks": [
+        {
+          "threadId": 1,
+          "frames": [
+            {
+              "method": "<clinit>",
+              "cls": "demo.LockOrdering",
+              "line": 7,
+              "locals": []
+            }
+          ]
+        }
+      ],
+      "heapChanges": {},
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 1,
+      "threadId": 1,
+      "file": "demo/LockOrdering.java",
+      "line": 5,
+      "event": "call",
+      "frames": [
+        {
+          "method": "<init>",
+          "cls": "demo.LockOrdering$Account",
+          "line": 5,
+          "locals": [
+            {
+              "name": "id",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 1
+              }
+            }
+          ],
+          "thisRef": "@1"
+        },
+        {
+          "method": "<clinit>",
+          "cls": "demo.LockOrdering",
+          "line": 7,
+          "locals": []
+        }
+      ],
+      "heapChanges": {
+        "@1": {
+          "id": "@1",
+          "cls": "demo.LockOrdering$Account",
+          "kind": "object",
+          "fields": {
+            "id": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 2,
+      "threadId": 1,
+      "file": "demo/LockOrdering.java",
+      "line": 5,
+      "event": "line"
+    },
+    {
+      "i": 3,
+      "threadId": 1,
+      "file": "demo/LockOrdering.java",
+      "line": 5,
+      "event": "return",
+      "heapChanges": {
+        "@1": {
+          "id": "@1",
+          "cls": "demo.LockOrdering$Account",
+          "kind": "object",
+          "fields": {
+            "id": {
+              "k": "prim",
+              "type": "int",
+              "v": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 4,
+      "threadId": 1,
+      "file": "demo/LockOrdering.java",
+      "line": 7,
+      "event": "line",
+      "frames": [
+        {
+          "method": "<clinit>",
+          "cls": "demo.LockOrdering",
+          "line": 7,
+          "locals": []
+        }
+      ]
+    },
+    {
+      "i": 5,
+      "threadId": 1,
+      "file": "demo/LockOrdering.java",
+      "line": 8,
+      "event": "line",
+      "frames": [
+        {
+          "method": "<clinit>",
+          "cls": "demo.LockOrdering",
+          "line": 8,
+          "locals": []
+        }
+      ]
+    },
+    {
+      "i": 6,
+      "threadId": 1,
+      "file": "demo/LockOrdering.java",
+      "line": 5,
+      "event": "call",
+      "frames": [
+        {
+          "method": "<init>",
+          "cls": "demo.LockOrdering$Account",
+          "line": 5,
+          "locals": [
+            {
+              "name": "id",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 2
+              }
+            }
+          ],
+          "thisRef": "@2"
+        },
+        {
+          "method": "<clinit>",
+          "cls": "demo.LockOrdering",
+          "line": 8,
+          "locals": []
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "demo.LockOrdering$Account",
+          "kind": "object",
+          "fields": {
+            "id": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 7,
+      "threadId": 1,
+      "file": "demo/LockOrdering.java",
+      "line": 5,
+      "event": "line"
+    },
+    {
+      "i": 8,
+      "threadId": 1,
+      "file": "demo/LockOrdering.java",
+      "line": 5,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "demo.LockOrdering$Account",
+          "kind": "object",
+          "fields": {
+            "id": {
+              "k": "prim",
+              "type": "int",
+              "v": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 9,
+      "threadId": 1,
+      "file": "demo/LockOrdering.java",
+      "line": 8,
+      "event": "line",
+      "frames": [
+        {
+          "method": "<clinit>",
+          "cls": "demo.LockOrdering",
+          "line": 8,
+          "locals": []
+        }
+      ]
+    },
+    {
+      "i": 10,
+      "threadId": 1,
+      "file": "demo/LockOrdering.java",
+      "line": 8,
+      "event": "return"
+    },
+    {
+      "i": 11,
+      "threadId": 1,
+      "file": "demo/LockOrdering.java",
+      "line": 11,
+      "event": "call",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "demo.LockOrdering",
+          "line": 11,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@3": {
+          "id": "@3",
+          "cls": "java.lang.String[]",
+          "kind": "array",
+          "elements": []
+        },
+        "@static:demo.LockOrdering": {
+          "id": "@static:demo.LockOrdering",
+          "cls": "demo.LockOrdering",
+          "kind": "class-static",
+          "fields": {
+            "accountA": {
+              "k": "ref",
+              "id": "@1"
+            },
+            "accountB": {
+              "k": "ref",
+              "id": "@2"
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 12,
+      "threadId": 1,
+      "file": "demo/LockOrdering.java",
+      "line": 11,
+      "event": "line"
+    },
+    {
+      "i": 13,
+      "threadId": 1,
+      "file": "demo/LockOrdering.java",
+      "line": 12,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "demo.LockOrdering",
+          "line": 12,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            },
+            {
+              "name": "t1",
+              "type": "Thread",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@4": {
+          "id": "@4",
+          "cls": "java.lang.Thread",
+          "kind": "object",
+          "text": "transfer-A-to-B",
+          "fields": {}
+        }
+      }
+    },
+    {
+      "i": 14,
+      "threadId": 1,
+      "file": "demo/LockOrdering.java",
+      "line": 13,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "demo.LockOrdering",
+          "line": 13,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            },
+            {
+              "name": "t1",
+              "type": "Thread",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            },
+            {
+              "name": "t2",
+              "type": "Thread",
+              "value": {
+                "k": "ref",
+                "id": "@5"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@5": {
+          "id": "@5",
+          "cls": "java.lang.Thread",
+          "kind": "object",
+          "text": "transfer-B-to-A",
+          "fields": {}
+        }
+      }
+    },
+    {
+      "i": 15,
+      "threadId": 2,
+      "file": "demo/LockOrdering.java",
+      "line": 13,
+      "event": "thread-start",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "transfer-A-to-B",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 16,
+      "threadId": 1,
+      "file": "demo/LockOrdering.java",
+      "line": 14,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "demo.LockOrdering",
+          "line": 14,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            },
+            {
+              "name": "t1",
+              "type": "Thread",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            },
+            {
+              "name": "t2",
+              "type": "Thread",
+              "value": {
+                "k": "ref",
+                "id": "@5"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 17,
+      "threadId": 2,
+      "file": "demo/LockOrdering.java",
+      "line": 11,
+      "event": "call",
+      "frames": [
+        {
+          "method": "lambda$main$0",
+          "cls": "demo.LockOrdering",
+          "line": 11,
+          "locals": []
+        }
+      ]
+    },
+    {
+      "i": 18,
+      "threadId": 2,
+      "file": "demo/LockOrdering.java",
+      "line": 11,
+      "event": "line"
+    },
+    {
+      "i": 19,
+      "threadId": 2,
+      "file": "demo/LockOrdering.java",
+      "line": 21,
+      "event": "call",
+      "frames": [
+        {
+          "method": "transfer",
+          "cls": "demo.LockOrdering",
+          "line": 21,
+          "locals": [
+            {
+              "name": "from",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "to",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        },
+        {
+          "method": "lambda$main$0",
+          "cls": "demo.LockOrdering",
+          "line": 11,
+          "locals": []
+        }
+      ]
+    },
+    {
+      "i": 20,
+      "threadId": 2,
+      "file": "demo/LockOrdering.java",
+      "line": 21,
+      "event": "line"
+    },
+    {
+      "i": 21,
+      "threadId": 1,
+      "file": "demo/LockOrdering.java",
+      "line": 14,
+      "event": "lock-acquire",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": ["@5"]
+        },
+        {
+          "id": 2,
+          "name": "transfer-A-to-B",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ],
+      "lock": "@5"
+    },
+    {
+      "i": 22,
+      "threadId": 2,
+      "file": "demo/LockOrdering.java",
+      "line": 5,
+      "event": "call",
+      "frames": [
+        {
+          "method": "id",
+          "cls": "demo.LockOrdering$Account",
+          "line": 5,
+          "locals": [],
+          "thisRef": "@1"
+        },
+        {
+          "method": "transfer",
+          "cls": "demo.LockOrdering",
+          "line": 21,
+          "locals": [
+            {
+              "name": "from",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "to",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        },
+        {
+          "method": "lambda$main$0",
+          "cls": "demo.LockOrdering",
+          "line": 11,
+          "locals": []
+        }
+      ]
+    },
+    {
+      "i": 23,
+      "threadId": 2,
+      "file": "demo/LockOrdering.java",
+      "line": 5,
+      "event": "line"
+    },
+    {
+      "i": 24,
+      "threadId": 1,
+      "file": "demo/LockOrdering.java",
+      "line": 14,
+      "event": "lock-release",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "transfer-A-to-B",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ],
+      "lock": "@5"
+    },
+    {
+      "i": 25,
+      "threadId": 1,
+      "file": "demo/LockOrdering.java",
+      "line": 15,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "demo.LockOrdering",
+          "line": 15,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            },
+            {
+              "name": "t1",
+              "type": "Thread",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            },
+            {
+              "name": "t2",
+              "type": "Thread",
+              "value": {
+                "k": "ref",
+                "id": "@5"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 26,
+      "threadId": 1,
+      "file": "demo/LockOrdering.java",
+      "line": 15,
+      "event": "lock-acquire",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": ["@4"]
+        },
+        {
+          "id": 2,
+          "name": "transfer-A-to-B",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ],
+      "lock": "@4"
+    },
+    {
+      "i": 27,
+      "threadId": 2,
+      "file": "demo/LockOrdering.java",
+      "line": 5,
+      "event": "return",
+      "returnValue": {
+        "k": "prim",
+        "type": "int",
+        "v": 1
+      }
+    },
+    {
+      "i": 28,
+      "threadId": 3,
+      "file": "demo/LockOrdering.java",
+      "line": 5,
+      "event": "thread-start",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": ["@4"]
+        },
+        {
+          "id": 2,
+          "name": "transfer-A-to-B",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "transfer-B-to-A",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 29,
+      "threadId": 1,
+      "file": "demo/LockOrdering.java",
+      "line": 15,
+      "event": "lock-release",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "WAITING",
+          "holds": [],
+          "waitingOn": "@4"
+        },
+        {
+          "id": 2,
+          "name": "transfer-A-to-B",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "transfer-B-to-A",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ],
+      "lock": "@4"
+    },
+    {
+      "i": 30,
+      "threadId": 1,
+      "file": "demo/LockOrdering.java",
+      "line": 15,
+      "event": "lock-wait",
+      "lock": "@4"
+    },
+    {
+      "i": 31,
+      "threadId": 2,
+      "file": "demo/LockOrdering.java",
+      "line": 21,
+      "event": "line",
+      "frames": [
+        {
+          "method": "transfer",
+          "cls": "demo.LockOrdering",
+          "line": 21,
+          "locals": [
+            {
+              "name": "from",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "to",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        },
+        {
+          "method": "lambda$main$0",
+          "cls": "demo.LockOrdering",
+          "line": 11,
+          "locals": []
+        }
+      ]
+    },
+    {
+      "i": 32,
+      "threadId": 3,
+      "file": "demo/LockOrdering.java",
+      "line": 12,
+      "event": "call",
+      "frames": [
+        {
+          "method": "lambda$main$1",
+          "cls": "demo.LockOrdering",
+          "line": 12,
+          "locals": []
+        }
+      ]
+    },
+    {
+      "i": 33,
+      "threadId": 3,
+      "file": "demo/LockOrdering.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 34,
+      "threadId": 2,
+      "file": "demo/LockOrdering.java",
+      "line": 5,
+      "event": "call",
+      "frames": [
+        {
+          "method": "id",
+          "cls": "demo.LockOrdering$Account",
+          "line": 5,
+          "locals": [],
+          "thisRef": "@2"
+        },
+        {
+          "method": "transfer",
+          "cls": "demo.LockOrdering",
+          "line": 21,
+          "locals": [
+            {
+              "name": "from",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "to",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        },
+        {
+          "method": "lambda$main$0",
+          "cls": "demo.LockOrdering",
+          "line": 11,
+          "locals": []
+        }
+      ]
+    },
+    {
+      "i": 35,
+      "threadId": 2,
+      "file": "demo/LockOrdering.java",
+      "line": 5,
+      "event": "line"
+    },
+    {
+      "i": 36,
+      "threadId": 3,
+      "file": "demo/LockOrdering.java",
+      "line": 21,
+      "event": "call",
+      "frames": [
+        {
+          "method": "transfer",
+          "cls": "demo.LockOrdering",
+          "line": 21,
+          "locals": [
+            {
+              "name": "from",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "to",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        },
+        {
+          "method": "lambda$main$1",
+          "cls": "demo.LockOrdering",
+          "line": 12,
+          "locals": []
+        }
+      ]
+    },
+    {
+      "i": 37,
+      "threadId": 3,
+      "file": "demo/LockOrdering.java",
+      "line": 21,
+      "event": "line"
+    },
+    {
+      "i": 38,
+      "threadId": 2,
+      "file": "demo/LockOrdering.java",
+      "line": 5,
+      "event": "return",
+      "returnValue": {
+        "k": "prim",
+        "type": "int",
+        "v": 2
+      }
+    },
+    {
+      "i": 39,
+      "threadId": 2,
+      "file": "demo/LockOrdering.java",
+      "line": 21,
+      "event": "line",
+      "frames": [
+        {
+          "method": "transfer",
+          "cls": "demo.LockOrdering",
+          "line": 21,
+          "locals": [
+            {
+              "name": "from",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "to",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        },
+        {
+          "method": "lambda$main$0",
+          "cls": "demo.LockOrdering",
+          "line": 11,
+          "locals": []
+        }
+      ]
+    },
+    {
+      "i": 40,
+      "threadId": 3,
+      "file": "demo/LockOrdering.java",
+      "line": 5,
+      "event": "call",
+      "frames": [
+        {
+          "method": "id",
+          "cls": "demo.LockOrdering$Account",
+          "line": 5,
+          "locals": [],
+          "thisRef": "@2"
+        },
+        {
+          "method": "transfer",
+          "cls": "demo.LockOrdering",
+          "line": 21,
+          "locals": [
+            {
+              "name": "from",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "to",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        },
+        {
+          "method": "lambda$main$1",
+          "cls": "demo.LockOrdering",
+          "line": 12,
+          "locals": []
+        }
+      ]
+    },
+    {
+      "i": 41,
+      "threadId": 3,
+      "file": "demo/LockOrdering.java",
+      "line": 5,
+      "event": "line"
+    },
+    {
+      "i": 42,
+      "threadId": 2,
+      "file": "demo/LockOrdering.java",
+      "line": 22,
+      "event": "line",
+      "frames": [
+        {
+          "method": "transfer",
+          "cls": "demo.LockOrdering",
+          "line": 22,
+          "locals": [
+            {
+              "name": "from",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "to",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "first",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        },
+        {
+          "method": "lambda$main$0",
+          "cls": "demo.LockOrdering",
+          "line": 11,
+          "locals": []
+        }
+      ]
+    },
+    {
+      "i": 43,
+      "threadId": 2,
+      "file": "demo/LockOrdering.java",
+      "line": 23,
+      "event": "line",
+      "frames": [
+        {
+          "method": "transfer",
+          "cls": "demo.LockOrdering",
+          "line": 23,
+          "locals": [
+            {
+              "name": "from",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "to",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "first",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "second",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        },
+        {
+          "method": "lambda$main$0",
+          "cls": "demo.LockOrdering",
+          "line": 11,
+          "locals": []
+        }
+      ]
+    },
+    {
+      "i": 44,
+      "threadId": 2,
+      "file": "demo/LockOrdering.java",
+      "line": 23,
+      "event": "lock-acquire",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "WAITING",
+          "holds": [],
+          "waitingOn": "@4"
+        },
+        {
+          "id": 2,
+          "name": "transfer-A-to-B",
+          "state": "RUNNABLE",
+          "holds": ["@1"]
+        },
+        {
+          "id": 3,
+          "name": "transfer-B-to-A",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ],
+      "lock": "@1"
+    },
+    {
+      "i": 45,
+      "threadId": 3,
+      "file": "demo/LockOrdering.java",
+      "line": 5,
+      "event": "return",
+      "returnValue": {
+        "k": "prim",
+        "type": "int",
+        "v": 2
+      }
+    },
+    {
+      "i": 46,
+      "threadId": 2,
+      "file": "demo/LockOrdering.java",
+      "line": 24,
+      "event": "line",
+      "frames": [
+        {
+          "method": "transfer",
+          "cls": "demo.LockOrdering",
+          "line": 24,
+          "locals": [
+            {
+              "name": "from",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "to",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "first",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "second",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        },
+        {
+          "method": "lambda$main$0",
+          "cls": "demo.LockOrdering",
+          "line": 11,
+          "locals": []
+        }
+      ]
+    },
+    {
+      "i": 47,
+      "threadId": 3,
+      "file": "demo/LockOrdering.java",
+      "line": 21,
+      "event": "line",
+      "frames": [
+        {
+          "method": "transfer",
+          "cls": "demo.LockOrdering",
+          "line": 21,
+          "locals": [
+            {
+              "name": "from",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "to",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        },
+        {
+          "method": "lambda$main$1",
+          "cls": "demo.LockOrdering",
+          "line": 12,
+          "locals": []
+        }
+      ]
+    },
+    {
+      "i": 48,
+      "threadId": 2,
+      "file": "demo/LockOrdering.java",
+      "line": 33,
+      "event": "call",
+      "frames": [
+        {
+          "method": "pause",
+          "cls": "demo.LockOrdering",
+          "line": 33,
+          "locals": []
+        },
+        {
+          "method": "transfer",
+          "cls": "demo.LockOrdering",
+          "line": 24,
+          "locals": [
+            {
+              "name": "from",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "to",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "first",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "second",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        },
+        {
+          "method": "lambda$main$0",
+          "cls": "demo.LockOrdering",
+          "line": 11,
+          "locals": []
+        }
+      ]
+    },
+    {
+      "i": 49,
+      "threadId": 2,
+      "file": "demo/LockOrdering.java",
+      "line": 33,
+      "event": "line"
+    },
+    {
+      "i": 50,
+      "threadId": 3,
+      "file": "demo/LockOrdering.java",
+      "line": 5,
+      "event": "call",
+      "frames": [
+        {
+          "method": "id",
+          "cls": "demo.LockOrdering$Account",
+          "line": 5,
+          "locals": [],
+          "thisRef": "@1"
+        },
+        {
+          "method": "transfer",
+          "cls": "demo.LockOrdering",
+          "line": 21,
+          "locals": [
+            {
+              "name": "from",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "to",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        },
+        {
+          "method": "lambda$main$1",
+          "cls": "demo.LockOrdering",
+          "line": 12,
+          "locals": []
+        }
+      ],
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "WAITING",
+          "holds": [],
+          "waitingOn": "@4"
+        },
+        {
+          "id": 2,
+          "name": "transfer-A-to-B",
+          "state": "TIMED_WAITING",
+          "holds": ["@1"]
+        },
+        {
+          "id": 3,
+          "name": "transfer-B-to-A",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 51,
+      "threadId": 3,
+      "file": "demo/LockOrdering.java",
+      "line": 5,
+      "event": "line"
+    },
+    {
+      "i": 52,
+      "threadId": 3,
+      "file": "demo/LockOrdering.java",
+      "line": 5,
+      "event": "return",
+      "returnValue": {
+        "k": "prim",
+        "type": "int",
+        "v": 1
+      }
+    },
+    {
+      "i": 53,
+      "threadId": 3,
+      "file": "demo/LockOrdering.java",
+      "line": 21,
+      "event": "line",
+      "frames": [
+        {
+          "method": "transfer",
+          "cls": "demo.LockOrdering",
+          "line": 21,
+          "locals": [
+            {
+              "name": "from",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "to",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        },
+        {
+          "method": "lambda$main$1",
+          "cls": "demo.LockOrdering",
+          "line": 12,
+          "locals": []
+        }
+      ]
+    },
+    {
+      "i": 54,
+      "threadId": 3,
+      "file": "demo/LockOrdering.java",
+      "line": 22,
+      "event": "line",
+      "frames": [
+        {
+          "method": "transfer",
+          "cls": "demo.LockOrdering",
+          "line": 22,
+          "locals": [
+            {
+              "name": "from",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "to",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "first",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        },
+        {
+          "method": "lambda$main$1",
+          "cls": "demo.LockOrdering",
+          "line": 12,
+          "locals": []
+        }
+      ]
+    },
+    {
+      "i": 55,
+      "threadId": 3,
+      "file": "demo/LockOrdering.java",
+      "line": 23,
+      "event": "line",
+      "frames": [
+        {
+          "method": "transfer",
+          "cls": "demo.LockOrdering",
+          "line": 23,
+          "locals": [
+            {
+              "name": "from",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "to",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "first",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "second",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        },
+        {
+          "method": "lambda$main$1",
+          "cls": "demo.LockOrdering",
+          "line": 12,
+          "locals": []
+        }
+      ]
+    },
+    {
+      "i": 56,
+      "threadId": 3,
+      "file": "demo/LockOrdering.java",
+      "line": 24,
+      "event": "lock-wait",
+      "frames": [
+        {
+          "method": "transfer",
+          "cls": "demo.LockOrdering",
+          "line": 24,
+          "locals": [
+            {
+              "name": "from",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "to",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "first",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "second",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        },
+        {
+          "method": "lambda$main$1",
+          "cls": "demo.LockOrdering",
+          "line": 12,
+          "locals": []
+        }
+      ],
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "WAITING",
+          "holds": [],
+          "waitingOn": "@4"
+        },
+        {
+          "id": 2,
+          "name": "transfer-A-to-B",
+          "state": "TIMED_WAITING",
+          "holds": ["@1"]
+        },
+        {
+          "id": 3,
+          "name": "transfer-B-to-A",
+          "state": "BLOCKED",
+          "holds": [],
+          "waitingOn": "@1"
+        }
+      ],
+      "lock": "@1"
+    },
+    {
+      "i": 57,
+      "threadId": 2,
+      "file": "demo/LockOrdering.java",
+      "line": 36,
+      "event": "line",
+      "frames": [
+        {
+          "method": "pause",
+          "cls": "demo.LockOrdering",
+          "line": 36,
+          "locals": []
+        },
+        {
+          "method": "transfer",
+          "cls": "demo.LockOrdering",
+          "line": 24,
+          "locals": [
+            {
+              "name": "from",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "to",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "first",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "second",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        },
+        {
+          "method": "lambda$main$0",
+          "cls": "demo.LockOrdering",
+          "line": 11,
+          "locals": []
+        }
+      ],
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "WAITING",
+          "holds": [],
+          "waitingOn": "@4"
+        },
+        {
+          "id": 2,
+          "name": "transfer-A-to-B",
+          "state": "RUNNABLE",
+          "holds": ["@1"]
+        },
+        {
+          "id": 3,
+          "name": "transfer-B-to-A",
+          "state": "BLOCKED",
+          "holds": [],
+          "waitingOn": "@1"
+        }
+      ]
+    },
+    {
+      "i": 58,
+      "threadId": 2,
+      "file": "demo/LockOrdering.java",
+      "line": 37,
+      "event": "line",
+      "frames": [
+        {
+          "method": "pause",
+          "cls": "demo.LockOrdering",
+          "line": 37,
+          "locals": []
+        },
+        {
+          "method": "transfer",
+          "cls": "demo.LockOrdering",
+          "line": 24,
+          "locals": [
+            {
+              "name": "from",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "to",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "first",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "second",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        },
+        {
+          "method": "lambda$main$0",
+          "cls": "demo.LockOrdering",
+          "line": 11,
+          "locals": []
+        }
+      ]
+    },
+    {
+      "i": 59,
+      "threadId": 2,
+      "file": "demo/LockOrdering.java",
+      "line": 37,
+      "event": "return"
+    },
+    {
+      "i": 60,
+      "threadId": 2,
+      "file": "demo/LockOrdering.java",
+      "line": 25,
+      "event": "line",
+      "frames": [
+        {
+          "method": "transfer",
+          "cls": "demo.LockOrdering",
+          "line": 25,
+          "locals": [
+            {
+              "name": "from",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "to",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "first",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "second",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        },
+        {
+          "method": "lambda$main$0",
+          "cls": "demo.LockOrdering",
+          "line": 11,
+          "locals": []
+        }
+      ]
+    },
+    {
+      "i": 61,
+      "threadId": 2,
+      "file": "demo/LockOrdering.java",
+      "line": 25,
+      "event": "lock-acquire",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "WAITING",
+          "holds": [],
+          "waitingOn": "@4"
+        },
+        {
+          "id": 2,
+          "name": "transfer-A-to-B",
+          "state": "RUNNABLE",
+          "holds": ["@1", "@2"]
+        },
+        {
+          "id": 3,
+          "name": "transfer-B-to-A",
+          "state": "BLOCKED",
+          "holds": [],
+          "waitingOn": "@1"
+        }
+      ],
+      "lock": "@2"
+    },
+    {
+      "i": 62,
+      "threadId": 2,
+      "file": "demo/LockOrdering.java",
+      "line": 26,
+      "event": "line",
+      "frames": [
+        {
+          "method": "transfer",
+          "cls": "demo.LockOrdering",
+          "line": 26,
+          "locals": [
+            {
+              "name": "from",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "to",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "first",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "second",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        },
+        {
+          "method": "lambda$main$0",
+          "cls": "demo.LockOrdering",
+          "line": 11,
+          "locals": []
+        }
+      ]
+    },
+    {
+      "i": 63,
+      "threadId": 2,
+      "file": "demo/LockOrdering.java",
+      "line": 27,
+      "event": "line",
+      "frames": [
+        {
+          "method": "transfer",
+          "cls": "demo.LockOrdering",
+          "line": 27,
+          "locals": [
+            {
+              "name": "from",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "to",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "first",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "second",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        },
+        {
+          "method": "lambda$main$0",
+          "cls": "demo.LockOrdering",
+          "line": 11,
+          "locals": []
+        }
+      ],
+      "stdoutAppend": "transfer-A-to-B done\n"
+    },
+    {
+      "i": 64,
+      "threadId": 2,
+      "file": "demo/LockOrdering.java",
+      "line": 27,
+      "event": "lock-release",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "WAITING",
+          "holds": [],
+          "waitingOn": "@4"
+        },
+        {
+          "id": 2,
+          "name": "transfer-A-to-B",
+          "state": "RUNNABLE",
+          "holds": ["@1"]
+        },
+        {
+          "id": 3,
+          "name": "transfer-B-to-A",
+          "state": "BLOCKED",
+          "holds": [],
+          "waitingOn": "@1"
+        }
+      ],
+      "lock": "@2"
+    },
+    {
+      "i": 65,
+      "threadId": 2,
+      "file": "demo/LockOrdering.java",
+      "line": 28,
+      "event": "line",
+      "frames": [
+        {
+          "method": "transfer",
+          "cls": "demo.LockOrdering",
+          "line": 28,
+          "locals": [
+            {
+              "name": "from",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "to",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "first",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "second",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        },
+        {
+          "method": "lambda$main$0",
+          "cls": "demo.LockOrdering",
+          "line": 11,
+          "locals": []
+        }
+      ]
+    },
+    {
+      "i": 66,
+      "threadId": 2,
+      "file": "demo/LockOrdering.java",
+      "line": 28,
+      "event": "lock-release",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "WAITING",
+          "holds": [],
+          "waitingOn": "@4"
+        },
+        {
+          "id": 2,
+          "name": "transfer-A-to-B",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "transfer-B-to-A",
+          "state": "RUNNABLE",
+          "holds": ["@1"]
+        }
+      ],
+      "lock": "@1"
+    },
+    {
+      "i": 67,
+      "threadId": 3,
+      "file": "demo/LockOrdering.java",
+      "line": 24,
+      "event": "lock-acquire",
+      "lock": "@1"
+    },
+    {
+      "i": 68,
+      "threadId": 2,
+      "file": "demo/LockOrdering.java",
+      "line": 29,
+      "event": "line",
+      "frames": [
+        {
+          "method": "transfer",
+          "cls": "demo.LockOrdering",
+          "line": 29,
+          "locals": [
+            {
+              "name": "from",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "to",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "first",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "second",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        },
+        {
+          "method": "lambda$main$0",
+          "cls": "demo.LockOrdering",
+          "line": 11,
+          "locals": []
+        }
+      ]
+    },
+    {
+      "i": 69,
+      "threadId": 2,
+      "file": "demo/LockOrdering.java",
+      "line": 29,
+      "event": "return"
+    },
+    {
+      "i": 70,
+      "threadId": 2,
+      "file": "demo/LockOrdering.java",
+      "line": 11,
+      "event": "line",
+      "frames": [
+        {
+          "method": "lambda$main$0",
+          "cls": "demo.LockOrdering",
+          "line": 11,
+          "locals": []
+        }
+      ]
+    },
+    {
+      "i": 71,
+      "threadId": 3,
+      "file": "demo/LockOrdering.java",
+      "line": 24,
+      "event": "line"
+    },
+    {
+      "i": 72,
+      "threadId": 2,
+      "file": "demo/LockOrdering.java",
+      "line": 11,
+      "event": "return"
+    },
+    {
+      "i": 73,
+      "threadId": 3,
+      "file": "demo/LockOrdering.java",
+      "line": 33,
+      "event": "call",
+      "frames": [
+        {
+          "method": "pause",
+          "cls": "demo.LockOrdering",
+          "line": 33,
+          "locals": []
+        },
+        {
+          "method": "transfer",
+          "cls": "demo.LockOrdering",
+          "line": 24,
+          "locals": [
+            {
+              "name": "from",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "to",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "first",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "second",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        },
+        {
+          "method": "lambda$main$1",
+          "cls": "demo.LockOrdering",
+          "line": 12,
+          "locals": []
+        }
+      ]
+    },
+    {
+      "i": 74,
+      "threadId": 3,
+      "file": "demo/LockOrdering.java",
+      "line": 33,
+      "event": "line"
+    },
+    {
+      "i": 75,
+      "threadId": 2,
+      "file": "demo/LockOrdering.java",
+      "line": 11,
+      "event": "thread-end",
+      "frames": [],
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "WAITING",
+          "holds": [],
+          "waitingOn": "@4"
+        },
+        {
+          "id": 2,
+          "name": "transfer-A-to-B",
+          "state": "TERMINATED",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "transfer-B-to-A",
+          "state": "TIMED_WAITING",
+          "holds": ["@1"]
+        }
+      ]
+    },
+    {
+      "i": 76,
+      "threadId": 1,
+      "file": "demo/LockOrdering.java",
+      "line": 16,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "demo.LockOrdering",
+          "line": 16,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            },
+            {
+              "name": "t1",
+              "type": "Thread",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            },
+            {
+              "name": "t2",
+              "type": "Thread",
+              "value": {
+                "k": "ref",
+                "id": "@5"
+              }
+            }
+          ]
+        }
+      ],
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "transfer-A-to-B",
+          "state": "TERMINATED",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "transfer-B-to-A",
+          "state": "TIMED_WAITING",
+          "holds": ["@1"]
+        }
+      ]
+    },
+    {
+      "i": 77,
+      "threadId": 1,
+      "file": "demo/LockOrdering.java",
+      "line": 16,
+      "event": "lock-wait",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "WAITING",
+          "holds": [],
+          "waitingOn": "@5"
+        },
+        {
+          "id": 2,
+          "name": "transfer-A-to-B",
+          "state": "TERMINATED",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "transfer-B-to-A",
+          "state": "TIMED_WAITING",
+          "holds": ["@1"]
+        }
+      ],
+      "lock": "@5"
+    },
+    {
+      "i": 78,
+      "threadId": 3,
+      "file": "demo/LockOrdering.java",
+      "line": 36,
+      "event": "line",
+      "frames": [
+        {
+          "method": "pause",
+          "cls": "demo.LockOrdering",
+          "line": 36,
+          "locals": []
+        },
+        {
+          "method": "transfer",
+          "cls": "demo.LockOrdering",
+          "line": 24,
+          "locals": [
+            {
+              "name": "from",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "to",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "first",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "second",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        },
+        {
+          "method": "lambda$main$1",
+          "cls": "demo.LockOrdering",
+          "line": 12,
+          "locals": []
+        }
+      ],
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "WAITING",
+          "holds": [],
+          "waitingOn": "@5"
+        },
+        {
+          "id": 2,
+          "name": "transfer-A-to-B",
+          "state": "TERMINATED",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "transfer-B-to-A",
+          "state": "RUNNABLE",
+          "holds": ["@1"]
+        }
+      ]
+    },
+    {
+      "i": 79,
+      "threadId": 3,
+      "file": "demo/LockOrdering.java",
+      "line": 37,
+      "event": "line",
+      "frames": [
+        {
+          "method": "pause",
+          "cls": "demo.LockOrdering",
+          "line": 37,
+          "locals": []
+        },
+        {
+          "method": "transfer",
+          "cls": "demo.LockOrdering",
+          "line": 24,
+          "locals": [
+            {
+              "name": "from",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "to",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "first",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "second",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        },
+        {
+          "method": "lambda$main$1",
+          "cls": "demo.LockOrdering",
+          "line": 12,
+          "locals": []
+        }
+      ]
+    },
+    {
+      "i": 80,
+      "threadId": 3,
+      "file": "demo/LockOrdering.java",
+      "line": 37,
+      "event": "return"
+    },
+    {
+      "i": 81,
+      "threadId": 3,
+      "file": "demo/LockOrdering.java",
+      "line": 25,
+      "event": "line",
+      "frames": [
+        {
+          "method": "transfer",
+          "cls": "demo.LockOrdering",
+          "line": 25,
+          "locals": [
+            {
+              "name": "from",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "to",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "first",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "second",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        },
+        {
+          "method": "lambda$main$1",
+          "cls": "demo.LockOrdering",
+          "line": 12,
+          "locals": []
+        }
+      ]
+    },
+    {
+      "i": 82,
+      "threadId": 3,
+      "file": "demo/LockOrdering.java",
+      "line": 25,
+      "event": "lock-acquire",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "WAITING",
+          "holds": [],
+          "waitingOn": "@5"
+        },
+        {
+          "id": 2,
+          "name": "transfer-A-to-B",
+          "state": "TERMINATED",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "transfer-B-to-A",
+          "state": "RUNNABLE",
+          "holds": ["@1", "@2"]
+        }
+      ],
+      "lock": "@2"
+    },
+    {
+      "i": 83,
+      "threadId": 3,
+      "file": "demo/LockOrdering.java",
+      "line": 26,
+      "event": "line",
+      "frames": [
+        {
+          "method": "transfer",
+          "cls": "demo.LockOrdering",
+          "line": 26,
+          "locals": [
+            {
+              "name": "from",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "to",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "first",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "second",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        },
+        {
+          "method": "lambda$main$1",
+          "cls": "demo.LockOrdering",
+          "line": 12,
+          "locals": []
+        }
+      ]
+    },
+    {
+      "i": 84,
+      "threadId": 3,
+      "file": "demo/LockOrdering.java",
+      "line": 27,
+      "event": "line",
+      "frames": [
+        {
+          "method": "transfer",
+          "cls": "demo.LockOrdering",
+          "line": 27,
+          "locals": [
+            {
+              "name": "from",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "to",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "first",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "second",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        },
+        {
+          "method": "lambda$main$1",
+          "cls": "demo.LockOrdering",
+          "line": 12,
+          "locals": []
+        }
+      ],
+      "stdoutAppend": "transfer-B-to-A done\n"
+    },
+    {
+      "i": 85,
+      "threadId": 3,
+      "file": "demo/LockOrdering.java",
+      "line": 27,
+      "event": "lock-release",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "WAITING",
+          "holds": [],
+          "waitingOn": "@5"
+        },
+        {
+          "id": 2,
+          "name": "transfer-A-to-B",
+          "state": "TERMINATED",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "transfer-B-to-A",
+          "state": "RUNNABLE",
+          "holds": ["@1"]
+        }
+      ],
+      "lock": "@2"
+    },
+    {
+      "i": 86,
+      "threadId": 3,
+      "file": "demo/LockOrdering.java",
+      "line": 28,
+      "event": "line",
+      "frames": [
+        {
+          "method": "transfer",
+          "cls": "demo.LockOrdering",
+          "line": 28,
+          "locals": [
+            {
+              "name": "from",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "to",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "first",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "second",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        },
+        {
+          "method": "lambda$main$1",
+          "cls": "demo.LockOrdering",
+          "line": 12,
+          "locals": []
+        }
+      ]
+    },
+    {
+      "i": 87,
+      "threadId": 3,
+      "file": "demo/LockOrdering.java",
+      "line": 28,
+      "event": "lock-release",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "WAITING",
+          "holds": [],
+          "waitingOn": "@5"
+        },
+        {
+          "id": 2,
+          "name": "transfer-A-to-B",
+          "state": "TERMINATED",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "transfer-B-to-A",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ],
+      "lock": "@1"
+    },
+    {
+      "i": 88,
+      "threadId": 3,
+      "file": "demo/LockOrdering.java",
+      "line": 29,
+      "event": "line",
+      "frames": [
+        {
+          "method": "transfer",
+          "cls": "demo.LockOrdering",
+          "line": 29,
+          "locals": [
+            {
+              "name": "from",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "to",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "first",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "second",
+              "type": "LockOrdering.Account",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        },
+        {
+          "method": "lambda$main$1",
+          "cls": "demo.LockOrdering",
+          "line": 12,
+          "locals": []
+        }
+      ]
+    },
+    {
+      "i": 89,
+      "threadId": 3,
+      "file": "demo/LockOrdering.java",
+      "line": 29,
+      "event": "return"
+    },
+    {
+      "i": 90,
+      "threadId": 3,
+      "file": "demo/LockOrdering.java",
+      "line": 12,
+      "event": "line",
+      "frames": [
+        {
+          "method": "lambda$main$1",
+          "cls": "demo.LockOrdering",
+          "line": 12,
+          "locals": []
+        }
+      ]
+    },
+    {
+      "i": 91,
+      "threadId": 3,
+      "file": "demo/LockOrdering.java",
+      "line": 12,
+      "event": "return"
+    },
+    {
+      "i": 92,
+      "threadId": 3,
+      "file": "demo/LockOrdering.java",
+      "line": 12,
+      "event": "thread-end",
+      "frames": [],
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "WAITING",
+          "holds": [],
+          "waitingOn": "@5"
+        },
+        {
+          "id": 2,
+          "name": "transfer-A-to-B",
+          "state": "TERMINATED",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "transfer-B-to-A",
+          "state": "TERMINATED",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 93,
+      "threadId": 1,
+      "file": "demo/LockOrdering.java",
+      "line": 17,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "demo.LockOrdering",
+          "line": 17,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            },
+            {
+              "name": "t1",
+              "type": "Thread",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            },
+            {
+              "name": "t2",
+              "type": "Thread",
+              "value": {
+                "k": "ref",
+                "id": "@5"
+              }
+            }
+          ]
+        }
+      ],
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "transfer-A-to-B",
+          "state": "TERMINATED",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "transfer-B-to-A",
+          "state": "TERMINATED",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 94,
+      "threadId": 1,
+      "file": "demo/LockOrdering.java",
+      "line": 18,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "demo.LockOrdering",
+          "line": 18,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            },
+            {
+              "name": "t1",
+              "type": "Thread",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            },
+            {
+              "name": "t2",
+              "type": "Thread",
+              "value": {
+                "k": "ref",
+                "id": "@5"
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "both transfers done\n"
+    },
+    {
+      "i": 95,
+      "threadId": 1,
+      "file": "demo/LockOrdering.java",
+      "line": 18,
+      "event": "return"
+    },
+    {
+      "i": 96,
+      "threadId": 1,
+      "file": "demo/LockOrdering.java",
+      "line": 18,
+      "event": "thread-end",
+      "frames": [],
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "TERMINATED",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "transfer-A-to-B",
+          "state": "TERMINATED",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "transfer-B-to-A",
+          "state": "TERMINATED",
+          "holds": []
+        }
+      ]
+    }
+  ],
+  "stdout": "transfer-A-to-B done\ntransfer-B-to-A done\nboth transfers done\n",
+  "stderr": "",
+  "outcome": "ok"
+}

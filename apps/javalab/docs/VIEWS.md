@@ -78,3 +78,24 @@ exceptions, the stack. "Collapse JDK calls" hides frames of classes outside the 
   a tree and as the array.
 - **Fixtures:** `views/collections/fixtures/<name>/files/demo/*.java` + `trace.json`, recorded with
   `node scripts/record-collection-fixtures.mjs [name…]` (runner on).
+
+## Threads view implementation notes (J13)
+
+- **Layout:** deadlock banner (or "a deadlock forms at step N — jump there"), state legend, one
+  SVG lane per thread (8 px per step, 480–2,400 px wide, scrolls), then the threads table, "who
+  holds what" (monitor, held by, blocked on it, waiting in wait/join) and the wait-for graph.
+- **Lane encoding:** bar colour = thread state (RUNNABLE green, BLOCKED orange, WAITING amber,
+  TIMED_WAITING light blue, TERMINATED a thin line); a dark tick under the bar = this thread ran
+  that step (shows interleaving in the race lessons); ▼ acquire, ◆ wait, △ release markers above
+  (click → seek); a red box around the steps where the thread is in a deadlock cycle.
+- **Wait-for graph:** BLOCKED → owner of the monitor (solid, labelled with the lock); `join()` →
+  the joined thread (dashed). `Object.wait()` adds no edge. Cycle members are red and drawn side by
+  side; other threads in a row below, "stuck behind the deadlock" when their chain reaches a cycle.
+- **Memory view:** each thread column now says what it holds and what it is blocked / waiting on
+  (red when deadlocked); objects used as monitors get a 🔒 badge (locked by, blocked, waiting).
+  Collections drawn by a renderer don't show the badge (rarely used as locks; Raw fields shows it).
+- **Examples:** the Threads tab offers five recorded concurrency examples when the board has no
+  trace (deadlock, lock ordering, lost update, check-then-act, producer/consumer). They load as
+  lazy chunks and open as a new board with the trace, so they work without the runner.
+- **Lock names:** static field (`Deadlock.accountA`), `thread "name"` (join), `Cls.class` (static
+  synchronized), else `Cls @id`.

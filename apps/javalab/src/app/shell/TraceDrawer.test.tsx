@@ -117,3 +117,30 @@ describe('sequence tab in the shell (J11)', () => {
     stop();
   });
 });
+
+describe('threads tab in the shell (J13)', () => {
+  it('opens the deadlock example, jumps to the cycle and shows it in red', async () => {
+    const stop = await start();
+    fireEvent.click(drawerTab('Threads'));
+    const examples = screen.getByTestId('thread-examples');
+    fireEvent.click(
+      within(examples).getByRole('button', { name: 'Deadlock: two locks, opposite order' }),
+    );
+    const view = await screen.findByTestId('threads-view');
+    expect(screen.getByTestId('board-tabs').textContent).toContain(
+      'Deadlock: two locks, opposite order',
+    );
+    expect(
+      screen.getByRole('textbox', { name: 'Source of demo/Deadlock.java' }),
+    ).toBeInTheDocument();
+    expect(within(view).queryByTestId('deadlock-banner')).toBeNull();
+    fireEvent.click(within(view).getByRole('button', { name: 'Jump there' }));
+    expect(
+      within(screen.getByTestId('threads-view')).getByTestId('deadlock-banner'),
+    ).toHaveTextContent('transfer-A-to-B waits for Deadlock.accountB, held by transfer-B-to-A');
+    // the memory tab shows the same step: the thread columns name their locks
+    fireEvent.click(drawerTab('Memory'));
+    expect(screen.getByTestId('memory-view')).toHaveTextContent('blocked on Deadlock.accountB');
+    stop();
+  });
+});

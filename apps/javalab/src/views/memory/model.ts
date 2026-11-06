@@ -6,6 +6,7 @@
 import type { Frame, HeapObject, ThreadState, Value } from '@/core';
 import { compareHeapIds, type ExecState } from '@/trace';
 import { renderCollections, type RenderedCollection } from '../collections';
+import { lockLabel, waitForGraph } from '../threads/model';
 
 /** A value cell: a primitive's text, or the heap id a reference points at. */
 export interface Cell {
@@ -32,6 +33,19 @@ export interface ThreadView {
   state: ThreadState['state'] | 'UNKNOWN';
   current: boolean;
   frames: FrameView[];
+  /** Monitors this thread holds (J13). */
+  holds: { id: string; label: string }[];
+  /** The monitor it is blocked on, or waits on in wait() / join(). */
+  waitingOn?: { id: string; label: string };
+  /** In a wait-for cycle at this step. */
+  deadlocked: boolean;
+}
+
+/** Threads using an object as a monitor at this step (J13), by name. */
+export interface MonitorView {
+  owner?: string;
+  blocked: string[];
+  waiting: string[];
 }
 
 export interface ObjectView {
@@ -42,6 +56,8 @@ export interface ObjectView {
   cells: Cell[];
   /** Drawn by a renderer (J12) instead of as raw fields. */
   collection?: RenderedCollection;
+  /** Held or waited on as a monitor (J13). */
+  monitor?: MonitorView;
 }
 
 export interface Arrow {
@@ -174,6 +190,8 @@ export function memoryModel(s: ExecState, options: MemoryOptions = {}): MemoryMo
   const ids = [...new Set([...s.threads.map((t) => t.id), ...s.stacks.keys()])].sort(
     (a, b) => a - b,
   );
+  const graph = waitForGraph(s.threads, s.heap);
+  const lock = (id: string) => ({ id, label: lockLabel(s.heap, id) });
   const threads: ThreadView[] = ids.map((id) => {
     const t = known.get(id);
     return {
@@ -182,8 +200,28 @@ export function memoryModel(s: ExecState, options: MemoryOptions = {}): MemoryMo
       state: t?.state ?? 'UNKNOWN',
       current: id === s.step.threadId,
       frames: (s.stacks.get(id) ?? []).map((f, i) => frameView(id, f, i)),
+      holds: (t?.holds ?? []).map(lock),
+      ...(t?.waitingOn !== undefined ? { waitingOn: lock(t.waitingOn) } : {}),
+      deadlocked: graph.deadlocked.has(id),
     };
   });
+  const monitors = new Map<string, MonitorView>();
+  const monitor = (id: string) => {
+    let m = monitors.get(id);
+    if (!m) {
+      m = { blocked: [], waiting: [] };
+      monitors.set(id, m);
+    }
+    return m;
+  };
+  for (const t of s.threads) {
+    for (const h of t.holds) monitor(h).owner = t.name;
+    if (t.waitingOn !== undefined) {
+      (t.state === 'BLOCKED' ? monitor(t.waitingOn).blocked : monitor(t.waitingOn).waiting).push(
+        t.name,
+      );
+    }
+  }
 
   const statics: ObjectView[] = [];
   const heap: ObjectView[] = [];
@@ -192,6 +230,8 @@ export function memoryModel(s: ExecState, options: MemoryOptions = {}): MemoryMo
     if (hidden.has(id)) continue;
     const o = s.heap.get(id)!;
     const v = objectView(o, s.collectable.has(id), rendered.get(id));
+    const m = monitors.get(id);
+    if (m) v.monitor = m;
     if (o.kind === 'class-static') statics.push(v);
     else if (o.kind === 'string' && o.interned === true) pool.push(v);
     else heap.push(v);

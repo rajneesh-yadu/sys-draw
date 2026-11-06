@@ -8,3 +8,4 @@ export * from './console';
 export * from './objects';
 export * from './tests';
 export * from './sequence';
+export * from './threads';

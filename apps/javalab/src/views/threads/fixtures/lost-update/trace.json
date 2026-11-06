@@ -1,0 +1,2419 @@
+{
+  "version": 1,
+  "source": "recorded",
+  "files": [
+    {
+      "path": "demo/LostUpdate.java",
+      "content": "package demo;\n\n/** Two threads each add 1 to a shared counter twice; without a lock some updates are lost. */\npublic class LostUpdate {\n    static int count = 0;\n\n    public static void main(String[] args) throws InterruptedException {\n        Thread a = new Thread(LostUpdate::work, \"worker-a\");\n        Thread b = new Thread(LostUpdate::work, \"worker-b\");\n        a.start();\n        b.start();\n        a.join();\n        b.join();\n        System.out.println(\"count = \" + count + \" (expected 4)\");\n    }\n\n    static void work() {\n        for (int i = 0; i < 2; i++) {\n            increment();\n        }\n    }\n\n    // count++ is really three steps: read, add, write. Here they are on separate lines.\n    static void increment() {\n        int seen = count;\n        pause();\n        count = seen + 1;\n    }\n\n    static void pause() {\n        try {\n            Thread.sleep(20);\n        } catch (InterruptedException e) {\n            Thread.currentThread().interrupt();\n        }\n    }\n}\n"
+    }
+  ],
+  "mainClass": "demo.LostUpdate",
+  "steps": [
+    {
+      "i": 0,
+      "threadId": 1,
+      "file": "demo/LostUpdate.java",
+      "line": 5,
+      "event": "thread-start",
+      "snapshot": true,
+      "stacks": [
+        {
+          "threadId": 1,
+          "frames": [
+            {
+              "method": "<clinit>",
+              "cls": "demo.LostUpdate",
+              "line": 5,
+              "locals": []
+            }
+          ]
+        }
+      ],
+      "heapChanges": {},
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 1,
+      "threadId": 1,
+      "file": "demo/LostUpdate.java",
+      "line": 5,
+      "event": "return"
+    },
+    {
+      "i": 2,
+      "threadId": 1,
+      "file": "demo/LostUpdate.java",
+      "line": 8,
+      "event": "call",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "demo.LostUpdate",
+          "line": 8,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@1": {
+          "id": "@1",
+          "cls": "java.lang.String[]",
+          "kind": "array",
+          "elements": []
+        },
+        "@static:demo.LostUpdate": {
+          "id": "@static:demo.LostUpdate",
+          "cls": "demo.LostUpdate",
+          "kind": "class-static",
+          "fields": {
+            "count": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 3,
+      "threadId": 1,
+      "file": "demo/LostUpdate.java",
+      "line": 8,
+      "event": "line"
+    },
+    {
+      "i": 4,
+      "threadId": 1,
+      "file": "demo/LostUpdate.java",
+      "line": 9,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "demo.LostUpdate",
+          "line": 9,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "a",
+              "type": "Thread",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.lang.Thread",
+          "kind": "object",
+          "text": "worker-a",
+          "fields": {}
+        }
+      }
+    },
+    {
+      "i": 5,
+      "threadId": 1,
+      "file": "demo/LostUpdate.java",
+      "line": 10,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "demo.LostUpdate",
+          "line": 10,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "a",
+              "type": "Thread",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "b",
+              "type": "Thread",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@3": {
+          "id": "@3",
+          "cls": "java.lang.Thread",
+          "kind": "object",
+          "text": "worker-b",
+          "fields": {}
+        }
+      }
+    },
+    {
+      "i": 6,
+      "threadId": 2,
+      "file": "demo/LostUpdate.java",
+      "line": 10,
+      "event": "thread-start",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "worker-a",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 7,
+      "threadId": 1,
+      "file": "demo/LostUpdate.java",
+      "line": 11,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "demo.LostUpdate",
+          "line": 11,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "a",
+              "type": "Thread",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "b",
+              "type": "Thread",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 8,
+      "threadId": 3,
+      "file": "demo/LostUpdate.java",
+      "line": 11,
+      "event": "thread-start",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "worker-a",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "worker-b",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 9,
+      "threadId": 1,
+      "file": "demo/LostUpdate.java",
+      "line": 12,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "demo.LostUpdate",
+          "line": 12,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "a",
+              "type": "Thread",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "b",
+              "type": "Thread",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 10,
+      "threadId": 1,
+      "file": "demo/LostUpdate.java",
+      "line": 12,
+      "event": "lock-acquire",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": ["@2"]
+        },
+        {
+          "id": 2,
+          "name": "worker-a",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "worker-b",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ],
+      "lock": "@2"
+    },
+    {
+      "i": 11,
+      "threadId": 2,
+      "file": "demo/LostUpdate.java",
+      "line": 18,
+      "event": "call",
+      "frames": [
+        {
+          "method": "work",
+          "cls": "demo.LostUpdate",
+          "line": 18,
+          "locals": []
+        }
+      ]
+    },
+    {
+      "i": 12,
+      "threadId": 2,
+      "file": "demo/LostUpdate.java",
+      "line": 18,
+      "event": "line"
+    },
+    {
+      "i": 13,
+      "threadId": 2,
+      "file": "demo/LostUpdate.java",
+      "line": 19,
+      "event": "line",
+      "frames": [
+        {
+          "method": "work",
+          "cls": "demo.LostUpdate",
+          "line": 19,
+          "locals": [
+            {
+              "name": "i",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 14,
+      "threadId": 1,
+      "file": "demo/LostUpdate.java",
+      "line": 12,
+      "event": "lock-release",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "WAITING",
+          "holds": [],
+          "waitingOn": "@2"
+        },
+        {
+          "id": 2,
+          "name": "worker-a",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "worker-b",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ],
+      "lock": "@2"
+    },
+    {
+      "i": 15,
+      "threadId": 1,
+      "file": "demo/LostUpdate.java",
+      "line": 12,
+      "event": "lock-wait",
+      "lock": "@2"
+    },
+    {
+      "i": 16,
+      "threadId": 3,
+      "file": "demo/LostUpdate.java",
+      "line": 18,
+      "event": "call",
+      "frames": [
+        {
+          "method": "work",
+          "cls": "demo.LostUpdate",
+          "line": 18,
+          "locals": []
+        }
+      ]
+    },
+    {
+      "i": 17,
+      "threadId": 3,
+      "file": "demo/LostUpdate.java",
+      "line": 18,
+      "event": "line"
+    },
+    {
+      "i": 18,
+      "threadId": 2,
+      "file": "demo/LostUpdate.java",
+      "line": 25,
+      "event": "call",
+      "frames": [
+        {
+          "method": "increment",
+          "cls": "demo.LostUpdate",
+          "line": 25,
+          "locals": []
+        },
+        {
+          "method": "work",
+          "cls": "demo.LostUpdate",
+          "line": 19,
+          "locals": [
+            {
+              "name": "i",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 19,
+      "threadId": 2,
+      "file": "demo/LostUpdate.java",
+      "line": 25,
+      "event": "line"
+    },
+    {
+      "i": 20,
+      "threadId": 3,
+      "file": "demo/LostUpdate.java",
+      "line": 19,
+      "event": "line",
+      "frames": [
+        {
+          "method": "work",
+          "cls": "demo.LostUpdate",
+          "line": 19,
+          "locals": [
+            {
+              "name": "i",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 21,
+      "threadId": 2,
+      "file": "demo/LostUpdate.java",
+      "line": 26,
+      "event": "line",
+      "frames": [
+        {
+          "method": "increment",
+          "cls": "demo.LostUpdate",
+          "line": 26,
+          "locals": [
+            {
+              "name": "seen",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 0
+              }
+            }
+          ]
+        },
+        {
+          "method": "work",
+          "cls": "demo.LostUpdate",
+          "line": 19,
+          "locals": [
+            {
+              "name": "i",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 22,
+      "threadId": 3,
+      "file": "demo/LostUpdate.java",
+      "line": 25,
+      "event": "call",
+      "frames": [
+        {
+          "method": "increment",
+          "cls": "demo.LostUpdate",
+          "line": 25,
+          "locals": []
+        },
+        {
+          "method": "work",
+          "cls": "demo.LostUpdate",
+          "line": 19,
+          "locals": [
+            {
+              "name": "i",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 23,
+      "threadId": 3,
+      "file": "demo/LostUpdate.java",
+      "line": 25,
+      "event": "line"
+    },
+    {
+      "i": 24,
+      "threadId": 3,
+      "file": "demo/LostUpdate.java",
+      "line": 26,
+      "event": "line",
+      "frames": [
+        {
+          "method": "increment",
+          "cls": "demo.LostUpdate",
+          "line": 26,
+          "locals": [
+            {
+              "name": "seen",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 0
+              }
+            }
+          ]
+        },
+        {
+          "method": "work",
+          "cls": "demo.LostUpdate",
+          "line": 19,
+          "locals": [
+            {
+              "name": "i",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 25,
+      "threadId": 2,
+      "file": "demo/LostUpdate.java",
+      "line": 32,
+      "event": "call",
+      "frames": [
+        {
+          "method": "pause",
+          "cls": "demo.LostUpdate",
+          "line": 32,
+          "locals": []
+        },
+        {
+          "method": "increment",
+          "cls": "demo.LostUpdate",
+          "line": 26,
+          "locals": [
+            {
+              "name": "seen",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 0
+              }
+            }
+          ]
+        },
+        {
+          "method": "work",
+          "cls": "demo.LostUpdate",
+          "line": 19,
+          "locals": [
+            {
+              "name": "i",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 26,
+      "threadId": 2,
+      "file": "demo/LostUpdate.java",
+      "line": 32,
+      "event": "line"
+    },
+    {
+      "i": 27,
+      "threadId": 3,
+      "file": "demo/LostUpdate.java",
+      "line": 32,
+      "event": "call",
+      "frames": [
+        {
+          "method": "pause",
+          "cls": "demo.LostUpdate",
+          "line": 32,
+          "locals": []
+        },
+        {
+          "method": "increment",
+          "cls": "demo.LostUpdate",
+          "line": 26,
+          "locals": [
+            {
+              "name": "seen",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 0
+              }
+            }
+          ]
+        },
+        {
+          "method": "work",
+          "cls": "demo.LostUpdate",
+          "line": 19,
+          "locals": [
+            {
+              "name": "i",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 0
+              }
+            }
+          ]
+        }
+      ],
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "WAITING",
+          "holds": [],
+          "waitingOn": "@2"
+        },
+        {
+          "id": 2,
+          "name": "worker-a",
+          "state": "TIMED_WAITING",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "worker-b",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 28,
+      "threadId": 3,
+      "file": "demo/LostUpdate.java",
+      "line": 32,
+      "event": "line"
+    },
+    {
+      "i": 29,
+      "threadId": 2,
+      "file": "demo/LostUpdate.java",
+      "line": 35,
+      "event": "line",
+      "frames": [
+        {
+          "method": "pause",
+          "cls": "demo.LostUpdate",
+          "line": 35,
+          "locals": []
+        },
+        {
+          "method": "increment",
+          "cls": "demo.LostUpdate",
+          "line": 26,
+          "locals": [
+            {
+              "name": "seen",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 0
+              }
+            }
+          ]
+        },
+        {
+          "method": "work",
+          "cls": "demo.LostUpdate",
+          "line": 19,
+          "locals": [
+            {
+              "name": "i",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 0
+              }
+            }
+          ]
+        }
+      ],
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "WAITING",
+          "holds": [],
+          "waitingOn": "@2"
+        },
+        {
+          "id": 2,
+          "name": "worker-a",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "worker-b",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 30,
+      "threadId": 2,
+      "file": "demo/LostUpdate.java",
+      "line": 36,
+      "event": "line",
+      "frames": [
+        {
+          "method": "pause",
+          "cls": "demo.LostUpdate",
+          "line": 36,
+          "locals": []
+        },
+        {
+          "method": "increment",
+          "cls": "demo.LostUpdate",
+          "line": 26,
+          "locals": [
+            {
+              "name": "seen",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 0
+              }
+            }
+          ]
+        },
+        {
+          "method": "work",
+          "cls": "demo.LostUpdate",
+          "line": 19,
+          "locals": [
+            {
+              "name": "i",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 31,
+      "threadId": 3,
+      "file": "demo/LostUpdate.java",
+      "line": 35,
+      "event": "line",
+      "frames": [
+        {
+          "method": "pause",
+          "cls": "demo.LostUpdate",
+          "line": 35,
+          "locals": []
+        },
+        {
+          "method": "increment",
+          "cls": "demo.LostUpdate",
+          "line": 26,
+          "locals": [
+            {
+              "name": "seen",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 0
+              }
+            }
+          ]
+        },
+        {
+          "method": "work",
+          "cls": "demo.LostUpdate",
+          "line": 19,
+          "locals": [
+            {
+              "name": "i",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 32,
+      "threadId": 2,
+      "file": "demo/LostUpdate.java",
+      "line": 36,
+      "event": "return"
+    },
+    {
+      "i": 33,
+      "threadId": 3,
+      "file": "demo/LostUpdate.java",
+      "line": 36,
+      "event": "line",
+      "frames": [
+        {
+          "method": "pause",
+          "cls": "demo.LostUpdate",
+          "line": 36,
+          "locals": []
+        },
+        {
+          "method": "increment",
+          "cls": "demo.LostUpdate",
+          "line": 26,
+          "locals": [
+            {
+              "name": "seen",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 0
+              }
+            }
+          ]
+        },
+        {
+          "method": "work",
+          "cls": "demo.LostUpdate",
+          "line": 19,
+          "locals": [
+            {
+              "name": "i",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 34,
+      "threadId": 2,
+      "file": "demo/LostUpdate.java",
+      "line": 27,
+      "event": "line",
+      "frames": [
+        {
+          "method": "increment",
+          "cls": "demo.LostUpdate",
+          "line": 27,
+          "locals": [
+            {
+              "name": "seen",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 0
+              }
+            }
+          ]
+        },
+        {
+          "method": "work",
+          "cls": "demo.LostUpdate",
+          "line": 19,
+          "locals": [
+            {
+              "name": "i",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 35,
+      "threadId": 2,
+      "file": "demo/LostUpdate.java",
+      "line": 28,
+      "event": "line",
+      "frames": [
+        {
+          "method": "increment",
+          "cls": "demo.LostUpdate",
+          "line": 28,
+          "locals": [
+            {
+              "name": "seen",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 0
+              }
+            }
+          ]
+        },
+        {
+          "method": "work",
+          "cls": "demo.LostUpdate",
+          "line": 19,
+          "locals": [
+            {
+              "name": "i",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 0
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@static:demo.LostUpdate": {
+          "id": "@static:demo.LostUpdate",
+          "cls": "demo.LostUpdate",
+          "kind": "class-static",
+          "fields": {
+            "count": {
+              "k": "prim",
+              "type": "int",
+              "v": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 36,
+      "threadId": 2,
+      "file": "demo/LostUpdate.java",
+      "line": 28,
+      "event": "return"
+    },
+    {
+      "i": 37,
+      "threadId": 3,
+      "file": "demo/LostUpdate.java",
+      "line": 36,
+      "event": "return"
+    },
+    {
+      "i": 38,
+      "threadId": 3,
+      "file": "demo/LostUpdate.java",
+      "line": 27,
+      "event": "line",
+      "frames": [
+        {
+          "method": "increment",
+          "cls": "demo.LostUpdate",
+          "line": 27,
+          "locals": [
+            {
+              "name": "seen",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 0
+              }
+            }
+          ]
+        },
+        {
+          "method": "work",
+          "cls": "demo.LostUpdate",
+          "line": 19,
+          "locals": [
+            {
+              "name": "i",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 39,
+      "threadId": 2,
+      "file": "demo/LostUpdate.java",
+      "line": 18,
+      "event": "line",
+      "frames": [
+        {
+          "method": "work",
+          "cls": "demo.LostUpdate",
+          "line": 18,
+          "locals": [
+            {
+              "name": "i",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 40,
+      "threadId": 3,
+      "file": "demo/LostUpdate.java",
+      "line": 28,
+      "event": "line",
+      "frames": [
+        {
+          "method": "increment",
+          "cls": "demo.LostUpdate",
+          "line": 28,
+          "locals": [
+            {
+              "name": "seen",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 0
+              }
+            }
+          ]
+        },
+        {
+          "method": "work",
+          "cls": "demo.LostUpdate",
+          "line": 19,
+          "locals": [
+            {
+              "name": "i",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 41,
+      "threadId": 2,
+      "file": "demo/LostUpdate.java",
+      "line": 19,
+      "event": "line",
+      "frames": [
+        {
+          "method": "work",
+          "cls": "demo.LostUpdate",
+          "line": 19,
+          "locals": [
+            {
+              "name": "i",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 42,
+      "threadId": 3,
+      "file": "demo/LostUpdate.java",
+      "line": 28,
+      "event": "return"
+    },
+    {
+      "i": 43,
+      "threadId": 2,
+      "file": "demo/LostUpdate.java",
+      "line": 25,
+      "event": "call",
+      "frames": [
+        {
+          "method": "increment",
+          "cls": "demo.LostUpdate",
+          "line": 25,
+          "locals": []
+        },
+        {
+          "method": "work",
+          "cls": "demo.LostUpdate",
+          "line": 19,
+          "locals": [
+            {
+              "name": "i",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 44,
+      "threadId": 2,
+      "file": "demo/LostUpdate.java",
+      "line": 25,
+      "event": "line"
+    },
+    {
+      "i": 45,
+      "threadId": 3,
+      "file": "demo/LostUpdate.java",
+      "line": 18,
+      "event": "line",
+      "frames": [
+        {
+          "method": "work",
+          "cls": "demo.LostUpdate",
+          "line": 18,
+          "locals": [
+            {
+              "name": "i",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 46,
+      "threadId": 2,
+      "file": "demo/LostUpdate.java",
+      "line": 26,
+      "event": "line",
+      "frames": [
+        {
+          "method": "increment",
+          "cls": "demo.LostUpdate",
+          "line": 26,
+          "locals": [
+            {
+              "name": "seen",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 1
+              }
+            }
+          ]
+        },
+        {
+          "method": "work",
+          "cls": "demo.LostUpdate",
+          "line": 19,
+          "locals": [
+            {
+              "name": "i",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 47,
+      "threadId": 3,
+      "file": "demo/LostUpdate.java",
+      "line": 19,
+      "event": "line",
+      "frames": [
+        {
+          "method": "work",
+          "cls": "demo.LostUpdate",
+          "line": 19,
+          "locals": [
+            {
+              "name": "i",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 48,
+      "threadId": 2,
+      "file": "demo/LostUpdate.java",
+      "line": 32,
+      "event": "call",
+      "frames": [
+        {
+          "method": "pause",
+          "cls": "demo.LostUpdate",
+          "line": 32,
+          "locals": []
+        },
+        {
+          "method": "increment",
+          "cls": "demo.LostUpdate",
+          "line": 26,
+          "locals": [
+            {
+              "name": "seen",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 1
+              }
+            }
+          ]
+        },
+        {
+          "method": "work",
+          "cls": "demo.LostUpdate",
+          "line": 19,
+          "locals": [
+            {
+              "name": "i",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 49,
+      "threadId": 2,
+      "file": "demo/LostUpdate.java",
+      "line": 32,
+      "event": "line"
+    },
+    {
+      "i": 50,
+      "threadId": 3,
+      "file": "demo/LostUpdate.java",
+      "line": 25,
+      "event": "call",
+      "frames": [
+        {
+          "method": "increment",
+          "cls": "demo.LostUpdate",
+          "line": 25,
+          "locals": []
+        },
+        {
+          "method": "work",
+          "cls": "demo.LostUpdate",
+          "line": 19,
+          "locals": [
+            {
+              "name": "i",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 1
+              }
+            }
+          ]
+        }
+      ],
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "WAITING",
+          "holds": [],
+          "waitingOn": "@2"
+        },
+        {
+          "id": 2,
+          "name": "worker-a",
+          "state": "TIMED_WAITING",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "worker-b",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 51,
+      "threadId": 3,
+      "file": "demo/LostUpdate.java",
+      "line": 25,
+      "event": "line"
+    },
+    {
+      "i": 52,
+      "threadId": 3,
+      "file": "demo/LostUpdate.java",
+      "line": 26,
+      "event": "line",
+      "frames": [
+        {
+          "method": "increment",
+          "cls": "demo.LostUpdate",
+          "line": 26,
+          "locals": [
+            {
+              "name": "seen",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 1
+              }
+            }
+          ]
+        },
+        {
+          "method": "work",
+          "cls": "demo.LostUpdate",
+          "line": 19,
+          "locals": [
+            {
+              "name": "i",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 53,
+      "threadId": 3,
+      "file": "demo/LostUpdate.java",
+      "line": 32,
+      "event": "call",
+      "frames": [
+        {
+          "method": "pause",
+          "cls": "demo.LostUpdate",
+          "line": 32,
+          "locals": []
+        },
+        {
+          "method": "increment",
+          "cls": "demo.LostUpdate",
+          "line": 26,
+          "locals": [
+            {
+              "name": "seen",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 1
+              }
+            }
+          ]
+        },
+        {
+          "method": "work",
+          "cls": "demo.LostUpdate",
+          "line": 19,
+          "locals": [
+            {
+              "name": "i",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 54,
+      "threadId": 3,
+      "file": "demo/LostUpdate.java",
+      "line": 32,
+      "event": "line"
+    },
+    {
+      "i": 55,
+      "threadId": 2,
+      "file": "demo/LostUpdate.java",
+      "line": 35,
+      "event": "line",
+      "frames": [
+        {
+          "method": "pause",
+          "cls": "demo.LostUpdate",
+          "line": 35,
+          "locals": []
+        },
+        {
+          "method": "increment",
+          "cls": "demo.LostUpdate",
+          "line": 26,
+          "locals": [
+            {
+              "name": "seen",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 1
+              }
+            }
+          ]
+        },
+        {
+          "method": "work",
+          "cls": "demo.LostUpdate",
+          "line": 19,
+          "locals": [
+            {
+              "name": "i",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 1
+              }
+            }
+          ]
+        }
+      ],
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "WAITING",
+          "holds": [],
+          "waitingOn": "@2"
+        },
+        {
+          "id": 2,
+          "name": "worker-a",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "worker-b",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 56,
+      "threadId": 2,
+      "file": "demo/LostUpdate.java",
+      "line": 36,
+      "event": "line",
+      "frames": [
+        {
+          "method": "pause",
+          "cls": "demo.LostUpdate",
+          "line": 36,
+          "locals": []
+        },
+        {
+          "method": "increment",
+          "cls": "demo.LostUpdate",
+          "line": 26,
+          "locals": [
+            {
+              "name": "seen",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 1
+              }
+            }
+          ]
+        },
+        {
+          "method": "work",
+          "cls": "demo.LostUpdate",
+          "line": 19,
+          "locals": [
+            {
+              "name": "i",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 57,
+      "threadId": 2,
+      "file": "demo/LostUpdate.java",
+      "line": 36,
+      "event": "return"
+    },
+    {
+      "i": 58,
+      "threadId": 2,
+      "file": "demo/LostUpdate.java",
+      "line": 27,
+      "event": "line",
+      "frames": [
+        {
+          "method": "increment",
+          "cls": "demo.LostUpdate",
+          "line": 27,
+          "locals": [
+            {
+              "name": "seen",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 1
+              }
+            }
+          ]
+        },
+        {
+          "method": "work",
+          "cls": "demo.LostUpdate",
+          "line": 19,
+          "locals": [
+            {
+              "name": "i",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 59,
+      "threadId": 2,
+      "file": "demo/LostUpdate.java",
+      "line": 28,
+      "event": "line",
+      "frames": [
+        {
+          "method": "increment",
+          "cls": "demo.LostUpdate",
+          "line": 28,
+          "locals": [
+            {
+              "name": "seen",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 1
+              }
+            }
+          ]
+        },
+        {
+          "method": "work",
+          "cls": "demo.LostUpdate",
+          "line": 19,
+          "locals": [
+            {
+              "name": "i",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 1
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@static:demo.LostUpdate": {
+          "id": "@static:demo.LostUpdate",
+          "cls": "demo.LostUpdate",
+          "kind": "class-static",
+          "fields": {
+            "count": {
+              "k": "prim",
+              "type": "int",
+              "v": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 60,
+      "threadId": 3,
+      "file": "demo/LostUpdate.java",
+      "line": 35,
+      "event": "line",
+      "frames": [
+        {
+          "method": "pause",
+          "cls": "demo.LostUpdate",
+          "line": 35,
+          "locals": []
+        },
+        {
+          "method": "increment",
+          "cls": "demo.LostUpdate",
+          "line": 26,
+          "locals": [
+            {
+              "name": "seen",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 1
+              }
+            }
+          ]
+        },
+        {
+          "method": "work",
+          "cls": "demo.LostUpdate",
+          "line": 19,
+          "locals": [
+            {
+              "name": "i",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 61,
+      "threadId": 2,
+      "file": "demo/LostUpdate.java",
+      "line": 28,
+      "event": "return"
+    },
+    {
+      "i": 62,
+      "threadId": 2,
+      "file": "demo/LostUpdate.java",
+      "line": 18,
+      "event": "line",
+      "frames": [
+        {
+          "method": "work",
+          "cls": "demo.LostUpdate",
+          "line": 18,
+          "locals": [
+            {
+              "name": "i",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 63,
+      "threadId": 2,
+      "file": "demo/LostUpdate.java",
+      "line": 21,
+      "event": "line",
+      "frames": [
+        {
+          "method": "work",
+          "cls": "demo.LostUpdate",
+          "line": 21,
+          "locals": []
+        }
+      ]
+    },
+    {
+      "i": 64,
+      "threadId": 3,
+      "file": "demo/LostUpdate.java",
+      "line": 36,
+      "event": "line",
+      "frames": [
+        {
+          "method": "pause",
+          "cls": "demo.LostUpdate",
+          "line": 36,
+          "locals": []
+        },
+        {
+          "method": "increment",
+          "cls": "demo.LostUpdate",
+          "line": 26,
+          "locals": [
+            {
+              "name": "seen",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 1
+              }
+            }
+          ]
+        },
+        {
+          "method": "work",
+          "cls": "demo.LostUpdate",
+          "line": 19,
+          "locals": [
+            {
+              "name": "i",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 65,
+      "threadId": 2,
+      "file": "demo/LostUpdate.java",
+      "line": 21,
+      "event": "return"
+    },
+    {
+      "i": 66,
+      "threadId": 3,
+      "file": "demo/LostUpdate.java",
+      "line": 36,
+      "event": "return"
+    },
+    {
+      "i": 67,
+      "threadId": 3,
+      "file": "demo/LostUpdate.java",
+      "line": 27,
+      "event": "line",
+      "frames": [
+        {
+          "method": "increment",
+          "cls": "demo.LostUpdate",
+          "line": 27,
+          "locals": [
+            {
+              "name": "seen",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 1
+              }
+            }
+          ]
+        },
+        {
+          "method": "work",
+          "cls": "demo.LostUpdate",
+          "line": 19,
+          "locals": [
+            {
+              "name": "i",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 68,
+      "threadId": 2,
+      "file": "demo/LostUpdate.java",
+      "line": 21,
+      "event": "thread-end",
+      "frames": [],
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "WAITING",
+          "holds": [],
+          "waitingOn": "@2"
+        },
+        {
+          "id": 2,
+          "name": "worker-a",
+          "state": "TERMINATED",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "worker-b",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 69,
+      "threadId": 3,
+      "file": "demo/LostUpdate.java",
+      "line": 28,
+      "event": "line",
+      "frames": [
+        {
+          "method": "increment",
+          "cls": "demo.LostUpdate",
+          "line": 28,
+          "locals": [
+            {
+              "name": "seen",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 1
+              }
+            }
+          ]
+        },
+        {
+          "method": "work",
+          "cls": "demo.LostUpdate",
+          "line": 19,
+          "locals": [
+            {
+              "name": "i",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 1
+              }
+            }
+          ]
+        }
+      ],
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "BLOCKED",
+          "holds": [],
+          "waitingOn": "@2"
+        },
+        {
+          "id": 2,
+          "name": "worker-a",
+          "state": "TERMINATED",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "worker-b",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 70,
+      "threadId": 3,
+      "file": "demo/LostUpdate.java",
+      "line": 28,
+      "event": "return",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "worker-a",
+          "state": "TERMINATED",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "worker-b",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 71,
+      "threadId": 1,
+      "file": "demo/LostUpdate.java",
+      "line": 13,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "demo.LostUpdate",
+          "line": 13,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "a",
+              "type": "Thread",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "b",
+              "type": "Thread",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 72,
+      "threadId": 1,
+      "file": "demo/LostUpdate.java",
+      "line": 13,
+      "event": "lock-acquire",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": ["@3"]
+        },
+        {
+          "id": 2,
+          "name": "worker-a",
+          "state": "TERMINATED",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "worker-b",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ],
+      "lock": "@3"
+    },
+    {
+      "i": 73,
+      "threadId": 3,
+      "file": "demo/LostUpdate.java",
+      "line": 18,
+      "event": "line",
+      "frames": [
+        {
+          "method": "work",
+          "cls": "demo.LostUpdate",
+          "line": 18,
+          "locals": [
+            {
+              "name": "i",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 74,
+      "threadId": 1,
+      "file": "demo/LostUpdate.java",
+      "line": 13,
+      "event": "lock-release",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "WAITING",
+          "holds": [],
+          "waitingOn": "@3"
+        },
+        {
+          "id": 2,
+          "name": "worker-a",
+          "state": "TERMINATED",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "worker-b",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ],
+      "lock": "@3"
+    },
+    {
+      "i": 75,
+      "threadId": 1,
+      "file": "demo/LostUpdate.java",
+      "line": 13,
+      "event": "lock-wait",
+      "lock": "@3"
+    },
+    {
+      "i": 76,
+      "threadId": 3,
+      "file": "demo/LostUpdate.java",
+      "line": 21,
+      "event": "line",
+      "frames": [
+        {
+          "method": "work",
+          "cls": "demo.LostUpdate",
+          "line": 21,
+          "locals": []
+        }
+      ]
+    },
+    {
+      "i": 77,
+      "threadId": 3,
+      "file": "demo/LostUpdate.java",
+      "line": 21,
+      "event": "return"
+    },
+    {
+      "i": 78,
+      "threadId": 3,
+      "file": "demo/LostUpdate.java",
+      "line": 21,
+      "event": "thread-end",
+      "frames": [],
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "WAITING",
+          "holds": [],
+          "waitingOn": "@3"
+        },
+        {
+          "id": 2,
+          "name": "worker-a",
+          "state": "TERMINATED",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "worker-b",
+          "state": "TERMINATED",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 79,
+      "threadId": 1,
+      "file": "demo/LostUpdate.java",
+      "line": 14,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "demo.LostUpdate",
+          "line": 14,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "a",
+              "type": "Thread",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "b",
+              "type": "Thread",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            }
+          ]
+        }
+      ],
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "worker-a",
+          "state": "TERMINATED",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "worker-b",
+          "state": "TERMINATED",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 80,
+      "threadId": 1,
+      "file": "demo/LostUpdate.java",
+      "line": 15,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "demo.LostUpdate",
+          "line": 15,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "a",
+              "type": "Thread",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "b",
+              "type": "Thread",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "count = 2 (expected 4)\n"
+    },
+    {
+      "i": 81,
+      "threadId": 1,
+      "file": "demo/LostUpdate.java",
+      "line": 15,
+      "event": "return"
+    },
+    {
+      "i": 82,
+      "threadId": 1,
+      "file": "demo/LostUpdate.java",
+      "line": 15,
+      "event": "thread-end",
+      "frames": [],
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "TERMINATED",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "worker-a",
+          "state": "TERMINATED",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "worker-b",
+          "state": "TERMINATED",
+          "holds": []
+        }
+      ]
+    }
+  ],
+  "stdout": "count = 2 (expected 4)\n",
+  "stderr": "",
+  "outcome": "ok"
+}

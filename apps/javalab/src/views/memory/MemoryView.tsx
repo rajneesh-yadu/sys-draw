@@ -278,9 +278,29 @@ function ThreadColumn({
       className="flex flex-col gap-1"
     >
       {(!single || thread.state !== 'RUNNABLE') && (
-        <div className="font-sans text-[10px] text-slate-500">
+        <div
+          className={`font-sans text-[10px] ${thread.deadlocked ? 'font-semibold text-red-700 dark:text-red-300' : 'text-slate-500'}`}
+        >
           {thread.name} · {thread.state}
           {thread.current && !single && ' · current'}
+          {thread.deadlocked && ' · deadlocked'}
+        </div>
+      )}
+      {(thread.holds.length > 0 || thread.waitingOn) && (
+        <div
+          className="font-sans text-[10px] text-slate-500"
+          data-testid={`thread-locks-${thread.id}`}
+        >
+          {thread.holds.length > 0 && (
+            <div>holds {thread.holds.map((h) => h.label).join(', ')}</div>
+          )}
+          {thread.waitingOn && (
+            <div
+              className={thread.state === 'BLOCKED' ? 'text-orange-700 dark:text-orange-300' : ''}
+            >
+              {thread.state === 'BLOCKED' ? 'blocked on' : 'waiting on'} {thread.waitingOn.label}
+            </div>
+          )}
         </div>
       )}
       {thread.frames.length === 0 && <p className="text-slate-400">No frames</p>}
@@ -301,6 +321,24 @@ function ThreadColumn({
         </div>
       ))}
     </section>
+  );
+}
+
+/** Which threads use this object as a lock right now (J13). */
+function MonitorBadge({ m }: { m: NonNullable<ObjectView['monitor']> }) {
+  const parts = [
+    m.owner !== undefined ? `locked by ${m.owner}` : 'unlocked',
+    ...(m.blocked.length ? [`blocked: ${m.blocked.join(', ')}`] : []),
+    ...(m.waiting.length ? [`waiting: ${m.waiting.join(', ')}`] : []),
+  ];
+  return (
+    <span
+      data-testid="monitor-badge"
+      title={parts.join(' · ')}
+      className={`rounded px-1 font-sans text-[10px] ${m.blocked.length ? 'bg-orange-100 text-orange-800 dark:bg-orange-950 dark:text-orange-200' : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'}`}
+    >
+      🔒 {parts.join(' · ')}
+    </span>
   );
 }
 
@@ -390,6 +428,7 @@ function ObjectBox({
       <div className="flex items-baseline gap-2 border-b border-inherit px-2 py-0.5">
         <span className="font-semibold">{title ?? shortClass(o.object.cls)}</span>
         <span className="ml-auto text-[10px] text-slate-400">{o.id}</span>
+        {o.monitor && <MonitorBadge m={o.monitor} />}
         {onDrawn && (
           <button
             type="button"

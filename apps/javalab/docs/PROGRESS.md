@@ -674,3 +674,74 @@ Known gaps / follow-ups:
   comparator shows the comparator as a reference only, `IdentityHashMap`, `EnumMap`, `CopyOnWriteArrayList`.
 - Fixture traces total ~0.8 MB (the treeify one is 404 steps: `hashCode` calls are traced).
   Next suggested session: J13
+
+## J13 — Concurrency visualisation — 2026-11-06
+
+Status: done
+Changed:
+
+- src/views/threads (new code): `model.ts`, `ThreadsView.tsx`, `colors.ts`, `index.ts`,
+  `README.md`, `threads.test.tsx`; fixtures `fixtures/index.ts` and 5 programs with recorded
+  traces (`deadlock`, `lock-ordering`, `lost-update`, `check-then-act`, `producer-consumer`).
+- src/views/memory: `model.ts` (per-thread holds / waitingOn / deadlocked, `monitor` on objects),
+  `MemoryView.tsx` (lock lines under each thread, red when deadlocked; 🔒 monitor badge),
+  `index.ts`.
+- src/views/index.ts (exports threads).
+- src/app/shell: `BottomDrawer.tsx` (Threads tab shows the view; without a trace it offers the
+  five recorded examples), `TraceDrawer.test.tsx` (+1 shell test).
+- scripts/record-collection-fixtures.mjs (`--threads` re-records the thread fixtures).
+- runner: `TraceBehaviourTest.java` (+2 tests: wait/notify WAITING → BLOCKED → RUNNABLE with
+  release-then-wait events; two workers interleave and `join()` waits on the Thread object that
+  carries the thread's name).
+- docs: VIEWS.md ("Threads view implementation notes (J13)").
+
+Public APIs added/changed:
+
+- views: `threadsTimeline(trace) → { steps, lanes, markers, deadlocks }`,
+  `threadsAt(exec) → { threads, locks, graph }`, `waitForGraph(threads, heap?) → { edges, cycles,
+deadlocked, stuck }`, `deadlockAt(timeline, step)`, `laneStateAt(lane, step)`,
+  `lockLabel(heap, id)`, `describeDeadlock(span, names, label)`,
+  `ThreadsView({ trace, exec, onSeek? })`, `STATE_COLORS`, `THREAD_EXAMPLES`,
+  `loadThreadExample(id) → Promise<Trace>`; types `ThreadLane`, `StateRun`, `StepRun`,
+  `LockMarker`, `LockEventKind`, `DeadlockSpan`, `ThreadsTimeline`, `WaitEdge`, `WaitForGraph`,
+  `LockRow`, `ThreadRow`, `ThreadsAt`, `ThreadStateName`, `ThreadExample`, `ThreadExampleId`.
+- memory: `ThreadView` gains `holds`, `waitingOn?`, `deadlocked`; `ObjectView.monitor?:
+MonitorView { owner?, blocked, waiting }`.
+
+Registry entries added: none (the fixtures are view fixtures; J17's concurrency lessons can copy
+them and record with `pnpm javalab:record`).
+Tests: +14 javalab (threads model/view/memory + shell), +2 runner. javalab 294 (+1 skipped
+without `JAVALAB_RUNNER_URL`; 295 with the runner on), sysdraw 1380, platform 18, host 2; runner
+34 (javac + JUnit launcher against the jars in your built `javalab-runner.jar`; Maven Central is
+blocked here). lint, typecheck, prettier, `pnpm -r build` green.
+Done-when:
+
+- J-F7: the deadlock example (`transfer(accountA, accountB)` vs `transfer(accountB, accountA)`)
+  ends with both transfer threads BLOCKED; the view shows a red banner ("transfer-A-to-B waits
+  for Deadlock.accountB, held by transfer-B-to-A; …"), red boxes on both lanes only, two red
+  wait-for arrows forming the cycle (main's dashed `join()` arrow is grey, main is "stuck behind
+  the deadlock"), and both rows marked deadlocked. Tested, and seen in Chrome (headless, the
+  built host app).
+- Lanes coloured by state, acquire/wait/release markers (click → seek), "who holds what" table
+  at the current step, per-thread stacks with locks in the memory view: tested.
+- Race fixtures: lost update (both workers read `count` before either writes; prints
+  `count = 2 (expected 4)`) and check-then-act (both pass the check before either books seat A7).
+- Runner: monitor events and states were already recorded correctly; two new tests pin down
+  the behaviour the view relies on.
+
+Known gaps / follow-ups:
+
+- On your Mac: `mvn -f runner/pom.xml test` (34 tests). Then open the Threads tab on a board with
+  no trace and try the examples, or Trace your own multi-threaded program.
+- `java.util.concurrent` locks (ReentrantLock, semaphores, BlockingQueue) show only as
+  WAITING/TIMED_WAITING states with no lock, so no wait-for edges or deadlock detection for them.
+  The runner would need to report `LockSupport.park` blockers (e.g. the `parkBlocker` field) as
+  `waitingOn`, and AQS owners as `holds`.
+- Thread lists are sent when something changes, so very short states can be missed (worker-b's
+  20 ms sleep in the lost-update trace shows as RUNNABLE). The "ran this step" ticks are exact.
+- Thread recordings depend on scheduling: re-recording can change step counts and heap ids
+  (tests check behaviour, not exact steps); re-run `threads.test.tsx` after re-recording.
+- A `volatile`/happens-before lesson isn't traceable line by line (visibility needs JIT-level
+  effects); J17 should teach it as a labelled illustration.
+- Collections drawn by a renderer don't show the monitor badge (Raw fields does).
+- Next suggested session: J14

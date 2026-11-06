@@ -6,6 +6,7 @@ export {
   type Cell,
   type FrameView,
   type MemoryModel,
+  type MonitorView,
   type ObjectView,
   type ThreadView,
 } from './model';

@@ -1,6 +1,7 @@
 /**
  * Bottom drawer: execution and review views. With a trace open on the active board, the player
- * bar sits on top and the Memory, Sequence (J11) and Console tabs show the current step (J08). Tests shows the
+ * bar sits on top and the Memory, Sequence (J11), Collections (J12), Threads (J13) and Console tabs
+ * show the current step (J08). The Threads tab also offers recorded concurrency examples. Tests shows the
  * latest JUnit results (J10). Other tabs are filled by later sessions.
  */
 import { SAMPLE_BOARD_NAME, SAMPLE_TRACE } from './sample-trace';
@@ -12,7 +13,11 @@ import {
   PlayerBar,
   SequenceView,
   TestsView,
+  THREAD_EXAMPLES,
+  ThreadsView,
+  loadThreadExample,
   usePlayer,
+  type ThreadExampleId,
 } from '@/views';
 import { stateAt, type TracePlayer } from '@/trace';
 import { DRAWER_TABS, type DrawerTab } from '../prefs';
@@ -35,7 +40,10 @@ const TABS: Record<DrawerTab, { label: string; empty: string }> = {
     label: 'Collections',
     empty: 'HashMap buckets, ArrayList capacity, TreeMap trees… of the current step.',
   },
-  threads: { label: 'Threads', empty: 'Thread lanes, locks and deadlocks (J13).' },
+  threads: {
+    label: 'Threads',
+    empty: 'One lane per thread over time: states, locks held and waited for, deadlocks.',
+  },
   console: { label: 'Console', empty: 'Program output up to the current step.' },
   tests: {
     label: 'Tests',
@@ -72,7 +80,11 @@ export function BottomDrawer({
   const testRows = run?.tests ?? board.lastTests;
 
   const traceTab =
-    tab === 'memory' || tab === 'console' || tab === 'sequence' || tab === 'collections';
+    tab === 'memory' ||
+    tab === 'console' ||
+    tab === 'sequence' ||
+    tab === 'collections' ||
+    tab === 'threads';
   const openSample = () => {
     const r = store.getState().createBoardFromFiles(SAMPLE_BOARD_NAME, SAMPLE_TRACE.files);
     if (!r.ok) {
@@ -81,6 +93,25 @@ export function BottomDrawer({
     }
     sessions.getState().open(store.getState().activeBoardId, SAMPLE_TRACE);
     onTab(traceTab ? tab : 'memory');
+    onOpen(true);
+  };
+
+  const openExample = async (id: ThreadExampleId) => {
+    const ex = THREAD_EXAMPLES.find((e) => e.id === id)!;
+    let trace;
+    try {
+      trace = await loadThreadExample(id);
+    } catch (e) {
+      onError?.(e instanceof Error ? e.message : String(e));
+      return;
+    }
+    const r = store.getState().createBoardFromFiles(ex.title, trace.files);
+    if (!r.ok) {
+      onError?.(r.reason);
+      return;
+    }
+    sessions.getState().open(store.getState().activeBoardId, trace);
+    onTab('threads');
     onOpen(true);
   };
 
@@ -133,7 +164,7 @@ export function BottomDrawer({
         <div
           role="tabpanel"
           aria-label={TABS[tab].label}
-          className={`${player && (tab === 'memory' || tab === 'sequence' || tab === 'collections') ? 'h-72' : 'h-36'} overflow-auto px-3 py-2 text-xs text-slate-500`}
+          className={`${(player && (tab === 'memory' || tab === 'sequence' || tab === 'collections' || tab === 'threads')) || (!player && tab === 'threads') ? 'h-72' : 'h-36'} overflow-auto px-3 py-2 text-xs text-slate-500`}
         >
           {player && traceTab ? (
             <TraceTab player={player} tab={tab} />
@@ -159,6 +190,25 @@ export function BottomDrawer({
                   </button>
                 </p>
               )}
+              {tab === 'threads' && (
+                <div className="mt-2" data-testid="thread-examples">
+                  <p>Or open a concurrency example (recorded, works without the runner):</p>
+                  <ul className="mt-1 flex flex-col gap-1">
+                    {THREAD_EXAMPLES.map((ex) => (
+                      <li key={ex.id}>
+                        <button
+                          type="button"
+                          onClick={() => void openExample(ex.id)}
+                          className="rounded border border-slate-300 px-2 py-0.5 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+                        >
+                          {ex.title}
+                        </button>{' '}
+                        <span className="text-slate-400">{ex.summary}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </>
           )}
         </div>
@@ -172,7 +222,7 @@ function TraceTab({
   tab,
 }: {
   player: TracePlayer;
-  tab: 'memory' | 'console' | 'sequence' | 'collections';
+  tab: 'memory' | 'console' | 'sequence' | 'collections' | 'threads';
 }) {
   const snap = usePlayer(player)!;
   // the step before, for collection change highlights (resize, growth, new entries)
@@ -182,6 +232,9 @@ function TraceTab({
   );
   if (tab === 'memory') return <MemoryView exec={snap.exec} prev={prev} />;
   if (tab === 'collections') return <CollectionsView exec={snap.exec} prev={prev} />;
+  if (tab === 'threads') {
+    return <ThreadsView trace={player.trace} exec={snap.exec} onSeek={(i) => player.seek(i)} />;
+  }
   if (tab === 'sequence') {
     return <SequenceView trace={player.trace} index={snap.index} onSeek={(i) => player.seek(i)} />;
   }

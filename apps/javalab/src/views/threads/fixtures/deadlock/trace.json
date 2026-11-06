@@ -1,0 +1,1239 @@
+{
+  "version": 1,
+  "source": "recorded",
+  "files": [
+    {
+      "path": "demo/Deadlock.java",
+      "content": "package demo;\n\n/** Two threads take the same two locks in opposite order: each ends up waiting for the other. */\npublic class Deadlock {\n    static final Object accountA = new Object();\n    static final Object accountB = new Object();\n\n    public static void main(String[] args) throws InterruptedException {\n        Thread t1 = new Thread(() -> transfer(accountA, accountB), \"transfer-A-to-B\");\n        Thread t2 = new Thread(() -> transfer(accountB, accountA), \"transfer-B-to-A\");\n        t1.start();\n        t2.start();\n        t1.join();\n        System.out.println(\"never printed\");\n    }\n\n    static void transfer(Object from, Object to) {\n        synchronized (from) {\n            pause();\n            synchronized (to) {\n                System.out.println(Thread.currentThread().getName() + \" done\");\n            }\n        }\n    }\n\n    static void pause() {\n        try {\n            Thread.sleep(200);\n        } catch (InterruptedException e) {\n            Thread.currentThread().interrupt();\n        }\n    }\n}\n"
+    }
+  ],
+  "mainClass": "demo.Deadlock",
+  "steps": [
+    {
+      "i": 0,
+      "threadId": 1,
+      "file": "demo/Deadlock.java",
+      "line": 5,
+      "event": "thread-start",
+      "snapshot": true,
+      "stacks": [
+        {
+          "threadId": 1,
+          "frames": [
+            {
+              "method": "<clinit>",
+              "cls": "demo.Deadlock",
+              "line": 5,
+              "locals": []
+            }
+          ]
+        }
+      ],
+      "heapChanges": {},
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 1,
+      "threadId": 1,
+      "file": "demo/Deadlock.java",
+      "line": 6,
+      "event": "line",
+      "frames": [
+        {
+          "method": "<clinit>",
+          "cls": "demo.Deadlock",
+          "line": 6,
+          "locals": []
+        }
+      ]
+    },
+    {
+      "i": 2,
+      "threadId": 1,
+      "file": "demo/Deadlock.java",
+      "line": 6,
+      "event": "return"
+    },
+    {
+      "i": 3,
+      "threadId": 1,
+      "file": "demo/Deadlock.java",
+      "line": 9,
+      "event": "call",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "demo.Deadlock",
+          "line": 9,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@1": {
+          "id": "@1",
+          "cls": "java.lang.String[]",
+          "kind": "array",
+          "elements": []
+        },
+        "@2": {
+          "id": "@2",
+          "cls": "java.lang.Object",
+          "kind": "object",
+          "fields": {}
+        },
+        "@3": {
+          "id": "@3",
+          "cls": "java.lang.Object",
+          "kind": "object",
+          "fields": {}
+        },
+        "@static:demo.Deadlock": {
+          "id": "@static:demo.Deadlock",
+          "cls": "demo.Deadlock",
+          "kind": "class-static",
+          "fields": {
+            "accountA": {
+              "k": "ref",
+              "id": "@2"
+            },
+            "accountB": {
+              "k": "ref",
+              "id": "@3"
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 4,
+      "threadId": 1,
+      "file": "demo/Deadlock.java",
+      "line": 9,
+      "event": "line"
+    },
+    {
+      "i": 5,
+      "threadId": 1,
+      "file": "demo/Deadlock.java",
+      "line": 10,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "demo.Deadlock",
+          "line": 10,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "t1",
+              "type": "Thread",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@4": {
+          "id": "@4",
+          "cls": "java.lang.Thread",
+          "kind": "object",
+          "text": "transfer-A-to-B",
+          "fields": {}
+        }
+      }
+    },
+    {
+      "i": 6,
+      "threadId": 1,
+      "file": "demo/Deadlock.java",
+      "line": 11,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "demo.Deadlock",
+          "line": 11,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "t1",
+              "type": "Thread",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            },
+            {
+              "name": "t2",
+              "type": "Thread",
+              "value": {
+                "k": "ref",
+                "id": "@5"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@5": {
+          "id": "@5",
+          "cls": "java.lang.Thread",
+          "kind": "object",
+          "text": "transfer-B-to-A",
+          "fields": {}
+        }
+      }
+    },
+    {
+      "i": 7,
+      "threadId": 2,
+      "file": "demo/Deadlock.java",
+      "line": 11,
+      "event": "thread-start",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "transfer-A-to-B",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 8,
+      "threadId": 1,
+      "file": "demo/Deadlock.java",
+      "line": 12,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "demo.Deadlock",
+          "line": 12,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "t1",
+              "type": "Thread",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            },
+            {
+              "name": "t2",
+              "type": "Thread",
+              "value": {
+                "k": "ref",
+                "id": "@5"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 9,
+      "threadId": 1,
+      "file": "demo/Deadlock.java",
+      "line": 13,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "demo.Deadlock",
+          "line": 13,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "t1",
+              "type": "Thread",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            },
+            {
+              "name": "t2",
+              "type": "Thread",
+              "value": {
+                "k": "ref",
+                "id": "@5"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 10,
+      "threadId": 1,
+      "file": "demo/Deadlock.java",
+      "line": 13,
+      "event": "lock-acquire",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": ["@4"]
+        },
+        {
+          "id": 2,
+          "name": "transfer-A-to-B",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ],
+      "lock": "@4"
+    },
+    {
+      "i": 11,
+      "threadId": 2,
+      "file": "demo/Deadlock.java",
+      "line": 9,
+      "event": "call",
+      "frames": [
+        {
+          "method": "lambda$main$0",
+          "cls": "demo.Deadlock",
+          "line": 9,
+          "locals": []
+        }
+      ]
+    },
+    {
+      "i": 12,
+      "threadId": 2,
+      "file": "demo/Deadlock.java",
+      "line": 9,
+      "event": "line"
+    },
+    {
+      "i": 13,
+      "threadId": 3,
+      "file": "demo/Deadlock.java",
+      "line": 9,
+      "event": "thread-start",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": ["@4"]
+        },
+        {
+          "id": 2,
+          "name": "transfer-A-to-B",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "transfer-B-to-A",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 14,
+      "threadId": 1,
+      "file": "demo/Deadlock.java",
+      "line": 13,
+      "event": "lock-release",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "WAITING",
+          "holds": [],
+          "waitingOn": "@4"
+        },
+        {
+          "id": 2,
+          "name": "transfer-A-to-B",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "transfer-B-to-A",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ],
+      "lock": "@4"
+    },
+    {
+      "i": 15,
+      "threadId": 1,
+      "file": "demo/Deadlock.java",
+      "line": 13,
+      "event": "lock-wait",
+      "lock": "@4"
+    },
+    {
+      "i": 16,
+      "threadId": 2,
+      "file": "demo/Deadlock.java",
+      "line": 18,
+      "event": "call",
+      "frames": [
+        {
+          "method": "transfer",
+          "cls": "demo.Deadlock",
+          "line": 18,
+          "locals": [
+            {
+              "name": "from",
+              "type": "Object",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "to",
+              "type": "Object",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            }
+          ]
+        },
+        {
+          "method": "lambda$main$0",
+          "cls": "demo.Deadlock",
+          "line": 9,
+          "locals": []
+        }
+      ]
+    },
+    {
+      "i": 17,
+      "threadId": 2,
+      "file": "demo/Deadlock.java",
+      "line": 18,
+      "event": "line"
+    },
+    {
+      "i": 18,
+      "threadId": 2,
+      "file": "demo/Deadlock.java",
+      "line": 18,
+      "event": "lock-acquire",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "WAITING",
+          "holds": [],
+          "waitingOn": "@4"
+        },
+        {
+          "id": 2,
+          "name": "transfer-A-to-B",
+          "state": "RUNNABLE",
+          "holds": ["@2"]
+        },
+        {
+          "id": 3,
+          "name": "transfer-B-to-A",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ],
+      "lock": "@2"
+    },
+    {
+      "i": 19,
+      "threadId": 2,
+      "file": "demo/Deadlock.java",
+      "line": 19,
+      "event": "line",
+      "frames": [
+        {
+          "method": "transfer",
+          "cls": "demo.Deadlock",
+          "line": 19,
+          "locals": [
+            {
+              "name": "from",
+              "type": "Object",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "to",
+              "type": "Object",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            }
+          ]
+        },
+        {
+          "method": "lambda$main$0",
+          "cls": "demo.Deadlock",
+          "line": 9,
+          "locals": []
+        }
+      ]
+    },
+    {
+      "i": 20,
+      "threadId": 3,
+      "file": "demo/Deadlock.java",
+      "line": 10,
+      "event": "call",
+      "frames": [
+        {
+          "method": "lambda$main$1",
+          "cls": "demo.Deadlock",
+          "line": 10,
+          "locals": []
+        }
+      ]
+    },
+    {
+      "i": 21,
+      "threadId": 3,
+      "file": "demo/Deadlock.java",
+      "line": 10,
+      "event": "line"
+    },
+    {
+      "i": 22,
+      "threadId": 2,
+      "file": "demo/Deadlock.java",
+      "line": 28,
+      "event": "call",
+      "frames": [
+        {
+          "method": "pause",
+          "cls": "demo.Deadlock",
+          "line": 28,
+          "locals": []
+        },
+        {
+          "method": "transfer",
+          "cls": "demo.Deadlock",
+          "line": 19,
+          "locals": [
+            {
+              "name": "from",
+              "type": "Object",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "to",
+              "type": "Object",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            }
+          ]
+        },
+        {
+          "method": "lambda$main$0",
+          "cls": "demo.Deadlock",
+          "line": 9,
+          "locals": []
+        }
+      ]
+    },
+    {
+      "i": 23,
+      "threadId": 2,
+      "file": "demo/Deadlock.java",
+      "line": 28,
+      "event": "line"
+    },
+    {
+      "i": 24,
+      "threadId": 3,
+      "file": "demo/Deadlock.java",
+      "line": 18,
+      "event": "call",
+      "frames": [
+        {
+          "method": "transfer",
+          "cls": "demo.Deadlock",
+          "line": 18,
+          "locals": [
+            {
+              "name": "from",
+              "type": "Object",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            },
+            {
+              "name": "to",
+              "type": "Object",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        },
+        {
+          "method": "lambda$main$1",
+          "cls": "demo.Deadlock",
+          "line": 10,
+          "locals": []
+        }
+      ],
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "WAITING",
+          "holds": [],
+          "waitingOn": "@4"
+        },
+        {
+          "id": 2,
+          "name": "transfer-A-to-B",
+          "state": "TIMED_WAITING",
+          "holds": ["@2"]
+        },
+        {
+          "id": 3,
+          "name": "transfer-B-to-A",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 25,
+      "threadId": 3,
+      "file": "demo/Deadlock.java",
+      "line": 18,
+      "event": "line"
+    },
+    {
+      "i": 26,
+      "threadId": 3,
+      "file": "demo/Deadlock.java",
+      "line": 18,
+      "event": "lock-acquire",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "WAITING",
+          "holds": [],
+          "waitingOn": "@4"
+        },
+        {
+          "id": 2,
+          "name": "transfer-A-to-B",
+          "state": "TIMED_WAITING",
+          "holds": ["@2"]
+        },
+        {
+          "id": 3,
+          "name": "transfer-B-to-A",
+          "state": "RUNNABLE",
+          "holds": ["@3"]
+        }
+      ],
+      "lock": "@3"
+    },
+    {
+      "i": 27,
+      "threadId": 3,
+      "file": "demo/Deadlock.java",
+      "line": 19,
+      "event": "line",
+      "frames": [
+        {
+          "method": "transfer",
+          "cls": "demo.Deadlock",
+          "line": 19,
+          "locals": [
+            {
+              "name": "from",
+              "type": "Object",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            },
+            {
+              "name": "to",
+              "type": "Object",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        },
+        {
+          "method": "lambda$main$1",
+          "cls": "demo.Deadlock",
+          "line": 10,
+          "locals": []
+        }
+      ]
+    },
+    {
+      "i": 28,
+      "threadId": 3,
+      "file": "demo/Deadlock.java",
+      "line": 28,
+      "event": "call",
+      "frames": [
+        {
+          "method": "pause",
+          "cls": "demo.Deadlock",
+          "line": 28,
+          "locals": []
+        },
+        {
+          "method": "transfer",
+          "cls": "demo.Deadlock",
+          "line": 19,
+          "locals": [
+            {
+              "name": "from",
+              "type": "Object",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            },
+            {
+              "name": "to",
+              "type": "Object",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        },
+        {
+          "method": "lambda$main$1",
+          "cls": "demo.Deadlock",
+          "line": 10,
+          "locals": []
+        }
+      ]
+    },
+    {
+      "i": 29,
+      "threadId": 3,
+      "file": "demo/Deadlock.java",
+      "line": 28,
+      "event": "line"
+    },
+    {
+      "i": 30,
+      "threadId": 2,
+      "file": "demo/Deadlock.java",
+      "line": 31,
+      "event": "line",
+      "frames": [
+        {
+          "method": "pause",
+          "cls": "demo.Deadlock",
+          "line": 31,
+          "locals": []
+        },
+        {
+          "method": "transfer",
+          "cls": "demo.Deadlock",
+          "line": 19,
+          "locals": [
+            {
+              "name": "from",
+              "type": "Object",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "to",
+              "type": "Object",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            }
+          ]
+        },
+        {
+          "method": "lambda$main$0",
+          "cls": "demo.Deadlock",
+          "line": 9,
+          "locals": []
+        }
+      ],
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "WAITING",
+          "holds": [],
+          "waitingOn": "@4"
+        },
+        {
+          "id": 2,
+          "name": "transfer-A-to-B",
+          "state": "RUNNABLE",
+          "holds": ["@2"]
+        },
+        {
+          "id": 3,
+          "name": "transfer-B-to-A",
+          "state": "TIMED_WAITING",
+          "holds": ["@3"]
+        }
+      ]
+    },
+    {
+      "i": 31,
+      "threadId": 2,
+      "file": "demo/Deadlock.java",
+      "line": 32,
+      "event": "line",
+      "frames": [
+        {
+          "method": "pause",
+          "cls": "demo.Deadlock",
+          "line": 32,
+          "locals": []
+        },
+        {
+          "method": "transfer",
+          "cls": "demo.Deadlock",
+          "line": 19,
+          "locals": [
+            {
+              "name": "from",
+              "type": "Object",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "to",
+              "type": "Object",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            }
+          ]
+        },
+        {
+          "method": "lambda$main$0",
+          "cls": "demo.Deadlock",
+          "line": 9,
+          "locals": []
+        }
+      ],
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "WAITING",
+          "holds": [],
+          "waitingOn": "@4"
+        },
+        {
+          "id": 2,
+          "name": "transfer-A-to-B",
+          "state": "RUNNABLE",
+          "holds": ["@2"]
+        },
+        {
+          "id": 3,
+          "name": "transfer-B-to-A",
+          "state": "RUNNABLE",
+          "holds": ["@3"]
+        }
+      ]
+    },
+    {
+      "i": 32,
+      "threadId": 3,
+      "file": "demo/Deadlock.java",
+      "line": 31,
+      "event": "line",
+      "frames": [
+        {
+          "method": "pause",
+          "cls": "demo.Deadlock",
+          "line": 31,
+          "locals": []
+        },
+        {
+          "method": "transfer",
+          "cls": "demo.Deadlock",
+          "line": 19,
+          "locals": [
+            {
+              "name": "from",
+              "type": "Object",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            },
+            {
+              "name": "to",
+              "type": "Object",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        },
+        {
+          "method": "lambda$main$1",
+          "cls": "demo.Deadlock",
+          "line": 10,
+          "locals": []
+        }
+      ]
+    },
+    {
+      "i": 33,
+      "threadId": 2,
+      "file": "demo/Deadlock.java",
+      "line": 32,
+      "event": "return"
+    },
+    {
+      "i": 34,
+      "threadId": 3,
+      "file": "demo/Deadlock.java",
+      "line": 32,
+      "event": "line",
+      "frames": [
+        {
+          "method": "pause",
+          "cls": "demo.Deadlock",
+          "line": 32,
+          "locals": []
+        },
+        {
+          "method": "transfer",
+          "cls": "demo.Deadlock",
+          "line": 19,
+          "locals": [
+            {
+              "name": "from",
+              "type": "Object",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            },
+            {
+              "name": "to",
+              "type": "Object",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        },
+        {
+          "method": "lambda$main$1",
+          "cls": "demo.Deadlock",
+          "line": 10,
+          "locals": []
+        }
+      ]
+    },
+    {
+      "i": 35,
+      "threadId": 2,
+      "file": "demo/Deadlock.java",
+      "line": 20,
+      "event": "line",
+      "frames": [
+        {
+          "method": "transfer",
+          "cls": "demo.Deadlock",
+          "line": 20,
+          "locals": [
+            {
+              "name": "from",
+              "type": "Object",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "to",
+              "type": "Object",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            }
+          ]
+        },
+        {
+          "method": "lambda$main$0",
+          "cls": "demo.Deadlock",
+          "line": 9,
+          "locals": []
+        }
+      ]
+    },
+    {
+      "i": 36,
+      "threadId": 3,
+      "file": "demo/Deadlock.java",
+      "line": 32,
+      "event": "return",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "WAITING",
+          "holds": [],
+          "waitingOn": "@4"
+        },
+        {
+          "id": 2,
+          "name": "transfer-A-to-B",
+          "state": "BLOCKED",
+          "holds": ["@2"],
+          "waitingOn": "@3"
+        },
+        {
+          "id": 3,
+          "name": "transfer-B-to-A",
+          "state": "RUNNABLE",
+          "holds": ["@3"]
+        }
+      ]
+    },
+    {
+      "i": 37,
+      "threadId": 2,
+      "file": "demo/Deadlock.java",
+      "line": 21,
+      "event": "lock-wait",
+      "frames": [
+        {
+          "method": "transfer",
+          "cls": "demo.Deadlock",
+          "line": 21,
+          "locals": [
+            {
+              "name": "from",
+              "type": "Object",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "to",
+              "type": "Object",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            }
+          ]
+        },
+        {
+          "method": "lambda$main$0",
+          "cls": "demo.Deadlock",
+          "line": 9,
+          "locals": []
+        }
+      ],
+      "lock": "@3"
+    },
+    {
+      "i": 38,
+      "threadId": 3,
+      "file": "demo/Deadlock.java",
+      "line": 20,
+      "event": "line",
+      "frames": [
+        {
+          "method": "transfer",
+          "cls": "demo.Deadlock",
+          "line": 20,
+          "locals": [
+            {
+              "name": "from",
+              "type": "Object",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            },
+            {
+              "name": "to",
+              "type": "Object",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        },
+        {
+          "method": "lambda$main$1",
+          "cls": "demo.Deadlock",
+          "line": 10,
+          "locals": []
+        }
+      ]
+    },
+    {
+      "i": 39,
+      "threadId": 3,
+      "file": "demo/Deadlock.java",
+      "line": 21,
+      "event": "lock-wait",
+      "frames": [
+        {
+          "method": "transfer",
+          "cls": "demo.Deadlock",
+          "line": 21,
+          "locals": [
+            {
+              "name": "from",
+              "type": "Object",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            },
+            {
+              "name": "to",
+              "type": "Object",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        },
+        {
+          "method": "lambda$main$1",
+          "cls": "demo.Deadlock",
+          "line": 10,
+          "locals": []
+        }
+      ],
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "WAITING",
+          "holds": [],
+          "waitingOn": "@4"
+        },
+        {
+          "id": 2,
+          "name": "transfer-A-to-B",
+          "state": "BLOCKED",
+          "holds": ["@2"],
+          "waitingOn": "@3"
+        },
+        {
+          "id": 3,
+          "name": "transfer-B-to-A",
+          "state": "BLOCKED",
+          "holds": ["@3"],
+          "waitingOn": "@2"
+        }
+      ],
+      "lock": "@2"
+    }
+  ],
+  "stdout": "",
+  "stderr": "",
+  "outcome": "timeout",
+  "error": {
+    "type": "Timeout",
+    "message": "Stopped after 4 s (time limit)",
+    "file": "demo/Deadlock.java",
+    "line": 21
+  }
+}

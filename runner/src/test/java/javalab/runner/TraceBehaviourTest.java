@@ -248,6 +248,161 @@ class TraceBehaviourTest {
     assertTrue(steps.stream().anyMatch(s -> s.get("event").asText().equals("lock-acquire")));
   }
 
+  /** Thread states seen for `name`, in order, without repeats (J13 threads view lanes). */
+  static List<String> statesOf(JsonNode t, String name) {
+    List<String> out = new ArrayList<>();
+    for (JsonNode s : steps(t)) {
+      for (JsonNode th : s.path("threads")) {
+        if (th.get("name").asText().equals(name)) {
+          String st = th.get("state").asText();
+          if (out.isEmpty() || !out.get(out.size() - 1).equals(st)) {
+            out.add(st);
+          }
+        }
+      }
+    }
+    return out;
+  }
+
+  @Test
+  void waitAndNotifyMoveAThreadThroughWaitingAndBlocked() throws IOException {
+    ObjectNode t =
+        trace("demo.Handoff", null, null,
+            file("demo/Handoff.java", """
+                package demo;
+
+                public class Handoff {
+                    static final Object box = new Object();
+                    static boolean ready;
+
+                    public static void main(String[] args) throws InterruptedException {
+                        Thread waiter = new Thread(() -> {
+                            synchronized (box) {
+                                while (!ready) {
+                                    try {
+                                        box.wait();
+                                    } catch (InterruptedException e) {
+                                        return;
+                                    }
+                                }
+                                System.out.println("woke up");
+                            }
+                        }, "waiter");
+                        waiter.start();
+                        Thread.sleep(100);
+                        synchronized (box) {
+                            ready = true;
+                            box.notifyAll();
+                            Thread.sleep(50);
+                        }
+                        waiter.join();
+                    }
+                }
+                """));
+    assertEquals("ok", t.get("outcome").asText());
+    assertEquals("woke up\n", t.get("stdout").asText());
+    List<String> states = statesOf(t, "waiter");
+    // wait() -> WAITING; notified while main still holds the monitor -> BLOCKED; then it runs again
+    int waiting = states.indexOf("WAITING");
+    assertTrue(waiting >= 0, states.toString());
+    int blocked = states.subList(waiting, states.size()).indexOf("BLOCKED");
+    assertTrue(blocked > 0, states.toString());
+    assertTrue(states.subList(waiting + blocked, states.size()).contains("RUNNABLE"), states.toString());
+    assertEquals("TERMINATED", states.get(states.size() - 1));
+    // wait() shows as a release followed by a wait on the same monitor, by the waiter thread
+    List<JsonNode> steps = steps(t);
+    boolean releaseThenWait = false;
+    for (int i = 1; i < steps.size(); i++) {
+      JsonNode a = steps.get(i - 1);
+      JsonNode b = steps.get(i);
+      if (a.get("event").asText().equals("lock-release") && b.get("event").asText().equals("lock-wait")
+          && a.get("lock").asText().equals(b.get("lock").asText())
+          && a.get("threadId").asInt() == b.get("threadId").asInt() && b.get("threadId").asInt() != 1) {
+        releaseThenWait = true;
+      }
+    }
+    assertTrue(releaseThenWait);
+    // while WAITING in wait(), the thread names the monitor it waits on and holds nothing
+    for (JsonNode s : steps) {
+      for (JsonNode th : s.path("threads")) {
+        if (th.get("name").asText().equals("waiter") && th.get("state").asText().equals("WAITING")) {
+          assertTrue(th.has("waitingOn"));
+          assertEquals(0, th.get("holds").size());
+        }
+      }
+    }
+    replayAndCompareSnapshots(t);
+  }
+
+  @Test
+  void twoWorkersInterleaveAndJoinWaitsOnTheThreadObject() throws IOException {
+    ObjectNode t =
+        trace("demo.Race", null, null,
+            file("demo/Race.java", """
+                package demo;
+
+                public class Race {
+                    static int count;
+
+                    public static void main(String[] args) throws InterruptedException {
+                        Thread a = new Thread(Race::work, "worker-a");
+                        Thread b = new Thread(Race::work, "worker-b");
+                        a.start();
+                        b.start();
+                        a.join();
+                        b.join();
+                        System.out.println(count);
+                    }
+
+                    static void work() {
+                        int seen = count;
+                        pause();
+                        count = seen + 1;
+                    }
+
+                    static void pause() {
+                        try {
+                            Thread.sleep(50);
+                        } catch (InterruptedException e) {
+                            Thread.currentThread().interrupt();
+                        }
+                    }
+                }
+                """));
+    assertEquals("ok", t.get("outcome").asText());
+    // both read 0 before either writes: the classic lost update
+    assertEquals("1\n", t.get("stdout").asText());
+    List<JsonNode> steps = steps(t);
+    // steps of the two workers alternate at least once in the middle of work()
+    int switches = 0;
+    int last = -1;
+    for (JsonNode s : steps) {
+      int id = s.get("threadId").asInt();
+      if (id != 1) {
+        if (last != -1 && id != last) {
+          switches++;
+        }
+        last = id;
+      }
+    }
+    assertTrue(switches >= 2, "worker steps never interleave");
+    // main's join() waits on the worker's Thread object, which carries the thread's name
+    Map<String, JsonNode> heap = new HashMap<>();
+    String joinedOn = null;
+    for (JsonNode s : steps) {
+      s.path("heapChanges").fields().forEachRemaining(e -> heap.put(e.getKey(), e.getValue()));
+      for (JsonNode th : s.path("threads")) {
+        if (th.get("name").asText().equals("main") && th.get("state").asText().equals("WAITING")
+            && joinedOn == null) {
+          joinedOn = th.get("waitingOn").asText();
+        }
+      }
+    }
+    JsonNode joined = heap.get(joinedOn);
+    assertEquals("java.lang.Thread", joined.get("cls").asText());
+    assertEquals("worker-a", joined.get("text").asText());
+  }
+
   @Test
   void renderHintsSendJdkInternals() throws IOException {
     SourceFile f = file("demo/Buckets.java", """
