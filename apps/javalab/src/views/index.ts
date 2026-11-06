@@ -6,3 +6,4 @@ export * from './memory';
 export * from './console';
 export * from './objects';
 export * from './tests';
+export * from './sequence';

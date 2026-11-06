@@ -27,3 +27,15 @@ The screen keeps SysDraw's layout (projects | palette | centre | inspector | bot
 - Diagram edits (add class, field, method, relationship; rename; change visibility) are turned into code edits by a code generator, then re-parsed. Each is one undoable command.
 - Layout is the only diagram data that is saved; everything else is re-derived from code.
 - JVM concepts that can't be traced line by line (class loading, JIT, GC generations, memory areas) are taught as authored animations in lessons, clearly labelled as illustrations.
+
+## Sequence view implementation notes (J11)
+
+Code in `src/views/sequence` (README there). `buildSequence(trace)` turns the whole trace into
+lifelines (one per object, one per class for static code, the first is the «client»), messages
+(call, «create», return with value, `super(…)` self-calls, red exception markers and `throws`
+arrows) and activation bars, in one pass over the steps. The drawer's Sequence tab shows it for
+the board's trace: the message at the current step is highlighted and later ones are faded;
+clicking an arrow (or Enter on it) seeks the player to that step, so the editor and memory view
+follow. The details line under the diagram shows the step, file:line, named arguments and, for
+exceptions, the stack. "Collapse JDK calls" hides frames of classes outside the trace's files
+(on by default). Long traces draw a window of 300 messages around the current one.

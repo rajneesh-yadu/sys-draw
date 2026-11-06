@@ -1,0 +1,3714 @@
+{
+  "version": 1,
+  "source": "runner",
+  "files": [
+    {
+      "path": "parking/Car.java",
+      "content": "package parking;\n\npublic class Car extends Vehicle {\n    public Car(String plate) {\n        super(plate);\n    }\n\n    @Override\n    public int size() {\n        return 2;\n    }\n}\n"
+    },
+    {
+      "path": "parking/Client.java",
+      "content": "package parking;\n\npublic class Client {\n    public static void main(String[] args) {\n        ParkingLot lot = new ParkingLot();\n        lot.addFloor(new Floor(1, 1, 2));\n        Ticket ticket = lot.park(new Car(\"KA-01\"));\n        System.out.println(\"Parked \" + ticket.plate() + \" at spot \" + ticket.spot());\n        try {\n            lot.park(new Truck(\"KA-09\"));\n        } catch (IllegalStateException e) {\n            System.out.println(e.getMessage());\n        }\n    }\n}\n"
+    },
+    {
+      "path": "parking/Floor.java",
+      "content": "package parking;\n\nimport java.util.ArrayList;\nimport java.util.List;\nimport java.util.Optional;\n\npublic class Floor {\n    private final List<ParkingSpot> spots = new ArrayList<>();\n\n    public Floor(int level, int... spotSizes) {\n        for (int i = 0; i < spotSizes.length; i++) {\n            spots.add(new ParkingSpot(level * 100 + i + 1, spotSizes[i]));\n        }\n    }\n\n    public Optional<ParkingSpot> park(Vehicle vehicle) {\n        for (ParkingSpot spot : spots) {\n            if (spot.canFit(vehicle)) {\n                spot.assign(vehicle);\n                return Optional.of(spot);\n            }\n        }\n        return Optional.empty();\n    }\n}\n"
+    },
+    {
+      "path": "parking/ParkingLot.java",
+      "content": "package parking;\n\nimport java.util.ArrayList;\nimport java.util.List;\nimport java.util.Optional;\n\npublic class ParkingLot {\n    private final List<Floor> floors = new ArrayList<>();\n\n    public void addFloor(Floor floor) {\n        floors.add(floor);\n    }\n\n    public Ticket park(Vehicle vehicle) {\n        for (Floor floor : floors) {\n            Optional<ParkingSpot> spot = floor.park(vehicle);\n            if (spot.isPresent()) {\n                return new Ticket(vehicle.plate(), spot.get().number());\n            }\n        }\n        throw new IllegalStateException(\"No spot for \" + vehicle.plate());\n    }\n}\n"
+    },
+    {
+      "path": "parking/ParkingSpot.java",
+      "content": "package parking;\n\npublic class ParkingSpot {\n    private final int number;\n    private final int size;\n    private Vehicle parked;\n\n    public ParkingSpot(int number, int size) {\n        this.number = number;\n        this.size = size;\n    }\n\n    public boolean canFit(Vehicle vehicle) {\n        return parked == null && vehicle.size() <= size;\n    }\n\n    public void assign(Vehicle vehicle) {\n        parked = vehicle;\n    }\n\n    public int number() {\n        return number;\n    }\n}\n"
+    },
+    {
+      "path": "parking/Ticket.java",
+      "content": "package parking;\n\npublic record Ticket(String plate, int spot) {}\n"
+    },
+    {
+      "path": "parking/Truck.java",
+      "content": "package parking;\n\npublic class Truck extends Vehicle {\n    public Truck(String plate) {\n        super(plate);\n    }\n\n    @Override\n    public int size() {\n        return 3;\n    }\n}\n"
+    },
+    {
+      "path": "parking/Vehicle.java",
+      "content": "package parking;\n\npublic abstract class Vehicle {\n    private final String plate;\n\n    protected Vehicle(String plate) {\n        this.plate = plate;\n    }\n\n    public String plate() {\n        return plate;\n    }\n\n    public abstract int size();\n}\n"
+    }
+  ],
+  "mainClass": "parking.Client",
+  "steps": [
+    {
+      "i": 0,
+      "threadId": 1,
+      "file": "parking/Client.java",
+      "line": 5,
+      "event": "thread-start",
+      "snapshot": true,
+      "stacks": [
+        {
+          "threadId": 1,
+          "frames": [
+            {
+              "method": "main",
+              "cls": "parking.Client",
+              "line": 5,
+              "locals": [
+                { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } }
+              ]
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@1": { "id": "@1", "cls": "java.lang.String[]", "kind": "array", "elements": [] }
+      },
+      "threads": [{ "id": 1, "name": "main", "state": "RUNNABLE", "holds": [] }]
+    },
+    {
+      "i": 1,
+      "threadId": 1,
+      "file": "parking/ParkingLot.java",
+      "line": 7,
+      "event": "call",
+      "frames": [
+        {
+          "method": "<init>",
+          "cls": "parking.ParkingLot",
+          "line": 7,
+          "locals": [],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 5,
+          "locals": [{ "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } }]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "parking.ParkingLot",
+          "kind": "object",
+          "fields": { "floors": { "k": "null" } }
+        }
+      }
+    },
+    { "i": 2, "threadId": 1, "file": "parking/ParkingLot.java", "line": 7, "event": "line" },
+    {
+      "i": 3,
+      "threadId": 1,
+      "file": "parking/ParkingLot.java",
+      "line": 8,
+      "event": "line",
+      "frames": [
+        {
+          "method": "<init>",
+          "cls": "parking.ParkingLot",
+          "line": 8,
+          "locals": [],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 5,
+          "locals": [{ "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } }]
+        }
+      ]
+    },
+    {
+      "i": 4,
+      "threadId": 1,
+      "file": "parking/ParkingLot.java",
+      "line": 8,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "parking.ParkingLot",
+          "kind": "object",
+          "fields": { "floors": { "k": "ref", "id": "@3" } }
+        },
+        "@3": {
+          "id": "@3",
+          "cls": "java.util.ArrayList",
+          "kind": "object",
+          "fields": { "size": { "k": "prim", "type": "int", "v": 0 } },
+          "renderHint": "java.util.ArrayList",
+          "elements": []
+        }
+      }
+    },
+    {
+      "i": 5,
+      "threadId": 1,
+      "file": "parking/Client.java",
+      "line": 5,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 5,
+          "locals": [{ "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } }]
+        }
+      ]
+    },
+    {
+      "i": 6,
+      "threadId": 1,
+      "file": "parking/Client.java",
+      "line": 6,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 6,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 7,
+      "threadId": 1,
+      "file": "parking/Floor.java",
+      "line": 10,
+      "event": "call",
+      "frames": [
+        {
+          "method": "<init>",
+          "cls": "parking.Floor",
+          "line": 10,
+          "locals": [
+            { "name": "level", "type": "int", "value": { "k": "prim", "type": "int", "v": 1 } },
+            { "name": "spotSizes", "type": "int[]", "value": { "k": "ref", "id": "@5" } }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 6,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@4": {
+          "id": "@4",
+          "cls": "parking.Floor",
+          "kind": "object",
+          "fields": { "spots": { "k": "null" } }
+        },
+        "@5": {
+          "id": "@5",
+          "cls": "int[]",
+          "kind": "array",
+          "elements": [
+            { "k": "prim", "type": "int", "v": 1 },
+            { "k": "prim", "type": "int", "v": 2 }
+          ]
+        }
+      }
+    },
+    { "i": 8, "threadId": 1, "file": "parking/Floor.java", "line": 10, "event": "line" },
+    {
+      "i": 9,
+      "threadId": 1,
+      "file": "parking/Floor.java",
+      "line": 8,
+      "event": "line",
+      "frames": [
+        {
+          "method": "<init>",
+          "cls": "parking.Floor",
+          "line": 8,
+          "locals": [
+            { "name": "level", "type": "int", "value": { "k": "prim", "type": "int", "v": 1 } },
+            { "name": "spotSizes", "type": "int[]", "value": { "k": "ref", "id": "@5" } }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 6,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 10,
+      "threadId": 1,
+      "file": "parking/Floor.java",
+      "line": 11,
+      "event": "line",
+      "frames": [
+        {
+          "method": "<init>",
+          "cls": "parking.Floor",
+          "line": 11,
+          "locals": [
+            { "name": "level", "type": "int", "value": { "k": "prim", "type": "int", "v": 1 } },
+            { "name": "spotSizes", "type": "int[]", "value": { "k": "ref", "id": "@5" } }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 6,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@4": {
+          "id": "@4",
+          "cls": "parking.Floor",
+          "kind": "object",
+          "fields": { "spots": { "k": "ref", "id": "@6" } }
+        },
+        "@6": {
+          "id": "@6",
+          "cls": "java.util.ArrayList",
+          "kind": "object",
+          "fields": { "size": { "k": "prim", "type": "int", "v": 0 } },
+          "renderHint": "java.util.ArrayList",
+          "elements": []
+        }
+      }
+    },
+    {
+      "i": 11,
+      "threadId": 1,
+      "file": "parking/Floor.java",
+      "line": 12,
+      "event": "line",
+      "frames": [
+        {
+          "method": "<init>",
+          "cls": "parking.Floor",
+          "line": 12,
+          "locals": [
+            { "name": "level", "type": "int", "value": { "k": "prim", "type": "int", "v": 1 } },
+            { "name": "spotSizes", "type": "int[]", "value": { "k": "ref", "id": "@5" } },
+            { "name": "i", "type": "int", "value": { "k": "prim", "type": "int", "v": 0 } }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 6,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 12,
+      "threadId": 1,
+      "file": "parking/ParkingSpot.java",
+      "line": 8,
+      "event": "call",
+      "frames": [
+        {
+          "method": "<init>",
+          "cls": "parking.ParkingSpot",
+          "line": 8,
+          "locals": [
+            { "name": "number", "type": "int", "value": { "k": "prim", "type": "int", "v": 101 } },
+            { "name": "size", "type": "int", "value": { "k": "prim", "type": "int", "v": 1 } }
+          ],
+          "thisRef": "@7"
+        },
+        {
+          "method": "<init>",
+          "cls": "parking.Floor",
+          "line": 12,
+          "locals": [
+            { "name": "level", "type": "int", "value": { "k": "prim", "type": "int", "v": 1 } },
+            { "name": "spotSizes", "type": "int[]", "value": { "k": "ref", "id": "@5" } },
+            { "name": "i", "type": "int", "value": { "k": "prim", "type": "int", "v": 0 } }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 6,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@7": {
+          "id": "@7",
+          "cls": "parking.ParkingSpot",
+          "kind": "object",
+          "fields": {
+            "number": { "k": "prim", "type": "int", "v": 0 },
+            "size": { "k": "prim", "type": "int", "v": 0 },
+            "parked": { "k": "null" }
+          }
+        }
+      }
+    },
+    { "i": 13, "threadId": 1, "file": "parking/ParkingSpot.java", "line": 8, "event": "line" },
+    {
+      "i": 14,
+      "threadId": 1,
+      "file": "parking/ParkingSpot.java",
+      "line": 9,
+      "event": "line",
+      "frames": [
+        {
+          "method": "<init>",
+          "cls": "parking.ParkingSpot",
+          "line": 9,
+          "locals": [
+            { "name": "number", "type": "int", "value": { "k": "prim", "type": "int", "v": 101 } },
+            { "name": "size", "type": "int", "value": { "k": "prim", "type": "int", "v": 1 } }
+          ],
+          "thisRef": "@7"
+        },
+        {
+          "method": "<init>",
+          "cls": "parking.Floor",
+          "line": 12,
+          "locals": [
+            { "name": "level", "type": "int", "value": { "k": "prim", "type": "int", "v": 1 } },
+            { "name": "spotSizes", "type": "int[]", "value": { "k": "ref", "id": "@5" } },
+            { "name": "i", "type": "int", "value": { "k": "prim", "type": "int", "v": 0 } }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 6,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 15,
+      "threadId": 1,
+      "file": "parking/ParkingSpot.java",
+      "line": 10,
+      "event": "line",
+      "frames": [
+        {
+          "method": "<init>",
+          "cls": "parking.ParkingSpot",
+          "line": 10,
+          "locals": [
+            { "name": "number", "type": "int", "value": { "k": "prim", "type": "int", "v": 101 } },
+            { "name": "size", "type": "int", "value": { "k": "prim", "type": "int", "v": 1 } }
+          ],
+          "thisRef": "@7"
+        },
+        {
+          "method": "<init>",
+          "cls": "parking.Floor",
+          "line": 12,
+          "locals": [
+            { "name": "level", "type": "int", "value": { "k": "prim", "type": "int", "v": 1 } },
+            { "name": "spotSizes", "type": "int[]", "value": { "k": "ref", "id": "@5" } },
+            { "name": "i", "type": "int", "value": { "k": "prim", "type": "int", "v": 0 } }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 6,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@7": {
+          "id": "@7",
+          "cls": "parking.ParkingSpot",
+          "kind": "object",
+          "fields": {
+            "number": { "k": "prim", "type": "int", "v": 101 },
+            "size": { "k": "prim", "type": "int", "v": 0 },
+            "parked": { "k": "null" }
+          }
+        }
+      }
+    },
+    {
+      "i": 16,
+      "threadId": 1,
+      "file": "parking/ParkingSpot.java",
+      "line": 11,
+      "event": "line",
+      "frames": [
+        {
+          "method": "<init>",
+          "cls": "parking.ParkingSpot",
+          "line": 11,
+          "locals": [
+            { "name": "number", "type": "int", "value": { "k": "prim", "type": "int", "v": 101 } },
+            { "name": "size", "type": "int", "value": { "k": "prim", "type": "int", "v": 1 } }
+          ],
+          "thisRef": "@7"
+        },
+        {
+          "method": "<init>",
+          "cls": "parking.Floor",
+          "line": 12,
+          "locals": [
+            { "name": "level", "type": "int", "value": { "k": "prim", "type": "int", "v": 1 } },
+            { "name": "spotSizes", "type": "int[]", "value": { "k": "ref", "id": "@5" } },
+            { "name": "i", "type": "int", "value": { "k": "prim", "type": "int", "v": 0 } }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 6,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@7": {
+          "id": "@7",
+          "cls": "parking.ParkingSpot",
+          "kind": "object",
+          "fields": {
+            "number": { "k": "prim", "type": "int", "v": 101 },
+            "size": { "k": "prim", "type": "int", "v": 1 },
+            "parked": { "k": "null" }
+          }
+        }
+      }
+    },
+    { "i": 17, "threadId": 1, "file": "parking/ParkingSpot.java", "line": 11, "event": "return" },
+    {
+      "i": 18,
+      "threadId": 1,
+      "file": "parking/Floor.java",
+      "line": 12,
+      "event": "line",
+      "frames": [
+        {
+          "method": "<init>",
+          "cls": "parking.Floor",
+          "line": 12,
+          "locals": [
+            { "name": "level", "type": "int", "value": { "k": "prim", "type": "int", "v": 1 } },
+            { "name": "spotSizes", "type": "int[]", "value": { "k": "ref", "id": "@5" } },
+            { "name": "i", "type": "int", "value": { "k": "prim", "type": "int", "v": 0 } }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 6,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 19,
+      "threadId": 1,
+      "file": "parking/Floor.java",
+      "line": 11,
+      "event": "line",
+      "frames": [
+        {
+          "method": "<init>",
+          "cls": "parking.Floor",
+          "line": 11,
+          "locals": [
+            { "name": "level", "type": "int", "value": { "k": "prim", "type": "int", "v": 1 } },
+            { "name": "spotSizes", "type": "int[]", "value": { "k": "ref", "id": "@5" } },
+            { "name": "i", "type": "int", "value": { "k": "prim", "type": "int", "v": 0 } }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 6,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@6": {
+          "id": "@6",
+          "cls": "java.util.ArrayList",
+          "kind": "object",
+          "fields": { "size": { "k": "prim", "type": "int", "v": 1 } },
+          "renderHint": "java.util.ArrayList",
+          "elements": [{ "k": "ref", "id": "@7" }]
+        }
+      }
+    },
+    {
+      "i": 20,
+      "threadId": 1,
+      "file": "parking/Floor.java",
+      "line": 12,
+      "event": "line",
+      "frames": [
+        {
+          "method": "<init>",
+          "cls": "parking.Floor",
+          "line": 12,
+          "locals": [
+            { "name": "level", "type": "int", "value": { "k": "prim", "type": "int", "v": 1 } },
+            { "name": "spotSizes", "type": "int[]", "value": { "k": "ref", "id": "@5" } },
+            { "name": "i", "type": "int", "value": { "k": "prim", "type": "int", "v": 1 } }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 6,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 21,
+      "threadId": 1,
+      "file": "parking/ParkingSpot.java",
+      "line": 8,
+      "event": "call",
+      "frames": [
+        {
+          "method": "<init>",
+          "cls": "parking.ParkingSpot",
+          "line": 8,
+          "locals": [
+            { "name": "number", "type": "int", "value": { "k": "prim", "type": "int", "v": 102 } },
+            { "name": "size", "type": "int", "value": { "k": "prim", "type": "int", "v": 2 } }
+          ],
+          "thisRef": "@8"
+        },
+        {
+          "method": "<init>",
+          "cls": "parking.Floor",
+          "line": 12,
+          "locals": [
+            { "name": "level", "type": "int", "value": { "k": "prim", "type": "int", "v": 1 } },
+            { "name": "spotSizes", "type": "int[]", "value": { "k": "ref", "id": "@5" } },
+            { "name": "i", "type": "int", "value": { "k": "prim", "type": "int", "v": 1 } }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 6,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@8": {
+          "id": "@8",
+          "cls": "parking.ParkingSpot",
+          "kind": "object",
+          "fields": {
+            "number": { "k": "prim", "type": "int", "v": 0 },
+            "size": { "k": "prim", "type": "int", "v": 0 },
+            "parked": { "k": "null" }
+          }
+        }
+      }
+    },
+    { "i": 22, "threadId": 1, "file": "parking/ParkingSpot.java", "line": 8, "event": "line" },
+    {
+      "i": 23,
+      "threadId": 1,
+      "file": "parking/ParkingSpot.java",
+      "line": 9,
+      "event": "line",
+      "frames": [
+        {
+          "method": "<init>",
+          "cls": "parking.ParkingSpot",
+          "line": 9,
+          "locals": [
+            { "name": "number", "type": "int", "value": { "k": "prim", "type": "int", "v": 102 } },
+            { "name": "size", "type": "int", "value": { "k": "prim", "type": "int", "v": 2 } }
+          ],
+          "thisRef": "@8"
+        },
+        {
+          "method": "<init>",
+          "cls": "parking.Floor",
+          "line": 12,
+          "locals": [
+            { "name": "level", "type": "int", "value": { "k": "prim", "type": "int", "v": 1 } },
+            { "name": "spotSizes", "type": "int[]", "value": { "k": "ref", "id": "@5" } },
+            { "name": "i", "type": "int", "value": { "k": "prim", "type": "int", "v": 1 } }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 6,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 24,
+      "threadId": 1,
+      "file": "parking/ParkingSpot.java",
+      "line": 10,
+      "event": "line",
+      "frames": [
+        {
+          "method": "<init>",
+          "cls": "parking.ParkingSpot",
+          "line": 10,
+          "locals": [
+            { "name": "number", "type": "int", "value": { "k": "prim", "type": "int", "v": 102 } },
+            { "name": "size", "type": "int", "value": { "k": "prim", "type": "int", "v": 2 } }
+          ],
+          "thisRef": "@8"
+        },
+        {
+          "method": "<init>",
+          "cls": "parking.Floor",
+          "line": 12,
+          "locals": [
+            { "name": "level", "type": "int", "value": { "k": "prim", "type": "int", "v": 1 } },
+            { "name": "spotSizes", "type": "int[]", "value": { "k": "ref", "id": "@5" } },
+            { "name": "i", "type": "int", "value": { "k": "prim", "type": "int", "v": 1 } }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 6,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@8": {
+          "id": "@8",
+          "cls": "parking.ParkingSpot",
+          "kind": "object",
+          "fields": {
+            "number": { "k": "prim", "type": "int", "v": 102 },
+            "size": { "k": "prim", "type": "int", "v": 0 },
+            "parked": { "k": "null" }
+          }
+        }
+      }
+    },
+    {
+      "i": 25,
+      "threadId": 1,
+      "file": "parking/ParkingSpot.java",
+      "line": 11,
+      "event": "line",
+      "frames": [
+        {
+          "method": "<init>",
+          "cls": "parking.ParkingSpot",
+          "line": 11,
+          "locals": [
+            { "name": "number", "type": "int", "value": { "k": "prim", "type": "int", "v": 102 } },
+            { "name": "size", "type": "int", "value": { "k": "prim", "type": "int", "v": 2 } }
+          ],
+          "thisRef": "@8"
+        },
+        {
+          "method": "<init>",
+          "cls": "parking.Floor",
+          "line": 12,
+          "locals": [
+            { "name": "level", "type": "int", "value": { "k": "prim", "type": "int", "v": 1 } },
+            { "name": "spotSizes", "type": "int[]", "value": { "k": "ref", "id": "@5" } },
+            { "name": "i", "type": "int", "value": { "k": "prim", "type": "int", "v": 1 } }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 6,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@8": {
+          "id": "@8",
+          "cls": "parking.ParkingSpot",
+          "kind": "object",
+          "fields": {
+            "number": { "k": "prim", "type": "int", "v": 102 },
+            "size": { "k": "prim", "type": "int", "v": 2 },
+            "parked": { "k": "null" }
+          }
+        }
+      }
+    },
+    { "i": 26, "threadId": 1, "file": "parking/ParkingSpot.java", "line": 11, "event": "return" },
+    {
+      "i": 27,
+      "threadId": 1,
+      "file": "parking/Floor.java",
+      "line": 12,
+      "event": "line",
+      "frames": [
+        {
+          "method": "<init>",
+          "cls": "parking.Floor",
+          "line": 12,
+          "locals": [
+            { "name": "level", "type": "int", "value": { "k": "prim", "type": "int", "v": 1 } },
+            { "name": "spotSizes", "type": "int[]", "value": { "k": "ref", "id": "@5" } },
+            { "name": "i", "type": "int", "value": { "k": "prim", "type": "int", "v": 1 } }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 6,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 28,
+      "threadId": 1,
+      "file": "parking/Floor.java",
+      "line": 11,
+      "event": "line",
+      "frames": [
+        {
+          "method": "<init>",
+          "cls": "parking.Floor",
+          "line": 11,
+          "locals": [
+            { "name": "level", "type": "int", "value": { "k": "prim", "type": "int", "v": 1 } },
+            { "name": "spotSizes", "type": "int[]", "value": { "k": "ref", "id": "@5" } },
+            { "name": "i", "type": "int", "value": { "k": "prim", "type": "int", "v": 1 } }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 6,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@6": {
+          "id": "@6",
+          "cls": "java.util.ArrayList",
+          "kind": "object",
+          "fields": { "size": { "k": "prim", "type": "int", "v": 2 } },
+          "renderHint": "java.util.ArrayList",
+          "elements": [
+            { "k": "ref", "id": "@7" },
+            { "k": "ref", "id": "@8" }
+          ]
+        }
+      }
+    },
+    {
+      "i": 29,
+      "threadId": 1,
+      "file": "parking/Floor.java",
+      "line": 14,
+      "event": "line",
+      "frames": [
+        {
+          "method": "<init>",
+          "cls": "parking.Floor",
+          "line": 14,
+          "locals": [
+            { "name": "level", "type": "int", "value": { "k": "prim", "type": "int", "v": 1 } },
+            { "name": "spotSizes", "type": "int[]", "value": { "k": "ref", "id": "@5" } }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 6,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } }
+          ]
+        }
+      ]
+    },
+    { "i": 30, "threadId": 1, "file": "parking/Floor.java", "line": 14, "event": "return" },
+    {
+      "i": 31,
+      "threadId": 1,
+      "file": "parking/Client.java",
+      "line": 6,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 6,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 32,
+      "threadId": 1,
+      "file": "parking/ParkingLot.java",
+      "line": 11,
+      "event": "call",
+      "frames": [
+        {
+          "method": "addFloor",
+          "cls": "parking.ParkingLot",
+          "line": 11,
+          "locals": [{ "name": "floor", "type": "Floor", "value": { "k": "ref", "id": "@4" } }],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 6,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } }
+          ]
+        }
+      ]
+    },
+    { "i": 33, "threadId": 1, "file": "parking/ParkingLot.java", "line": 11, "event": "line" },
+    {
+      "i": 34,
+      "threadId": 1,
+      "file": "parking/ParkingLot.java",
+      "line": 12,
+      "event": "line",
+      "frames": [
+        {
+          "method": "addFloor",
+          "cls": "parking.ParkingLot",
+          "line": 12,
+          "locals": [{ "name": "floor", "type": "Floor", "value": { "k": "ref", "id": "@4" } }],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 6,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@3": {
+          "id": "@3",
+          "cls": "java.util.ArrayList",
+          "kind": "object",
+          "fields": { "size": { "k": "prim", "type": "int", "v": 1 } },
+          "renderHint": "java.util.ArrayList",
+          "elements": [{ "k": "ref", "id": "@4" }]
+        }
+      }
+    },
+    { "i": 35, "threadId": 1, "file": "parking/ParkingLot.java", "line": 12, "event": "return" },
+    {
+      "i": 36,
+      "threadId": 1,
+      "file": "parking/Client.java",
+      "line": 7,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 7,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 37,
+      "threadId": 1,
+      "file": "parking/Car.java",
+      "line": 5,
+      "event": "call",
+      "frames": [
+        {
+          "method": "<init>",
+          "cls": "parking.Car",
+          "line": 5,
+          "locals": [{ "name": "plate", "type": "String", "value": { "k": "ref", "id": "@10" } }],
+          "thisRef": "@9"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 7,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@9": {
+          "id": "@9",
+          "cls": "parking.Car",
+          "kind": "object",
+          "fields": { "plate": { "k": "null" } }
+        },
+        "@10": {
+          "id": "@10",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "KA-01",
+          "interned": true
+        }
+      }
+    },
+    { "i": 38, "threadId": 1, "file": "parking/Car.java", "line": 5, "event": "line" },
+    {
+      "i": 39,
+      "threadId": 1,
+      "file": "parking/Vehicle.java",
+      "line": 6,
+      "event": "call",
+      "frames": [
+        {
+          "method": "<init>",
+          "cls": "parking.Vehicle",
+          "line": 6,
+          "locals": [{ "name": "plate", "type": "String", "value": { "k": "ref", "id": "@10" } }],
+          "thisRef": "@9"
+        },
+        {
+          "method": "<init>",
+          "cls": "parking.Car",
+          "line": 5,
+          "locals": [{ "name": "plate", "type": "String", "value": { "k": "ref", "id": "@10" } }],
+          "thisRef": "@9"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 7,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } }
+          ]
+        }
+      ]
+    },
+    { "i": 40, "threadId": 1, "file": "parking/Vehicle.java", "line": 6, "event": "line" },
+    {
+      "i": 41,
+      "threadId": 1,
+      "file": "parking/Vehicle.java",
+      "line": 7,
+      "event": "line",
+      "frames": [
+        {
+          "method": "<init>",
+          "cls": "parking.Vehicle",
+          "line": 7,
+          "locals": [{ "name": "plate", "type": "String", "value": { "k": "ref", "id": "@10" } }],
+          "thisRef": "@9"
+        },
+        {
+          "method": "<init>",
+          "cls": "parking.Car",
+          "line": 5,
+          "locals": [{ "name": "plate", "type": "String", "value": { "k": "ref", "id": "@10" } }],
+          "thisRef": "@9"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 7,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 42,
+      "threadId": 1,
+      "file": "parking/Vehicle.java",
+      "line": 8,
+      "event": "line",
+      "frames": [
+        {
+          "method": "<init>",
+          "cls": "parking.Vehicle",
+          "line": 8,
+          "locals": [{ "name": "plate", "type": "String", "value": { "k": "ref", "id": "@10" } }],
+          "thisRef": "@9"
+        },
+        {
+          "method": "<init>",
+          "cls": "parking.Car",
+          "line": 5,
+          "locals": [{ "name": "plate", "type": "String", "value": { "k": "ref", "id": "@10" } }],
+          "thisRef": "@9"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 7,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@9": {
+          "id": "@9",
+          "cls": "parking.Car",
+          "kind": "object",
+          "fields": { "plate": { "k": "ref", "id": "@10" } }
+        }
+      }
+    },
+    { "i": 43, "threadId": 1, "file": "parking/Vehicle.java", "line": 8, "event": "return" },
+    {
+      "i": 44,
+      "threadId": 1,
+      "file": "parking/Car.java",
+      "line": 6,
+      "event": "line",
+      "frames": [
+        {
+          "method": "<init>",
+          "cls": "parking.Car",
+          "line": 6,
+          "locals": [{ "name": "plate", "type": "String", "value": { "k": "ref", "id": "@10" } }],
+          "thisRef": "@9"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 7,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } }
+          ]
+        }
+      ]
+    },
+    { "i": 45, "threadId": 1, "file": "parking/Car.java", "line": 6, "event": "return" },
+    {
+      "i": 46,
+      "threadId": 1,
+      "file": "parking/Client.java",
+      "line": 7,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 7,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 47,
+      "threadId": 1,
+      "file": "parking/ParkingLot.java",
+      "line": 15,
+      "event": "call",
+      "frames": [
+        {
+          "method": "park",
+          "cls": "parking.ParkingLot",
+          "line": 15,
+          "locals": [{ "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@9" } }],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 7,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } }
+          ]
+        }
+      ]
+    },
+    { "i": 48, "threadId": 1, "file": "parking/ParkingLot.java", "line": 15, "event": "line" },
+    {
+      "i": 49,
+      "threadId": 1,
+      "file": "parking/ParkingLot.java",
+      "line": 16,
+      "event": "line",
+      "frames": [
+        {
+          "method": "park",
+          "cls": "parking.ParkingLot",
+          "line": 16,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@9" } },
+            { "name": "floor", "type": "Floor", "value": { "k": "ref", "id": "@4" } }
+          ],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 7,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 50,
+      "threadId": 1,
+      "file": "parking/Floor.java",
+      "line": 17,
+      "event": "call",
+      "frames": [
+        {
+          "method": "park",
+          "cls": "parking.Floor",
+          "line": 17,
+          "locals": [{ "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@9" } }],
+          "thisRef": "@4"
+        },
+        {
+          "method": "park",
+          "cls": "parking.ParkingLot",
+          "line": 16,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@9" } },
+            { "name": "floor", "type": "Floor", "value": { "k": "ref", "id": "@4" } }
+          ],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 7,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } }
+          ]
+        }
+      ]
+    },
+    { "i": 51, "threadId": 1, "file": "parking/Floor.java", "line": 17, "event": "line" },
+    {
+      "i": 52,
+      "threadId": 1,
+      "file": "parking/Floor.java",
+      "line": 18,
+      "event": "line",
+      "frames": [
+        {
+          "method": "park",
+          "cls": "parking.Floor",
+          "line": 18,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@9" } },
+            { "name": "spot", "type": "ParkingSpot", "value": { "k": "ref", "id": "@7" } }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "park",
+          "cls": "parking.ParkingLot",
+          "line": 16,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@9" } },
+            { "name": "floor", "type": "Floor", "value": { "k": "ref", "id": "@4" } }
+          ],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 7,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 53,
+      "threadId": 1,
+      "file": "parking/ParkingSpot.java",
+      "line": 14,
+      "event": "call",
+      "frames": [
+        {
+          "method": "canFit",
+          "cls": "parking.ParkingSpot",
+          "line": 14,
+          "locals": [{ "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@9" } }],
+          "thisRef": "@7"
+        },
+        {
+          "method": "park",
+          "cls": "parking.Floor",
+          "line": 18,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@9" } },
+            { "name": "spot", "type": "ParkingSpot", "value": { "k": "ref", "id": "@7" } }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "park",
+          "cls": "parking.ParkingLot",
+          "line": 16,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@9" } },
+            { "name": "floor", "type": "Floor", "value": { "k": "ref", "id": "@4" } }
+          ],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 7,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } }
+          ]
+        }
+      ]
+    },
+    { "i": 54, "threadId": 1, "file": "parking/ParkingSpot.java", "line": 14, "event": "line" },
+    {
+      "i": 55,
+      "threadId": 1,
+      "file": "parking/Car.java",
+      "line": 10,
+      "event": "call",
+      "frames": [
+        { "method": "size", "cls": "parking.Car", "line": 10, "locals": [], "thisRef": "@9" },
+        {
+          "method": "canFit",
+          "cls": "parking.ParkingSpot",
+          "line": 14,
+          "locals": [{ "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@9" } }],
+          "thisRef": "@7"
+        },
+        {
+          "method": "park",
+          "cls": "parking.Floor",
+          "line": 18,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@9" } },
+            { "name": "spot", "type": "ParkingSpot", "value": { "k": "ref", "id": "@7" } }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "park",
+          "cls": "parking.ParkingLot",
+          "line": 16,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@9" } },
+            { "name": "floor", "type": "Floor", "value": { "k": "ref", "id": "@4" } }
+          ],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 7,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } }
+          ]
+        }
+      ]
+    },
+    { "i": 56, "threadId": 1, "file": "parking/Car.java", "line": 10, "event": "line" },
+    {
+      "i": 57,
+      "threadId": 1,
+      "file": "parking/Car.java",
+      "line": 10,
+      "event": "return",
+      "returnValue": { "k": "prim", "type": "int", "v": 2 }
+    },
+    {
+      "i": 58,
+      "threadId": 1,
+      "file": "parking/ParkingSpot.java",
+      "line": 14,
+      "event": "line",
+      "frames": [
+        {
+          "method": "canFit",
+          "cls": "parking.ParkingSpot",
+          "line": 14,
+          "locals": [{ "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@9" } }],
+          "thisRef": "@7"
+        },
+        {
+          "method": "park",
+          "cls": "parking.Floor",
+          "line": 18,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@9" } },
+            { "name": "spot", "type": "ParkingSpot", "value": { "k": "ref", "id": "@7" } }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "park",
+          "cls": "parking.ParkingLot",
+          "line": 16,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@9" } },
+            { "name": "floor", "type": "Floor", "value": { "k": "ref", "id": "@4" } }
+          ],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 7,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 59,
+      "threadId": 1,
+      "file": "parking/ParkingSpot.java",
+      "line": 14,
+      "event": "return",
+      "returnValue": { "k": "prim", "type": "boolean", "v": false }
+    },
+    {
+      "i": 60,
+      "threadId": 1,
+      "file": "parking/Floor.java",
+      "line": 18,
+      "event": "line",
+      "frames": [
+        {
+          "method": "park",
+          "cls": "parking.Floor",
+          "line": 18,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@9" } },
+            { "name": "spot", "type": "ParkingSpot", "value": { "k": "ref", "id": "@7" } }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "park",
+          "cls": "parking.ParkingLot",
+          "line": 16,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@9" } },
+            { "name": "floor", "type": "Floor", "value": { "k": "ref", "id": "@4" } }
+          ],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 7,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 61,
+      "threadId": 1,
+      "file": "parking/Floor.java",
+      "line": 22,
+      "event": "line",
+      "frames": [
+        {
+          "method": "park",
+          "cls": "parking.Floor",
+          "line": 22,
+          "locals": [{ "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@9" } }],
+          "thisRef": "@4"
+        },
+        {
+          "method": "park",
+          "cls": "parking.ParkingLot",
+          "line": 16,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@9" } },
+            { "name": "floor", "type": "Floor", "value": { "k": "ref", "id": "@4" } }
+          ],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 7,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 62,
+      "threadId": 1,
+      "file": "parking/Floor.java",
+      "line": 17,
+      "event": "line",
+      "frames": [
+        {
+          "method": "park",
+          "cls": "parking.Floor",
+          "line": 17,
+          "locals": [{ "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@9" } }],
+          "thisRef": "@4"
+        },
+        {
+          "method": "park",
+          "cls": "parking.ParkingLot",
+          "line": 16,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@9" } },
+            { "name": "floor", "type": "Floor", "value": { "k": "ref", "id": "@4" } }
+          ],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 7,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 63,
+      "threadId": 1,
+      "file": "parking/Floor.java",
+      "line": 18,
+      "event": "line",
+      "frames": [
+        {
+          "method": "park",
+          "cls": "parking.Floor",
+          "line": 18,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@9" } },
+            { "name": "spot", "type": "ParkingSpot", "value": { "k": "ref", "id": "@8" } }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "park",
+          "cls": "parking.ParkingLot",
+          "line": 16,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@9" } },
+            { "name": "floor", "type": "Floor", "value": { "k": "ref", "id": "@4" } }
+          ],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 7,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 64,
+      "threadId": 1,
+      "file": "parking/ParkingSpot.java",
+      "line": 14,
+      "event": "call",
+      "frames": [
+        {
+          "method": "canFit",
+          "cls": "parking.ParkingSpot",
+          "line": 14,
+          "locals": [{ "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@9" } }],
+          "thisRef": "@8"
+        },
+        {
+          "method": "park",
+          "cls": "parking.Floor",
+          "line": 18,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@9" } },
+            { "name": "spot", "type": "ParkingSpot", "value": { "k": "ref", "id": "@8" } }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "park",
+          "cls": "parking.ParkingLot",
+          "line": 16,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@9" } },
+            { "name": "floor", "type": "Floor", "value": { "k": "ref", "id": "@4" } }
+          ],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 7,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } }
+          ]
+        }
+      ]
+    },
+    { "i": 65, "threadId": 1, "file": "parking/ParkingSpot.java", "line": 14, "event": "line" },
+    {
+      "i": 66,
+      "threadId": 1,
+      "file": "parking/Car.java",
+      "line": 10,
+      "event": "call",
+      "frames": [
+        { "method": "size", "cls": "parking.Car", "line": 10, "locals": [], "thisRef": "@9" },
+        {
+          "method": "canFit",
+          "cls": "parking.ParkingSpot",
+          "line": 14,
+          "locals": [{ "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@9" } }],
+          "thisRef": "@8"
+        },
+        {
+          "method": "park",
+          "cls": "parking.Floor",
+          "line": 18,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@9" } },
+            { "name": "spot", "type": "ParkingSpot", "value": { "k": "ref", "id": "@8" } }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "park",
+          "cls": "parking.ParkingLot",
+          "line": 16,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@9" } },
+            { "name": "floor", "type": "Floor", "value": { "k": "ref", "id": "@4" } }
+          ],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 7,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } }
+          ]
+        }
+      ]
+    },
+    { "i": 67, "threadId": 1, "file": "parking/Car.java", "line": 10, "event": "line" },
+    {
+      "i": 68,
+      "threadId": 1,
+      "file": "parking/Car.java",
+      "line": 10,
+      "event": "return",
+      "returnValue": { "k": "prim", "type": "int", "v": 2 }
+    },
+    {
+      "i": 69,
+      "threadId": 1,
+      "file": "parking/ParkingSpot.java",
+      "line": 14,
+      "event": "line",
+      "frames": [
+        {
+          "method": "canFit",
+          "cls": "parking.ParkingSpot",
+          "line": 14,
+          "locals": [{ "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@9" } }],
+          "thisRef": "@8"
+        },
+        {
+          "method": "park",
+          "cls": "parking.Floor",
+          "line": 18,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@9" } },
+            { "name": "spot", "type": "ParkingSpot", "value": { "k": "ref", "id": "@8" } }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "park",
+          "cls": "parking.ParkingLot",
+          "line": 16,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@9" } },
+            { "name": "floor", "type": "Floor", "value": { "k": "ref", "id": "@4" } }
+          ],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 7,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 70,
+      "threadId": 1,
+      "file": "parking/ParkingSpot.java",
+      "line": 14,
+      "event": "return",
+      "returnValue": { "k": "prim", "type": "boolean", "v": true }
+    },
+    {
+      "i": 71,
+      "threadId": 1,
+      "file": "parking/Floor.java",
+      "line": 18,
+      "event": "line",
+      "frames": [
+        {
+          "method": "park",
+          "cls": "parking.Floor",
+          "line": 18,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@9" } },
+            { "name": "spot", "type": "ParkingSpot", "value": { "k": "ref", "id": "@8" } }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "park",
+          "cls": "parking.ParkingLot",
+          "line": 16,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@9" } },
+            { "name": "floor", "type": "Floor", "value": { "k": "ref", "id": "@4" } }
+          ],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 7,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 72,
+      "threadId": 1,
+      "file": "parking/Floor.java",
+      "line": 19,
+      "event": "line",
+      "frames": [
+        {
+          "method": "park",
+          "cls": "parking.Floor",
+          "line": 19,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@9" } },
+            { "name": "spot", "type": "ParkingSpot", "value": { "k": "ref", "id": "@8" } }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "park",
+          "cls": "parking.ParkingLot",
+          "line": 16,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@9" } },
+            { "name": "floor", "type": "Floor", "value": { "k": "ref", "id": "@4" } }
+          ],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 7,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 73,
+      "threadId": 1,
+      "file": "parking/ParkingSpot.java",
+      "line": 18,
+      "event": "call",
+      "frames": [
+        {
+          "method": "assign",
+          "cls": "parking.ParkingSpot",
+          "line": 18,
+          "locals": [{ "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@9" } }],
+          "thisRef": "@8"
+        },
+        {
+          "method": "park",
+          "cls": "parking.Floor",
+          "line": 19,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@9" } },
+            { "name": "spot", "type": "ParkingSpot", "value": { "k": "ref", "id": "@8" } }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "park",
+          "cls": "parking.ParkingLot",
+          "line": 16,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@9" } },
+            { "name": "floor", "type": "Floor", "value": { "k": "ref", "id": "@4" } }
+          ],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 7,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } }
+          ]
+        }
+      ]
+    },
+    { "i": 74, "threadId": 1, "file": "parking/ParkingSpot.java", "line": 18, "event": "line" },
+    {
+      "i": 75,
+      "threadId": 1,
+      "file": "parking/ParkingSpot.java",
+      "line": 19,
+      "event": "line",
+      "frames": [
+        {
+          "method": "assign",
+          "cls": "parking.ParkingSpot",
+          "line": 19,
+          "locals": [{ "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@9" } }],
+          "thisRef": "@8"
+        },
+        {
+          "method": "park",
+          "cls": "parking.Floor",
+          "line": 19,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@9" } },
+            { "name": "spot", "type": "ParkingSpot", "value": { "k": "ref", "id": "@8" } }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "park",
+          "cls": "parking.ParkingLot",
+          "line": 16,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@9" } },
+            { "name": "floor", "type": "Floor", "value": { "k": "ref", "id": "@4" } }
+          ],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 7,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@8": {
+          "id": "@8",
+          "cls": "parking.ParkingSpot",
+          "kind": "object",
+          "fields": {
+            "number": { "k": "prim", "type": "int", "v": 102 },
+            "size": { "k": "prim", "type": "int", "v": 2 },
+            "parked": { "k": "ref", "id": "@9" }
+          }
+        }
+      }
+    },
+    { "i": 76, "threadId": 1, "file": "parking/ParkingSpot.java", "line": 19, "event": "return" },
+    {
+      "i": 77,
+      "threadId": 1,
+      "file": "parking/Floor.java",
+      "line": 20,
+      "event": "line",
+      "frames": [
+        {
+          "method": "park",
+          "cls": "parking.Floor",
+          "line": 20,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@9" } },
+            { "name": "spot", "type": "ParkingSpot", "value": { "k": "ref", "id": "@8" } }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "park",
+          "cls": "parking.ParkingLot",
+          "line": 16,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@9" } },
+            { "name": "floor", "type": "Floor", "value": { "k": "ref", "id": "@4" } }
+          ],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 7,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 78,
+      "threadId": 1,
+      "file": "parking/Floor.java",
+      "line": 20,
+      "event": "return",
+      "heapChanges": {
+        "@11": {
+          "id": "@11",
+          "cls": "java.util.Optional",
+          "kind": "object",
+          "fields": { "value": { "k": "ref", "id": "@8" } }
+        }
+      },
+      "returnValue": { "k": "ref", "id": "@11" }
+    },
+    {
+      "i": 79,
+      "threadId": 1,
+      "file": "parking/ParkingLot.java",
+      "line": 16,
+      "event": "line",
+      "frames": [
+        {
+          "method": "park",
+          "cls": "parking.ParkingLot",
+          "line": 16,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@9" } },
+            { "name": "floor", "type": "Floor", "value": { "k": "ref", "id": "@4" } }
+          ],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 7,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 80,
+      "threadId": 1,
+      "file": "parking/ParkingLot.java",
+      "line": 17,
+      "event": "line",
+      "frames": [
+        {
+          "method": "park",
+          "cls": "parking.ParkingLot",
+          "line": 17,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@9" } },
+            { "name": "floor", "type": "Floor", "value": { "k": "ref", "id": "@4" } },
+            {
+              "name": "spot",
+              "type": "Optional<ParkingSpot>",
+              "value": { "k": "ref", "id": "@11" }
+            }
+          ],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 7,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 81,
+      "threadId": 1,
+      "file": "parking/ParkingLot.java",
+      "line": 18,
+      "event": "line",
+      "frames": [
+        {
+          "method": "park",
+          "cls": "parking.ParkingLot",
+          "line": 18,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@9" } },
+            { "name": "floor", "type": "Floor", "value": { "k": "ref", "id": "@4" } },
+            {
+              "name": "spot",
+              "type": "Optional<ParkingSpot>",
+              "value": { "k": "ref", "id": "@11" }
+            }
+          ],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 7,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 82,
+      "threadId": 1,
+      "file": "parking/Vehicle.java",
+      "line": 11,
+      "event": "call",
+      "frames": [
+        { "method": "plate", "cls": "parking.Vehicle", "line": 11, "locals": [], "thisRef": "@9" },
+        {
+          "method": "park",
+          "cls": "parking.ParkingLot",
+          "line": 18,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@9" } },
+            { "name": "floor", "type": "Floor", "value": { "k": "ref", "id": "@4" } },
+            {
+              "name": "spot",
+              "type": "Optional<ParkingSpot>",
+              "value": { "k": "ref", "id": "@11" }
+            }
+          ],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 7,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } }
+          ]
+        }
+      ]
+    },
+    { "i": 83, "threadId": 1, "file": "parking/Vehicle.java", "line": 11, "event": "line" },
+    {
+      "i": 84,
+      "threadId": 1,
+      "file": "parking/Vehicle.java",
+      "line": 11,
+      "event": "return",
+      "returnValue": { "k": "ref", "id": "@10" }
+    },
+    {
+      "i": 85,
+      "threadId": 1,
+      "file": "parking/ParkingLot.java",
+      "line": 18,
+      "event": "line",
+      "frames": [
+        {
+          "method": "park",
+          "cls": "parking.ParkingLot",
+          "line": 18,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@9" } },
+            { "name": "floor", "type": "Floor", "value": { "k": "ref", "id": "@4" } },
+            {
+              "name": "spot",
+              "type": "Optional<ParkingSpot>",
+              "value": { "k": "ref", "id": "@11" }
+            }
+          ],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 7,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 86,
+      "threadId": 1,
+      "file": "parking/ParkingSpot.java",
+      "line": 22,
+      "event": "call",
+      "frames": [
+        {
+          "method": "number",
+          "cls": "parking.ParkingSpot",
+          "line": 22,
+          "locals": [],
+          "thisRef": "@8"
+        },
+        {
+          "method": "park",
+          "cls": "parking.ParkingLot",
+          "line": 18,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@9" } },
+            { "name": "floor", "type": "Floor", "value": { "k": "ref", "id": "@4" } },
+            {
+              "name": "spot",
+              "type": "Optional<ParkingSpot>",
+              "value": { "k": "ref", "id": "@11" }
+            }
+          ],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 7,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } }
+          ]
+        }
+      ]
+    },
+    { "i": 87, "threadId": 1, "file": "parking/ParkingSpot.java", "line": 22, "event": "line" },
+    {
+      "i": 88,
+      "threadId": 1,
+      "file": "parking/ParkingSpot.java",
+      "line": 22,
+      "event": "return",
+      "returnValue": { "k": "prim", "type": "int", "v": 102 }
+    },
+    {
+      "i": 89,
+      "threadId": 1,
+      "file": "parking/ParkingLot.java",
+      "line": 18,
+      "event": "line",
+      "frames": [
+        {
+          "method": "park",
+          "cls": "parking.ParkingLot",
+          "line": 18,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@9" } },
+            { "name": "floor", "type": "Floor", "value": { "k": "ref", "id": "@4" } },
+            {
+              "name": "spot",
+              "type": "Optional<ParkingSpot>",
+              "value": { "k": "ref", "id": "@11" }
+            }
+          ],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 7,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 90,
+      "threadId": 1,
+      "file": "parking/Ticket.java",
+      "line": 3,
+      "event": "call",
+      "frames": [
+        {
+          "method": "<init>",
+          "cls": "parking.Ticket",
+          "line": 3,
+          "locals": [
+            { "name": "plate", "type": "String", "value": { "k": "ref", "id": "@10" } },
+            { "name": "spot", "type": "int", "value": { "k": "prim", "type": "int", "v": 102 } }
+          ],
+          "thisRef": "@12"
+        },
+        {
+          "method": "park",
+          "cls": "parking.ParkingLot",
+          "line": 18,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@9" } },
+            { "name": "floor", "type": "Floor", "value": { "k": "ref", "id": "@4" } },
+            {
+              "name": "spot",
+              "type": "Optional<ParkingSpot>",
+              "value": { "k": "ref", "id": "@11" }
+            }
+          ],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 7,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@12": {
+          "id": "@12",
+          "cls": "parking.Ticket",
+          "kind": "object",
+          "fields": { "plate": { "k": "null" }, "spot": { "k": "prim", "type": "int", "v": 0 } }
+        }
+      }
+    },
+    { "i": 91, "threadId": 1, "file": "parking/Ticket.java", "line": 3, "event": "line" },
+    {
+      "i": 92,
+      "threadId": 1,
+      "file": "parking/Ticket.java",
+      "line": 3,
+      "event": "return",
+      "heapChanges": {
+        "@12": {
+          "id": "@12",
+          "cls": "parking.Ticket",
+          "kind": "object",
+          "fields": {
+            "plate": { "k": "ref", "id": "@10" },
+            "spot": { "k": "prim", "type": "int", "v": 102 }
+          }
+        }
+      }
+    },
+    {
+      "i": 93,
+      "threadId": 1,
+      "file": "parking/ParkingLot.java",
+      "line": 18,
+      "event": "line",
+      "frames": [
+        {
+          "method": "park",
+          "cls": "parking.ParkingLot",
+          "line": 18,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@9" } },
+            { "name": "floor", "type": "Floor", "value": { "k": "ref", "id": "@4" } },
+            {
+              "name": "spot",
+              "type": "Optional<ParkingSpot>",
+              "value": { "k": "ref", "id": "@11" }
+            }
+          ],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 7,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 94,
+      "threadId": 1,
+      "file": "parking/ParkingLot.java",
+      "line": 18,
+      "event": "return",
+      "returnValue": { "k": "ref", "id": "@12" }
+    },
+    {
+      "i": 95,
+      "threadId": 1,
+      "file": "parking/Client.java",
+      "line": 7,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 7,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 96,
+      "threadId": 1,
+      "file": "parking/Client.java",
+      "line": 8,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 8,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } },
+            { "name": "ticket", "type": "Ticket", "value": { "k": "ref", "id": "@12" } }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 97,
+      "threadId": 1,
+      "file": "parking/Ticket.java",
+      "line": 3,
+      "event": "call",
+      "frames": [
+        { "method": "plate", "cls": "parking.Ticket", "line": 3, "locals": [], "thisRef": "@12" },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 8,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } },
+            { "name": "ticket", "type": "Ticket", "value": { "k": "ref", "id": "@12" } }
+          ]
+        }
+      ]
+    },
+    { "i": 98, "threadId": 1, "file": "parking/Ticket.java", "line": 3, "event": "line" },
+    {
+      "i": 99,
+      "threadId": 1,
+      "file": "parking/Ticket.java",
+      "line": 3,
+      "event": "return",
+      "returnValue": { "k": "ref", "id": "@10" }
+    },
+    {
+      "i": 100,
+      "threadId": 1,
+      "file": "parking/Client.java",
+      "line": 8,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 8,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } },
+            { "name": "ticket", "type": "Ticket", "value": { "k": "ref", "id": "@12" } }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 101,
+      "threadId": 1,
+      "file": "parking/Ticket.java",
+      "line": 3,
+      "event": "call",
+      "frames": [
+        { "method": "spot", "cls": "parking.Ticket", "line": 3, "locals": [], "thisRef": "@12" },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 8,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } },
+            { "name": "ticket", "type": "Ticket", "value": { "k": "ref", "id": "@12" } }
+          ]
+        }
+      ]
+    },
+    { "i": 102, "threadId": 1, "file": "parking/Ticket.java", "line": 3, "event": "line" },
+    {
+      "i": 103,
+      "threadId": 1,
+      "file": "parking/Ticket.java",
+      "line": 3,
+      "event": "return",
+      "returnValue": { "k": "prim", "type": "int", "v": 102 }
+    },
+    {
+      "i": 104,
+      "threadId": 1,
+      "file": "parking/Client.java",
+      "line": 8,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 8,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } },
+            { "name": "ticket", "type": "Ticket", "value": { "k": "ref", "id": "@12" } }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 105,
+      "threadId": 1,
+      "file": "parking/Client.java",
+      "line": 10,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 10,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } },
+            { "name": "ticket", "type": "Ticket", "value": { "k": "ref", "id": "@12" } }
+          ]
+        }
+      ],
+      "stdoutAppend": "Parked KA-01 at spot 102\n"
+    },
+    {
+      "i": 106,
+      "threadId": 1,
+      "file": "parking/Truck.java",
+      "line": 5,
+      "event": "call",
+      "frames": [
+        {
+          "method": "<init>",
+          "cls": "parking.Truck",
+          "line": 5,
+          "locals": [{ "name": "plate", "type": "String", "value": { "k": "ref", "id": "@14" } }],
+          "thisRef": "@13"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 10,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } },
+            { "name": "ticket", "type": "Ticket", "value": { "k": "ref", "id": "@12" } }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@13": {
+          "id": "@13",
+          "cls": "parking.Truck",
+          "kind": "object",
+          "fields": { "plate": { "k": "null" } }
+        },
+        "@14": {
+          "id": "@14",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "KA-09",
+          "interned": true
+        }
+      }
+    },
+    { "i": 107, "threadId": 1, "file": "parking/Truck.java", "line": 5, "event": "line" },
+    {
+      "i": 108,
+      "threadId": 1,
+      "file": "parking/Vehicle.java",
+      "line": 6,
+      "event": "call",
+      "frames": [
+        {
+          "method": "<init>",
+          "cls": "parking.Vehicle",
+          "line": 6,
+          "locals": [{ "name": "plate", "type": "String", "value": { "k": "ref", "id": "@14" } }],
+          "thisRef": "@13"
+        },
+        {
+          "method": "<init>",
+          "cls": "parking.Truck",
+          "line": 5,
+          "locals": [{ "name": "plate", "type": "String", "value": { "k": "ref", "id": "@14" } }],
+          "thisRef": "@13"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 10,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } },
+            { "name": "ticket", "type": "Ticket", "value": { "k": "ref", "id": "@12" } }
+          ]
+        }
+      ]
+    },
+    { "i": 109, "threadId": 1, "file": "parking/Vehicle.java", "line": 6, "event": "line" },
+    {
+      "i": 110,
+      "threadId": 1,
+      "file": "parking/Vehicle.java",
+      "line": 7,
+      "event": "line",
+      "frames": [
+        {
+          "method": "<init>",
+          "cls": "parking.Vehicle",
+          "line": 7,
+          "locals": [{ "name": "plate", "type": "String", "value": { "k": "ref", "id": "@14" } }],
+          "thisRef": "@13"
+        },
+        {
+          "method": "<init>",
+          "cls": "parking.Truck",
+          "line": 5,
+          "locals": [{ "name": "plate", "type": "String", "value": { "k": "ref", "id": "@14" } }],
+          "thisRef": "@13"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 10,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } },
+            { "name": "ticket", "type": "Ticket", "value": { "k": "ref", "id": "@12" } }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 111,
+      "threadId": 1,
+      "file": "parking/Vehicle.java",
+      "line": 8,
+      "event": "line",
+      "frames": [
+        {
+          "method": "<init>",
+          "cls": "parking.Vehicle",
+          "line": 8,
+          "locals": [{ "name": "plate", "type": "String", "value": { "k": "ref", "id": "@14" } }],
+          "thisRef": "@13"
+        },
+        {
+          "method": "<init>",
+          "cls": "parking.Truck",
+          "line": 5,
+          "locals": [{ "name": "plate", "type": "String", "value": { "k": "ref", "id": "@14" } }],
+          "thisRef": "@13"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 10,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } },
+            { "name": "ticket", "type": "Ticket", "value": { "k": "ref", "id": "@12" } }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@13": {
+          "id": "@13",
+          "cls": "parking.Truck",
+          "kind": "object",
+          "fields": { "plate": { "k": "ref", "id": "@14" } }
+        }
+      }
+    },
+    { "i": 112, "threadId": 1, "file": "parking/Vehicle.java", "line": 8, "event": "return" },
+    {
+      "i": 113,
+      "threadId": 1,
+      "file": "parking/Truck.java",
+      "line": 6,
+      "event": "line",
+      "frames": [
+        {
+          "method": "<init>",
+          "cls": "parking.Truck",
+          "line": 6,
+          "locals": [{ "name": "plate", "type": "String", "value": { "k": "ref", "id": "@14" } }],
+          "thisRef": "@13"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 10,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } },
+            { "name": "ticket", "type": "Ticket", "value": { "k": "ref", "id": "@12" } }
+          ]
+        }
+      ]
+    },
+    { "i": 114, "threadId": 1, "file": "parking/Truck.java", "line": 6, "event": "return" },
+    {
+      "i": 115,
+      "threadId": 1,
+      "file": "parking/Client.java",
+      "line": 10,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 10,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } },
+            { "name": "ticket", "type": "Ticket", "value": { "k": "ref", "id": "@12" } }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 116,
+      "threadId": 1,
+      "file": "parking/ParkingLot.java",
+      "line": 15,
+      "event": "call",
+      "frames": [
+        {
+          "method": "park",
+          "cls": "parking.ParkingLot",
+          "line": 15,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@13" } }
+          ],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 10,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } },
+            { "name": "ticket", "type": "Ticket", "value": { "k": "ref", "id": "@12" } }
+          ]
+        }
+      ]
+    },
+    { "i": 117, "threadId": 1, "file": "parking/ParkingLot.java", "line": 15, "event": "line" },
+    {
+      "i": 118,
+      "threadId": 1,
+      "file": "parking/ParkingLot.java",
+      "line": 16,
+      "event": "line",
+      "frames": [
+        {
+          "method": "park",
+          "cls": "parking.ParkingLot",
+          "line": 16,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@13" } },
+            { "name": "floor", "type": "Floor", "value": { "k": "ref", "id": "@4" } }
+          ],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 10,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } },
+            { "name": "ticket", "type": "Ticket", "value": { "k": "ref", "id": "@12" } }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 119,
+      "threadId": 1,
+      "file": "parking/Floor.java",
+      "line": 17,
+      "event": "call",
+      "frames": [
+        {
+          "method": "park",
+          "cls": "parking.Floor",
+          "line": 17,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@13" } }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "park",
+          "cls": "parking.ParkingLot",
+          "line": 16,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@13" } },
+            { "name": "floor", "type": "Floor", "value": { "k": "ref", "id": "@4" } }
+          ],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 10,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } },
+            { "name": "ticket", "type": "Ticket", "value": { "k": "ref", "id": "@12" } }
+          ]
+        }
+      ]
+    },
+    { "i": 120, "threadId": 1, "file": "parking/Floor.java", "line": 17, "event": "line" },
+    {
+      "i": 121,
+      "threadId": 1,
+      "file": "parking/Floor.java",
+      "line": 18,
+      "event": "line",
+      "frames": [
+        {
+          "method": "park",
+          "cls": "parking.Floor",
+          "line": 18,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@13" } },
+            { "name": "spot", "type": "ParkingSpot", "value": { "k": "ref", "id": "@7" } }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "park",
+          "cls": "parking.ParkingLot",
+          "line": 16,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@13" } },
+            { "name": "floor", "type": "Floor", "value": { "k": "ref", "id": "@4" } }
+          ],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 10,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } },
+            { "name": "ticket", "type": "Ticket", "value": { "k": "ref", "id": "@12" } }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 122,
+      "threadId": 1,
+      "file": "parking/ParkingSpot.java",
+      "line": 14,
+      "event": "call",
+      "frames": [
+        {
+          "method": "canFit",
+          "cls": "parking.ParkingSpot",
+          "line": 14,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@13" } }
+          ],
+          "thisRef": "@7"
+        },
+        {
+          "method": "park",
+          "cls": "parking.Floor",
+          "line": 18,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@13" } },
+            { "name": "spot", "type": "ParkingSpot", "value": { "k": "ref", "id": "@7" } }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "park",
+          "cls": "parking.ParkingLot",
+          "line": 16,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@13" } },
+            { "name": "floor", "type": "Floor", "value": { "k": "ref", "id": "@4" } }
+          ],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 10,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } },
+            { "name": "ticket", "type": "Ticket", "value": { "k": "ref", "id": "@12" } }
+          ]
+        }
+      ]
+    },
+    { "i": 123, "threadId": 1, "file": "parking/ParkingSpot.java", "line": 14, "event": "line" },
+    {
+      "i": 124,
+      "threadId": 1,
+      "file": "parking/Truck.java",
+      "line": 10,
+      "event": "call",
+      "frames": [
+        { "method": "size", "cls": "parking.Truck", "line": 10, "locals": [], "thisRef": "@13" },
+        {
+          "method": "canFit",
+          "cls": "parking.ParkingSpot",
+          "line": 14,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@13" } }
+          ],
+          "thisRef": "@7"
+        },
+        {
+          "method": "park",
+          "cls": "parking.Floor",
+          "line": 18,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@13" } },
+            { "name": "spot", "type": "ParkingSpot", "value": { "k": "ref", "id": "@7" } }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "park",
+          "cls": "parking.ParkingLot",
+          "line": 16,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@13" } },
+            { "name": "floor", "type": "Floor", "value": { "k": "ref", "id": "@4" } }
+          ],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 10,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } },
+            { "name": "ticket", "type": "Ticket", "value": { "k": "ref", "id": "@12" } }
+          ]
+        }
+      ]
+    },
+    { "i": 125, "threadId": 1, "file": "parking/Truck.java", "line": 10, "event": "line" },
+    {
+      "i": 126,
+      "threadId": 1,
+      "file": "parking/Truck.java",
+      "line": 10,
+      "event": "return",
+      "returnValue": { "k": "prim", "type": "int", "v": 3 }
+    },
+    {
+      "i": 127,
+      "threadId": 1,
+      "file": "parking/ParkingSpot.java",
+      "line": 14,
+      "event": "line",
+      "frames": [
+        {
+          "method": "canFit",
+          "cls": "parking.ParkingSpot",
+          "line": 14,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@13" } }
+          ],
+          "thisRef": "@7"
+        },
+        {
+          "method": "park",
+          "cls": "parking.Floor",
+          "line": 18,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@13" } },
+            { "name": "spot", "type": "ParkingSpot", "value": { "k": "ref", "id": "@7" } }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "park",
+          "cls": "parking.ParkingLot",
+          "line": 16,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@13" } },
+            { "name": "floor", "type": "Floor", "value": { "k": "ref", "id": "@4" } }
+          ],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 10,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } },
+            { "name": "ticket", "type": "Ticket", "value": { "k": "ref", "id": "@12" } }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 128,
+      "threadId": 1,
+      "file": "parking/ParkingSpot.java",
+      "line": 14,
+      "event": "return",
+      "returnValue": { "k": "prim", "type": "boolean", "v": false }
+    },
+    {
+      "i": 129,
+      "threadId": 1,
+      "file": "parking/Floor.java",
+      "line": 18,
+      "event": "line",
+      "frames": [
+        {
+          "method": "park",
+          "cls": "parking.Floor",
+          "line": 18,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@13" } },
+            { "name": "spot", "type": "ParkingSpot", "value": { "k": "ref", "id": "@7" } }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "park",
+          "cls": "parking.ParkingLot",
+          "line": 16,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@13" } },
+            { "name": "floor", "type": "Floor", "value": { "k": "ref", "id": "@4" } }
+          ],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 10,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } },
+            { "name": "ticket", "type": "Ticket", "value": { "k": "ref", "id": "@12" } }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 130,
+      "threadId": 1,
+      "file": "parking/Floor.java",
+      "line": 22,
+      "event": "line",
+      "frames": [
+        {
+          "method": "park",
+          "cls": "parking.Floor",
+          "line": 22,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@13" } }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "park",
+          "cls": "parking.ParkingLot",
+          "line": 16,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@13" } },
+            { "name": "floor", "type": "Floor", "value": { "k": "ref", "id": "@4" } }
+          ],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 10,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } },
+            { "name": "ticket", "type": "Ticket", "value": { "k": "ref", "id": "@12" } }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 131,
+      "threadId": 1,
+      "file": "parking/Floor.java",
+      "line": 17,
+      "event": "line",
+      "frames": [
+        {
+          "method": "park",
+          "cls": "parking.Floor",
+          "line": 17,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@13" } }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "park",
+          "cls": "parking.ParkingLot",
+          "line": 16,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@13" } },
+            { "name": "floor", "type": "Floor", "value": { "k": "ref", "id": "@4" } }
+          ],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 10,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } },
+            { "name": "ticket", "type": "Ticket", "value": { "k": "ref", "id": "@12" } }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 132,
+      "threadId": 1,
+      "file": "parking/Floor.java",
+      "line": 18,
+      "event": "line",
+      "frames": [
+        {
+          "method": "park",
+          "cls": "parking.Floor",
+          "line": 18,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@13" } },
+            { "name": "spot", "type": "ParkingSpot", "value": { "k": "ref", "id": "@8" } }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "park",
+          "cls": "parking.ParkingLot",
+          "line": 16,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@13" } },
+            { "name": "floor", "type": "Floor", "value": { "k": "ref", "id": "@4" } }
+          ],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 10,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } },
+            { "name": "ticket", "type": "Ticket", "value": { "k": "ref", "id": "@12" } }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 133,
+      "threadId": 1,
+      "file": "parking/ParkingSpot.java",
+      "line": 14,
+      "event": "call",
+      "frames": [
+        {
+          "method": "canFit",
+          "cls": "parking.ParkingSpot",
+          "line": 14,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@13" } }
+          ],
+          "thisRef": "@8"
+        },
+        {
+          "method": "park",
+          "cls": "parking.Floor",
+          "line": 18,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@13" } },
+            { "name": "spot", "type": "ParkingSpot", "value": { "k": "ref", "id": "@8" } }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "park",
+          "cls": "parking.ParkingLot",
+          "line": 16,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@13" } },
+            { "name": "floor", "type": "Floor", "value": { "k": "ref", "id": "@4" } }
+          ],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 10,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } },
+            { "name": "ticket", "type": "Ticket", "value": { "k": "ref", "id": "@12" } }
+          ]
+        }
+      ]
+    },
+    { "i": 134, "threadId": 1, "file": "parking/ParkingSpot.java", "line": 14, "event": "line" },
+    {
+      "i": 135,
+      "threadId": 1,
+      "file": "parking/ParkingSpot.java",
+      "line": 14,
+      "event": "return",
+      "returnValue": { "k": "prim", "type": "boolean", "v": false }
+    },
+    {
+      "i": 136,
+      "threadId": 1,
+      "file": "parking/Floor.java",
+      "line": 18,
+      "event": "line",
+      "frames": [
+        {
+          "method": "park",
+          "cls": "parking.Floor",
+          "line": 18,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@13" } },
+            { "name": "spot", "type": "ParkingSpot", "value": { "k": "ref", "id": "@8" } }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "park",
+          "cls": "parking.ParkingLot",
+          "line": 16,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@13" } },
+            { "name": "floor", "type": "Floor", "value": { "k": "ref", "id": "@4" } }
+          ],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 10,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } },
+            { "name": "ticket", "type": "Ticket", "value": { "k": "ref", "id": "@12" } }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 137,
+      "threadId": 1,
+      "file": "parking/Floor.java",
+      "line": 22,
+      "event": "line",
+      "frames": [
+        {
+          "method": "park",
+          "cls": "parking.Floor",
+          "line": 22,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@13" } }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "park",
+          "cls": "parking.ParkingLot",
+          "line": 16,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@13" } },
+            { "name": "floor", "type": "Floor", "value": { "k": "ref", "id": "@4" } }
+          ],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 10,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } },
+            { "name": "ticket", "type": "Ticket", "value": { "k": "ref", "id": "@12" } }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 138,
+      "threadId": 1,
+      "file": "parking/Floor.java",
+      "line": 17,
+      "event": "line",
+      "frames": [
+        {
+          "method": "park",
+          "cls": "parking.Floor",
+          "line": 17,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@13" } }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "park",
+          "cls": "parking.ParkingLot",
+          "line": 16,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@13" } },
+            { "name": "floor", "type": "Floor", "value": { "k": "ref", "id": "@4" } }
+          ],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 10,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } },
+            { "name": "ticket", "type": "Ticket", "value": { "k": "ref", "id": "@12" } }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 139,
+      "threadId": 1,
+      "file": "parking/Floor.java",
+      "line": 23,
+      "event": "line",
+      "frames": [
+        {
+          "method": "park",
+          "cls": "parking.Floor",
+          "line": 23,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@13" } }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "park",
+          "cls": "parking.ParkingLot",
+          "line": 16,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@13" } },
+            { "name": "floor", "type": "Floor", "value": { "k": "ref", "id": "@4" } }
+          ],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 10,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } },
+            { "name": "ticket", "type": "Ticket", "value": { "k": "ref", "id": "@12" } }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 140,
+      "threadId": 1,
+      "file": "parking/Floor.java",
+      "line": 23,
+      "event": "return",
+      "heapChanges": {
+        "@15": {
+          "id": "@15",
+          "cls": "java.util.Optional",
+          "kind": "object",
+          "fields": { "value": { "k": "null" } }
+        }
+      },
+      "returnValue": { "k": "ref", "id": "@15" }
+    },
+    {
+      "i": 141,
+      "threadId": 1,
+      "file": "parking/ParkingLot.java",
+      "line": 16,
+      "event": "line",
+      "frames": [
+        {
+          "method": "park",
+          "cls": "parking.ParkingLot",
+          "line": 16,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@13" } },
+            { "name": "floor", "type": "Floor", "value": { "k": "ref", "id": "@4" } }
+          ],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 10,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } },
+            { "name": "ticket", "type": "Ticket", "value": { "k": "ref", "id": "@12" } }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 142,
+      "threadId": 1,
+      "file": "parking/ParkingLot.java",
+      "line": 17,
+      "event": "line",
+      "frames": [
+        {
+          "method": "park",
+          "cls": "parking.ParkingLot",
+          "line": 17,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@13" } },
+            { "name": "floor", "type": "Floor", "value": { "k": "ref", "id": "@4" } },
+            {
+              "name": "spot",
+              "type": "Optional<ParkingSpot>",
+              "value": { "k": "ref", "id": "@15" }
+            }
+          ],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 10,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } },
+            { "name": "ticket", "type": "Ticket", "value": { "k": "ref", "id": "@12" } }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 143,
+      "threadId": 1,
+      "file": "parking/ParkingLot.java",
+      "line": 20,
+      "event": "line",
+      "frames": [
+        {
+          "method": "park",
+          "cls": "parking.ParkingLot",
+          "line": 20,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@13" } }
+          ],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 10,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } },
+            { "name": "ticket", "type": "Ticket", "value": { "k": "ref", "id": "@12" } }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 144,
+      "threadId": 1,
+      "file": "parking/ParkingLot.java",
+      "line": 15,
+      "event": "line",
+      "frames": [
+        {
+          "method": "park",
+          "cls": "parking.ParkingLot",
+          "line": 15,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@13" } }
+          ],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 10,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } },
+            { "name": "ticket", "type": "Ticket", "value": { "k": "ref", "id": "@12" } }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 145,
+      "threadId": 1,
+      "file": "parking/ParkingLot.java",
+      "line": 21,
+      "event": "line",
+      "frames": [
+        {
+          "method": "park",
+          "cls": "parking.ParkingLot",
+          "line": 21,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@13" } }
+          ],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 10,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } },
+            { "name": "ticket", "type": "Ticket", "value": { "k": "ref", "id": "@12" } }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 146,
+      "threadId": 1,
+      "file": "parking/Vehicle.java",
+      "line": 11,
+      "event": "call",
+      "frames": [
+        { "method": "plate", "cls": "parking.Vehicle", "line": 11, "locals": [], "thisRef": "@13" },
+        {
+          "method": "park",
+          "cls": "parking.ParkingLot",
+          "line": 21,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@13" } }
+          ],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 10,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } },
+            { "name": "ticket", "type": "Ticket", "value": { "k": "ref", "id": "@12" } }
+          ]
+        }
+      ]
+    },
+    { "i": 147, "threadId": 1, "file": "parking/Vehicle.java", "line": 11, "event": "line" },
+    {
+      "i": 148,
+      "threadId": 1,
+      "file": "parking/Vehicle.java",
+      "line": 11,
+      "event": "return",
+      "returnValue": { "k": "ref", "id": "@14" }
+    },
+    {
+      "i": 149,
+      "threadId": 1,
+      "file": "parking/ParkingLot.java",
+      "line": 21,
+      "event": "line",
+      "frames": [
+        {
+          "method": "park",
+          "cls": "parking.ParkingLot",
+          "line": 21,
+          "locals": [
+            { "name": "vehicle", "type": "Vehicle", "value": { "k": "ref", "id": "@13" } }
+          ],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 10,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } },
+            { "name": "ticket", "type": "Ticket", "value": { "k": "ref", "id": "@12" } }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 150,
+      "threadId": 1,
+      "file": "parking/ParkingLot.java",
+      "line": 21,
+      "event": "exception",
+      "note": "IllegalStateException: No spot for KA-09 — caught in main (line 11)"
+    },
+    {
+      "i": 151,
+      "threadId": 1,
+      "file": "parking/Client.java",
+      "line": 11,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 11,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } },
+            { "name": "ticket", "type": "Ticket", "value": { "k": "ref", "id": "@12" } }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 152,
+      "threadId": 1,
+      "file": "parking/Client.java",
+      "line": 12,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 12,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } },
+            { "name": "ticket", "type": "Ticket", "value": { "k": "ref", "id": "@12" } },
+            { "name": "e", "type": "IllegalStateException", "value": { "k": "ref", "id": "@16" } }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@16": {
+          "id": "@16",
+          "cls": "java.lang.IllegalStateException",
+          "kind": "object",
+          "fields": { "message": { "k": "ref", "id": "@17" } }
+        },
+        "@17": {
+          "id": "@17",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "No spot for KA-09",
+          "interned": false
+        }
+      }
+    },
+    {
+      "i": 153,
+      "threadId": 1,
+      "file": "parking/Client.java",
+      "line": 14,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "parking.Client",
+          "line": 14,
+          "locals": [
+            { "name": "args", "type": "String[]", "value": { "k": "ref", "id": "@1" } },
+            { "name": "lot", "type": "ParkingLot", "value": { "k": "ref", "id": "@2" } },
+            { "name": "ticket", "type": "Ticket", "value": { "k": "ref", "id": "@12" } }
+          ]
+        }
+      ],
+      "stdoutAppend": "No spot for KA-09\n"
+    },
+    { "i": 154, "threadId": 1, "file": "parking/Client.java", "line": 14, "event": "return" },
+    {
+      "i": 155,
+      "threadId": 1,
+      "file": "parking/Client.java",
+      "line": 14,
+      "event": "thread-end",
+      "frames": [],
+      "threads": [{ "id": 1, "name": "main", "state": "TERMINATED", "holds": [] }]
+    }
+  ],
+  "stdout": "Parked KA-01 at spot 102\nNo spot for KA-09\n",
+  "stderr": "",
+  "outcome": "ok"
+}

@@ -537,3 +537,62 @@ Known gaps / follow-ups:
   and that Chrome allows the page to call 127.0.0.1:7071 (the runner sends the CORS and
   private-network headers).
   Next suggested session: J11
+
+## J11 — Sequence view — 2026-11-06
+
+Status: done
+Changed:
+
+- src/views/sequence (new code): `model.ts`, `SequenceView.tsx`, `index.ts`, `README.md`,
+  `sequence.test.tsx`; fixture `fixtures/index.ts`, `fixtures/parking-lot/files/parking/*.java`
+  (Client, ParkingLot, Floor, ParkingSpot, Vehicle, Car, Truck, Ticket) and
+  `fixtures/parking-lot/trace.json` (156 steps, recorded by the J09 runner on JDK 21).
+- src/views: `index.ts` (exports sequence), `README.md`.
+- src/app/shell: `BottomDrawer.tsx` (Sequence tab plays the board's trace, `h-72`, "Open sample
+  trace" keeps the trace tab you are on), `TraceDrawer.test.tsx` (+1 test).
+- docs/VIEWS.md ("Sequence view implementation notes (J11)").
+
+Public APIs added/changed:
+
+- views: `buildSequence(trace, { collapseJdk? }) → SequenceModel { lifelines, messages,
+activations, threads, hiddenCalls }`, `messageAt(model, step) → row`, `stackLines(message)`,
+  `SequenceView({ trace, index, onSeek? })`, `SEQUENCE_WINDOW` (300); types `Lifeline`,
+  `SeqMessage` (`kind: 'call' | 'create' | 'return' | 'throw' | 'exception' | 'start'`),
+  `Activation`, `MessageKind`, `SequenceModel`, `SequenceOptions`.
+
+Registry entries added: none.
+Tests: +18 (sequence model + view 17, Sequence tab through the shell 1). javalab 261 (260 + 1
+skipped without `JAVALAB_RUNNER_URL`). lint, typecheck, prettier, `pnpm -r build` green.
+`pnpm -r test` green except `model.test.ts › parses 2,000 lines in under 300 ms`, which also
+fails on the J10 commit in this 2-CPU workspace when all packages test in parallel (passes alone:
+244 ms); not touched here — worth checking on the Mac.
+Done-when:
+
+- J-F5: on the parking-lot reference solution's recorded run, `park(Car @9)` draws
+  Client → ParkingLot → Floor → ParkingSpot (`canFit` on spot 101, then 102, then `assign` on 102)
+  with return values `false`, `true`, `Ticket @12`, in order (sequence.test.tsx).
+- Exceptions: the refused truck shows a red ✕ on ParkingLot with its stack and a red
+  `throws IllegalStateException` arrow back to Client (the runner sends no return for unwound
+  frames; the model pops them by stack depth); the runner's `parking-npe` golden trace shows the
+  uncaught NPE on Main.
+- Lifelines per object and per class (static), self-calls (`super(…)`), «create», found messages
+  for other threads, JDK collapse, current-step marker, click / Enter → player seek (also through
+  the shell: the editor line follows).
+
+Known gaps / follow-ups:
+
+- The parking-lot "reference solution" is a small fixture with a `Client` main, not J15's full
+  solution with JUnit tests (JUnit couldn't run here: Maven Central is blocked; the runner was
+  built with javac against Jackson 2.13.5 from source and its `/trace` used directly). When J15
+  lands, record the "park car" test with `traceTest` and re-run the J-F5 check on it (the client
+  lifeline will be the test class). Re-record command in `src/views/sequence/README.md`.
+- Not checked in a real browser: check arrowheads (`context-stroke` markers need a current
+  Chrome/Safari), the sticky lifeline header and scroll-to-current in the drawer.
+- Very long traces draw a 300-message window around the current step, not the whole run; no
+  zoom / "fold this activation" yet. Lifelines are never folded (a loop over 50 spots draws 50).
+- Clicking a lifeline header doesn't select the object in the memory view or highlight code yet
+  (only arrows seek).
+- Exception detection after a throw is a heuristic (returns before the next line step are
+  treated as exceptional exits). A `thrown: true` flag on return steps from the runner would make
+  it exact.
+- Next suggested session: J12

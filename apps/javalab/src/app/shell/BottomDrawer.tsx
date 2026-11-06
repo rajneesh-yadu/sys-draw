@@ -1,10 +1,10 @@
 /**
  * Bottom drawer: execution and review views. With a trace open on the active board, the player
- * bar sits on top and the Memory and Console tabs show the current step (J08). Tests shows the
+ * bar sits on top and the Memory, Sequence (J11) and Console tabs show the current step (J08). Tests shows the
  * latest JUnit results (J10). Other tabs are filled by later sessions.
  */
 import { SAMPLE_BOARD_NAME, SAMPLE_TRACE } from './sample-trace';
-import { ConsoleView, MemoryView, PlayerBar, TestsView, usePlayer } from '@/views';
+import { ConsoleView, MemoryView, PlayerBar, SequenceView, TestsView, usePlayer } from '@/views';
 import type { TracePlayer } from '@/trace';
 import { DRAWER_TABS, type DrawerTab } from '../prefs';
 import {
@@ -21,7 +21,7 @@ import {
 
 const TABS: Record<DrawerTab, { label: string; empty: string }> = {
   memory: { label: 'Memory', empty: 'Stack frames and heap objects of the current step.' },
-  sequence: { label: 'Sequence', empty: 'Sequence diagram generated from a trace (J11).' },
+  sequence: { label: 'Sequence', empty: 'Sequence diagram of every call in the trace.' },
   threads: { label: 'Threads', empty: 'Thread lanes, locks and deadlocks (J13).' },
   console: { label: 'Console', empty: 'Program output up to the current step.' },
   tests: {
@@ -58,6 +58,7 @@ export function BottomDrawer({
   // Results of this session's run (with test methods, so they can be traced), else the saved ones.
   const testRows = run?.tests ?? board.lastTests;
 
+  const traceTab = tab === 'memory' || tab === 'console' || tab === 'sequence';
   const openSample = () => {
     const r = store.getState().createBoardFromFiles(SAMPLE_BOARD_NAME, SAMPLE_TRACE.files);
     if (!r.ok) {
@@ -65,11 +66,10 @@ export function BottomDrawer({
       return;
     }
     sessions.getState().open(store.getState().activeBoardId, SAMPLE_TRACE);
-    onTab('memory');
+    onTab(traceTab ? tab : 'memory');
     onOpen(true);
   };
 
-  const traceTab = tab === 'memory' || tab === 'console';
   return (
     <section
       aria-label="Bottom drawer"
@@ -119,7 +119,7 @@ export function BottomDrawer({
         <div
           role="tabpanel"
           aria-label={TABS[tab].label}
-          className={`${player && tab === 'memory' ? 'h-72' : 'h-36'} overflow-auto px-3 py-2 text-xs text-slate-500`}
+          className={`${player && (tab === 'memory' || tab === 'sequence') ? 'h-72' : 'h-36'} overflow-auto px-3 py-2 text-xs text-slate-500`}
         >
           {player && traceTab ? (
             <TraceTab player={player} tab={tab} />
@@ -153,11 +153,17 @@ export function BottomDrawer({
   );
 }
 
-function TraceTab({ player, tab }: { player: TracePlayer; tab: 'memory' | 'console' }) {
+function TraceTab({
+  player,
+  tab,
+}: {
+  player: TracePlayer;
+  tab: 'memory' | 'console' | 'sequence';
+}) {
   const snap = usePlayer(player)!;
-  return tab === 'memory' ? (
-    <MemoryView exec={snap.exec} />
-  ) : (
-    <ConsoleView trace={player.trace} exec={snap.exec} />
-  );
+  if (tab === 'memory') return <MemoryView exec={snap.exec} />;
+  if (tab === 'sequence') {
+    return <SequenceView trace={player.trace} index={snap.index} onSeek={(i) => player.seek(i)} />;
+  }
+  return <ConsoleView trace={player.trace} exec={snap.exec} />;
 }

@@ -97,3 +97,23 @@ describe('trace player in the shell (J08)', () => {
     stop();
   });
 });
+
+describe('sequence tab in the shell (J11)', () => {
+  it('draws the sample trace and clicking an arrow moves the player and the editor', async () => {
+    const stop = await start();
+    fireEvent.click(drawerTab('Sequence'));
+    expect(screen.getByText(/No trace on this board yet/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Open sample trace' }));
+    expect(screen.getByRole('tab', { name: 'Sequence', selected: true })).toBeInTheDocument();
+    const view = screen.getByTestId('sequence-view');
+    const msgs = within(view).getAllByTestId('sequence-message');
+    expect(msgs.length).toBeGreaterThan(0);
+    const inc = msgs.find((m) => m.getAttribute('aria-label')?.startsWith('call increment()'))!;
+    fireEvent.click(inc);
+    const step = Number(inc.getAttribute('data-step'));
+    expect(screen.getByTestId('player-position')).toHaveTextContent(`Step ${step} / 39`);
+    expect(currentLine('demo/Counter.java')).toBeGreaterThan(0);
+    expect(inc).toHaveAttribute('data-current', 'true');
+    stop();
+  });
+});
