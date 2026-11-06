@@ -1,0 +1,1 @@
+{ "mainClass": "parking.Main", "about": "Interface + implementation (dynamic dispatch), a record, an array with null, an uncaught NullPointerException" }

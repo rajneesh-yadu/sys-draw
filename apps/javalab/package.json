@@ -11,7 +11,8 @@
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "schema:trace": "UPDATE_TRACE_SCHEMA=1 vitest run src/core/trace-json-schema.test.ts -t \"is up to date\""
   },
   "dependencies": {
     "@monaco-editor/react": "^4.7.0",

@@ -1,0 +1,1 @@
+{ "mainClass": "demo.Inventory", "renderHints": ["java.util.HashMap"], "about": "HashMap with renderer hint (real table, nodes), ArrayList summary, a lambda called back from JDK code" }

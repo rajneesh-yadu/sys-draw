@@ -64,3 +64,43 @@ mutated, so a view can keep the one it drew.
 `TracePlayer` wraps this as an external store (`subscribe`/`getSnapshot`) for React's
 `useSyncExternalStore`; views use `usePlayer(player)` from `@/views`. The shell keeps one player per
 board in memory (`app/workspace/trace-sessions.ts`); a board still only saves a `TraceRef` (J10).
+
+## Runner implementation notes (J09)
+
+Code in `runner/` (Java 21, Maven, no web framework); `runner/README.md` has the API, curl
+examples and the full recording rules. What the app can rely on:
+
+- **API**: `GET /health`, `POST /compile`, `POST /trace` (returns a `Trace`), `POST /test`
+  (returns `results: TestResult[]` and an optional `trace`), `POST /bytecode`. Compile errors
+  come back as diagnostics with 1-based `line`, `column`, `endLine`, `endColumn`. Errors are
+  `{ error }` with a 4xx/5xx status. CORS is open to `http://localhost:*` and
+  `http://127.0.0.1:*` pages only; other origins and non-localhost `Host` headers get 403.
+- **Trace shape** follows the diff rules in `src/core/schemas/trace.ts`. The runner's tests check
+  every trace against the JSON Schema exported from `TraceSchema` (committed as
+  `runner/src/test/resources/trace.schema.json`; `pnpm --filter @repo/javalab schema:trace`
+  refreshes it). `src/core/trace-json-schema.test.ts` also parses the runner's five golden
+  traces with the full `TraceSchema`, integrity checks included.
+- **Steps**: step 0 is the main thread's `thread-start` snapshot at the first user line (main's
+  own entry has no separate `call`). `call` steps carry the new stack (line = method's first
+  line), `return` steps still show the returning frame plus `returnValue`, and the step after a
+  return is a `line` step on the caller's line. `exception` steps have a `note` such as
+  "NumberFormatException: … — caught in parse (line 18)" or "… — not caught". `lock-acquire`/`lock-release` are derived
+  from held monitors between steps; `lock-wait` comes from contention and `wait()`. Output
+  printed by a line appears in `stdoutAppend` of the next step.
+- **Ids**: `@1, @2, …` in order of first sight (deterministic), statics `@static:<fqn>`
+  (`kind: 'class-static'`, user classes once initialised). Threads are numbered 1 (main), 2, …
+  in start order; JVM service threads are hidden.
+- **Interned strings**: true exactly for strings no `String` constructor built (literals and
+  compile-time constants). Gap: `intern()` of a string not yet in the pool still says false.
+- **JDK objects** are summarised (lists/sets/queues → `elements` + `fields.size`; maps → `fields`
+  keyed by key text; `renderHint` = class name). `renderHints: ['java.util.HashMap']` in the
+  request sends real internals instead (for J12 renderers).
+- **Limits**: per-request `limits: { timeoutMs, maxSteps, maxOutputBytes }` (defaults 10 s, 50k,
+  1 MB; caps 60 s, 200k, 4 MB). The output limit ends with outcome `step-limit` and
+  `error.type: 'OutputLimit'` (the outcome enum has no output-limit value).
+- **Tracing a test** (`/test` with `traceTest: 'pkg.ClassTest#method'`) runs that method directly
+  (before/after hooks, no JUnit engine) so the trace only shows the test's code; a failed
+  assertion gives outcome `exception`.
+- **Size**: changed objects are re-sent whole, so a loop that mutates a 50-element list costs
+  about 1 KB per step (≈3 MB for 2,600 steps). Fine for lessons; J21's perf pass may want
+  element-level diffs or gzip on disk.

@@ -395,3 +395,74 @@ Changed:
   Memory tab → Open sample trace: arrows line up, hover highlights, scrubber, play, Objects tab.
 - Tests ran on a Linux copy again (Mac node_modules has macOS-only binaries).
   Next suggested session: J09
+
+## J09 — Java runner (runner/, Java 21, Maven) — 2026-11-06
+
+Status: done, except running `mvn test` itself (Maven Central was unreachable here; see gaps)
+Changed:
+
+- runner/ (new): `pom.xml` (Jackson 2.18.2, JUnit 5.11.4 BOM, shade → `target/javalab-runner.jar`),
+  `start.sh`, `README.md` (API, curl examples, recording rules, safety), `.gitignore`.
+- runner/src/main/java/javalab/runner: `RunnerMain`, `http/RunnerServer` (JDK HttpServer on
+  127.0.0.1:7071), `compile/InMemoryCompiler` + `CompileService`, `trace/Tracer` (JDI),
+  `trace/HeapWalker`, `trace/TraceRecorder`, `trace/TypeNames`, `trace/TraceJob`,
+  `trace/TraceService`, `junit/TestService`, `bytecode/BytecodeService`, `child/TraceMain`,
+  `child/TestMain`, `ChildJvm`, `SourceFile`, `Limits`, `Json`, `Version`, `BadRequestException`.
+- runner/src/test: `GoldenTraceTest`, `TraceBehaviourTest`, `TestServiceTest`,
+  `CompileAndBytecodeTest`, `ServerTest`, `support/JsonSchema` (small draft-2020-12 validator),
+  `support/Support`; resources `trace.schema.json` (exported), `golden/{counter,recursion,
+string-pool,collections,parking-npe}/` (files, meta.json, trace.json).
+- apps/javalab: new `src/core/schemas/trace-json-schema.ts` (+ export in `schemas/index.ts`), new
+  `src/core/trace-json-schema.test.ts`, `package.json` script `schema:trace`;
+  docs/TRACE-AND-RUNNER.md ("Runner implementation notes (J09)").
+- Root: `package.json` scripts `runner` (`./runner/start.sh`) and `runner:test`; `.prettierignore`
+  (runner/target, runner/src/test/resources).
+
+Public APIs added/changed:
+
+- HTTP (runner): `GET /health`; `POST /compile {files, javaVersion?}` →
+  `{ok, diagnostics, classes, mainClasses}`; `POST /trace {files, mainClass?, args?, stdin?,
+javaVersion?, limits?, renderHints?}` → `Trace`; `POST /test {files, tests: {visible, hidden},
+javaVersion?, limits?, traceTest?, renderHints?}` → `{outcome, diagnostics, results, stdout,
+stderr, trace?}`; `POST /bytecode {files, javaVersion?, classes?}` →
+  `{ok, diagnostics, classes: [{className, file, javap}]}`. Diagnostic =
+  `{file, line, column, endLine, endColumn, severity, message, code}`.
+- javalab core: `traceJsonSchema(): Record<string, unknown>`, `TRACE_JSON_SCHEMA_PATH`.
+
+Registry entries added: none.
+Tests: Java 31 (5 golden traces; limits: step/time/output; stdin + args; deadlock cycle; worker
+threads + locks; render hints; snapshot vs replay; temp cleanup; JUnit pass/fail/error/hidden/
+timeout/@Disabled; trace of a failing test; compile diagnostics, javaVersion 17 vs 21, path
+validation, runner libs invisible to user code; javap; HTTP routes, gzip, CORS, Origin and Host
+checks; type names). javalab +7 (schema file up to date, 5 golden traces pass the full
+`TraceSchema`). `pnpm -r test` (javalab 208), `pnpm -r build`, lint, typecheck green.
+Done-when:
+
+- Traces validate against `trace.schema.json` in every Java test; the golden traces and six extra
+  traces (deadlock, producer/consumer with wait/notify, 2,600-step loop with snapshots, exception,
+  stdin, compile error) also pass the app's full `TraceSchema` integrity checks.
+- Every curl example in runner/README.md was run against a running runner (also from a single
+  jar whose path has a space, like "AI Projects"): all return the documented JSON.
+- `mvn test`: not run (see gaps). The same 31 tests pass when compiled with `javac --release 21
+-Xlint:all` and run on the JUnit Platform launcher.
+
+Known gaps / follow-ups:
+
+- Run `cd runner && mvn test` once on the Mac (needs JDK 21 + Maven). Here Maven Central was
+  blocked, so the tests ran against JUnit Platform 1.8.2 / Jupiter 5.8.2 (built from source) and
+  Jackson 2.16.1 instead of the pom's 5.11.4 / 2.18.2; only stable APIs are used. If a golden
+  trace differs on your JDK 21 build, check the diff and re-record with
+  `mvn test -Dgolden.update=true`.
+- Tracing speed: about 1–3 s per small program (JVM start + JDI round trips per step); a 10 s
+  limit allows a few thousand steps. Changed objects are re-sent whole (a 50-element list in a
+  loop ≈ 1 KB per step).
+- Locks: only Java monitors (`synchronized`, `wait`) show in `holds`/lock steps;
+  `java.util.concurrent` locks show only as thread states (J13). JDK-internal synchronized calls
+  (e.g. `Thread.start`, `join`) also show acquire/release of their objects.
+- `s.intern()` of a string not yet in the pool still shows `interned: false`.
+- Output limit uses outcome `step-limit` + `error.type: 'OutputLimit'` (no enum value for it).
+- No cancel endpoint yet: J10's "cancel run" can drop the fetch, but the run continues until its
+  limit. A `POST /cancel` with a run id is a small addition.
+- `pnpm runner` assumes a POSIX shell (macOS/Linux).
+- Tested in the Linux cloud workspace (JDK 21.0.12); not yet on macOS.
+  Next suggested session: J10

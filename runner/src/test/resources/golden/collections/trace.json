@@ -1,0 +1,2207 @@
+{
+  "version" : 1,
+  "source" : "runner",
+  "files" : [ {
+    "path" : "demo/Inventory.java",
+    "content" : "package demo;\n\nimport java.util.ArrayList;\nimport java.util.HashMap;\nimport java.util.List;\nimport java.util.Map;\n\npublic class Inventory {\n    private final Map<String, Integer> stock = new HashMap<>();\n    private final List<String> log = new ArrayList<>();\n\n    void add(String item, int qty) {\n        stock.merge(item, qty, Integer::sum);\n        log.add(\"+\" + qty + \" \" + item);\n    }\n\n    int total() {\n        int sum = 0;\n        for (int q : stock.values()) {\n            sum += q;\n        }\n        return sum;\n    }\n\n    public static void main(String[] args) {\n        Inventory inv = new Inventory();\n        inv.add(\"apple\", 3);\n        inv.add(\"pear\", 2);\n        inv.add(\"apple\", 1);\n        List<String> big = new ArrayList<>();\n        inv.stock.forEach((k, v) -> {\n            if (v > 2) {\n                big.add(k);\n            }\n        });\n        System.out.println(inv.total() + \" \" + big + \" \" + inv.log.size());\n    }\n}\n"
+  } ],
+  "mainClass" : "demo.Inventory",
+  "steps" : [ {
+    "i" : 0,
+    "threadId" : 1,
+    "file" : "demo/Inventory.java",
+    "line" : 26,
+    "event" : "thread-start",
+    "snapshot" : true,
+    "stacks" : [ {
+      "threadId" : 1,
+      "frames" : [ {
+        "method" : "main",
+        "cls" : "demo.Inventory",
+        "line" : 26,
+        "locals" : [ {
+          "name" : "args",
+          "type" : "String[]",
+          "value" : {
+            "k" : "ref",
+            "id" : "@1"
+          }
+        } ]
+      } ]
+    } ],
+    "heapChanges" : {
+      "@1" : {
+        "id" : "@1",
+        "cls" : "java.lang.String[]",
+        "kind" : "array",
+        "elements" : [ ]
+      }
+    },
+    "threads" : [ {
+      "id" : 1,
+      "name" : "main",
+      "state" : "RUNNABLE",
+      "holds" : [ ]
+    } ]
+  }, {
+    "i" : 1,
+    "threadId" : 1,
+    "file" : "demo/Inventory.java",
+    "line" : 8,
+    "event" : "call",
+    "frames" : [ {
+      "method" : "<init>",
+      "cls" : "demo.Inventory",
+      "line" : 8,
+      "locals" : [ ],
+      "thisRef" : "@2"
+    }, {
+      "method" : "main",
+      "cls" : "demo.Inventory",
+      "line" : 26,
+      "locals" : [ {
+        "name" : "args",
+        "type" : "String[]",
+        "value" : {
+          "k" : "ref",
+          "id" : "@1"
+        }
+      } ]
+    } ],
+    "heapChanges" : {
+      "@2" : {
+        "id" : "@2",
+        "cls" : "demo.Inventory",
+        "kind" : "object",
+        "fields" : {
+          "stock" : {
+            "k" : "null"
+          },
+          "log" : {
+            "k" : "null"
+          }
+        }
+      }
+    }
+  }, {
+    "i" : 2,
+    "threadId" : 1,
+    "file" : "demo/Inventory.java",
+    "line" : 8,
+    "event" : "line"
+  }, {
+    "i" : 3,
+    "threadId" : 1,
+    "file" : "demo/Inventory.java",
+    "line" : 9,
+    "event" : "line",
+    "frames" : [ {
+      "method" : "<init>",
+      "cls" : "demo.Inventory",
+      "line" : 9,
+      "locals" : [ ],
+      "thisRef" : "@2"
+    }, {
+      "method" : "main",
+      "cls" : "demo.Inventory",
+      "line" : 26,
+      "locals" : [ {
+        "name" : "args",
+        "type" : "String[]",
+        "value" : {
+          "k" : "ref",
+          "id" : "@1"
+        }
+      } ]
+    } ]
+  }, {
+    "i" : 4,
+    "threadId" : 1,
+    "file" : "demo/Inventory.java",
+    "line" : 10,
+    "event" : "line",
+    "frames" : [ {
+      "method" : "<init>",
+      "cls" : "demo.Inventory",
+      "line" : 10,
+      "locals" : [ ],
+      "thisRef" : "@2"
+    }, {
+      "method" : "main",
+      "cls" : "demo.Inventory",
+      "line" : 26,
+      "locals" : [ {
+        "name" : "args",
+        "type" : "String[]",
+        "value" : {
+          "k" : "ref",
+          "id" : "@1"
+        }
+      } ]
+    } ],
+    "heapChanges" : {
+      "@2" : {
+        "id" : "@2",
+        "cls" : "demo.Inventory",
+        "kind" : "object",
+        "fields" : {
+          "stock" : {
+            "k" : "ref",
+            "id" : "@3"
+          },
+          "log" : {
+            "k" : "null"
+          }
+        }
+      },
+      "@3" : {
+        "id" : "@3",
+        "cls" : "java.util.HashMap",
+        "kind" : "object",
+        "renderHint" : "java.util.HashMap",
+        "fields" : {
+          "keySet" : {
+            "k" : "null"
+          },
+          "values" : {
+            "k" : "null"
+          },
+          "table" : {
+            "k" : "null"
+          },
+          "entrySet" : {
+            "k" : "null"
+          },
+          "size" : {
+            "k" : "prim",
+            "type" : "int",
+            "v" : 0
+          },
+          "modCount" : {
+            "k" : "prim",
+            "type" : "int",
+            "v" : 0
+          },
+          "threshold" : {
+            "k" : "prim",
+            "type" : "int",
+            "v" : 0
+          },
+          "loadFactor" : {
+            "k" : "prim",
+            "type" : "float",
+            "v" : 0.75
+          }
+        }
+      }
+    }
+  }, {
+    "i" : 5,
+    "threadId" : 1,
+    "file" : "demo/Inventory.java",
+    "line" : 10,
+    "event" : "return",
+    "heapChanges" : {
+      "@2" : {
+        "id" : "@2",
+        "cls" : "demo.Inventory",
+        "kind" : "object",
+        "fields" : {
+          "stock" : {
+            "k" : "ref",
+            "id" : "@3"
+          },
+          "log" : {
+            "k" : "ref",
+            "id" : "@4"
+          }
+        }
+      },
+      "@4" : {
+        "id" : "@4",
+        "cls" : "java.util.ArrayList",
+        "kind" : "object",
+        "fields" : {
+          "size" : {
+            "k" : "prim",
+            "type" : "int",
+            "v" : 0
+          }
+        },
+        "renderHint" : "java.util.ArrayList",
+        "elements" : [ ]
+      }
+    }
+  }, {
+    "i" : 6,
+    "threadId" : 1,
+    "file" : "demo/Inventory.java",
+    "line" : 26,
+    "event" : "line",
+    "frames" : [ {
+      "method" : "main",
+      "cls" : "demo.Inventory",
+      "line" : 26,
+      "locals" : [ {
+        "name" : "args",
+        "type" : "String[]",
+        "value" : {
+          "k" : "ref",
+          "id" : "@1"
+        }
+      } ]
+    } ]
+  }, {
+    "i" : 7,
+    "threadId" : 1,
+    "file" : "demo/Inventory.java",
+    "line" : 27,
+    "event" : "line",
+    "frames" : [ {
+      "method" : "main",
+      "cls" : "demo.Inventory",
+      "line" : 27,
+      "locals" : [ {
+        "name" : "args",
+        "type" : "String[]",
+        "value" : {
+          "k" : "ref",
+          "id" : "@1"
+        }
+      }, {
+        "name" : "inv",
+        "type" : "Inventory",
+        "value" : {
+          "k" : "ref",
+          "id" : "@2"
+        }
+      } ]
+    } ]
+  }, {
+    "i" : 8,
+    "threadId" : 1,
+    "file" : "demo/Inventory.java",
+    "line" : 13,
+    "event" : "call",
+    "frames" : [ {
+      "method" : "add",
+      "cls" : "demo.Inventory",
+      "line" : 13,
+      "locals" : [ {
+        "name" : "item",
+        "type" : "String",
+        "value" : {
+          "k" : "ref",
+          "id" : "@5"
+        }
+      }, {
+        "name" : "qty",
+        "type" : "int",
+        "value" : {
+          "k" : "prim",
+          "type" : "int",
+          "v" : 3
+        }
+      } ],
+      "thisRef" : "@2"
+    }, {
+      "method" : "main",
+      "cls" : "demo.Inventory",
+      "line" : 27,
+      "locals" : [ {
+        "name" : "args",
+        "type" : "String[]",
+        "value" : {
+          "k" : "ref",
+          "id" : "@1"
+        }
+      }, {
+        "name" : "inv",
+        "type" : "Inventory",
+        "value" : {
+          "k" : "ref",
+          "id" : "@2"
+        }
+      } ]
+    } ],
+    "heapChanges" : {
+      "@5" : {
+        "id" : "@5",
+        "cls" : "java.lang.String",
+        "kind" : "string",
+        "text" : "apple",
+        "interned" : true
+      }
+    }
+  }, {
+    "i" : 9,
+    "threadId" : 1,
+    "file" : "demo/Inventory.java",
+    "line" : 13,
+    "event" : "line"
+  }, {
+    "i" : 10,
+    "threadId" : 1,
+    "file" : "demo/Inventory.java",
+    "line" : 14,
+    "event" : "line",
+    "frames" : [ {
+      "method" : "add",
+      "cls" : "demo.Inventory",
+      "line" : 14,
+      "locals" : [ {
+        "name" : "item",
+        "type" : "String",
+        "value" : {
+          "k" : "ref",
+          "id" : "@5"
+        }
+      }, {
+        "name" : "qty",
+        "type" : "int",
+        "value" : {
+          "k" : "prim",
+          "type" : "int",
+          "v" : 3
+        }
+      } ],
+      "thisRef" : "@2"
+    }, {
+      "method" : "main",
+      "cls" : "demo.Inventory",
+      "line" : 27,
+      "locals" : [ {
+        "name" : "args",
+        "type" : "String[]",
+        "value" : {
+          "k" : "ref",
+          "id" : "@1"
+        }
+      }, {
+        "name" : "inv",
+        "type" : "Inventory",
+        "value" : {
+          "k" : "ref",
+          "id" : "@2"
+        }
+      } ]
+    } ],
+    "heapChanges" : {
+      "@3" : {
+        "id" : "@3",
+        "cls" : "java.util.HashMap",
+        "kind" : "object",
+        "renderHint" : "java.util.HashMap",
+        "fields" : {
+          "keySet" : {
+            "k" : "null"
+          },
+          "values" : {
+            "k" : "null"
+          },
+          "table" : {
+            "k" : "ref",
+            "id" : "@6"
+          },
+          "entrySet" : {
+            "k" : "null"
+          },
+          "size" : {
+            "k" : "prim",
+            "type" : "int",
+            "v" : 1
+          },
+          "modCount" : {
+            "k" : "prim",
+            "type" : "int",
+            "v" : 1
+          },
+          "threshold" : {
+            "k" : "prim",
+            "type" : "int",
+            "v" : 12
+          },
+          "loadFactor" : {
+            "k" : "prim",
+            "type" : "float",
+            "v" : 0.75
+          }
+        }
+      },
+      "@6" : {
+        "id" : "@6",
+        "cls" : "java.util.HashMap$Node[]",
+        "kind" : "array",
+        "elements" : [ {
+          "k" : "null"
+        }, {
+          "k" : "ref",
+          "id" : "@7"
+        }, {
+          "k" : "null"
+        }, {
+          "k" : "null"
+        }, {
+          "k" : "null"
+        }, {
+          "k" : "null"
+        }, {
+          "k" : "null"
+        }, {
+          "k" : "null"
+        }, {
+          "k" : "null"
+        }, {
+          "k" : "null"
+        }, {
+          "k" : "null"
+        }, {
+          "k" : "null"
+        }, {
+          "k" : "null"
+        }, {
+          "k" : "null"
+        }, {
+          "k" : "null"
+        }, {
+          "k" : "null"
+        } ]
+      },
+      "@7" : {
+        "id" : "@7",
+        "cls" : "java.util.HashMap$Node",
+        "kind" : "object",
+        "fields" : {
+          "hash" : {
+            "k" : "prim",
+            "type" : "int",
+            "v" : 93030097
+          },
+          "key" : {
+            "k" : "ref",
+            "id" : "@5"
+          },
+          "value" : {
+            "k" : "ref",
+            "id" : "@8"
+          },
+          "next" : {
+            "k" : "null"
+          }
+        }
+      },
+      "@8" : {
+        "id" : "@8",
+        "cls" : "java.lang.Integer",
+        "kind" : "boxed",
+        "fields" : {
+          "value" : {
+            "k" : "prim",
+            "type" : "int",
+            "v" : 3
+          }
+        }
+      }
+    }
+  }, {
+    "i" : 11,
+    "threadId" : 1,
+    "file" : "demo/Inventory.java",
+    "line" : 15,
+    "event" : "line",
+    "frames" : [ {
+      "method" : "add",
+      "cls" : "demo.Inventory",
+      "line" : 15,
+      "locals" : [ {
+        "name" : "item",
+        "type" : "String",
+        "value" : {
+          "k" : "ref",
+          "id" : "@5"
+        }
+      }, {
+        "name" : "qty",
+        "type" : "int",
+        "value" : {
+          "k" : "prim",
+          "type" : "int",
+          "v" : 3
+        }
+      } ],
+      "thisRef" : "@2"
+    }, {
+      "method" : "main",
+      "cls" : "demo.Inventory",
+      "line" : 27,
+      "locals" : [ {
+        "name" : "args",
+        "type" : "String[]",
+        "value" : {
+          "k" : "ref",
+          "id" : "@1"
+        }
+      }, {
+        "name" : "inv",
+        "type" : "Inventory",
+        "value" : {
+          "k" : "ref",
+          "id" : "@2"
+        }
+      } ]
+    } ],
+    "heapChanges" : {
+      "@4" : {
+        "id" : "@4",
+        "cls" : "java.util.ArrayList",
+        "kind" : "object",
+        "fields" : {
+          "size" : {
+            "k" : "prim",
+            "type" : "int",
+            "v" : 1
+          }
+        },
+        "renderHint" : "java.util.ArrayList",
+        "elements" : [ {
+          "k" : "ref",
+          "id" : "@9"
+        } ]
+      },
+      "@9" : {
+        "id" : "@9",
+        "cls" : "java.lang.String",
+        "kind" : "string",
+        "text" : "+3 apple",
+        "interned" : false
+      }
+    }
+  }, {
+    "i" : 12,
+    "threadId" : 1,
+    "file" : "demo/Inventory.java",
+    "line" : 15,
+    "event" : "return"
+  }, {
+    "i" : 13,
+    "threadId" : 1,
+    "file" : "demo/Inventory.java",
+    "line" : 28,
+    "event" : "line",
+    "frames" : [ {
+      "method" : "main",
+      "cls" : "demo.Inventory",
+      "line" : 28,
+      "locals" : [ {
+        "name" : "args",
+        "type" : "String[]",
+        "value" : {
+          "k" : "ref",
+          "id" : "@1"
+        }
+      }, {
+        "name" : "inv",
+        "type" : "Inventory",
+        "value" : {
+          "k" : "ref",
+          "id" : "@2"
+        }
+      } ]
+    } ]
+  }, {
+    "i" : 14,
+    "threadId" : 1,
+    "file" : "demo/Inventory.java",
+    "line" : 13,
+    "event" : "call",
+    "frames" : [ {
+      "method" : "add",
+      "cls" : "demo.Inventory",
+      "line" : 13,
+      "locals" : [ {
+        "name" : "item",
+        "type" : "String",
+        "value" : {
+          "k" : "ref",
+          "id" : "@10"
+        }
+      }, {
+        "name" : "qty",
+        "type" : "int",
+        "value" : {
+          "k" : "prim",
+          "type" : "int",
+          "v" : 2
+        }
+      } ],
+      "thisRef" : "@2"
+    }, {
+      "method" : "main",
+      "cls" : "demo.Inventory",
+      "line" : 28,
+      "locals" : [ {
+        "name" : "args",
+        "type" : "String[]",
+        "value" : {
+          "k" : "ref",
+          "id" : "@1"
+        }
+      }, {
+        "name" : "inv",
+        "type" : "Inventory",
+        "value" : {
+          "k" : "ref",
+          "id" : "@2"
+        }
+      } ]
+    } ],
+    "heapChanges" : {
+      "@10" : {
+        "id" : "@10",
+        "cls" : "java.lang.String",
+        "kind" : "string",
+        "text" : "pear",
+        "interned" : true
+      }
+    }
+  }, {
+    "i" : 15,
+    "threadId" : 1,
+    "file" : "demo/Inventory.java",
+    "line" : 13,
+    "event" : "line"
+  }, {
+    "i" : 16,
+    "threadId" : 1,
+    "file" : "demo/Inventory.java",
+    "line" : 14,
+    "event" : "line",
+    "frames" : [ {
+      "method" : "add",
+      "cls" : "demo.Inventory",
+      "line" : 14,
+      "locals" : [ {
+        "name" : "item",
+        "type" : "String",
+        "value" : {
+          "k" : "ref",
+          "id" : "@10"
+        }
+      }, {
+        "name" : "qty",
+        "type" : "int",
+        "value" : {
+          "k" : "prim",
+          "type" : "int",
+          "v" : 2
+        }
+      } ],
+      "thisRef" : "@2"
+    }, {
+      "method" : "main",
+      "cls" : "demo.Inventory",
+      "line" : 28,
+      "locals" : [ {
+        "name" : "args",
+        "type" : "String[]",
+        "value" : {
+          "k" : "ref",
+          "id" : "@1"
+        }
+      }, {
+        "name" : "inv",
+        "type" : "Inventory",
+        "value" : {
+          "k" : "ref",
+          "id" : "@2"
+        }
+      } ]
+    } ],
+    "heapChanges" : {
+      "@3" : {
+        "id" : "@3",
+        "cls" : "java.util.HashMap",
+        "kind" : "object",
+        "renderHint" : "java.util.HashMap",
+        "fields" : {
+          "keySet" : {
+            "k" : "null"
+          },
+          "values" : {
+            "k" : "null"
+          },
+          "table" : {
+            "k" : "ref",
+            "id" : "@6"
+          },
+          "entrySet" : {
+            "k" : "null"
+          },
+          "size" : {
+            "k" : "prim",
+            "type" : "int",
+            "v" : 2
+          },
+          "modCount" : {
+            "k" : "prim",
+            "type" : "int",
+            "v" : 2
+          },
+          "threshold" : {
+            "k" : "prim",
+            "type" : "int",
+            "v" : 12
+          },
+          "loadFactor" : {
+            "k" : "prim",
+            "type" : "float",
+            "v" : 0.75
+          }
+        }
+      },
+      "@6" : {
+        "id" : "@6",
+        "cls" : "java.util.HashMap$Node[]",
+        "kind" : "array",
+        "elements" : [ {
+          "k" : "null"
+        }, {
+          "k" : "ref",
+          "id" : "@7"
+        }, {
+          "k" : "ref",
+          "id" : "@11"
+        }, {
+          "k" : "null"
+        }, {
+          "k" : "null"
+        }, {
+          "k" : "null"
+        }, {
+          "k" : "null"
+        }, {
+          "k" : "null"
+        }, {
+          "k" : "null"
+        }, {
+          "k" : "null"
+        }, {
+          "k" : "null"
+        }, {
+          "k" : "null"
+        }, {
+          "k" : "null"
+        }, {
+          "k" : "null"
+        }, {
+          "k" : "null"
+        }, {
+          "k" : "null"
+        } ]
+      },
+      "@11" : {
+        "id" : "@11",
+        "cls" : "java.util.HashMap$Node",
+        "kind" : "object",
+        "fields" : {
+          "hash" : {
+            "k" : "prim",
+            "type" : "int",
+            "v" : 3436754
+          },
+          "key" : {
+            "k" : "ref",
+            "id" : "@10"
+          },
+          "value" : {
+            "k" : "ref",
+            "id" : "@12"
+          },
+          "next" : {
+            "k" : "null"
+          }
+        }
+      },
+      "@12" : {
+        "id" : "@12",
+        "cls" : "java.lang.Integer",
+        "kind" : "boxed",
+        "fields" : {
+          "value" : {
+            "k" : "prim",
+            "type" : "int",
+            "v" : 2
+          }
+        }
+      }
+    }
+  }, {
+    "i" : 17,
+    "threadId" : 1,
+    "file" : "demo/Inventory.java",
+    "line" : 15,
+    "event" : "line",
+    "frames" : [ {
+      "method" : "add",
+      "cls" : "demo.Inventory",
+      "line" : 15,
+      "locals" : [ {
+        "name" : "item",
+        "type" : "String",
+        "value" : {
+          "k" : "ref",
+          "id" : "@10"
+        }
+      }, {
+        "name" : "qty",
+        "type" : "int",
+        "value" : {
+          "k" : "prim",
+          "type" : "int",
+          "v" : 2
+        }
+      } ],
+      "thisRef" : "@2"
+    }, {
+      "method" : "main",
+      "cls" : "demo.Inventory",
+      "line" : 28,
+      "locals" : [ {
+        "name" : "args",
+        "type" : "String[]",
+        "value" : {
+          "k" : "ref",
+          "id" : "@1"
+        }
+      }, {
+        "name" : "inv",
+        "type" : "Inventory",
+        "value" : {
+          "k" : "ref",
+          "id" : "@2"
+        }
+      } ]
+    } ],
+    "heapChanges" : {
+      "@4" : {
+        "id" : "@4",
+        "cls" : "java.util.ArrayList",
+        "kind" : "object",
+        "fields" : {
+          "size" : {
+            "k" : "prim",
+            "type" : "int",
+            "v" : 2
+          }
+        },
+        "renderHint" : "java.util.ArrayList",
+        "elements" : [ {
+          "k" : "ref",
+          "id" : "@9"
+        }, {
+          "k" : "ref",
+          "id" : "@13"
+        } ]
+      },
+      "@13" : {
+        "id" : "@13",
+        "cls" : "java.lang.String",
+        "kind" : "string",
+        "text" : "+2 pear",
+        "interned" : false
+      }
+    }
+  }, {
+    "i" : 18,
+    "threadId" : 1,
+    "file" : "demo/Inventory.java",
+    "line" : 15,
+    "event" : "return"
+  }, {
+    "i" : 19,
+    "threadId" : 1,
+    "file" : "demo/Inventory.java",
+    "line" : 29,
+    "event" : "line",
+    "frames" : [ {
+      "method" : "main",
+      "cls" : "demo.Inventory",
+      "line" : 29,
+      "locals" : [ {
+        "name" : "args",
+        "type" : "String[]",
+        "value" : {
+          "k" : "ref",
+          "id" : "@1"
+        }
+      }, {
+        "name" : "inv",
+        "type" : "Inventory",
+        "value" : {
+          "k" : "ref",
+          "id" : "@2"
+        }
+      } ]
+    } ]
+  }, {
+    "i" : 20,
+    "threadId" : 1,
+    "file" : "demo/Inventory.java",
+    "line" : 13,
+    "event" : "call",
+    "frames" : [ {
+      "method" : "add",
+      "cls" : "demo.Inventory",
+      "line" : 13,
+      "locals" : [ {
+        "name" : "item",
+        "type" : "String",
+        "value" : {
+          "k" : "ref",
+          "id" : "@5"
+        }
+      }, {
+        "name" : "qty",
+        "type" : "int",
+        "value" : {
+          "k" : "prim",
+          "type" : "int",
+          "v" : 1
+        }
+      } ],
+      "thisRef" : "@2"
+    }, {
+      "method" : "main",
+      "cls" : "demo.Inventory",
+      "line" : 29,
+      "locals" : [ {
+        "name" : "args",
+        "type" : "String[]",
+        "value" : {
+          "k" : "ref",
+          "id" : "@1"
+        }
+      }, {
+        "name" : "inv",
+        "type" : "Inventory",
+        "value" : {
+          "k" : "ref",
+          "id" : "@2"
+        }
+      } ]
+    } ]
+  }, {
+    "i" : 21,
+    "threadId" : 1,
+    "file" : "demo/Inventory.java",
+    "line" : 13,
+    "event" : "line"
+  }, {
+    "i" : 22,
+    "threadId" : 1,
+    "file" : "demo/Inventory.java",
+    "line" : 14,
+    "event" : "line",
+    "frames" : [ {
+      "method" : "add",
+      "cls" : "demo.Inventory",
+      "line" : 14,
+      "locals" : [ {
+        "name" : "item",
+        "type" : "String",
+        "value" : {
+          "k" : "ref",
+          "id" : "@5"
+        }
+      }, {
+        "name" : "qty",
+        "type" : "int",
+        "value" : {
+          "k" : "prim",
+          "type" : "int",
+          "v" : 1
+        }
+      } ],
+      "thisRef" : "@2"
+    }, {
+      "method" : "main",
+      "cls" : "demo.Inventory",
+      "line" : 29,
+      "locals" : [ {
+        "name" : "args",
+        "type" : "String[]",
+        "value" : {
+          "k" : "ref",
+          "id" : "@1"
+        }
+      }, {
+        "name" : "inv",
+        "type" : "Inventory",
+        "value" : {
+          "k" : "ref",
+          "id" : "@2"
+        }
+      } ]
+    } ],
+    "heapChanges" : {
+      "@7" : {
+        "id" : "@7",
+        "cls" : "java.util.HashMap$Node",
+        "kind" : "object",
+        "fields" : {
+          "hash" : {
+            "k" : "prim",
+            "type" : "int",
+            "v" : 93030097
+          },
+          "key" : {
+            "k" : "ref",
+            "id" : "@5"
+          },
+          "value" : {
+            "k" : "ref",
+            "id" : "@14"
+          },
+          "next" : {
+            "k" : "null"
+          }
+        }
+      },
+      "@14" : {
+        "id" : "@14",
+        "cls" : "java.lang.Integer",
+        "kind" : "boxed",
+        "fields" : {
+          "value" : {
+            "k" : "prim",
+            "type" : "int",
+            "v" : 4
+          }
+        }
+      }
+    }
+  }, {
+    "i" : 23,
+    "threadId" : 1,
+    "file" : "demo/Inventory.java",
+    "line" : 15,
+    "event" : "line",
+    "frames" : [ {
+      "method" : "add",
+      "cls" : "demo.Inventory",
+      "line" : 15,
+      "locals" : [ {
+        "name" : "item",
+        "type" : "String",
+        "value" : {
+          "k" : "ref",
+          "id" : "@5"
+        }
+      }, {
+        "name" : "qty",
+        "type" : "int",
+        "value" : {
+          "k" : "prim",
+          "type" : "int",
+          "v" : 1
+        }
+      } ],
+      "thisRef" : "@2"
+    }, {
+      "method" : "main",
+      "cls" : "demo.Inventory",
+      "line" : 29,
+      "locals" : [ {
+        "name" : "args",
+        "type" : "String[]",
+        "value" : {
+          "k" : "ref",
+          "id" : "@1"
+        }
+      }, {
+        "name" : "inv",
+        "type" : "Inventory",
+        "value" : {
+          "k" : "ref",
+          "id" : "@2"
+        }
+      } ]
+    } ],
+    "heapChanges" : {
+      "@4" : {
+        "id" : "@4",
+        "cls" : "java.util.ArrayList",
+        "kind" : "object",
+        "fields" : {
+          "size" : {
+            "k" : "prim",
+            "type" : "int",
+            "v" : 3
+          }
+        },
+        "renderHint" : "java.util.ArrayList",
+        "elements" : [ {
+          "k" : "ref",
+          "id" : "@9"
+        }, {
+          "k" : "ref",
+          "id" : "@13"
+        }, {
+          "k" : "ref",
+          "id" : "@15"
+        } ]
+      },
+      "@15" : {
+        "id" : "@15",
+        "cls" : "java.lang.String",
+        "kind" : "string",
+        "text" : "+1 apple",
+        "interned" : false
+      }
+    }
+  }, {
+    "i" : 24,
+    "threadId" : 1,
+    "file" : "demo/Inventory.java",
+    "line" : 15,
+    "event" : "return"
+  }, {
+    "i" : 25,
+    "threadId" : 1,
+    "file" : "demo/Inventory.java",
+    "line" : 30,
+    "event" : "line",
+    "frames" : [ {
+      "method" : "main",
+      "cls" : "demo.Inventory",
+      "line" : 30,
+      "locals" : [ {
+        "name" : "args",
+        "type" : "String[]",
+        "value" : {
+          "k" : "ref",
+          "id" : "@1"
+        }
+      }, {
+        "name" : "inv",
+        "type" : "Inventory",
+        "value" : {
+          "k" : "ref",
+          "id" : "@2"
+        }
+      } ]
+    } ]
+  }, {
+    "i" : 26,
+    "threadId" : 1,
+    "file" : "demo/Inventory.java",
+    "line" : 31,
+    "event" : "line",
+    "frames" : [ {
+      "method" : "main",
+      "cls" : "demo.Inventory",
+      "line" : 31,
+      "locals" : [ {
+        "name" : "args",
+        "type" : "String[]",
+        "value" : {
+          "k" : "ref",
+          "id" : "@1"
+        }
+      }, {
+        "name" : "inv",
+        "type" : "Inventory",
+        "value" : {
+          "k" : "ref",
+          "id" : "@2"
+        }
+      }, {
+        "name" : "big",
+        "type" : "List<String>",
+        "value" : {
+          "k" : "ref",
+          "id" : "@16"
+        }
+      } ]
+    } ],
+    "heapChanges" : {
+      "@16" : {
+        "id" : "@16",
+        "cls" : "java.util.ArrayList",
+        "kind" : "object",
+        "fields" : {
+          "size" : {
+            "k" : "prim",
+            "type" : "int",
+            "v" : 0
+          }
+        },
+        "renderHint" : "java.util.ArrayList",
+        "elements" : [ ]
+      }
+    }
+  }, {
+    "i" : 27,
+    "threadId" : 1,
+    "file" : "demo/Inventory.java",
+    "line" : 32,
+    "event" : "call",
+    "frames" : [ {
+      "method" : "lambda$main$0",
+      "cls" : "demo.Inventory",
+      "line" : 32,
+      "locals" : [ {
+        "name" : "big",
+        "type" : "List",
+        "value" : {
+          "k" : "ref",
+          "id" : "@16"
+        }
+      }, {
+        "name" : "k",
+        "type" : "String",
+        "value" : {
+          "k" : "ref",
+          "id" : "@5"
+        }
+      }, {
+        "name" : "v",
+        "type" : "Integer",
+        "value" : {
+          "k" : "ref",
+          "id" : "@14"
+        }
+      } ]
+    }, {
+      "method" : "main",
+      "cls" : "demo.Inventory",
+      "line" : 31,
+      "locals" : [ {
+        "name" : "args",
+        "type" : "String[]",
+        "value" : {
+          "k" : "ref",
+          "id" : "@1"
+        }
+      }, {
+        "name" : "inv",
+        "type" : "Inventory",
+        "value" : {
+          "k" : "ref",
+          "id" : "@2"
+        }
+      }, {
+        "name" : "big",
+        "type" : "List<String>",
+        "value" : {
+          "k" : "ref",
+          "id" : "@16"
+        }
+      } ]
+    } ]
+  }, {
+    "i" : 28,
+    "threadId" : 1,
+    "file" : "demo/Inventory.java",
+    "line" : 32,
+    "event" : "line"
+  }, {
+    "i" : 29,
+    "threadId" : 1,
+    "file" : "demo/Inventory.java",
+    "line" : 33,
+    "event" : "line",
+    "frames" : [ {
+      "method" : "lambda$main$0",
+      "cls" : "demo.Inventory",
+      "line" : 33,
+      "locals" : [ {
+        "name" : "big",
+        "type" : "List",
+        "value" : {
+          "k" : "ref",
+          "id" : "@16"
+        }
+      }, {
+        "name" : "k",
+        "type" : "String",
+        "value" : {
+          "k" : "ref",
+          "id" : "@5"
+        }
+      }, {
+        "name" : "v",
+        "type" : "Integer",
+        "value" : {
+          "k" : "ref",
+          "id" : "@14"
+        }
+      } ]
+    }, {
+      "method" : "main",
+      "cls" : "demo.Inventory",
+      "line" : 31,
+      "locals" : [ {
+        "name" : "args",
+        "type" : "String[]",
+        "value" : {
+          "k" : "ref",
+          "id" : "@1"
+        }
+      }, {
+        "name" : "inv",
+        "type" : "Inventory",
+        "value" : {
+          "k" : "ref",
+          "id" : "@2"
+        }
+      }, {
+        "name" : "big",
+        "type" : "List<String>",
+        "value" : {
+          "k" : "ref",
+          "id" : "@16"
+        }
+      } ]
+    } ]
+  }, {
+    "i" : 30,
+    "threadId" : 1,
+    "file" : "demo/Inventory.java",
+    "line" : 35,
+    "event" : "line",
+    "frames" : [ {
+      "method" : "lambda$main$0",
+      "cls" : "demo.Inventory",
+      "line" : 35,
+      "locals" : [ {
+        "name" : "big",
+        "type" : "List",
+        "value" : {
+          "k" : "ref",
+          "id" : "@16"
+        }
+      }, {
+        "name" : "k",
+        "type" : "String",
+        "value" : {
+          "k" : "ref",
+          "id" : "@5"
+        }
+      }, {
+        "name" : "v",
+        "type" : "Integer",
+        "value" : {
+          "k" : "ref",
+          "id" : "@14"
+        }
+      } ]
+    }, {
+      "method" : "main",
+      "cls" : "demo.Inventory",
+      "line" : 31,
+      "locals" : [ {
+        "name" : "args",
+        "type" : "String[]",
+        "value" : {
+          "k" : "ref",
+          "id" : "@1"
+        }
+      }, {
+        "name" : "inv",
+        "type" : "Inventory",
+        "value" : {
+          "k" : "ref",
+          "id" : "@2"
+        }
+      }, {
+        "name" : "big",
+        "type" : "List<String>",
+        "value" : {
+          "k" : "ref",
+          "id" : "@16"
+        }
+      } ]
+    } ],
+    "heapChanges" : {
+      "@16" : {
+        "id" : "@16",
+        "cls" : "java.util.ArrayList",
+        "kind" : "object",
+        "fields" : {
+          "size" : {
+            "k" : "prim",
+            "type" : "int",
+            "v" : 1
+          }
+        },
+        "renderHint" : "java.util.ArrayList",
+        "elements" : [ {
+          "k" : "ref",
+          "id" : "@5"
+        } ]
+      }
+    }
+  }, {
+    "i" : 31,
+    "threadId" : 1,
+    "file" : "demo/Inventory.java",
+    "line" : 35,
+    "event" : "return"
+  }, {
+    "i" : 32,
+    "threadId" : 1,
+    "file" : "demo/Inventory.java",
+    "line" : 32,
+    "event" : "call",
+    "frames" : [ {
+      "method" : "lambda$main$0",
+      "cls" : "demo.Inventory",
+      "line" : 32,
+      "locals" : [ {
+        "name" : "big",
+        "type" : "List",
+        "value" : {
+          "k" : "ref",
+          "id" : "@16"
+        }
+      }, {
+        "name" : "k",
+        "type" : "String",
+        "value" : {
+          "k" : "ref",
+          "id" : "@10"
+        }
+      }, {
+        "name" : "v",
+        "type" : "Integer",
+        "value" : {
+          "k" : "ref",
+          "id" : "@12"
+        }
+      } ]
+    }, {
+      "method" : "main",
+      "cls" : "demo.Inventory",
+      "line" : 31,
+      "locals" : [ {
+        "name" : "args",
+        "type" : "String[]",
+        "value" : {
+          "k" : "ref",
+          "id" : "@1"
+        }
+      }, {
+        "name" : "inv",
+        "type" : "Inventory",
+        "value" : {
+          "k" : "ref",
+          "id" : "@2"
+        }
+      }, {
+        "name" : "big",
+        "type" : "List<String>",
+        "value" : {
+          "k" : "ref",
+          "id" : "@16"
+        }
+      } ]
+    } ]
+  }, {
+    "i" : 33,
+    "threadId" : 1,
+    "file" : "demo/Inventory.java",
+    "line" : 32,
+    "event" : "line"
+  }, {
+    "i" : 34,
+    "threadId" : 1,
+    "file" : "demo/Inventory.java",
+    "line" : 35,
+    "event" : "line",
+    "frames" : [ {
+      "method" : "lambda$main$0",
+      "cls" : "demo.Inventory",
+      "line" : 35,
+      "locals" : [ {
+        "name" : "big",
+        "type" : "List",
+        "value" : {
+          "k" : "ref",
+          "id" : "@16"
+        }
+      }, {
+        "name" : "k",
+        "type" : "String",
+        "value" : {
+          "k" : "ref",
+          "id" : "@10"
+        }
+      }, {
+        "name" : "v",
+        "type" : "Integer",
+        "value" : {
+          "k" : "ref",
+          "id" : "@12"
+        }
+      } ]
+    }, {
+      "method" : "main",
+      "cls" : "demo.Inventory",
+      "line" : 31,
+      "locals" : [ {
+        "name" : "args",
+        "type" : "String[]",
+        "value" : {
+          "k" : "ref",
+          "id" : "@1"
+        }
+      }, {
+        "name" : "inv",
+        "type" : "Inventory",
+        "value" : {
+          "k" : "ref",
+          "id" : "@2"
+        }
+      }, {
+        "name" : "big",
+        "type" : "List<String>",
+        "value" : {
+          "k" : "ref",
+          "id" : "@16"
+        }
+      } ]
+    } ]
+  }, {
+    "i" : 35,
+    "threadId" : 1,
+    "file" : "demo/Inventory.java",
+    "line" : 35,
+    "event" : "return"
+  }, {
+    "i" : 36,
+    "threadId" : 1,
+    "file" : "demo/Inventory.java",
+    "line" : 36,
+    "event" : "line",
+    "frames" : [ {
+      "method" : "main",
+      "cls" : "demo.Inventory",
+      "line" : 36,
+      "locals" : [ {
+        "name" : "args",
+        "type" : "String[]",
+        "value" : {
+          "k" : "ref",
+          "id" : "@1"
+        }
+      }, {
+        "name" : "inv",
+        "type" : "Inventory",
+        "value" : {
+          "k" : "ref",
+          "id" : "@2"
+        }
+      }, {
+        "name" : "big",
+        "type" : "List<String>",
+        "value" : {
+          "k" : "ref",
+          "id" : "@16"
+        }
+      } ]
+    } ]
+  }, {
+    "i" : 37,
+    "threadId" : 1,
+    "file" : "demo/Inventory.java",
+    "line" : 18,
+    "event" : "call",
+    "frames" : [ {
+      "method" : "total",
+      "cls" : "demo.Inventory",
+      "line" : 18,
+      "locals" : [ ],
+      "thisRef" : "@2"
+    }, {
+      "method" : "main",
+      "cls" : "demo.Inventory",
+      "line" : 36,
+      "locals" : [ {
+        "name" : "args",
+        "type" : "String[]",
+        "value" : {
+          "k" : "ref",
+          "id" : "@1"
+        }
+      }, {
+        "name" : "inv",
+        "type" : "Inventory",
+        "value" : {
+          "k" : "ref",
+          "id" : "@2"
+        }
+      }, {
+        "name" : "big",
+        "type" : "List<String>",
+        "value" : {
+          "k" : "ref",
+          "id" : "@16"
+        }
+      } ]
+    } ]
+  }, {
+    "i" : 38,
+    "threadId" : 1,
+    "file" : "demo/Inventory.java",
+    "line" : 18,
+    "event" : "line"
+  }, {
+    "i" : 39,
+    "threadId" : 1,
+    "file" : "demo/Inventory.java",
+    "line" : 19,
+    "event" : "line",
+    "frames" : [ {
+      "method" : "total",
+      "cls" : "demo.Inventory",
+      "line" : 19,
+      "locals" : [ {
+        "name" : "sum",
+        "type" : "int",
+        "value" : {
+          "k" : "prim",
+          "type" : "int",
+          "v" : 0
+        }
+      } ],
+      "thisRef" : "@2"
+    }, {
+      "method" : "main",
+      "cls" : "demo.Inventory",
+      "line" : 36,
+      "locals" : [ {
+        "name" : "args",
+        "type" : "String[]",
+        "value" : {
+          "k" : "ref",
+          "id" : "@1"
+        }
+      }, {
+        "name" : "inv",
+        "type" : "Inventory",
+        "value" : {
+          "k" : "ref",
+          "id" : "@2"
+        }
+      }, {
+        "name" : "big",
+        "type" : "List<String>",
+        "value" : {
+          "k" : "ref",
+          "id" : "@16"
+        }
+      } ]
+    } ]
+  }, {
+    "i" : 40,
+    "threadId" : 1,
+    "file" : "demo/Inventory.java",
+    "line" : 20,
+    "event" : "line",
+    "frames" : [ {
+      "method" : "total",
+      "cls" : "demo.Inventory",
+      "line" : 20,
+      "locals" : [ {
+        "name" : "sum",
+        "type" : "int",
+        "value" : {
+          "k" : "prim",
+          "type" : "int",
+          "v" : 0
+        }
+      }, {
+        "name" : "q",
+        "type" : "int",
+        "value" : {
+          "k" : "prim",
+          "type" : "int",
+          "v" : 4
+        }
+      } ],
+      "thisRef" : "@2"
+    }, {
+      "method" : "main",
+      "cls" : "demo.Inventory",
+      "line" : 36,
+      "locals" : [ {
+        "name" : "args",
+        "type" : "String[]",
+        "value" : {
+          "k" : "ref",
+          "id" : "@1"
+        }
+      }, {
+        "name" : "inv",
+        "type" : "Inventory",
+        "value" : {
+          "k" : "ref",
+          "id" : "@2"
+        }
+      }, {
+        "name" : "big",
+        "type" : "List<String>",
+        "value" : {
+          "k" : "ref",
+          "id" : "@16"
+        }
+      } ]
+    } ],
+    "heapChanges" : {
+      "@3" : {
+        "id" : "@3",
+        "cls" : "java.util.HashMap",
+        "kind" : "object",
+        "renderHint" : "java.util.HashMap",
+        "fields" : {
+          "keySet" : {
+            "k" : "null"
+          },
+          "values" : {
+            "k" : "ref",
+            "id" : "@17"
+          },
+          "table" : {
+            "k" : "ref",
+            "id" : "@6"
+          },
+          "entrySet" : {
+            "k" : "null"
+          },
+          "size" : {
+            "k" : "prim",
+            "type" : "int",
+            "v" : 2
+          },
+          "modCount" : {
+            "k" : "prim",
+            "type" : "int",
+            "v" : 2
+          },
+          "threshold" : {
+            "k" : "prim",
+            "type" : "int",
+            "v" : 12
+          },
+          "loadFactor" : {
+            "k" : "prim",
+            "type" : "float",
+            "v" : 0.75
+          }
+        }
+      },
+      "@17" : {
+        "id" : "@17",
+        "cls" : "java.util.HashMap$Values",
+        "kind" : "object",
+        "fields" : {
+          "this$0" : {
+            "k" : "ref",
+            "id" : "@3"
+          }
+        }
+      }
+    }
+  }, {
+    "i" : 41,
+    "threadId" : 1,
+    "file" : "demo/Inventory.java",
+    "line" : 21,
+    "event" : "line",
+    "frames" : [ {
+      "method" : "total",
+      "cls" : "demo.Inventory",
+      "line" : 21,
+      "locals" : [ {
+        "name" : "sum",
+        "type" : "int",
+        "value" : {
+          "k" : "prim",
+          "type" : "int",
+          "v" : 4
+        }
+      } ],
+      "thisRef" : "@2"
+    }, {
+      "method" : "main",
+      "cls" : "demo.Inventory",
+      "line" : 36,
+      "locals" : [ {
+        "name" : "args",
+        "type" : "String[]",
+        "value" : {
+          "k" : "ref",
+          "id" : "@1"
+        }
+      }, {
+        "name" : "inv",
+        "type" : "Inventory",
+        "value" : {
+          "k" : "ref",
+          "id" : "@2"
+        }
+      }, {
+        "name" : "big",
+        "type" : "List<String>",
+        "value" : {
+          "k" : "ref",
+          "id" : "@16"
+        }
+      } ]
+    } ]
+  }, {
+    "i" : 42,
+    "threadId" : 1,
+    "file" : "demo/Inventory.java",
+    "line" : 19,
+    "event" : "line",
+    "frames" : [ {
+      "method" : "total",
+      "cls" : "demo.Inventory",
+      "line" : 19,
+      "locals" : [ {
+        "name" : "sum",
+        "type" : "int",
+        "value" : {
+          "k" : "prim",
+          "type" : "int",
+          "v" : 4
+        }
+      } ],
+      "thisRef" : "@2"
+    }, {
+      "method" : "main",
+      "cls" : "demo.Inventory",
+      "line" : 36,
+      "locals" : [ {
+        "name" : "args",
+        "type" : "String[]",
+        "value" : {
+          "k" : "ref",
+          "id" : "@1"
+        }
+      }, {
+        "name" : "inv",
+        "type" : "Inventory",
+        "value" : {
+          "k" : "ref",
+          "id" : "@2"
+        }
+      }, {
+        "name" : "big",
+        "type" : "List<String>",
+        "value" : {
+          "k" : "ref",
+          "id" : "@16"
+        }
+      } ]
+    } ]
+  }, {
+    "i" : 43,
+    "threadId" : 1,
+    "file" : "demo/Inventory.java",
+    "line" : 20,
+    "event" : "line",
+    "frames" : [ {
+      "method" : "total",
+      "cls" : "demo.Inventory",
+      "line" : 20,
+      "locals" : [ {
+        "name" : "sum",
+        "type" : "int",
+        "value" : {
+          "k" : "prim",
+          "type" : "int",
+          "v" : 4
+        }
+      }, {
+        "name" : "q",
+        "type" : "int",
+        "value" : {
+          "k" : "prim",
+          "type" : "int",
+          "v" : 2
+        }
+      } ],
+      "thisRef" : "@2"
+    }, {
+      "method" : "main",
+      "cls" : "demo.Inventory",
+      "line" : 36,
+      "locals" : [ {
+        "name" : "args",
+        "type" : "String[]",
+        "value" : {
+          "k" : "ref",
+          "id" : "@1"
+        }
+      }, {
+        "name" : "inv",
+        "type" : "Inventory",
+        "value" : {
+          "k" : "ref",
+          "id" : "@2"
+        }
+      }, {
+        "name" : "big",
+        "type" : "List<String>",
+        "value" : {
+          "k" : "ref",
+          "id" : "@16"
+        }
+      } ]
+    } ]
+  }, {
+    "i" : 44,
+    "threadId" : 1,
+    "file" : "demo/Inventory.java",
+    "line" : 21,
+    "event" : "line",
+    "frames" : [ {
+      "method" : "total",
+      "cls" : "demo.Inventory",
+      "line" : 21,
+      "locals" : [ {
+        "name" : "sum",
+        "type" : "int",
+        "value" : {
+          "k" : "prim",
+          "type" : "int",
+          "v" : 6
+        }
+      } ],
+      "thisRef" : "@2"
+    }, {
+      "method" : "main",
+      "cls" : "demo.Inventory",
+      "line" : 36,
+      "locals" : [ {
+        "name" : "args",
+        "type" : "String[]",
+        "value" : {
+          "k" : "ref",
+          "id" : "@1"
+        }
+      }, {
+        "name" : "inv",
+        "type" : "Inventory",
+        "value" : {
+          "k" : "ref",
+          "id" : "@2"
+        }
+      }, {
+        "name" : "big",
+        "type" : "List<String>",
+        "value" : {
+          "k" : "ref",
+          "id" : "@16"
+        }
+      } ]
+    } ]
+  }, {
+    "i" : 45,
+    "threadId" : 1,
+    "file" : "demo/Inventory.java",
+    "line" : 19,
+    "event" : "line",
+    "frames" : [ {
+      "method" : "total",
+      "cls" : "demo.Inventory",
+      "line" : 19,
+      "locals" : [ {
+        "name" : "sum",
+        "type" : "int",
+        "value" : {
+          "k" : "prim",
+          "type" : "int",
+          "v" : 6
+        }
+      } ],
+      "thisRef" : "@2"
+    }, {
+      "method" : "main",
+      "cls" : "demo.Inventory",
+      "line" : 36,
+      "locals" : [ {
+        "name" : "args",
+        "type" : "String[]",
+        "value" : {
+          "k" : "ref",
+          "id" : "@1"
+        }
+      }, {
+        "name" : "inv",
+        "type" : "Inventory",
+        "value" : {
+          "k" : "ref",
+          "id" : "@2"
+        }
+      }, {
+        "name" : "big",
+        "type" : "List<String>",
+        "value" : {
+          "k" : "ref",
+          "id" : "@16"
+        }
+      } ]
+    } ]
+  }, {
+    "i" : 46,
+    "threadId" : 1,
+    "file" : "demo/Inventory.java",
+    "line" : 22,
+    "event" : "line",
+    "frames" : [ {
+      "method" : "total",
+      "cls" : "demo.Inventory",
+      "line" : 22,
+      "locals" : [ {
+        "name" : "sum",
+        "type" : "int",
+        "value" : {
+          "k" : "prim",
+          "type" : "int",
+          "v" : 6
+        }
+      } ],
+      "thisRef" : "@2"
+    }, {
+      "method" : "main",
+      "cls" : "demo.Inventory",
+      "line" : 36,
+      "locals" : [ {
+        "name" : "args",
+        "type" : "String[]",
+        "value" : {
+          "k" : "ref",
+          "id" : "@1"
+        }
+      }, {
+        "name" : "inv",
+        "type" : "Inventory",
+        "value" : {
+          "k" : "ref",
+          "id" : "@2"
+        }
+      }, {
+        "name" : "big",
+        "type" : "List<String>",
+        "value" : {
+          "k" : "ref",
+          "id" : "@16"
+        }
+      } ]
+    } ]
+  }, {
+    "i" : 47,
+    "threadId" : 1,
+    "file" : "demo/Inventory.java",
+    "line" : 22,
+    "event" : "return",
+    "returnValue" : {
+      "k" : "prim",
+      "type" : "int",
+      "v" : 6
+    }
+  }, {
+    "i" : 48,
+    "threadId" : 1,
+    "file" : "demo/Inventory.java",
+    "line" : 36,
+    "event" : "line",
+    "frames" : [ {
+      "method" : "main",
+      "cls" : "demo.Inventory",
+      "line" : 36,
+      "locals" : [ {
+        "name" : "args",
+        "type" : "String[]",
+        "value" : {
+          "k" : "ref",
+          "id" : "@1"
+        }
+      }, {
+        "name" : "inv",
+        "type" : "Inventory",
+        "value" : {
+          "k" : "ref",
+          "id" : "@2"
+        }
+      }, {
+        "name" : "big",
+        "type" : "List<String>",
+        "value" : {
+          "k" : "ref",
+          "id" : "@16"
+        }
+      } ]
+    } ]
+  }, {
+    "i" : 49,
+    "threadId" : 1,
+    "file" : "demo/Inventory.java",
+    "line" : 37,
+    "event" : "line",
+    "frames" : [ {
+      "method" : "main",
+      "cls" : "demo.Inventory",
+      "line" : 37,
+      "locals" : [ {
+        "name" : "args",
+        "type" : "String[]",
+        "value" : {
+          "k" : "ref",
+          "id" : "@1"
+        }
+      }, {
+        "name" : "inv",
+        "type" : "Inventory",
+        "value" : {
+          "k" : "ref",
+          "id" : "@2"
+        }
+      }, {
+        "name" : "big",
+        "type" : "List<String>",
+        "value" : {
+          "k" : "ref",
+          "id" : "@16"
+        }
+      } ]
+    } ],
+    "stdoutAppend" : "6 [apple] 3\n"
+  }, {
+    "i" : 50,
+    "threadId" : 1,
+    "file" : "demo/Inventory.java",
+    "line" : 37,
+    "event" : "return"
+  }, {
+    "i" : 51,
+    "threadId" : 1,
+    "file" : "demo/Inventory.java",
+    "line" : 37,
+    "event" : "thread-end",
+    "frames" : [ ],
+    "threads" : [ {
+      "id" : 1,
+      "name" : "main",
+      "state" : "TERMINATED",
+      "holds" : [ ]
+    } ]
+  } ],
+  "stdout" : "6 [apple] 3\n",
+  "stderr" : "",
+  "outcome" : "ok"
+}

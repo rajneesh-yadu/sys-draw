@@ -1,0 +1,739 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "number",
+      "const": 1
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "runner",
+        "recorded"
+      ]
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "^([a-z_][a-z0-9_]*\\/)*[A-Za-z_$][A-Za-z0-9_$]*\\.java$"
+          },
+          "content": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "content"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "mainClass": {
+      "type": "string",
+      "pattern": "^([a-z_][a-zA-Z0-9_]*\\.)*[A-Za-z_$][A-Za-z0-9_$]*$"
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "i": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "threadId": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "file": {
+            "type": "string",
+            "minLength": 1
+          },
+          "line": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "event": {
+            "type": "string",
+            "enum": [
+              "line",
+              "call",
+              "return",
+              "exception",
+              "thread-start",
+              "thread-end",
+              "lock-acquire",
+              "lock-wait",
+              "lock-release",
+              "gc"
+            ]
+          },
+          "snapshot": {
+            "type": "boolean"
+          },
+          "stacks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "threadId": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "frames": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "method": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "cls": {
+                        "type": "string",
+                        "pattern": "^([a-z_][a-zA-Z0-9_]*\\.)*[A-Za-z_$][A-Za-z0-9_$]*$"
+                      },
+                      "line": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 9007199254740991
+                      },
+                      "locals": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "name": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "type": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "value": {
+                              "oneOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "k": {
+                                      "type": "string",
+                                      "const": "prim"
+                                    },
+                                    "type": {
+                                      "type": "string",
+                                      "enum": [
+                                        "boolean",
+                                        "byte",
+                                        "short",
+                                        "int",
+                                        "long",
+                                        "float",
+                                        "double",
+                                        "char"
+                                      ]
+                                    },
+                                    "v": {
+                                      "type": [
+                                        "string",
+                                        "number",
+                                        "boolean"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "k",
+                                    "type",
+                                    "v"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "k": {
+                                      "type": "string",
+                                      "const": "ref"
+                                    },
+                                    "id": {
+                                      "type": "string",
+                                      "minLength": 1
+                                    }
+                                  },
+                                  "required": [
+                                    "k",
+                                    "id"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "k": {
+                                      "type": "string",
+                                      "const": "null"
+                                    }
+                                  },
+                                  "required": [
+                                    "k"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "name",
+                            "type",
+                            "value"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "thisRef": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "required": [
+                      "method",
+                      "cls",
+                      "line",
+                      "locals"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "threadId",
+                "frames"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "frames": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "cls": {
+                  "type": "string",
+                  "pattern": "^([a-z_][a-zA-Z0-9_]*\\.)*[A-Za-z_$][A-Za-z0-9_$]*$"
+                },
+                "line": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                },
+                "locals": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "type": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "value": {
+                        "oneOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "k": {
+                                "type": "string",
+                                "const": "prim"
+                              },
+                              "type": {
+                                "type": "string",
+                                "enum": [
+                                  "boolean",
+                                  "byte",
+                                  "short",
+                                  "int",
+                                  "long",
+                                  "float",
+                                  "double",
+                                  "char"
+                                ]
+                              },
+                              "v": {
+                                "type": [
+                                  "string",
+                                  "number",
+                                  "boolean"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "k",
+                              "type",
+                              "v"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "k": {
+                                "type": "string",
+                                "const": "ref"
+                              },
+                              "id": {
+                                "type": "string",
+                                "minLength": 1
+                              }
+                            },
+                            "required": [
+                              "k",
+                              "id"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "k": {
+                                "type": "string",
+                                "const": "null"
+                              }
+                            },
+                            "required": [
+                              "k"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "type",
+                      "value"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "thisRef": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "method",
+                "cls",
+                "line",
+                "locals"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "heapChanges": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "cls": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "object",
+                        "array",
+                        "string",
+                        "boxed",
+                        "lambda",
+                        "class-static"
+                      ]
+                    },
+                    "fields": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "additionalProperties": {
+                        "oneOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "k": {
+                                "type": "string",
+                                "const": "prim"
+                              },
+                              "type": {
+                                "type": "string",
+                                "enum": [
+                                  "boolean",
+                                  "byte",
+                                  "short",
+                                  "int",
+                                  "long",
+                                  "float",
+                                  "double",
+                                  "char"
+                                ]
+                              },
+                              "v": {
+                                "type": [
+                                  "string",
+                                  "number",
+                                  "boolean"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "k",
+                              "type",
+                              "v"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "k": {
+                                "type": "string",
+                                "const": "ref"
+                              },
+                              "id": {
+                                "type": "string",
+                                "minLength": 1
+                              }
+                            },
+                            "required": [
+                              "k",
+                              "id"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "k": {
+                                "type": "string",
+                                "const": "null"
+                              }
+                            },
+                            "required": [
+                              "k"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      }
+                    },
+                    "elements": {
+                      "type": "array",
+                      "items": {
+                        "oneOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "k": {
+                                "type": "string",
+                                "const": "prim"
+                              },
+                              "type": {
+                                "type": "string",
+                                "enum": [
+                                  "boolean",
+                                  "byte",
+                                  "short",
+                                  "int",
+                                  "long",
+                                  "float",
+                                  "double",
+                                  "char"
+                                ]
+                              },
+                              "v": {
+                                "type": [
+                                  "string",
+                                  "number",
+                                  "boolean"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "k",
+                              "type",
+                              "v"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "k": {
+                                "type": "string",
+                                "const": "ref"
+                              },
+                              "id": {
+                                "type": "string",
+                                "minLength": 1
+                              }
+                            },
+                            "required": [
+                              "k",
+                              "id"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "k": {
+                                "type": "string",
+                                "const": "null"
+                              }
+                            },
+                            "required": [
+                              "k"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      }
+                    },
+                    "text": {
+                      "type": "string"
+                    },
+                    "interned": {
+                      "type": "boolean"
+                    },
+                    "renderHint": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "cls",
+                    "kind"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "threads": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "NEW",
+                    "RUNNABLE",
+                    "BLOCKED",
+                    "WAITING",
+                    "TIMED_WAITING",
+                    "TERMINATED"
+                  ]
+                },
+                "holds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "waitingOn": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "state",
+                "holds"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "returnValue": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "k": {
+                    "type": "string",
+                    "const": "prim"
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "boolean",
+                      "byte",
+                      "short",
+                      "int",
+                      "long",
+                      "float",
+                      "double",
+                      "char"
+                    ]
+                  },
+                  "v": {
+                    "type": [
+                      "string",
+                      "number",
+                      "boolean"
+                    ]
+                  }
+                },
+                "required": [
+                  "k",
+                  "type",
+                  "v"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "k": {
+                    "type": "string",
+                    "const": "ref"
+                  },
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "k",
+                  "id"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "k": {
+                    "type": "string",
+                    "const": "null"
+                  }
+                },
+                "required": [
+                  "k"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "lock": {
+            "type": "string",
+            "minLength": 1
+          },
+          "stdoutAppend": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "i",
+          "threadId",
+          "file",
+          "line",
+          "event"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "stdout": {
+      "type": "string"
+    },
+    "stderr": {
+      "type": "string"
+    },
+    "outcome": {
+      "type": "string",
+      "enum": [
+        "ok",
+        "exception",
+        "timeout",
+        "step-limit",
+        "compile-error"
+      ]
+    },
+    "error": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "message": {
+          "type": "string"
+        },
+        "file": {
+          "type": "string"
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "type",
+        "message"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "version",
+    "source",
+    "files",
+    "mainClass",
+    "steps",
+    "stdout",
+    "stderr",
+    "outcome"
+  ],
+  "additionalProperties": false
+}

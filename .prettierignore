@@ -5,6 +5,9 @@ pnpm-lock.yaml
 playwright-report
 test-results
 apps/sysdraw/docs/SPEC.MD
+# Java runner: build output, and traces/schema written by tools (compared byte for byte)
+runner/target
+runner/src/test/resources
 # Verbatim context packs, spec and local settings (not reformatted)
 CLAUDE.md
 apps/*/CLAUDE.md

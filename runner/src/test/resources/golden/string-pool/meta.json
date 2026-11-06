@@ -1,0 +1,1 @@
+{ "mainClass": "demo.Strings", "about": "String pool (literals interned, new String and StringBuilder results not), Integer cache" }
