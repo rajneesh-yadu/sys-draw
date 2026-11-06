@@ -1,3 +1,4 @@
+import type { Range } from '@/core';
 import type { DecorationSpec, MarkerSpec } from '../decorations';
 
 export interface MonacoViewProps {
@@ -17,4 +18,8 @@ export interface MonacoViewProps {
   onToggleBreakpoint(line: number): void;
   /** Cmd/Ctrl+S. */
   onSave(): void;
+  /** Select and show this range whenever `nonce` changes (a click in the diagram). */
+  select?: { range: Range; nonce: number } | undefined;
+  /** The caret moved to this 1-based line. */
+  onCursor?: ((line: number) => void) | undefined;
 }

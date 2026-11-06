@@ -44,7 +44,9 @@ export default function MonacoView(props: MonacoViewProps) {
       }
     });
     editor.addCommand(monaco.KeyMod.CtrlCmd | monaco.KeyCode.KeyS, () => cb.current.onSave());
+    editor.onDidChangeCursorPosition((e) => cb.current.onCursor?.(e.position.lineNumber));
     syncAll();
+    applySelect();
   };
 
   // Keep the model in step with the board (undo, diagram edits) without losing Monaco's undo.
@@ -91,7 +93,20 @@ export default function MonacoView(props: MonacoViewProps) {
     syncDecorations();
   };
 
+  // Select a range asked for from outside (diagram click). Our Range end is inclusive.
+  const applySelect = () => {
+    const s = cb.current.select;
+    const editor = editorRef.current;
+    if (!s || !editor) return;
+    const r = s.range;
+    const range = new monaco.Range(r.startLine, r.startColumn, r.endLine, r.endColumn + 1);
+    editor.setSelection(range);
+    editor.revealRangeInCenterIfOutsideViewport(range);
+    editor.focus();
+  };
+
   useEffect(syncAll, [path, value, markers, decorations]);
+  useEffect(applySelect, [path, props.select?.nonce]);
 
   useEffect(() => {
     if (revealLine) editorRef.current?.revealLineInCenterIfOutsideViewport(revealLine);

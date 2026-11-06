@@ -6,7 +6,7 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import type { DispatchResult } from '@repo/platform';
 import { uiClasses } from '@repo/platform/ui';
-import type { Diagnostic, SourceFile } from '@/core';
+import type { Diagnostic, Range, SourceFile } from '@/core';
 import {
   decorationsFor,
   errorCounts,
@@ -17,6 +17,13 @@ import {
 import { FileTree } from './FileTree';
 
 const MonacoView = lazy(() => import('./monaco/MonacoView'));
+
+/** Select `range` in `file` (opening its tab) each time `nonce` changes. */
+export interface EditorReveal {
+  file: string;
+  range: Range;
+  nonce: number;
+}
 
 export interface CodeEditorProps {
   /** Identifies the board; switching boards resets open tabs. */
@@ -40,6 +47,10 @@ export interface CodeEditorProps {
   canUndo?: boolean;
   canRedo?: boolean;
   onError(message: string): void;
+  /** Select this code, e.g. after a click on a diagram box (J06). */
+  reveal?: EditorReveal | null | undefined;
+  /** The caret moved: file and 1-based line (the diagram highlights what is there). */
+  onCursor?: ((path: string, line: number) => void) | undefined;
 }
 
 interface Tabs {
@@ -71,6 +82,14 @@ export function CodeEditor(props: CodeEditorProps) {
     if (stepFile) openTab(stepFile);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stepFile, currentStep?.line]);
+
+  // A reveal request (diagram click) opens its file.
+  const revealFile =
+    props.reveal && paths.includes(props.reveal.file) ? props.reveal.file : undefined;
+  useEffect(() => {
+    if (revealFile) openTab(revealFile);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [revealFile, props.reveal?.nonce]);
 
   function openTab(path: string) {
     setTabs({ boardId, open: open.includes(path) ? open : [...open, path], active: path });
@@ -209,6 +228,12 @@ export function CodeEditor(props: CodeEditorProps) {
                 onChange={(v) => report(props.onChange(file.path, v))}
                 onToggleBreakpoint={(line) => report(props.onToggleBreakpoint(file.path, line))}
                 onSave={() => report(props.onSave(file.path))}
+                select={
+                  props.reveal?.file === file.path
+                    ? { range: props.reveal.range, nonce: props.reveal.nonce }
+                    : undefined
+                }
+                onCursor={props.onCursor ? (line) => props.onCursor?.(file.path, line) : undefined}
               />
             </Suspense>
           </div>

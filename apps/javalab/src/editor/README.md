@@ -25,3 +25,7 @@ Monaco multi-file editor: file tree, tabs, diagnostics markers, current-step hig
 - **Diagnostics (J05, J10):** pass `Diagnostic[]` (core schema) as `diagnostics`; markers update per file.
 - **Player (J08):** pass `currentStep: { file, line }`; the file opens in a tab, the line is highlighted and scrolled into view.
 - **Breakpoints:** read from `CodeBoard.breakpoints`; the player only needs the board.
+- **Diagram links (J06):** `reveal: { file, range, nonce }` opens the file and selects the range
+  (Monaco end column is `range.endColumn + 1`) every time `nonce` changes; `onCursor(path, line)`
+  reports caret moves. The test stub exposes the selection as `data-select` and reports
+  `select` events as cursor moves.

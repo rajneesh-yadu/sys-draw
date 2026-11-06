@@ -2,7 +2,7 @@
  * useCodeModel: the parsed CodeModel of a board's files. In the browser it parses in a Web Worker
  * (latest-wins); without Worker support (tests) it parses synchronously during render.
  */
-import { useEffect, useMemo, useState } from 'react';
+import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import type { CodeModel, SourceFile } from '@/core';
 import { createModelClient, EMPTY_MODEL, type ModelClient } from '@/model';
 
@@ -27,4 +27,14 @@ export function useCodeModel(files: readonly SourceFile[]): CodeModel {
   }, [client, files]);
 
   return syncModel ?? asyncModel;
+}
+
+/** The active board's CodeModel, parsed once and shared by the editor and the diagram. */
+export const BoardModelContext = createContext<CodeModel | null>(null);
+
+export function useBoardModel(): CodeModel {
+  const model = useContext(BoardModelContext);
+  if (!model)
+    throw new Error('BoardModelContext is missing (wrap the panes in BoardModelProvider)');
+  return model;
 }

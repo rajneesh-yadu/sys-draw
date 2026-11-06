@@ -2,7 +2,12 @@
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { decodeWorkspace, type WorkspaceDeps } from '@/core';
-import { createWorkspaceStore, WorkspaceContext, activeBoard } from '../workspace';
+import {
+  BoardModelProvider,
+  createWorkspaceStore,
+  WorkspaceContext,
+  activeBoard,
+} from '../workspace';
 import { CodePane } from './CodePane';
 
 const PROJECT = {
@@ -32,7 +37,9 @@ function renderPane(step: { file: string; line: number } | null = null) {
   const errors: string[] = [];
   const ui = render(
     <WorkspaceContext.Provider value={store}>
-      <CodePane theme="light" onError={(m) => errors.push(m)} currentStep={step} />
+      <BoardModelProvider>
+        <CodePane theme="light" onError={(m) => errors.push(m)} currentStep={step} />
+      </BoardModelProvider>
     </WorkspaceContext.Provider>,
   );
   return { store, errors, ui, board: () => activeBoard(store.getState()) };

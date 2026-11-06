@@ -1,5 +1,5 @@
 /** editor — public API. Monaco multi-file editor: file tree, tabs, diagnostics markers, current-step highlight, breakpoints. See README.md. */
-export { CodeEditor, type CodeEditorProps } from './CodeEditor';
+export { CodeEditor, type CodeEditorProps, type EditorReveal } from './CodeEditor';
 export { FileTree, type FileTreeProps } from './FileTree';
 export type { MonacoViewProps } from './monaco/types';
 export {

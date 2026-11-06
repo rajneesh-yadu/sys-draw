@@ -1,19 +1,46 @@
-/** Right half of the centre: the UML class diagram (diagram module, J05–J06). Placeholder in J01. */
-import { activeBoard, useWorkspace } from '../workspace';
+/**
+ * Right half of the centre: the UML class diagram (diagram module, J06) of the shared CodeModel.
+ * Box moves and collapses save into the board's layout; clicks select code in the editor; the
+ * editor's caret highlights the type and member it is in.
+ */
+import { ClassDiagram } from '@/diagram';
+import type { DiagramLayout } from '@/core';
+import {
+  activeBoard,
+  useBoardModel,
+  useCodeLinks,
+  useWorkspace,
+  useWorkspaceStore,
+} from '../workspace';
 
-export function DiagramPane() {
-  const files = useWorkspace((s) => activeBoard(s).files.length);
+const NO_LAYOUT: DiagramLayout = {};
+
+export function DiagramPane({ theme }: { theme: 'light' | 'dark' }) {
+  const boardId = useWorkspace((s) => activeBoard(s).id);
+  const layout = useWorkspace((s) => s.data.layouts[s.activeBoardId]) ?? NO_LAYOUT;
+  const model = useBoardModel();
+  const store = useWorkspaceStore();
+  const cursor = useCodeLinks((l) => (l.cursor?.boardId === boardId ? l.cursor : null));
+  const revealCode = useCodeLinks((l) => l.revealCode);
+
   return (
     <section
       aria-label="Class diagram"
       data-testid="diagram-pane"
-      className="flex min-h-0 min-w-0 flex-col items-center justify-center gap-1 bg-[radial-gradient(circle,_#cbd5e1_1px,_transparent_1px)] [background-size:16px_16px] p-4 text-center text-xs text-slate-500 dark:bg-[radial-gradient(circle,_#334155_1px,_transparent_1px)] dark:text-slate-400"
+      className="flex min-h-0 min-w-0 flex-col"
     >
-      <p className="font-medium text-slate-600 dark:text-slate-300">Class diagram</p>
-      <p>
-        The UML view of {files} {files === 1 ? 'file' : 'files'} appears here once the parser (J05)
-        and diagram (J06) land.
-      </p>
+      <ClassDiagram
+        key={boardId}
+        model={model}
+        layout={layout}
+        theme={theme}
+        cursor={cursor}
+        onLayoutChange={(patch) => {
+          const r = store.getState().updateLayout(boardId, patch);
+          if (!r.ok) console.error('[javalab] Layout not saved:', r.reason);
+        }}
+        onReveal={(t) => revealCode(boardId, t.file, t.range)}
+      />
     </section>
   );
 }

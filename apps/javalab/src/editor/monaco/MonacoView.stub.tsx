@@ -14,6 +14,11 @@ export default function MonacoViewStub(props: MonacoViewProps) {
         readOnly={props.readOnly ?? false}
         data-markers={JSON.stringify(props.markers)}
         data-decorations={JSON.stringify(props.decorations)}
+        data-select={props.select ? JSON.stringify(props.select.range) : undefined}
+        onSelect={(e) => {
+          const t = e.currentTarget;
+          props.onCursor?.(t.value.slice(0, t.selectionStart).split('\n').length);
+        }}
         onChange={(e) => props.onChange(e.target.value)}
         onKeyDown={(e) => {
           if ((e.metaKey || e.ctrlKey) && e.key === 's') {

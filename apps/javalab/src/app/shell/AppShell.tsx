@@ -6,7 +6,12 @@ import { useEffect, useState } from 'react';
 import { ErrorBoundary, THEME_LABEL, useThemePreference, type ThemePref } from '@repo/platform/ui';
 import { boardPath } from '../routes';
 import { savePrefs, type UiPrefs } from '../prefs';
-import { useWorkspace } from '../workspace';
+import {
+  BoardModelProvider,
+  CodeLinksContext,
+  createCodeLinksStore,
+  useWorkspace,
+} from '../workspace';
 import { BoardTabs } from './BoardTabs';
 import { BottomDrawer } from './BottomDrawer';
 import { CodePane } from './CodePane';
@@ -38,6 +43,7 @@ export function AppShell({
 }) {
   const [prefs, setPrefsState] = useState(initialPrefs);
   const [notice, setNotice] = useState<string | null>(null);
+  const [links] = useState(createCodeLinksStore);
   const setPrefs = (patch: Partial<UiPrefs>) =>
     setPrefsState((p) => {
       const next = { ...p, ...patch };
@@ -121,14 +127,18 @@ export function AppShell({
         </ErrorBoundary>
         <main className="flex min-w-0 flex-1 flex-col">
           <BoardTabs onError={setNotice} />
-          <div className="grid min-h-0 flex-1 grid-cols-2">
-            <ErrorBoundary name="Code" app="javalab" resetKey={activeBoardId}>
-              <CodePane onError={setNotice} theme={theme} />
-            </ErrorBoundary>
-            <ErrorBoundary name="Diagram" app="javalab" resetKey={activeBoardId}>
-              <DiagramPane />
-            </ErrorBoundary>
-          </div>
+          <CodeLinksContext.Provider value={links}>
+            <BoardModelProvider>
+              <div className="grid min-h-0 flex-1 grid-cols-2">
+                <ErrorBoundary name="Code" app="javalab" resetKey={activeBoardId}>
+                  <CodePane onError={setNotice} theme={theme} />
+                </ErrorBoundary>
+                <ErrorBoundary name="Diagram" app="javalab" resetKey={activeBoardId}>
+                  <DiagramPane theme={theme} />
+                </ErrorBoundary>
+              </div>
+            </BoardModelProvider>
+          </CodeLinksContext.Provider>
           <BottomDrawer
             open={prefs.drawerOpen}
             tab={prefs.drawerTab}

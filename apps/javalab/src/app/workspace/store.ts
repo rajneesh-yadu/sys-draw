@@ -19,6 +19,7 @@ import {
   defaultDeps,
   workspaceKit as kit,
   type CodeBoard,
+  type DiagramLayout,
   type JavaLabData,
   type JavaVersion,
   type WorkspaceDeps,
@@ -81,6 +82,11 @@ export interface WorkspaceState {
   undo(boardId?: string): DispatchResult;
   redo(boardId?: string): DispatchResult;
   setJavaVersion(boardId: string, version: JavaVersion): DispatchResult;
+  /**
+   * Merge entries into a board's diagram layout (box positions, collapsed). Not undoable: the
+   * layout is a view setting, not code. Unchanged entries leave the state untouched.
+   */
+  updateLayout(boardId: string, patch: DiagramLayout): DispatchResult;
   setSaveState(state: SaveState, error?: string): void;
 }
 
@@ -305,6 +311,28 @@ export function createWorkspaceStore(
         return attempt(() => {
           const board = kit.requireBoard(get().data, boardId);
           if (board.javaVersion !== version) putBoard({ ...board, javaVersion: version });
+        });
+      },
+      updateLayout(boardId, patch) {
+        return attempt(() => {
+          const data = get().data;
+          const board = kit.requireBoard(data, boardId);
+          const current = data.layouts[boardId] ?? {};
+          const next = { ...current };
+          let changed = false;
+          for (const [fqn, entry] of Object.entries(patch)) {
+            const old = current[fqn];
+            if (
+              old?.x === entry.x &&
+              old.y === entry.y &&
+              (old.collapsed ?? false) === (entry.collapsed ?? false)
+            ) {
+              continue;
+            }
+            next[fqn] = entry;
+            changed = true;
+          }
+          if (changed) set({ data: kit.putBoard(data, deps, board, next) });
         });
       },
       setSaveState(saveState, error) {

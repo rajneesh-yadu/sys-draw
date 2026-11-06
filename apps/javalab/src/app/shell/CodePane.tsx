@@ -1,13 +1,15 @@
 /**
  * Left half of the centre: the editor module wired to the workspace store. Every change becomes
- * an undoable board command. Diagnostics come from the parsed CodeModel (model module, J05).
+ * an undoable board command. Diagnostics come from the shared CodeModel (model module, J05);
+ * diagram clicks select code here and the caret position goes back to the diagram (J06).
  */
 import { CodeEditor, type EditorStep } from '@/editor';
 import {
   activeBoard,
   canRedo,
   canUndo,
-  useCodeModel,
+  useBoardModel,
+  useCodeLinks,
   useWorkspace,
   useWorkspaceStore,
 } from '../workspace';
@@ -26,8 +28,10 @@ export function CodePane({
   const s = useWorkspaceStore().getState(); // actions only: they never change
   const undoable = useWorkspace((st) => canUndo(st));
   const redoable = useWorkspace((st) => canRedo(st));
-  const { diagnostics } = useCodeModel(board.files);
+  const { diagnostics } = useBoardModel();
   const id = board.id;
+  const reveal = useCodeLinks((l) => (l.reveal?.boardId === id ? l.reveal : null));
+  const setCursor = useCodeLinks((l) => l.setCursor);
 
   return (
     <section
@@ -53,6 +57,8 @@ export function CodePane({
         canUndo={undoable}
         canRedo={redoable}
         onError={onError}
+        reveal={reveal}
+        onCursor={(path, line) => setCursor(id, path, line)}
       />
     </section>
   );

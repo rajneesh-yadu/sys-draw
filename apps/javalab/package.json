@@ -16,6 +16,8 @@
   "dependencies": {
     "@monaco-editor/react": "^4.7.0",
     "@repo/platform": "workspace:*",
+    "@xyflow/react": "^12.12.0",
+    "elkjs": "^0.12.1",
     "immer": "^11.2.9",
     "java-parser": "^3.0.1",
     "lucide-react": "^1.66.0",

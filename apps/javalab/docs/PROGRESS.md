@@ -216,3 +216,63 @@ Changed:
   open /javalab and confirm the "javalab-parser" worker appears in DevTools and squiggles update.
 - Tests ran on a Linux copy again (Mac node_modules has macOS-only binaries).
   Next suggested session: J06
+
+## J06 — Class diagram — 2026-11-06
+
+Status: done
+Changed:
+
+- apps/javalab/src/diagram: new `uml.ts`, `notation.ts`, `layout.ts`, `frames.ts`, `ClassDiagram.tsx`,
+  `UmlNode.tsx`, `UmlEdge.tsx`, `Markers.tsx`, `fixtures/all-relations.ts`, `diagram.test.ts`,
+  `ClassDiagram.test.tsx`; `index.ts`, README.md (notation table and rules there).
+- apps/javalab/src/app/workspace: `store.ts` (`updateLayout`), `code-model.ts` (`BoardModelContext`,
+  `useBoardModel`), new `BoardModelProvider.tsx`, new `code-links.ts`, `index.ts`.
+- apps/javalab/src/app/shell: `DiagramPane.tsx` (real diagram), `CodePane.tsx` (shared model, reveal,
+  cursor), `AppShell.tsx` (providers around code | diagram), `CodePane.test.tsx` (wrapped in the
+  provider), new `DiagramPane.test.tsx`.
+- apps/javalab/src/editor: `CodeEditor.tsx`, `monaco/types.ts`, `monaco/MonacoView.tsx`,
+  `monaco/MonacoView.stub.tsx`, `index.ts`, README.md.
+- apps/javalab/src/test/setup.ts (ResizeObserver / DOMMatrixReadOnly stubs for React Flow).
+- apps/javalab/package.json (+ `@xyflow/react` ^12.12.0, `elkjs` ^0.12.1 — same versions as SysDraw);
+  pnpm-lock.yaml.
+  Public APIs added/changed:
+- diagram: `ClassDiagram({ model, layout, onLayoutChange(patch), onReveal({ file, range }), cursor?, theme })`;
+  `buildView(model, filter?) → { boxes, lines, packages }`, `toBox`, `shortType`, `findAtCursor`,
+  `lineTarget`, `headerRange`, `boxSize`, `DEFAULT_FILTER`, `VISIBILITY_SYMBOL`;
+  `layoutNewTypes(boxes, lines, layout)`, `layoutAll`, `elkPositions`, `unplaced`; `packageFrames`;
+  `NOTATION`, `borderPoint`, `floatingEnds`; types `UmlBox`, `UmlMember`, `UmlLine`, `DiagramFilter`,
+  `CodeTarget`, `DiagramCursor`.
+- Workspace store: `updateLayout(boardId, patch: DiagramLayout)` (not undoable; no-op when unchanged).
+- app: `BoardModelProvider` + `useBoardModel()` (one parse/worker per active board, shared by panes);
+  `createCodeLinksStore`, `CodeLinksContext`, `useCodeLinks` (`cursor`, `reveal`, `setCursor`, `revealCode`).
+- editor: `CodeEditorProps.reveal?: EditorReveal | null` (`{ file, range, nonce }`) and
+  `onCursor?(path, line)`; `MonacoViewProps.select` / `onCursor`; type `EditorReveal` exported.
+- `DiagramPane` takes `theme`.
+  Registry entries added: none.
+  Tests: 26 added (13 pure: boxes, filters, cursor lookup, notation, geometry, elk; 10 ClassDiagram DOM:
+  parking-lot fixture at saved positions, compartments, all six line ends/dashes, labels and
+  multiplicities, click-to-code, cursor highlight, collapse, filters, auto-layout of fresh and new
+  types; 3 DiagramPane: layout survives a reload, unchanged layout is a no-op, code ⇄ diagram through
+  the real panes). `pnpm -r test` (javalab 148), `pnpm -r build`, javalab lint and typecheck green.
+  Done-when: parking-lot fixture renders (3 boxes, composition/aggregation/dependency with
+  1 / 0..* / 0..1), and its layout (moved box + collapsed record) is identical after reopening the
+  workspace, with no re-layout on open.
+  Known gaps / follow-ups:
+- Dragging is not exercised in tests (React Flow drag needs a real browser); `onNodeDragStop` writes
+  rounded positions via `updateLayout`, which is tested. Check in `pnpm dev`: drag, reload, same place.
+- Renaming a type changes its FQN, so the box loses its saved position and elk places it below the
+  others; the stale layout entry is kept (harmless). J07 could carry the position over on rename.
+- Multiplicity shown as the model gives it (`0..*` for `List<Spot>`). J-F2 says `1..*`; that check
+  belongs to J07, which should decide whether "created and filled in the constructor" means `1..*`.
+- Lines are straight between box borders (parallel lines spread apart); no orthogonal routing yet.
+  elk's edge routes are ignored.
+- Package frames are drawn for named packages only, from current node positions; nested packages get
+  separate, possibly overlapping, frames.
+- Filters (package, dependencies) are not saved; they reset on board switch.
+- Clicking in the diagram focuses Monaco and selects the code; the caret then highlights the member,
+  as intended.
+- Not checked in a real browser (no browser in the Linux VM). Run `pnpm install` (new deps), then
+  `pnpm dev` → /javalab: boxes, arrowheads in light/dark, drag + reload, click a member → code selected,
+  move the caret → box highlighted. elkjs is a separate ~1.4 MB lazy chunk.
+- Tests ran on a Linux copy again (Mac node_modules has macOS-only binaries).
+  Next suggested session: J07
