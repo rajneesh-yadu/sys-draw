@@ -12,6 +12,15 @@ export const MIGRATIONS: readonly Migration[] = [
     description: 'first versioned JavaLab workspace',
     up: (doc) => ({ ...doc, schemaVersion: 1 }),
   },
+  {
+    // Boards may now carry `lastTrace` / `lastTests`. Nothing to convert (both optional), but the
+    // bump makes an older JavaLab refuse a v2 workspace with a clear "saved by a newer JavaLab"
+    // message instead of silently dropping those fields on its next save.
+    from: 1,
+    to: 2,
+    description: 'code boards remember their last trace and test results',
+    up: (doc) => ({ ...doc, schemaVersion: 2 }),
+  },
 ];
 
 export const CURRENT_SCHEMA_VERSION = MIGRATIONS.length;

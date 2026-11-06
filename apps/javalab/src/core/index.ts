@@ -2,3 +2,4 @@
 export * from './schemas';
 export * from './migrations';
 export * from './workspace';
+export * as fixtures from './fixtures';

@@ -106,3 +106,47 @@ problemId?, lessonId?, breakpoints, snapshots`. `lastTrace` / `lastTests` arrive
 - File paths must look like `pkg/sub/Name.java` (lower-case package folders); paths are unique.
 - Workspace document: `{ schemaVersion: 1, settings: { defaultJavaVersion }, projects }`.
   Migrations live in `src/core/migrations.ts` (v0 → v1 so far).
+
+## Implementation notes (J02)
+
+Schemas live in `src/core/schemas/`: `source.ts` (SourceFile, FQN), `board.ts`, `workspace.ts`,
+`code-model.ts`, `trace.ts`, `registry.ts`. Fixtures in `src/core/fixtures/` (exported as
+`fixtures` from core): `parkingLotBoard` / `parkingLotLayout` / `parkingLotModel` and the 40-step
+`counterTrace`. Where the spec left a type open, J02 decided:
+
+- **Saved format v2.** `CodeBoard` gains optional `lastTrace: TraceRef` and `lastTests:
+TestResult[]`. Migration v1→v2 converts nothing; it exists so an older JavaLab refuses a v2
+  workspace instead of silently dropping those fields.
+- **TraceRef** = `{ id, source, path?, outcome, stepCount, createdAt }`. The trace itself is not
+  stored in the board row (`path` = recorded trace.json, otherwise `id` in a trace store, J10).
+- **Range** = `{ startLine, startColumn, endLine, endColumn }`, 1-based (Monaco). **Visibility** =
+  `public | protected | package | private`. **Diagnostic** = `{ file, range, severity:
+error|warning|info, message, source: parser|compiler }`. Constructors are methods named after
+  the type with `returns: ''`. Relation endpoints must be types in the same model.
+- **Trace diff semantics** (the player and runner contract):
+  - `snapshot: true` steps carry the full state: `threads`, `stacks: { threadId, frames }[]` (all
+    threads) and `heapChanges` (the whole heap). Step 0 is a snapshot; there is one at least every
+    500 steps (`TRACE_SNAPSHOT_INTERVAL`).
+  - Other steps are diffs: `frames` = the complete new stack of `threadId`, top frame first;
+    `heapChanges` = added/replaced objects, `null` = removed; `threads` = full new list. Absent =
+    unchanged. `stacks` is only allowed on snapshots.
+  - Unreachable objects stay on the heap (the player greys them); only `null` removes one.
+  - New optional step fields: `returnValue` (return steps, for the sequence diagram) and `lock`
+    (heap id, required on lock-* events).
+  - `long` values beyond 2^53 may be sent as strings.
+- **Trace validation** replays the steps once and reports, with paths: wrong step numbers,
+  missing snapshots, unknown threads, references to objects not on the heap, removals of objects
+  still referenced, files not in the trace, a main class without a file, missing `error` for
+  `exception` / `compile-error`, steps on a compile error, and `stdout` that does not equal the
+  joined `stdoutAppend`s. At most 20 problems are listed, then "…and N more problems".
+- **Registry ids** are validated: `lesson.<track>.<slug>` (track must match `track`),
+  `pattern.<slug>`, `lld.<slug>`, `rule.<slug>`, `renderer.<slug>`, `quiz.<slug>`.
+- **GuidedStep** = `{ id: one of the nine LLD steps, title, instructions, hints, check }`; `check`
+  is one of `clarified`, `use-cases`, `types-exist`, `relations-exist`, `methods-exist`,
+  `no-findings`, `pattern-used`, `tests-pass`, `manual`. Steps must follow the workflow order.
+- **Rubric check** = `tests | tests:hidden | tests:concurrency | clarified | rules:no-errors |
+followup-files:<n> | rule.<slug> | pattern:<slug>`; weights must add up to 100.
+- **Finding** = `{ ruleId, severity, message, file, range, types, suggestPattern? }`; `Rule.check`
+  is validated as a function. `Rule.principle` also allows `oop` (for inheritance-for-reuse,
+  anemic-domain).
+- Quiz: an `mcq` needs ≥ 2 options; when options exist the answer must be one of them.
