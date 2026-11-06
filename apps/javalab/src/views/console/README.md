@@ -1,8 +1,8 @@
 # views / console
 
-stdout/stderr up to the current step.
+stdout up to the current step; stderr and the outcome (with the error, if any) once the last step
+is shown. Traces don't record stderr per step, so it appears only at the end.
 
-- **Depends on:** views.
-- **Public API:** `index.ts` only.
-- **Status:** Empty.
-- **Built in:** J08.
+- **Depends on:** views, trace.
+- **Public API:** `index.ts` only (`ConsoleView`).
+- **Status:** Built in J08.

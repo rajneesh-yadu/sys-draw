@@ -329,3 +329,69 @@ Changed:
   says `1..*`); no test compares them. Align it if a later session starts comparing.
 - Not checked in a real browser (no browser in the Linux VM). Tests ran on a Linux copy again.
   Next suggested session: J08
+
+## J08 — Replay traces (player, memory, console, object diagram) — 2026-11-06
+
+Status: done
+Changed:
+
+- apps/javalab/src/trace: new `state.ts`, `navigate.ts`, `player.ts`, `types.ts`, `trace.test.ts`;
+  `index.ts`, README.md.
+- apps/javalab/src/views: new `PlayerBar.tsx`, `use-player.ts`, `format.ts`, `views.test.tsx`,
+  `memory/model.ts`, `memory/MemoryView.tsx`, `console/ConsoleView.tsx`, `objects/` (new folder:
+  `model.ts`, `ObjectDiagram.tsx`, `index.ts`, README.md); `index.ts`, `memory/index.ts`,
+  `console/index.ts`, READMEs.
+- apps/javalab/src/app/workspace: new `trace-sessions.ts`; `store.ts` (`createBoardFromFiles`), `index.ts`.
+- apps/javalab/src/app/shell: `BottomDrawer.tsx` (player bar, Memory/Console tabs, "Open sample
+  trace"), new `sample-trace.ts`, `CodePane.tsx` (current line from the board's player),
+  `DiagramPane.tsx` (Classes | Objects tabs), `AppShell.tsx` (trace sessions provider, breakpoint
+  sync), new `TraceDrawer.test.tsx`.
+- apps/javalab/docs: TRACE-AND-RUNNER.md ("Player implementation notes (J08)"), ARCHITECTURE.md
+  (views list).
+  Public APIs added/changed:
+- trace: `prepareTrace(trace) → PreparedTrace`, `stateAt(p, i, from?) → ExecState`, `snapshotBefore`,
+  `collectableOf`, `compareHeapIds`, `stepOverTarget`, `stepOutTarget`, `continueTarget`,
+  `reverseContinueTarget`, `nextCallTarget(p, i, method) → index | -1`, `isBreakpointHit`,
+  `breakpointKeys`; `TracePlayer(trace, { timer?, at? })` with `seek`, `stepInto`, `stepBack`,
+  `stepOver`, `stepOut`, `continue`, `reverseContinue`, `runToCall(method) → boolean`, `play`,
+  `pause`, `toggle`, `setSpeed`, `setBreakpoints`, `subscribe`, `getSnapshot → PlayerSnapshot`,
+  `dispose`; `PLAYER_SPEEDS`, `DEFAULT_SPEED`, types `ExecState`, `PreparedTrace`, `PlayerSnapshot`,
+  `PlayerSpeed`, `PlayerTimer`, `Breakpoint`.
+- views: `PlayerBar({ player, stale?, onClose? })`, `usePlayer(player | null)`,
+  `MemoryView({ exec })`, `memoryModel(exec)`, `ConsoleView({ trace, exec })`,
+  `ObjectDiagram({ exec })`, `objectDiagram(exec)`, `objectTitle`, `isProgramObject`,
+  `shortClass`, `primitiveText`, `objectPreview`.
+- app: `createTraceSessionsStore`, `TraceSessionsContext`, `useTraceSessionsStore`,
+  `useBoardPlayer(boardId)`, `codeChangedSince(trace, files)`; workspace store
+  `createBoardFromFiles(name, files)`. `BottomDrawer` takes `onError`; `CodePane.currentStep` now
+  overrides the board's player position (tests) instead of being the only source.
+  Registry entries added: none.
+  Tests: 25 added (12 trace: rebuild equals forward replay at every step, snapshot crossing, clamping,
+  collectable rules, over/out/continue/reverse targets, player + fake-timer playback, 50k-step perf;
+  12 views: memory model, J-F4 arrows + greying, hover, J-F3, every step identical forwards/backwards,
+  player bar, console, object diagram; 1 shell end-to-end). `pnpm -r test` (javalab 201), `pnpm -r build`,
+  javalab lint and typecheck green.
+  Done-when:
+- J-F3: from step 22, ten "Step into" clicks then ten "Step back" clicks give a memory view and
+  console identical to before (DOM compared with attributes sorted); also checked for all 40 steps.
+- J-F4: at step 9 `a`→@2, `b`→@4; at step 10 (`b = a`) two arrows point to @2 and @4 is greyed
+  ("collectable"), while its interned name "temp" stays in the String pool, not greyed.
+  Known gaps / follow-ups:
+- Traces live in memory only (one player per board, lost on reload; not closed when a board is
+  deleted). `CodeBoard.lastTrace` is not written yet: J10 adds the trace store and Run/Trace.
+- The only way to open a trace in the UI is the drawer's "Open sample trace" (the J02 counter
+  fixture, copied into a new board). Lesson traces (`registry.loadTrace`) get opened by Learn mode
+  (J20); J10 can reuse `TraceSessionsStore.open(boardId, trace)`.
+- Editing code after tracing shows a "code changed" warning; the trace keeps playing on the old
+  line numbers.
+- Breakpoints still don't move when lines are inserted above them (J04 gap).
+- Object diagram is fixed-grid SVG in `views/objects` (the diagram module may not import trace),
+  not React Flow; boxes can't be dragged. JDK objects show as attribute values.
+- Memory arrows are measured from the DOM; arrows between heap objects in the same band are plain
+  curves and may cross boxes. No keyboard shortcuts for stepping yet (J21).
+- "Run to next call of a method" exists on the player (`runToCall`) but has no UI yet (J11's
+  sequence view is the natural place: click a lifeline call).
+- Not checked in a real browser (no browser in the Linux VM). Check `pnpm dev` → /javalab →
+  Memory tab → Open sample trace: arrows line up, hover highlights, scrubber, play, Objects tab.
+- Tests ran on a Linux copy again (Mac node_modules has macOS-only binaries).
+  Next suggested session: J09

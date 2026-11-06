@@ -3,12 +3,15 @@
  * an undoable board command. Diagnostics come from the shared CodeModel (model module, J05);
  * diagram clicks select code here and the caret position goes back to the diagram (J06).
  */
+import { useMemo } from 'react';
 import { CodeEditor, type EditorStep } from '@/editor';
+import { usePlayer } from '@/views';
 import {
   activeBoard,
   canRedo,
   canUndo,
   useBoardModel,
+  useBoardPlayer,
   useCodeLinks,
   useWorkspace,
   useWorkspaceStore,
@@ -21,7 +24,7 @@ export function CodePane({
 }: {
   onError: (message: string) => void;
   theme: 'light' | 'dark';
-  /** The trace player's position (J08). */
+  /** Overrides the board's trace player position (tests). */
   currentStep?: EditorStep | null;
 }) {
   const board = useWorkspace(activeBoard);
@@ -30,6 +33,15 @@ export function CodePane({
   const redoable = useWorkspace((st) => canRedo(st));
   const { diagnostics } = useBoardModel();
   const id = board.id;
+  const playing = usePlayer(useBoardPlayer(id));
+  const stepFile = playing?.exec.step.file;
+  const stepLine = playing?.exec.step.line;
+  const fromPlayer = useMemo<EditorStep | null>(
+    () =>
+      stepFile !== undefined && stepLine !== undefined ? { file: stepFile, line: stepLine } : null,
+    [stepFile, stepLine],
+  );
+  const step = currentStep ?? fromPlayer;
   const reveal = useCodeLinks((l) => (l.reveal?.boardId === id ? l.reveal : null));
   const setCursor = useCodeLinks((l) => l.setCursor);
 
@@ -44,7 +56,7 @@ export function CodePane({
         files={board.files}
         diagnostics={diagnostics}
         breakpoints={board.breakpoints}
-        currentStep={currentStep}
+        currentStep={step}
         theme={theme}
         onChange={(path, content) => s.setFileContent(id, path, content)}
         onAddFile={(path) => s.addFile(id, path)}

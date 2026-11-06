@@ -22,6 +22,7 @@ import {
   type DiagramLayout,
   type JavaLabData,
   type JavaVersion,
+  type SourceFile,
   type WorkspaceDeps,
 } from '@/core';
 import {
@@ -64,6 +65,8 @@ export interface WorkspaceState {
   createBoard(projectId?: string, name?: string): DispatchResult;
   renameBoard(boardId: string, name: string): DispatchResult;
   deleteBoard(boardId: string): DispatchResult;
+  /** New board in the active project holding these files (e.g. a trace's code); it becomes active. */
+  createBoardFromFiles(name: string, files: readonly SourceFile[]): DispatchResult;
   /** Undo history per board id. */
   history: Record<string, BoardHistory>;
   /** Typing: undoable, and edits close together in time merge into one undo step. */
@@ -243,6 +246,17 @@ export function createWorkspaceStore(
           const pid = projectId ?? activeBoard(get()).projectId;
           const r = kit.createBoard(get().data, deps, pid, name);
           set({ data: r.data, activeBoardId: r.boardId });
+        });
+      },
+      createBoardFromFiles(name, files) {
+        return attempt(() => {
+          const pid = activeBoard(get()).projectId;
+          const r = kit.createBoard(get().data, deps, pid, name);
+          const board = kit.requireBoard(r.data, r.boardId);
+          set({
+            data: kit.putBoard(r.data, deps, { ...board, files: files.map((f) => ({ ...f })) }),
+            activeBoardId: r.boardId,
+          });
         });
       },
       renameBoard(boardId, name) {

@@ -1,11 +1,26 @@
-/** Bottom drawer: execution and review views. Each tab is filled by a later session. */
+/**
+ * Bottom drawer: execution and review views. With a trace open on the active board, the player
+ * bar sits on top and the Memory and Console tabs show the current step (J08). Other tabs are
+ * filled by later sessions.
+ */
+import { SAMPLE_BOARD_NAME, SAMPLE_TRACE } from './sample-trace';
+import { ConsoleView, MemoryView, PlayerBar, usePlayer } from '@/views';
+import type { TracePlayer } from '@/trace';
 import { DRAWER_TABS, type DrawerTab } from '../prefs';
+import {
+  activeBoard,
+  codeChangedSince,
+  useBoardPlayer,
+  useTraceSessionsStore,
+  useWorkspace,
+  useWorkspaceStore,
+} from '../workspace';
 
 const TABS: Record<DrawerTab, { label: string; empty: string }> = {
-  memory: { label: 'Memory', empty: 'Stack frames and heap objects of the current step (J08).' },
+  memory: { label: 'Memory', empty: 'Stack frames and heap objects of the current step.' },
   sequence: { label: 'Sequence', empty: 'Sequence diagram generated from a trace (J11).' },
   threads: { label: 'Threads', empty: 'Thread lanes, locks and deadlocks (J13).' },
-  console: { label: 'Console', empty: 'Program output up to the current step (J08, J10).' },
+  console: { label: 'Console', empty: 'Program output up to the current step.' },
   tests: { label: 'Tests', empty: 'Visible and hidden JUnit results (J10, J15).' },
   findings: { label: 'Findings', empty: 'Design review: SOLID and OOP findings (J14).' },
 };
@@ -15,12 +30,32 @@ export function BottomDrawer({
   tab,
   onOpen,
   onTab,
+  onError,
 }: {
   open: boolean;
   tab: DrawerTab;
   onOpen: (open: boolean) => void;
   onTab: (tab: DrawerTab) => void;
+  onError?: (message: string) => void;
 }) {
+  const board = useWorkspace(activeBoard);
+  const store = useWorkspaceStore();
+  const sessions = useTraceSessionsStore();
+  const player = useBoardPlayer(board.id);
+  const stale = player !== null && codeChangedSince(player.trace, board.files);
+
+  const openSample = () => {
+    const r = store.getState().createBoardFromFiles(SAMPLE_BOARD_NAME, SAMPLE_TRACE.files);
+    if (!r.ok) {
+      onError?.(r.reason);
+      return;
+    }
+    sessions.getState().open(store.getState().activeBoardId, SAMPLE_TRACE);
+    onTab('memory');
+    onOpen(true);
+  };
+
+  const traceTab = tab === 'memory' || tab === 'console';
   return (
     <section
       aria-label="Bottom drawer"
@@ -59,15 +94,49 @@ export function BottomDrawer({
           {open ? 'Hide' : 'Show'}
         </button>
       </div>
+      {open && player && (
+        <PlayerBar
+          player={player}
+          stale={stale}
+          onClose={() => sessions.getState().close(board.id)}
+        />
+      )}
       {open && (
         <div
           role="tabpanel"
           aria-label={TABS[tab].label}
-          className="h-36 overflow-auto px-3 py-2 text-xs text-slate-500"
+          className={`${player && tab === 'memory' ? 'h-72' : 'h-36'} overflow-auto px-3 py-2 text-xs text-slate-500`}
         >
-          {TABS[tab].empty}
+          {player && traceTab ? (
+            <TraceTab player={player} tab={tab} />
+          ) : (
+            <>
+              <p>{TABS[tab].empty}</p>
+              {traceTab && (
+                <p className="mt-2">
+                  No trace on this board yet. Running your own code arrives with the runner (J10).{' '}
+                  <button
+                    type="button"
+                    onClick={openSample}
+                    className="rounded border border-slate-300 px-2 py-0.5 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+                  >
+                    Open sample trace
+                  </button>
+                </p>
+              )}
+            </>
+          )}
         </div>
       )}
     </section>
+  );
+}
+
+function TraceTab({ player, tab }: { player: TracePlayer; tab: 'memory' | 'console' }) {
+  const snap = usePlayer(player)!;
+  return tab === 'memory' ? (
+    <MemoryView exec={snap.exec} />
+  ) : (
+    <ConsoleView trace={player.trace} exec={snap.exec} />
   );
 }

@@ -78,19 +78,19 @@ Everything inside the dashed box runs in the browser and works offline. The runn
 
 **JavaLab modules** (each a folder under `apps/javalab/src` with `index.ts` and a short README)
 
-| Module          | Owns                                                             | Depends on                       |
-| --------------- | ---------------------------------------------------------------- | -------------------------------- |
-| `core`          | Zod schemas and types (section 5), migrations                    | platform                         |
-| `registry`      | Lessons, patterns, LLD problems, rules, renderers, quizzes       | core, platform                   |
-| `editor`        | Monaco editor, file tree, markers, step highlight                | core, platform                   |
-| `model`         | Java parser worker → CodeModel; code generator for diagram edits | core                             |
-| `diagram`       | UML class and object diagrams on React Flow                      | model, platform                  |
-| `trace`         | Trace player: state rebuild, stepping, breakpoints               | core                             |
-| `views`         | Memory, sequence, threads, collections, bytecode, console        | trace, registry                  |
-| `runner-client` | Calls the runner; status; recording script                       | core                             |
-| `rules`         | Rule engine, pattern detection, findings                         | model, registry                  |
-| `problems`      | LLD steps, tests, rubric, reference comparison                   | registry, runner-client, rules   |
-| `modes`         | Learn, Sandbox, Guided LLD, Interview, Debug, Predict, Refactor  | platform, all above via index.ts |
+| Module          | Owns                                                                     | Depends on                       |
+| --------------- | ------------------------------------------------------------------------ | -------------------------------- |
+| `core`          | Zod schemas and types (section 5), migrations                            | platform                         |
+| `registry`      | Lessons, patterns, LLD problems, rules, renderers, quizzes               | core, platform                   |
+| `editor`        | Monaco editor, file tree, markers, step highlight                        | core, platform                   |
+| `model`         | Java parser worker → CodeModel; code generator for diagram edits         | core                             |
+| `diagram`       | UML class and object diagrams on React Flow                              | model, platform                  |
+| `trace`         | Trace player: state rebuild, stepping, breakpoints                       | core                             |
+| `views`         | Memory, sequence, threads, collections, bytecode, console, objects (J08) | trace, registry                  |
+| `runner-client` | Calls the runner; status; recording script                               | core                             |
+| `rules`         | Rule engine, pattern detection, findings                                 | model, registry                  |
+| `problems`      | LLD steps, tests, rubric, reference comparison                           | registry, runner-client, rules   |
+| `modes`         | Learn, Sandbox, Guided LLD, Interview, Debug, Predict, Refactor          | platform, all above via index.ts |
 
 **Monorepo layout**
 

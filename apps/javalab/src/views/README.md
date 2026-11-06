@@ -4,5 +4,7 @@ Execution views that subscribe to the current trace step. One subfolder per view
 
 - **Depends on:** core, trace, registry.
 - **Public API:** `index.ts` only.
-- **Status:** Empty. The bottom drawer tabs (Memory, Sequence, Threads, Console, Tests, Findings) show placeholders from app/shell.
-- **Built in:** J08+.
+- **Status:** J08 built `PlayerBar` (controls, scrubber, speed, narration, stale-code warning),
+  `usePlayer(player)`, `memory/`, `console/` and `objects/` (object diagram). Sequence (J11),
+  collections (J12), threads (J13) and bytecode are still empty.
+- Shared helpers in `format.ts`: `shortClass`, `primitiveText`, `objectPreview`.

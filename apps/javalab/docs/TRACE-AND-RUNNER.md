@@ -37,3 +37,30 @@ A small Java 21 Maven project that you start with `./runner/start.sh` (or `pnpm 
 **Safety.** The runner is meant for your own code on your own Mac. It runs each program in a separate JVM, in a temp directory deleted afterwards, with time, memory and output limits, and refuses connections from anything but localhost. It does not fully sandbox malicious code, so don't paste untrusted code into it.
 
 **Player (browser).** Rebuilds full state at any step from the nearest snapshot plus diffs, supports step back, run to breakpoint, run to next call of a method, and jump to any step from the timeline. All views (memory, sequence, threads, collections, console) subscribe to the current step.
+
+## Player implementation notes (J08)
+
+Code in `src/trace` (pure TS). `prepareTrace(trace)` scans the trace once (O(steps)): snapshot
+indices, the step thread's stack depth and top method after every step, and stdout offsets.
+`stateAt(prepared, i, from?)` rebuilds the full `ExecState` (heap, stacks, threads, stdout up to the
+step, collectable ids) from the nearest snapshot; given the state it is coming from and no snapshot
+in between, it replays forward from there instead (single steps cost one diff). States are never
+mutated, so a view can keep the one it drew.
+
+- **Step into** = next step. **Step back** = previous step (full rebuild, same result as arriving
+  forwards; tested at every step of the fixture).
+- **Step over** = next step of the same thread whose stack is no deeper. **Step out** = next step
+  of the same thread with a shallower stack. Other threads' steps are skipped.
+- **Breakpoints** (`file:line`, from the board) stop a step that has just arrived on the line (the
+  previous step of that thread was elsewhere); `return` and `thread-end` steps never stop.
+  Continue runs forward to the next hit (or the end); reverse continue runs back (or to step 0).
+- **Run to next call** of a method name: `runToCall(name)`.
+- **Play** steps forward at 1, 2, 5, 10 or 25 steps/s and stops at a breakpoint or the end.
+- **Collectable** (greyed): not reachable from any frame's `this`/locals (all threads), class
+  statics, interned strings (the constant pool keeps literals alive), monitors held or waited on,
+  or the value being returned at this step. A teaching view, not GC timing (the UI says so).
+- Perf: 50,000 steps prepare + 500 random seeks + 2,000 forward steps run well under 1.5 s (test).
+
+`TracePlayer` wraps this as an external store (`subscribe`/`getSnapshot`) for React's
+`useSyncExternalStore`; views use `usePlayer(player)` from `@/views`. The shell keeps one player per
+board in memory (`app/workspace/trace-sessions.ts`); a board still only saves a `TraceRef` (J10).

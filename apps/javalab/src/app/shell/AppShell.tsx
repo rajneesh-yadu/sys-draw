@@ -7,9 +7,13 @@ import { ErrorBoundary, THEME_LABEL, useThemePreference, type ThemePref } from '
 import { boardPath } from '../routes';
 import { savePrefs, type UiPrefs } from '../prefs';
 import {
+  activeBoard,
   BoardModelProvider,
   CodeLinksContext,
   createCodeLinksStore,
+  createTraceSessionsStore,
+  TraceSessionsContext,
+  useBoardPlayer,
   useWorkspace,
 } from '../workspace';
 import { BoardTabs } from './BoardTabs';
@@ -19,6 +23,14 @@ import { DiagramPane } from './DiagramPane';
 import { Inspector } from './Inspector';
 import { Palette } from './Palette';
 import { ProjectsPanel } from './ProjectsPanel';
+
+/** Keeps the active board's trace player in step with the editor's breakpoints. */
+function BreakpointSync() {
+  const board = useWorkspace(activeBoard);
+  const player = useBoardPlayer(board.id);
+  useEffect(() => player?.setBreakpoints(board.breakpoints), [player, board.breakpoints]);
+  return null;
+}
 
 const NEXT_THEME: Record<ThemePref, ThemePref> = { system: 'light', light: 'dark', dark: 'system' };
 
@@ -44,6 +56,7 @@ export function AppShell({
   const [prefs, setPrefsState] = useState(initialPrefs);
   const [notice, setNotice] = useState<string | null>(null);
   const [links] = useState(createCodeLinksStore);
+  const [traces] = useState(createTraceSessionsStore);
   const setPrefs = (patch: Partial<UiPrefs>) =>
     setPrefsState((p) => {
       const next = { ...p, ...patch };
@@ -125,27 +138,31 @@ export function AppShell({
             onError={setNotice}
           />
         </ErrorBoundary>
-        <main className="flex min-w-0 flex-1 flex-col">
-          <BoardTabs onError={setNotice} />
-          <CodeLinksContext.Provider value={links}>
-            <BoardModelProvider>
-              <div className="grid min-h-0 flex-1 grid-cols-2">
-                <ErrorBoundary name="Code" app="javalab" resetKey={activeBoardId}>
-                  <CodePane onError={setNotice} theme={theme} />
-                </ErrorBoundary>
-                <ErrorBoundary name="Diagram" app="javalab" resetKey={activeBoardId}>
-                  <DiagramPane theme={theme} />
-                </ErrorBoundary>
-              </div>
-            </BoardModelProvider>
-          </CodeLinksContext.Provider>
-          <BottomDrawer
-            open={prefs.drawerOpen}
-            tab={prefs.drawerTab}
-            onOpen={(drawerOpen) => setPrefs({ drawerOpen })}
-            onTab={(drawerTab) => setPrefs({ drawerTab })}
-          />
-        </main>
+        <TraceSessionsContext.Provider value={traces}>
+          <BreakpointSync />
+          <main className="flex min-w-0 flex-1 flex-col">
+            <BoardTabs onError={setNotice} />
+            <CodeLinksContext.Provider value={links}>
+              <BoardModelProvider>
+                <div className="grid min-h-0 flex-1 grid-cols-2">
+                  <ErrorBoundary name="Code" app="javalab" resetKey={activeBoardId}>
+                    <CodePane onError={setNotice} theme={theme} />
+                  </ErrorBoundary>
+                  <ErrorBoundary name="Diagram" app="javalab" resetKey={activeBoardId}>
+                    <DiagramPane theme={theme} />
+                  </ErrorBoundary>
+                </div>
+              </BoardModelProvider>
+            </CodeLinksContext.Provider>
+            <BottomDrawer
+              open={prefs.drawerOpen}
+              tab={prefs.drawerTab}
+              onOpen={(drawerOpen) => setPrefs({ drawerOpen })}
+              onTab={(drawerTab) => setPrefs({ drawerTab })}
+              onError={setNotice}
+            />
+          </main>
+        </TraceSessionsContext.Provider>
         <ErrorBoundary name="Inspector" app="javalab" compact resetKey={activeBoardId}>
           <Inspector onError={setNotice} />
         </ErrorBoundary>
