@@ -7,3 +7,16 @@ export {
   type ModelClientOptions,
 } from './client';
 export { parseTypeRef, simpleName, elementOf, type TypeRef } from './types';
+export {
+  editCode,
+  applyEdits,
+  DRAWN_RELATION_KINDS,
+  type DiagramEdit,
+  type DrawnRelationKind,
+  type EditOptions,
+  type EditResult,
+  type MemberRef,
+  type NewTypeKind,
+  type ParamSpec,
+  type TextEdit,
+} from './codegen';

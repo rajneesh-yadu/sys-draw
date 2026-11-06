@@ -243,3 +243,137 @@ describe('ClassDiagram — all six relationships', () => {
     expect(screen.getByText(/No types yet/)).toBeInTheDocument();
   });
 });
+
+describe('ClassDiagram — editing (J07)', () => {
+  const model = fixtures.parkingLotModel;
+  const layout = fixtures.parkingLotLayout;
+  const editable = () => {
+    const onEdit = vi.fn<NonNullable<ClassDiagramProps['onEdit']>>(() => ({ ok: true }));
+    const r = show({ model, layout, onEdit });
+    return { ...r, onEdit };
+  };
+  const dialog = () => screen.getByTestId('diagram-dialog');
+
+  it('is read-only without onEdit', () => {
+    show({ model, layout });
+    expect(screen.queryByRole('button', { name: '+ Type' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Add to ParkingLot' })).toBeNull();
+    expect(screen.queryByTestId('uml-edit-f:name')).toBeNull();
+  });
+
+  it('adds a type in the most common package', () => {
+    const { onEdit } = editable();
+    fireEvent.click(screen.getByRole('button', { name: '+ Type' }));
+    const d = within(dialog());
+    expect(d.getByLabelText('Package')).toHaveValue('parking');
+    fireEvent.change(d.getByLabelText('Kind'), { target: { value: 'interface' } });
+    fireEvent.change(d.getByLabelText('Name'), { target: { value: 'FeeStrategy' } });
+    fireEvent.click(d.getByRole('button', { name: 'Add type' }));
+    expect(onEdit).toHaveBeenCalledWith({
+      op: 'add-type',
+      kind: 'interface',
+      name: 'FeeStrategy',
+      pkg: 'parking',
+    });
+    expect(screen.queryByTestId('diagram-dialog')).toBeNull();
+  });
+
+  it('adds fields, methods and relationships from a box, and shows refusals', () => {
+    const { onEdit } = editable();
+    fireEvent.click(screen.getByRole('button', { name: 'Add to ParkingSpot' }));
+    let d = within(dialog());
+    fireEvent.change(d.getByLabelText('Field name'), { target: { value: 'floor' } });
+    fireEvent.change(d.getByLabelText('Type'), { target: { value: 'int' } });
+    fireEvent.click(d.getByLabelText('final'));
+    fireEvent.click(d.getByRole('button', { name: 'Add field' }));
+    expect(onEdit).toHaveBeenLastCalledWith({
+      op: 'add-field',
+      type: 'parking.ParkingSpot',
+      name: 'floor',
+      fieldType: 'int',
+      visibility: 'private',
+      static: false,
+      final: true,
+    });
+
+    fireEvent.click(screen.getByRole('button', { name: 'Add to ParkingSpot' }));
+    d = within(dialog());
+    fireEvent.click(d.getByRole('tab', { name: 'Method' }));
+    fireEvent.change(d.getByLabelText('Method name'), { target: { value: 'fits' } });
+    fireEvent.change(d.getByLabelText('Parameters'), { target: { value: 'Vehicle v' } });
+    fireEvent.change(d.getByLabelText('Returns'), { target: { value: 'boolean' } });
+    fireEvent.click(d.getByRole('button', { name: 'Add method' }));
+    expect(onEdit).toHaveBeenLastCalledWith({
+      op: 'add-method',
+      type: 'parking.ParkingSpot',
+      name: 'fits',
+      params: [{ name: 'v', type: 'Vehicle' }],
+      returns: 'boolean',
+      visibility: 'public',
+      static: false,
+      abstract: false,
+    });
+
+    onEdit.mockReturnValueOnce({ ok: false, reason: 'ParkingLot already has a field "spots"' });
+    fireEvent.click(screen.getByRole('button', { name: 'Add to ParkingLot' }));
+    d = within(dialog());
+    fireEvent.click(d.getByRole('tab', { name: 'Relationship' }));
+    fireEvent.change(d.getByLabelText('To'), { target: { value: 'parking.ParkingSpot' } });
+    fireEvent.change(d.getByLabelText('Relationship'), { target: { value: 'composition' } });
+    fireEvent.click(d.getByLabelText('many (List)'));
+    fireEvent.change(d.getByLabelText('Field name (optional)'), { target: { value: 'spots' } });
+    fireEvent.click(d.getByRole('button', { name: 'Add relationship' }));
+    expect(onEdit).toHaveBeenLastCalledWith({
+      op: 'add-relation',
+      from: 'parking.ParkingLot',
+      to: 'parking.ParkingSpot',
+      kind: 'composition',
+      many: true,
+      name: 'spots',
+    });
+    // Refused: the dialog stays open with the reason.
+    expect(within(dialog()).getByRole('alert')).toHaveTextContent('already has a field "spots"');
+  });
+
+  it('edits a member: rename then modifiers, or delete', () => {
+    const { onEdit } = editable();
+    fireEvent.click(within(boxEl('parking.ParkingSpot')).getByTestId('uml-edit-f:vehicle'));
+    let d = within(dialog());
+    expect(d.getByLabelText('Name')).toHaveValue('vehicle');
+    fireEvent.change(d.getByLabelText('Name'), { target: { value: 'parked' } });
+    fireEvent.change(d.getByLabelText('Visibility'), { target: { value: 'protected' } });
+    fireEvent.click(d.getByRole('button', { name: 'Save' }));
+    expect(onEdit.mock.calls.map((c) => c[0])).toEqual([
+      {
+        op: 'rename-member',
+        type: 'parking.ParkingSpot',
+        member: { kind: 'field', name: 'vehicle' },
+        to: 'parked',
+      },
+      {
+        op: 'set-modifiers',
+        type: 'parking.ParkingSpot',
+        member: { kind: 'field', name: 'parked' },
+        visibility: 'protected',
+        static: false,
+        final: false,
+      },
+    ]);
+    fireEvent.click(within(boxEl('parking.ParkingSpot')).getByTestId('uml-edit-m:1'));
+    d = within(dialog());
+    fireEvent.click(d.getByRole('button', { name: 'Delete method' }));
+    expect(onEdit).toHaveBeenLastCalledWith({
+      op: 'delete-member',
+      type: 'parking.ParkingSpot',
+      member: { kind: 'method', index: 1 },
+    });
+  });
+
+  it('offers undo and redo when given', () => {
+    const onUndo = vi.fn();
+    show({ model, layout, onEdit: () => ({ ok: true }), onUndo, onRedo: vi.fn(), canUndo: true });
+    fireEvent.click(screen.getByRole('button', { name: 'Undo' }));
+    expect(onUndo).toHaveBeenCalled();
+    expect(screen.getByRole('button', { name: 'Redo' })).toBeDisabled();
+  });
+});

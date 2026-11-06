@@ -21,3 +21,12 @@ export {
 } from './uml';
 export { layoutNewTypes, layoutAll, elkPositions, unplaced, type Positions } from './layout';
 export { NOTATION, borderPoint, floatingEnds, type MarkerShape } from './notation';
+export { EditDialog, type DialogState, type MemberTab } from './EditDialogs';
+export {
+  memberRefOf,
+  parseParams,
+  suggestRelation,
+  RELATION_CHOICES,
+  type EditOutcome,
+  type RelationChoice,
+} from './edit-forms';

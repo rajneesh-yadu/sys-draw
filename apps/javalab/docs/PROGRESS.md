@@ -276,3 +276,56 @@ Changed:
   move the caret → box highlighted. elkjs is a separate ~1.4 MB lazy chunk.
 - Tests ran on a Linux copy again (Mac node_modules has macOS-only binaries).
   Next suggested session: J07
+
+## J07 — Diagram-to-code editing (two-way sync) — 2026-11-06
+
+Status: done
+Changed:
+
+- apps/javalab/src/model/codegen (new): `types.ts`, `plan.ts`, `locate.ts`, `imports.ts`, `text.ts`,
+  `index.ts`, `codegen.test.ts`; `model/index.ts` (exports), `model/project.ts` (`1..*` rule),
+  `model/fixtures/f05-ownership.ts` (shelves now `1..*`), `model/README.md` (code generator section).
+- apps/javalab/src/diagram: new `EditDialogs.tsx`, `edit-forms.ts`, `edit-forms.test.ts`;
+  `ClassDiagram.tsx` (onEdit/undo props, + Type, drag-to-connect, dialog host), `UmlNode.tsx`
+  (+ button, ✎ per member, draw/drop handles), `index.ts`, `ClassDiagram.test.tsx`, README.md.
+- apps/javalab/src/app/workspace/store.ts (`editFromDiagram`, per-board `ModelSession`), `store.test.ts`.
+- apps/javalab/src/app/shell/DiagramPane.tsx (wires onEdit/undo/redo), `DiagramPane.test.tsx`.
+  Public APIs added/changed:
+- model: `editCode(files, edit, { session?, model? }) → EditResult`
+  (`{ ok: true, label, files, changed, created, model } | { ok: false, reason }`); `applyEdits(src, edits)`;
+  types `DiagramEdit` (`add-type`, `add-field`, `add-method`, `rename-member`, `delete-member`,
+  `set-modifiers`, `add-relation`), `MemberRef`, `NewTypeKind`, `ParamSpec`, `DrawnRelationKind`,
+  `DRAWN_RELATION_KINDS`, `EditOptions`, `EditResult`, `TextEdit`.
+- Relation rule change: a composed collection whose elements are created with `new` and added in a
+  constructor gets multiplicity `1..*` (was `0..*`). This settles the J05/J06 open question for J-F2.
+- Workspace store: `editFromDiagram(boardId, edit): DispatchResult` — one undoable command per edit
+  (all touched/created files together); refusals change nothing.
+- diagram: `ClassDiagramProps.onEdit?(edit) → EditOutcome`, `onUndo?`, `onRedo?`, `canUndo?`, `canRedo?`
+  (read-only without `onEdit`); `UmlNodeData` gains `editable`, `connecting`, `onAdd`, `onEditMember`;
+  exports `EditDialog`, `DialogState`, `MemberTab`, `memberRefOf`, `parseParams`, `suggestRelation`,
+  `RELATION_CHOICES`, `EditOutcome`, `RelationChoice`.
+  Registry entries added: none.
+  Tests: 28 added (17 codegen: exact output per op incl. records/enums/interfaces/imports/indentation,
+  Java-rule refusals, syntax-error refusal, untouched files keep identity; 2 form helpers; 5 ClassDiagram
+  editing DOM; 1 store undo/refusal; 3 DiagramPane two-way). `pnpm -r test` (javalab 176), `pnpm -r build`,
+  javalab lint and typecheck green.
+  Done-when (J-F2): code → diagram: typing `List<Spot> spots` filled with `new Spot()` in the constructor
+  draws a composition labelled `spots` with `1..*`. Diagram → code: drawing a realization from
+  HourlyFee to FeeStrategy writes `implements FeeStrategy` plus an `@Override` stub, the realization line
+  appears, and one Undo removes both. Both through the real panes (`DiagramPane.test.tsx`).
+  Known gaps / follow-ups:
+- Drag-to-connect (right-edge dot → drop anywhere on a box) is not testable in jsdom; the same form
+  is reached with the box's + button (tested). Check in `pnpm dev`: hover a box, drag the dot to another
+  box, the relationship dialog opens with that target.
+- Renames stay inside the declaring type: callers in other files, overriding methods and record accessor
+  calls elsewhere are not renamed (the parser doesn't flag broken method calls yet; the runner's
+  compiler will in J10). A field rename also renames same-named params/locals in that type (meaning kept);
+  it is refused if the new name is already used anywhere in the type.
+- Stubs match abstract methods by name + arity; generic parents are written `<Object>`.
+- Editing a member and changing both name and modifiers is two undo steps (rename first).
+- Interface member modifiers can't be changed from the diagram (implicit modifiers; done in code).
+- New types get placed by elk below the others; renaming a type (file rename) still loses its position.
+- The core `parkingLotModel` fixture is hand-written and still says `0..*` for `spots` (the parser now
+  says `1..*`); no test compares them. Align it if a later session starts comparing.
+- Not checked in a real browser (no browser in the Linux VM). Tests ran on a Linux copy again.
+  Next suggested session: J08

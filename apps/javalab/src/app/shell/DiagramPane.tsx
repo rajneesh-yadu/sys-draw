@@ -1,12 +1,15 @@
 /**
  * Right half of the centre: the UML class diagram (diagram module, J06) of the shared CodeModel.
  * Box moves and collapses save into the board's layout; clicks select code in the editor; the
- * editor's caret highlights the type and member it is in.
+ * editor's caret highlights the type and member it is in. Diagram edits (J07) become code
+ * through the store's `editFromDiagram`, one undo step each.
  */
 import { ClassDiagram } from '@/diagram';
 import type { DiagramLayout } from '@/core';
 import {
   activeBoard,
+  canRedo,
+  canUndo,
   useBoardModel,
   useCodeLinks,
   useWorkspace,
@@ -22,6 +25,8 @@ export function DiagramPane({ theme }: { theme: 'light' | 'dark' }) {
   const store = useWorkspaceStore();
   const cursor = useCodeLinks((l) => (l.cursor?.boardId === boardId ? l.cursor : null));
   const revealCode = useCodeLinks((l) => l.revealCode);
+  const undoable = useWorkspace((s) => canUndo(s));
+  const redoable = useWorkspace((s) => canRedo(s));
 
   return (
     <section
@@ -40,6 +45,11 @@ export function DiagramPane({ theme }: { theme: 'light' | 'dark' }) {
           if (!r.ok) console.error('[javalab] Layout not saved:', r.reason);
         }}
         onReveal={(t) => revealCode(boardId, t.file, t.range)}
+        onEdit={(edit) => store.getState().editFromDiagram(boardId, edit)}
+        onUndo={() => store.getState().undo(boardId)}
+        onRedo={() => store.getState().redo(boardId)}
+        canUndo={undoable}
+        canRedo={redoable}
       />
     </section>
   );

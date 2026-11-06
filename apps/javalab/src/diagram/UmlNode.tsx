@@ -1,4 +1,8 @@
-/** A UML class box: «stereotype», name, fields and methods with visibility symbols. */
+/**
+ * A UML class box: «stereotype», name, fields and methods with visibility symbols. When the
+ * diagram is editable (J07) it also has an add (+) button, an edit button per member, and a
+ * handle on the right to drag a relationship to another box.
+ */
 import { Handle, Position, type Node, type NodeProps } from '@xyflow/react';
 import { memo } from 'react';
 import type { Range } from '@/core';
@@ -11,26 +15,40 @@ export interface UmlNodeData extends Record<string, unknown> {
   highlight: 'type' | string | undefined;
   onReveal(file: string, range: Range): void;
   onToggleCollapsed(fqn: string): void;
+  /** Diagram edits are on (J07). */
+  editable: boolean;
+  /** A relationship is being dragged: the whole box becomes a drop target. */
+  connecting: boolean;
+  onAdd(fqn: string): void;
+  onEditMember(fqn: string, memberId: string): void;
 }
 export type UmlFlowNode = Node<UmlNodeData, 'uml'>;
 
 /** Invisible: lines float between box borders, but React Flow wants a handle on each end. */
 const HIDDEN_HANDLE = '!pointer-events-none !h-px !w-px !min-h-0 !min-w-0 !border-0 !opacity-0';
 
+/** Shown while a relationship drag is in progress: covers the box so a drop anywhere connects. */
+const DROP_HANDLE =
+  '!left-0 !top-0 !h-full !w-full !min-h-0 !min-w-0 !translate-x-0 !translate-y-0 !transform-none !rounded !border-2 !border-dashed !border-indigo-400 !bg-indigo-200/20';
+const DRAW_HANDLE =
+  '!h-3 !w-3 !border-2 !border-white !bg-indigo-500 opacity-0 transition-opacity group-hover/box:opacity-100 focus:opacity-100 dark:!border-slate-900';
+
 function Row({
   m,
   file,
   active,
   onReveal,
+  onEdit,
 }: {
   m: UmlMember;
   file: string;
   active: boolean;
   onReveal: UmlNodeData['onReveal'];
+  onEdit: ((memberId: string) => void) | undefined;
 }) {
   const label = `${m.visibility} ${m.kind}${m.static ? ' static' : ''}${m.abstract ? ' abstract' : ''} ${m.text}`;
   return (
-    <li>
+    <li className="group/row relative">
       <button
         type="button"
         title={label}
@@ -55,6 +73,20 @@ function Row({
           {m.text}
         </span>
       </button>
+      {onEdit && (
+        <button
+          type="button"
+          aria-label={`Edit ${m.text}`}
+          data-testid={`uml-edit-${m.id}`}
+          onClick={(e) => {
+            e.stopPropagation();
+            onEdit(m.id);
+          }}
+          className="nodrag absolute right-0.5 top-0 rounded px-1 font-sans leading-[17px] text-slate-400 opacity-0 hover:bg-slate-200 hover:text-slate-700 focus:opacity-100 group-hover/row:opacity-100 dark:hover:bg-slate-700 dark:hover:text-slate-200"
+        >
+          ✎
+        </button>
+      )}
     </li>
   );
 }
@@ -64,12 +96,14 @@ function Section({
   box,
   highlight,
   onReveal,
+  onEdit,
   name,
 }: {
   members: UmlMember[];
   box: UmlBox;
   highlight: UmlNodeData['highlight'];
   onReveal: UmlNodeData['onReveal'];
+  onEdit: ((memberId: string) => void) | undefined;
   name: string;
 }) {
   return (
@@ -78,22 +112,30 @@ function Section({
       className="min-h-[25px] border-t border-slate-300 py-1 dark:border-slate-600"
     >
       {members.map((m) => (
-        <Row key={m.id} m={m} file={box.file} active={highlight === m.id} onReveal={onReveal} />
+        <Row
+          key={m.id}
+          m={m}
+          file={box.file}
+          active={highlight === m.id}
+          onReveal={onReveal}
+          onEdit={onEdit}
+        />
       ))}
     </ul>
   );
 }
 
 function UmlNodeView({ data, selected }: NodeProps<UmlFlowNode>) {
-  const { box, collapsed, highlight, onReveal, onToggleCollapsed } = data;
+  const { box, collapsed, highlight, onReveal, onToggleCollapsed, editable, connecting } = data;
   const lit = highlight !== undefined;
+  const onEdit = editable ? (memberId: string) => data.onEditMember(box.fqn, memberId) : undefined;
   return (
     <div
       data-testid={`uml-box-${box.fqn}`}
       data-kind={box.kind}
       data-highlight={lit || undefined}
       style={{ minWidth: BOX_MIN_WIDTH, maxWidth: BOX_MAX_WIDTH }}
-      className={`rounded border bg-white font-mono text-[11px] text-slate-800 shadow-sm dark:bg-slate-900 dark:text-slate-100 ${
+      className={`group/box rounded border bg-white font-mono text-[11px] text-slate-800 shadow-sm dark:bg-slate-900 dark:text-slate-100 ${
         lit
           ? 'border-amber-500 ring-2 ring-amber-300 dark:ring-amber-700'
           : selected
@@ -113,6 +155,19 @@ function UmlNodeView({ data, selected }: NodeProps<UmlFlowNode>) {
         className={HIDDEN_HANDLE}
         isConnectable={false}
       />
+      {editable && (
+        <Handle
+          type="source"
+          id="draw"
+          position={Position.Right}
+          className={DRAW_HANDLE}
+          title={`Drag to another box to draw a relationship from ${box.name}`}
+          aria-label={`Draw a relationship from ${box.name}`}
+        />
+      )}
+      {editable && connecting && (
+        <Handle type="target" id="drop" position={Position.Top} className={DROP_HANDLE} />
+      )}
       <div
         className={`relative flex flex-col items-center px-6 py-1.5 ${
           box.kind === 'interface'
@@ -142,6 +197,20 @@ function UmlNodeView({ data, selected }: NodeProps<UmlFlowNode>) {
             <span className="font-normal text-slate-500">{`<${box.typeParams.join(', ')}>`}</span>
           )}
         </button>
+        {editable && (
+          <button
+            type="button"
+            aria-label={`Add to ${box.name}`}
+            title="Add a field, method or relationship"
+            onClick={(e) => {
+              e.stopPropagation();
+              data.onAdd(box.fqn);
+            }}
+            className="nodrag absolute left-1 top-1 rounded px-1 text-slate-400 hover:bg-slate-200 hover:text-slate-700 dark:hover:bg-slate-700 dark:hover:text-slate-200"
+          >
+            +
+          </button>
+        )}
         <button
           type="button"
           aria-label={`${collapsed ? 'Expand' : 'Collapse'} ${box.name}`}
@@ -162,6 +231,7 @@ function UmlNodeView({ data, selected }: NodeProps<UmlFlowNode>) {
             box={box}
             highlight={highlight}
             onReveal={onReveal}
+            onEdit={onEdit}
             name="fields"
           />
           <Section
@@ -169,6 +239,7 @@ function UmlNodeView({ data, selected }: NodeProps<UmlFlowNode>) {
             box={box}
             highlight={highlight}
             onReveal={onReveal}
+            onEdit={onEdit}
             name="methods"
           />
         </>

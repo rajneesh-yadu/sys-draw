@@ -34,6 +34,7 @@ import {
   toggleBreakpoint,
   typeNameOf,
 } from '@/editor';
+import { editCode, ModelSession, type DiagramEdit } from '@/model';
 
 export type SaveState = 'saved' | 'unsaved' | 'saving' | 'error' | 'off';
 
@@ -87,6 +88,11 @@ export interface WorkspaceState {
    * layout is a view setting, not code. Unchanged entries leave the state untouched.
    */
   updateLayout(boardId: string, patch: DiagramLayout): DispatchResult;
+  /**
+   * An edit made in the class diagram (J07): turned into minimal code edits, confirmed by a
+   * re-parse, and stored as one undoable command. Refused edits change nothing.
+   */
+  editFromDiagram(boardId: string, edit: DiagramEdit): DispatchResult;
   setSaveState(state: SaveState, error?: string): void;
 }
 
@@ -183,6 +189,17 @@ export function createWorkspaceStore(
         },
       });
       return ok;
+    };
+
+    // One parser cache per board, so diagram edits re-parse only the files they touch.
+    const sessions = new Map<string, ModelSession>();
+    const sessionFor = (boardId: string) => {
+      let session = sessions.get(boardId);
+      if (!session) {
+        session = new ModelSession();
+        sessions.set(boardId, session);
+      }
+      return session;
     };
 
     const travel = (boardId: string, dir: 'undo' | 'redo'): DispatchResult => {
@@ -333,6 +350,26 @@ export function createWorkspaceStore(
             changed = true;
           }
           if (changed) set({ data: kit.putBoard(data, deps, board, next) });
+        });
+      },
+      editFromDiagram(boardId, edit) {
+        let board: CodeBoard;
+        try {
+          board = kit.requireBoard(get().data, boardId);
+        } catch (e) {
+          if (e instanceof WorkspaceError) return { ok: false, reason: e.message };
+          throw e;
+        }
+        const r = editCode(board.files, edit, { session: sessionFor(boardId) });
+        if (!r.ok) return { ok: false, reason: r.reason };
+        if (r.changed.length === 0 && r.created.length === 0) return ok;
+        const content = new Map(r.files.map((f) => [f.path, f.content]));
+        return command(boardId, r.label, (b) => {
+          for (const f of b.files) {
+            const next = content.get(f.path);
+            if (next !== undefined && next !== f.content) f.content = next;
+          }
+          for (const path of r.created) b.files.push({ path, content: content.get(path)! });
         });
       },
       setSaveState(saveState, error) {

@@ -120,3 +120,59 @@ describe('undo history', () => {
     expect(content('Main.java')).toBe('x');
   });
 });
+
+describe('diagram edits (J07)', () => {
+  it('each edit is one undo step across every file it touches; refusals change nothing', () => {
+    const { s, id, board, content } = setup();
+    s().addFile(id, 'shop/Order.java', 'package shop;\n\npublic class Order {\n}\n');
+    const before = board();
+    expect(
+      s().editFromDiagram(id, {
+        op: 'add-type',
+        kind: 'interface',
+        name: 'Payment',
+        pkg: 'shop.pay',
+      }),
+    ).toEqual({ ok: true });
+    expect(content('shop/pay/Payment.java')).toBe(
+      'package shop.pay;\n\npublic interface Payment {\n}\n',
+    );
+    expect(
+      s().editFromDiagram(id, {
+        op: 'add-relation',
+        from: 'shop.Order',
+        to: 'shop.pay.Payment',
+        kind: 'aggregation',
+      }),
+    ).toEqual({ ok: true });
+    expect(content('shop/Order.java')).toContain('import shop.pay.Payment;');
+    expect(content('shop/Order.java')).toContain('public void setPayment(Payment payment)');
+    expect(s().history[id]!.past.at(-1)!.label).toBe('Order aggregation Payment (payment)');
+
+    const data = s().data;
+    const r = s().editFromDiagram(id, {
+      op: 'add-relation',
+      from: 'shop.Order',
+      to: 'shop.pay.Payment',
+      kind: 'inheritance',
+    });
+    expect(r).toEqual({
+      ok: false,
+      reason: 'Payment is an interface: draw a realization (implements) instead',
+    });
+    expect(s().data).toBe(data);
+    expect(
+      s().editFromDiagram('nope', { op: 'add-type', kind: 'class', name: 'X', pkg: '' }).ok,
+    ).toBe(false);
+
+    s().undo(id);
+    expect(content('shop/Order.java')).toBe('package shop;\n\npublic class Order {\n}\n');
+    s().undo(id);
+    expect(content('shop/pay/Payment.java')).toBeUndefined();
+    expect(board().files).toEqual(before.files);
+    expect(canRedo(s())).toBe(true);
+    s().redo(id);
+    expect(content('shop/pay/Payment.java')).toBeDefined();
+    expect(canUndo(s())).toBe(true);
+  });
+});

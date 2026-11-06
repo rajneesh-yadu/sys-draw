@@ -1,11 +1,11 @@
 # diagram
 
 UML class diagram of the CodeModel on React Flow (`@xyflow/react`), auto-layout with elkjs.
-Object diagram (J08) and diagram-to-code edits (J07) come later.
+Diagram edits become code edits (J07). The object diagram comes in J08.
 
 - **Depends on:** core, model, platform.
 - **Public API:** `index.ts` only.
-- **Built in:** J06 (class diagram). J07 adds editing, J08 the object diagram.
+- **Built in:** J06 (class diagram), J07 (editing). J08 adds the object diagram.
 
 ## Pieces
 
@@ -17,6 +17,8 @@ Object diagram (J08) and diagram-to-code edits (J07) come later.
 | `ClassDiagram.tsx`           | The React Flow canvas: controlled by `model`, `layout`, `cursor`; emits `onLayoutChange(patch)` and `onReveal({ file, range })`. Toolbar: package filter, Dependencies toggle, Collapse/Expand all, Auto layout.                                    |
 | `UmlNode.tsx`                | The class box (and the dashed package frame). Static members underlined, abstract italic; rows and the name are buttons that reveal code; ▾/▸ collapses (saved in the layout).                                                                      |
 | `UmlEdge.tsx`, `Markers.tsx` | Straight floating lines with SVG `<marker>` ends (normal + highlighted set per diagram instance); field name in the middle, multiplicities near the ends.                                                                                           |
+| `EditDialogs.tsx`            | J07 dialogs: add a type; add a field / method / relationship to a box (tabs); edit a member (rename, visibility, static, final, delete). They build `DiagramEdit`s and show the app's refusal reason.                                               |
+| `edit-forms.ts`              | Pure helpers: `parseParams` (`Vehicle v, int n` or `v: Vehicle`), `memberRefOf`, `suggestRelation`, `RELATION_CHOICES`, `EditOutcome`.                                                                                                              |
 | `frames.ts`                  | Package frames from the current node positions (follow boxes while dragging).                                                                                                                                                                       |
 
 ## Notation
@@ -38,4 +40,21 @@ Object diagram (J08) and diagram-to-code edits (J07) come later.
 - Nodes declare `initialWidth/initialHeight` and static `handles`, so lines draw before (and,
   in jsdom tests, without) DOM measurement. Tests polyfill `ResizeObserver`/`DOMMatrixReadOnly`
   in `src/test/setup.ts`.
-- Multiplicity is shown exactly as the model gives it (J05 rules: collections → `0..*`).
+- Multiplicity is shown exactly as the model gives it (collections `0..*`; a composed collection filled in the constructor `1..*`).
+
+## Editing (J07)
+
+Pass `onEdit(edit) → { ok } | { ok: false, reason }` to make the diagram editable (without it,
+it is read-only, as in J06). Optional `onUndo`/`onRedo`/`canUndo`/`canRedo` add toolbar buttons.
+
+- **+ Type** (toolbar): kind, name, package (defaults to the filtered or most common package).
+- **+** on a box: add a field, a method (its own name = constructor) or a relationship.
+- **✎** on a member row (on hover/focus): rename, visibility, static, final, delete. A rename
+  and a modifier change are two edits (two undo steps), rename first.
+- **Drag** from the dot on a box's right edge to another box: while dragging, every box becomes
+  a drop target; dropping opens the relationship form with the target filled in and a suggested
+  kind (interface → realization, abstract class → inheritance, else association).
+
+The diagram never writes code: `DiagramPane` sends each edit to the store's `editFromDiagram`,
+which runs `model.editCode` and stores the result as one undoable command. The new code is
+re-parsed and comes back as `model`, so the diagram always shows the code.

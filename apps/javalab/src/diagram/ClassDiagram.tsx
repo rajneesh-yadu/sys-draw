@@ -3,6 +3,10 @@
  * layout come in as props; moving or collapsing a box and auto-placing new types go out through
  * `onLayoutChange`, clicks on boxes, members and lines through `onReveal` (the app selects that
  * code). The code cursor comes in as `cursor` and highlights the type/member it is in.
+ *
+ * With `onEdit` (J07) the diagram also edits code: add a type, add/edit/delete members, and draw
+ * relationships (drag from a box's right handle, or use its + button). Each becomes one
+ * `DiagramEdit`; the app turns it into code and the new model flows back in as `model`.
  */
 import {
   Background,
@@ -13,6 +17,7 @@ import {
   ReactFlowProvider,
   useNodesState,
   useReactFlow,
+  type Connection,
   type NodeChange,
   type NodeTypes,
   type EdgeTypes,
@@ -21,6 +26,9 @@ import '@xyflow/react/dist/style.css';
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { uiClasses } from '@repo/platform/ui';
 import type { CodeModel, DiagramLayout, Range } from '@/core';
+import type { DiagramEdit } from '@/model';
+import { EditDialog, type DialogState } from './EditDialogs';
+import type { EditOutcome } from './edit-forms';
 import { layoutAll, layoutNewTypes, unplaced } from './layout';
 import { packageFrames } from './frames';
 import { Markers } from './Markers';
@@ -54,6 +62,12 @@ export interface ClassDiagramProps {
   /** Where the code cursor is; highlights the type and member around it. */
   cursor?: DiagramCursor | null | undefined;
   theme: 'light' | 'dark';
+  /** Turn a diagram edit into code (J07). Without it the diagram is read-only. */
+  onEdit?: ((edit: DiagramEdit) => EditOutcome) | undefined;
+  onUndo?: (() => void) | undefined;
+  onRedo?: (() => void) | undefined;
+  canUndo?: boolean | undefined;
+  canRedo?: boolean | undefined;
 }
 
 const nodeTypes: NodeTypes = { uml: UmlNode, package: PackageNode };
@@ -67,9 +81,32 @@ export function ClassDiagram(props: ClassDiagramProps) {
   );
 }
 
-function Diagram({ model, layout, onLayoutChange, onReveal, cursor, theme }: ClassDiagramProps) {
+function Diagram({
+  model,
+  layout,
+  onLayoutChange,
+  onReveal,
+  cursor,
+  theme,
+  onEdit,
+  onUndo,
+  onRedo,
+  canUndo = false,
+  canRedo = false,
+}: ClassDiagramProps) {
   const prefix = `uml${useId().replace(/[^\w-]/g, '')}`;
   const [filter, setFilter] = useState<DiagramFilter>(DEFAULT_FILTER);
+  const editable = onEdit !== undefined;
+  const [dialog, setDialog] = useState<DialogState | null>(null);
+  const [connecting, setConnecting] = useState(false);
+  const openAdd = useCallback(
+    (fqn: string) => setDialog({ kind: 'add-member', fqn, tab: 'field' }),
+    [],
+  );
+  const openEditMember = useCallback(
+    (fqn: string, memberId: string) => setDialog({ kind: 'edit-member', fqn, memberId }),
+    [],
+  );
   const all = useMemo(() => buildView(model), [model]);
   const view = useMemo(() => buildView(model, filter), [model, filter]);
   const highlight = useMemo(
@@ -132,11 +169,25 @@ function Diagram({ model, layout, onLayoutChange, onReveal, cursor, theme }: Cla
             highlight: highlight?.fqn === box.fqn ? (highlight.memberId ?? 'type') : undefined,
             onReveal: reveal,
             onToggleCollapsed: toggleCollapsed,
+            editable,
+            connecting,
+            onAdd: openAdd,
+            onEditMember: openEditMember,
           },
         };
         return [node];
       }),
-    [view, layout, highlight, reveal, toggleCollapsed],
+    [
+      view,
+      layout,
+      highlight,
+      reveal,
+      toggleCollapsed,
+      editable,
+      connecting,
+      openAdd,
+      openEditMember,
+    ],
   );
 
   const [nodes, setNodes, onNodesChange] = useNodesState<UmlFlowNode>(derived);
@@ -266,7 +317,15 @@ function Diagram({ model, layout, onLayoutChange, onReveal, cursor, theme }: Cla
           const target = edge.data ? lineTarget(model, edge.data.line) : undefined;
           if (target) onReveal(target);
         }}
-        nodesConnectable={false}
+        nodesConnectable={editable}
+        onConnectStart={() => setConnecting(true)}
+        onConnectEnd={() => setConnecting(false)}
+        onConnect={(c: Connection) => {
+          setConnecting(false);
+          if (c.source && c.target) {
+            setDialog({ kind: 'add-member', fqn: c.source, tab: 'relation', to: c.target });
+          }
+        }}
         deleteKeyCode={null}
         colorMode={theme}
         fitView
@@ -282,6 +341,42 @@ function Diagram({ model, layout, onLayoutChange, onReveal, cursor, theme }: Cla
             aria-label="Diagram"
             className="flex flex-wrap items-center gap-2 rounded border border-slate-200 bg-white/90 px-2 py-1 text-xs shadow-sm dark:border-slate-700 dark:bg-slate-900/90"
           >
+            {editable && (
+              <>
+                <button
+                  type="button"
+                  className={uiClasses.primary}
+                  onClick={() =>
+                    setDialog({ kind: 'add-type', pkg: filter.pkg ?? commonPackage(model) })
+                  }
+                  title="Add a class, interface, enum or record (a new file)"
+                >
+                  + Type
+                </button>
+                {onUndo && (
+                  <button
+                    type="button"
+                    className={uiClasses.button}
+                    onClick={onUndo}
+                    disabled={!canUndo}
+                    title="Undo the last code change"
+                  >
+                    Undo
+                  </button>
+                )}
+                {onRedo && (
+                  <button
+                    type="button"
+                    className={uiClasses.button}
+                    onClick={onRedo}
+                    disabled={!canRedo}
+                    title="Redo"
+                  >
+                    Redo
+                  </button>
+                )}
+              </>
+            )}
             <label className="flex items-center gap-1">
               <span className="text-slate-500">Package</span>
               <select
@@ -336,9 +431,34 @@ function Diagram({ model, layout, onLayoutChange, onReveal, cursor, theme }: Cla
       </ReactFlow>
       {model.types.length === 0 && (
         <p className="pointer-events-none absolute inset-0 flex items-center justify-center p-4 text-center text-xs text-slate-500">
-          No types yet. Add a class, interface, enum or record in the code and it appears here.
+          No types yet. Add a class, interface, enum or record in the code
+          {editable ? ' (or with + Type)' : ''} and it appears here.
         </p>
+      )}
+      {dialog && onEdit && (
+        <EditDialog
+          key={JSON.stringify(dialog)}
+          state={dialog}
+          model={model}
+          onEdit={onEdit}
+          onClose={() => setDialog(null)}
+        />
       )}
     </div>
   );
+}
+
+/** The package most types are in (where a new type most likely goes). */
+function commonPackage(model: CodeModel): string {
+  const count = new Map<string, number>();
+  for (const t of model.types) count.set(t.pkg, (count.get(t.pkg) ?? 0) + 1);
+  let best = '';
+  let n = 0;
+  for (const [pkg, c] of count) {
+    if (c > n) {
+      best = pkg;
+      n = c;
+    }
+  }
+  return best;
 }

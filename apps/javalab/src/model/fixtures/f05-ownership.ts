@@ -42,6 +42,6 @@ export default {
     'association lib.Library -> lib.Desk [desk 1]',
     'composition lib.Library -> lib.Catalog [catalog 1]',
     'composition lib.Library -> lib.Member [members 0..*]',
-    'composition lib.Library -> lib.Shelf [shelves 0..*]',
+    'composition lib.Library -> lib.Shelf [shelves 1..*]', // filled in the constructor (J07)
   ],
 } satisfies ModelFixture;

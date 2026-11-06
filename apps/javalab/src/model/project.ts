@@ -5,7 +5,8 @@
  * Relation rules (J05):
  * - `extends` → inheritance (class→class, interface→interface); `implements` → realization.
  * - Field of a board type T → association to T (multiplicity '1'; collections/arrays '0..*';
- *   Optional '0..1'; the label is the field name).
+ *   Optional '0..1'; the label is the field name). A composed collection whose elements are
+ *   created and added in a constructor is never empty: '1..*' (J07).
  * - …assigned from a parameter (`this.f = p`, or `f.add(p)` for collections) → aggregation.
  * - …created with `new` inside the owner (initializer, constructor or method) and never returned
  *   from a non-private method → composition. Record components stay associations.
@@ -55,6 +56,8 @@ interface FieldUse {
   exposed: boolean;
   elemParam: boolean;
   elemNew: boolean;
+  /** Elements created with `new` and added in a constructor: the collection is never empty. */
+  filledInCtor: boolean;
 }
 
 export interface ProjectResult {
@@ -234,7 +237,14 @@ export function buildProject(files: readonly FileFacts[]): ProjectResult {
     const fieldUse = (name: string) => {
       let u = uses.get(name);
       if (!u) {
-        u = { new: false, param: false, exposed: false, elemParam: false, elemNew: false };
+        u = {
+          new: false,
+          param: false,
+          exposed: false,
+          elemParam: false,
+          elemNew: false,
+          filledInCtor: false,
+        };
         uses.set(name, u);
       }
       return u;
@@ -282,7 +292,15 @@ export function buildProject(files: readonly FileFacts[]): ProjectResult {
           to: fqn,
           kind,
           label: f.name,
-          multiplicity: { to: many ? '0..*' : optional ? '0..1' : '1' },
+          multiplicity: {
+            to: many
+              ? kind === 'composition' && u?.filledInCtor
+                ? '1..*'
+                : '0..*'
+              : optional
+                ? '0..1'
+                : '1',
+          },
         });
         linked.add(fqn);
       }
@@ -563,7 +581,10 @@ export function buildProject(files: readonly FileFacts[]): ProjectResult {
               for (const arg of next.args) {
                 const k = classify(arg, params);
                 if (k === 'param') fieldUse(st.field).elemParam = true;
-                if (k === 'new') fieldUse(st.field).elemNew = true;
+                if (k === 'new') {
+                  fieldUse(st.field).elemNew = true;
+                  if (method?.returns === '') fieldUse(st.field).filledInCtor = true;
+                }
               }
             }
             st = { s: 'value', t: returnType(st, seg.name) };
