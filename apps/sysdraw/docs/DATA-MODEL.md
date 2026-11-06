@@ -147,6 +147,48 @@ interface SimResult {
   system: { rps: number; availability: number; costPerMonth: number; bottlenecks: string[] };
   findings: Finding[]; // from review rules: SPOF, missing cache, etc.
   timeline?: TimePoint[]; // for chaos/time-series runs
+  transactions?: TransactionTimeline[]; // M03: sagas / outbox over time (ms)
+}
+// M03 (core/schemas/result.ts). Chaos event added: { kind: 'sagaStepFailure', nodeId, step }.
+interface TransactionTimeline {
+  id: string;
+  flowId: string;
+  flowName: string;
+  sagaNodeId?: string;
+  style: 'orchestrated' | 'choreographed' | 'none';
+  steps: number;
+  lanes: { nodeId: string; label: string }[];
+  runs: TxnRun[]; // [0] = happy path, [k] = step k fails
+  selectedRun: number;
+  eventId?: string; // picked by a sagaStepFailure event
+  notes: string[];
+}
+interface TxnRun {
+  failedStep?: number;
+  outcome: 'committed' | 'compensated';
+  doneMs: number;
+  settledMs: number;
+  spans: TxnSpan[];
+}
+interface TxnSpan {
+  id: string;
+  lane: string; // node id
+  kind:
+    | 'step'
+    | 'failed-step'
+    | 'compensation'
+    | 'event-delivery'
+    | 'commit'
+    | 'outbox-relay'
+    | 'publish'
+    | 'projection'
+    | 'stale-read'
+    | 'duplicate';
+  label: string;
+  startMs: number;
+  endMs: number;
+  step?: number;
+  explain: string;
 }
 interface NodeMetrics {
   utilization: number;

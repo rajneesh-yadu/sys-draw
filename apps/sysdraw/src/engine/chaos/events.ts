@@ -135,5 +135,7 @@ export function eventLabel(
       return `MITM on ${ev.edgeId ? names.edge(ev.edgeId) : 'plaintext edges'}`;
     case 'dataExfiltration':
       return `Exfiltration from ${ev.nodeId ? names.node(ev.nodeId) : 'data stores'}`;
+    case 'sagaStepFailure':
+      return `${names.node(ev.nodeId)} step ${ev.step} fails`;
   }
 }

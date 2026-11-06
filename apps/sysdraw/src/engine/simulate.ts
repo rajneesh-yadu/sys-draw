@@ -32,6 +32,7 @@ import {
 import { providerLimitFindings } from './model/limits';
 import { evaluate, mixUnits } from './model/evaluate';
 import { runTimeline } from './chaos/timeline';
+import { buildTransactions } from './txn/transactions';
 import { expQuantileFactor } from './queueing/mmc';
 import { FALLBACK_PRICING, nodeCost, SECONDS_PER_MONTH, type Pricing } from './cost/cost';
 import type { RoutedFlow } from './model/route';
@@ -260,6 +261,7 @@ export function simulate(
   const bytesPerRequest = scenario.payloadBytes.req + scenario.payloadBytes.res;
   const perEdge: Record<string, EdgeMetrics> = {};
   const edgeRttMs = new Map<string, number>();
+  const edgeNetMs = new Map<string, number>();
   for (const [id, e] of model.edges) {
     const rps = edgeRps.get(id) ?? 0;
     const net = netAcc.get(id);
@@ -271,6 +273,7 @@ export function simulate(
     const overhead = perRequestOverhead(e.stack, scenario.payloadBytes);
     const share = e.config.newConnectionShare ?? 0;
     edgeRttMs.set(id, rttMs);
+    edgeNetMs.set(id, latency);
     const explain: Record<string, string> = {
       rps: `Requests per second routed over this connection = ${fmt(rps)}`,
       bytesPerSec: `rps × (request + response bytes) = ${fmt(rps)} × ${fmt(bytesPerRequest)} = ${fmt(rps * bytesPerRequest)} B/s (payload only; protocol headers add ${fmt(overhead.overheadBytes)} B per request)`,
@@ -448,12 +451,23 @@ export function simulate(
       ? runTimeline({ model, graph, scenario, geo, loads, options, edgeRttMs })
       : undefined;
 
+  // M03: distributed transactions over time (sagas, outbox, read models), mean times.
+  const transactions = buildTransactions({
+    model,
+    stats,
+    routed,
+    paths: new Map(flows.map((f) => [f.id, f.path.map((st) => st.nodeId)])),
+    edgeMs: (id) => edgeNetMs.get(id) ?? 0,
+    events: scenario.events,
+  });
+
   return {
     perNode,
     perEdge,
     perFlow,
     perRegion,
     ...(tl ? { timeline: tl.timeline, timelineEvents: tl.markers } : {}),
+    ...(transactions.length > 0 ? { transactions } : {}),
     system: {
       rps: totalRps,
       availability: totalRps > 0 ? okRps / totalRps : 1,

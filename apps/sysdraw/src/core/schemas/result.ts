@@ -143,6 +143,72 @@ export const TimelineMarkerSchema = z.object({
 });
 export type TimelineMarker = z.infer<typeof TimelineMarkerSchema>;
 
+/**
+ * M03: one business flow's distributed transaction over time (mean durations, ms from the
+ * request's start). Lanes are the components taking part; spans are what each one does when.
+ */
+export const TXN_SPAN_KINDS = [
+  'step',
+  'failed-step',
+  'compensation',
+  'event-delivery',
+  'commit',
+  'outbox-relay',
+  'publish',
+  'projection',
+  'stale-read',
+  'duplicate',
+] as const;
+export const TxnSpanKindSchema = z.enum(TXN_SPAN_KINDS);
+export type TxnSpanKind = z.infer<typeof TxnSpanKindSchema>;
+
+export const TxnSpanSchema = z.object({
+  id: NonEmptyStringSchema,
+  /** Lane = node id. */
+  lane: NonEmptyStringSchema,
+  kind: TxnSpanKindSchema,
+  label: NonEmptyStringSchema,
+  startMs: NonNegativeNumberSchema,
+  endMs: NonNegativeNumberSchema,
+  /** Saga step (1-based) this span belongs to. */
+  step: z.number().int().positive().optional(),
+  /** Formula behind the timing. */
+  explain: z.string(),
+});
+export type TxnSpan = z.infer<typeof TxnSpanSchema>;
+
+export const TXN_OUTCOMES = ['committed', 'compensated'] as const;
+/** One way the transaction can go: all steps succeed, or step `failedStep` fails. */
+export const TxnRunSchema = z.object({
+  failedStep: z.number().int().positive().optional(),
+  outcome: z.enum(TXN_OUTCOMES),
+  /** When the caller has its answer (orchestrated) / the last step finished (choreographed). */
+  doneMs: NonNegativeNumberSchema,
+  /** When everything, async work included, has settled. */
+  settledMs: NonNegativeNumberSchema,
+  spans: z.array(TxnSpanSchema),
+});
+export type TxnRun = z.infer<typeof TxnRunSchema>;
+
+export const TransactionTimelineSchema = z.object({
+  id: NonEmptyStringSchema,
+  flowId: NonEmptyStringSchema,
+  flowName: NonEmptyStringSchema,
+  /** Saga node, when the flow runs one. */
+  sagaNodeId: z.string().optional(),
+  style: z.enum(['orchestrated', 'choreographed', 'none']),
+  steps: z.number().int().nonnegative(),
+  lanes: z.array(z.object({ nodeId: NonEmptyStringSchema, label: NonEmptyStringSchema })),
+  /** runs[0] = happy path; runs[k] = step k fails (sagas only). */
+  runs: z.array(TxnRunSchema).min(1),
+  /** Run picked by a "saga step fails" chaos event (index into runs), else 0. */
+  selectedRun: z.number().int().nonnegative(),
+  /** The chaos event that picked it. */
+  eventId: z.string().optional(),
+  notes: z.array(z.string()),
+});
+export type TransactionTimeline = z.infer<typeof TransactionTimelineSchema>;
+
 export const SimResultSchema = z.object({
   perNode: z.record(z.string(), NodeMetricsSchema),
   perEdge: z.record(z.string(), EdgeMetricsSchema),
@@ -159,5 +225,7 @@ export const SimResultSchema = z.object({
   timeline: z.array(TimePointSchema).optional(),
   /** S11: markers for the timeline (chaos events, health-check removals, breakers, autoscaling). */
   timelineEvents: z.array(TimelineMarkerSchema).optional(),
+  /** M03: distributed transaction timelines, one per business flow that runs a saga or an outbox. */
+  transactions: z.array(TransactionTimelineSchema).optional(),
 });
 export type SimResult = z.infer<typeof SimResultSchema>;

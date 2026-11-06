@@ -147,4 +147,10 @@ export {
   type TimelineMarker,
   type NodeTick,
   type EdgeTick,
+  // M03 — transaction timelines (metrics-ui draws them).
+  TXN_SPAN_KINDS,
+  type TransactionTimeline,
+  type TxnRun,
+  type TxnSpan,
+  type TxnSpanKind,
 } from '@/core';

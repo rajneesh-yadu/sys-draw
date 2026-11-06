@@ -191,3 +191,5 @@ export {
   type ReviewFinding,
   type DesignReview,
 } from './review/review';
+// M03 — transaction and consistency timeline
+export { buildTransactions, type TxnContext } from './txn/transactions';

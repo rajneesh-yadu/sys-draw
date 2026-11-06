@@ -33,9 +33,11 @@ Each replica is an M/M/c queue (c = `perf.maxConcurrencyPerInstance`, μ = 1000/
 
 **Microservices (M02).** Behaviors `sagaOrchestrator`, `sagaChoreography` (`behaviors/lib/saga.ts`: `sagaStats`, `sagaExpr`, `flattenChain`), `outboxRelay` (`POLL_QUERY_MS`), `projection` (`projectionLagMs`), `cqrsCommand`, `eventStore` (`replayedEvents`, `REPLAY_MS_PER_EVENT`), `discovery`, `configServer`, `bff`, `strangler`, `sidecar`, `deadLetter`. New `Behavior.inbound` hook (type `Inbound`; route `inboundOf`/`withInbound`), `RouteRestContext.model`. Evaluate: bulkhead per edge (`bulkheadRejection` = Erlang B; `Evaluation.bulkheadReject`), `EdgeAttempts.busyMs/writeW/writeFirst/writeTimedOut`; converges only once edge attempts settle. Edge explain `bulkhead`, `idempotency`; edge `errorRate` includes bulkhead rejections. Tests: `microservices.test.ts`. Details: docs/ENGINE.md → Microservice patterns.
 
+**Transactions (M03).** `buildTransactions(ctx: TxnContext) → TransactionTimeline[]` (`txn/transactions.ts`), called by `simulate` (adds `SimResult.transactions` when the board has a saga or an outbox on a flow). Saga steps, the failed step and compensations in reverse, event deliveries (choreography), outbox relay → broker → consumers, read-model staleness, duplicate deliveries. Chaos kind `sagaStepFailure` (labels in `eventLabel`; a no-op in the tick loop). Tests: `txn/transactions.test.ts`. Details: docs/ENGINE.md → Transaction and consistency timeline.
+
 ## Layout
 
-- model/ — types, compile, load, route, expr, latency · queueing/ — mmc, node · behaviors/ — one file per behavior · simulate.ts (one run) · worker.ts + worker-api.ts + client.ts (Comlink) · test-fixtures.ts (tests only) · scaling/ — vertical, pools, roles, spec, autoscale · cost/ — cost.ts · geo/ — distance, diurnal, places, routing · chaos/ — events.ts (event timing, targets, delays), timeline.ts (tick loop) · model/evaluate.ts (shared steps 4–6)
+- model/ — types, compile, load, route, expr, latency · queueing/ — mmc, node · behaviors/ — one file per behavior · simulate.ts (one run) · worker.ts + worker-api.ts + client.ts (Comlink) · test-fixtures.ts (tests only) · scaling/ — vertical, pools, roles, spec, autoscale · cost/ — cost.ts · geo/ — distance, diurnal, places, routing · chaos/ — events.ts (event timing, targets, delays), timeline.ts (tick loop) · model/evaluate.ts (shared steps 4–6) · txn/ — transactions.ts (M03 timeline)
 
 ## Extension points
 

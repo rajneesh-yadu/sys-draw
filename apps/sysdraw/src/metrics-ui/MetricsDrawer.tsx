@@ -26,6 +26,7 @@ import {
 } from './formulas';
 import { FormulaValue } from './FormulaValue';
 import { FailuresPanel } from './FailuresPanel';
+import { TransactionsPanel } from './TransactionsPanel';
 import { NodeDetail } from './NodeDetail';
 import {
   DRAWER_DEFAULT_HEIGHT,
@@ -257,6 +258,7 @@ function DrawerBody() {
         </section>
       </div>
       <FailuresPanel />
+      <TransactionsPanel />
     </>
   );
 }

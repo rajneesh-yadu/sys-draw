@@ -4,6 +4,7 @@ import { idSchema } from '../ids';
 import {
   NonEmptyStringSchema,
   NonNegativeNumberSchema,
+  PositiveIntSchema,
   PositiveNumberSchema,
   RatioSchema,
   RegionIdSchema,
@@ -121,6 +122,18 @@ export const ChaosEventSchema = z.discriminatedUnion('kind', [
     ...chaosBase,
     kind: z.literal('dataExfiltration'),
     nodeId: idSchema('node').optional(),
+  }),
+  // M03 — distributed transactions.
+  /**
+   * Step `step` (1-based, in the saga's step order) of the saga node `nodeId` fails for a
+   * business reason (payment declined): every saga that reaches it runs the compensations of
+   * steps step−1..1 in reverse. Shown in the transaction timeline; no load change per tick.
+   */
+  z.object({
+    ...chaosBase,
+    kind: z.literal('sagaStepFailure'),
+    nodeId: idSchema('node'),
+    step: PositiveIntSchema,
   }),
 ]);
 export type ChaosEvent = z.infer<typeof ChaosEventSchema>;

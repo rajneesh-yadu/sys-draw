@@ -236,6 +236,9 @@ export function runTimeline(input: TimelineInput): TimelineResult {
           for (const [id, f] of a.slow) mul(fx.slow, id, f);
           break;
         }
+        case 'sagaStepFailure':
+          // M03: shown in the transaction timeline (SimResult.transactions); no load change here.
+          break;
       }
     }
     return fx;

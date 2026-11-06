@@ -1268,3 +1268,43 @@ Files touched:
 - `src/registry/components/microservices/*.ts` (9 new), `components/database/{event-store,read-model}.ts`, `components/messaging/dead-letter-queue.ts` (new)
 - `src/registry/{README.md, registry.test.ts}`
 - `docs/{ENGINE,DATA-MODEL,PROGRESS}.md`
+
+## M03 — Transaction and consistency timeline — 2026-11-06
+
+Status: done
+
+**What it does.** Each simulation run now returns one timeline per business flow that runs a saga (orchestrated or choreographed) or writes through a transactional outbox (`SimResult.transactions`). The metrics drawer shows it as a swimlane chart under "Failures over time": the saga steps one after another; when step N fails, the failed step in red and the compensations of steps N−1..1 in reverse; event deliveries for choreography; outbox relay delay → broker → consumers; the read-model (CQRS) update and the stale-read window from the commit to that update; and the duplicate delivery from the at-least-once outbox (ignored with an idempotency key on the consumer edge, applied twice without one). Every bar opens its formula; "Show as list" is the table view.
+
+- Chaos event **"Saga step fails"** (`sagaStepFailure { nodeId, step }`): picks the run the timeline opens on. It can be added in the chaos editor or straight from the panel ("Add chaos event: fail step N" / "Remove chaos event").
+- Done-when check: a 4-step order saga (orders → inventory → shipping → payments) with payments failing shows the 3 compensations shipping, inventory, orders in that order, back to back, each as long as its forward step (engine test + UI test).
+- Times are the steady-state run's means (Wq + S, network per edge), so the timeline is deterministic and matches the node and edge explains. Formulas: docs/ENGINE.md → Transaction and consistency timeline.
+
+Public APIs added/changed (all additive):
+
+- Core: `ChaosEventSchema` kind `sagaStepFailure` (`CHAOS_EVENT_KINDS` now 16); `TXN_SPAN_KINDS`, `TxnSpanKindSchema`, `TxnSpanSchema`, `TxnRunSchema`, `TXN_OUTCOMES`, `TransactionTimelineSchema` (+ types); `SimResult.transactions?`. No migration (optional field, new union member).
+- Engine: `buildTransactions(ctx: TxnContext)`; `simulate` fills `transactions`; `eventLabel` handles the new kind; the tick loop treats it as a no-op.
+- Store: re-exports `TXN_SPAN_KINDS`, `TransactionTimeline`, `TxnRun`, `TxnSpan`, `TxnSpanKind`.
+- Metrics-ui: `<TransactionsPanel />` (mounted in `MetricsDrawer`); helpers `TXN_KIND_META`, `niceStep`, `axisTicks`, `axisEnd`, `laneRows`, `spansInOrder`, `runLabel`, `kindsIn`, `withSagaFailure`; `ChaosParam.key` + `'step'`; `CHAOS_KIND_META.sagaStepFailure`.
+
+Registry entries added: none.
+
+Tests: 16 added — `src/engine/txn/transactions.test.ts` (9: happy path, payment fails ⇒ 3 compensations in reverse, step clamp, retry note, choreography deliveries, outbox → broker → projection with stale window, idempotent redelivery + log tailing, outbox inside a saga step, no transactions without saga/outbox) and `src/metrics-ui/transactions.test.tsx` (7: axis, lanes, labels, event edit, panel compensation order + chaos-event add, open on event run + remove, hidden without data). Updated `schemas.test.ts` (16 kinds). sysdraw 1280, platform 16, host 3 — all passing; `tsc -b`, `eslint .`, Prettier and `vite build` (sysdraw, host) green.
+
+Known gaps / follow-ups:
+
+- The "saga step fails" event does not change load in the per-tick timeline (business failures are modelled by the saga's `stepFailureRate` in the steady state). Forcing step N to fail during the window would need a per-step failure override in `sagaExpr`.
+- Mean times only (no p99 timeline); parallel saga steps are not modelled (steps are sequential, as in M02).
+- Outbox events are drawn for forward steps only, not for compensations; consumers of consumers are not followed (one hop after the broker).
+- The duplicate span shows the possible redelivery, not its probability; retries on saga step edges are a note, not a span.
+- Step order for an inferred flow = the saga node's edges in graph order (same as M02).
+- Not checked in a browser this session (covered by unit/UI tests). Tests ran in a Linux VM copy with Linux native bindings; run `pnpm -r test` once on the Mac to confirm.
+
+Next suggested session: M04 (microservice problems + anti-pattern rules), or J01.
+
+Files touched:
+
+- `src/core/schemas/{scenario,result,schemas.test}.ts`
+- `src/engine/{simulate.ts, index.ts, README.md}`, `src/engine/chaos/{events,timeline}.ts`, `src/engine/txn/{transactions,transactions.test}.ts` (new)
+- `src/store/index.ts`
+- `src/metrics-ui/{MetricsDrawer.tsx, chaos.ts, index.ts, README.md}`, `src/metrics-ui/{TransactionsPanel.tsx, transactions.ts, transactions.test.tsx}` (new)
+- `docs/{ENGINE,DATA-MODEL,PROGRESS}.md`

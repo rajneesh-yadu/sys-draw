@@ -48,3 +48,19 @@ export {
   type RegionMetrics,
   type SystemFormulas,
 } from './formulas';
+// M03 — transaction and consistency timeline
+export { TransactionsPanel } from './TransactionsPanel';
+export {
+  axisEnd,
+  axisTicks,
+  kindsIn,
+  laneRows,
+  niceStep,
+  runLabel,
+  spansInOrder,
+  TXN_KIND_META,
+  withSagaFailure,
+  type LaneRow,
+  type PlacedSpan,
+  type TxnKindMeta,
+} from './transactions';

@@ -29,7 +29,7 @@ export type ChaosTarget =
   | 'none';
 
 export interface ChaosParam {
-  key: 'multiplier' | 'lossRate' | 'addedMs' | 'share' | 'factor' | 'rps';
+  key: 'multiplier' | 'lossRate' | 'addedMs' | 'share' | 'factor' | 'rps' | 'step';
   label: string;
   default?: number;
   min: number;
@@ -141,6 +141,13 @@ export const CHAOS_KIND_META: Record<ChaosEventKind, ChaosKindMeta> = {
     params: [],
     anyLabel: 'All data stores',
   },
+  // M03 — distributed transactions.
+  sagaStepFailure: {
+    label: 'Saga step fails',
+    help: 'One step of a saga (orchestrator or choreography) fails for a business reason, e.g. payment declined: the earlier steps are compensated in reverse. See Transactions.',
+    target: 'node',
+    params: [{ key: 'step', label: 'Step #', default: 1, min: 1, step: 1 }],
+  },
 };
 
 /** Cloud regions used on the board (Region groups with a region set), sorted. */
@@ -188,6 +195,8 @@ export function chaosEventLabel(ev: ChaosEvent, graph: Graph): string {
       return `MITM on ${ev.edgeId ? edge(ev.edgeId) : 'plaintext edges'}`;
     case 'dataExfiltration':
       return `Exfiltration from ${ev.nodeId ? node(ev.nodeId) : 'data stores'}`;
+    case 'sagaStepFailure':
+      return `${node(ev.nodeId)} step ${ev.step} fails`;
   }
 }
 

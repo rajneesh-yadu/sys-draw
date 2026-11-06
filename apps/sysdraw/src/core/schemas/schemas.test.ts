@@ -283,7 +283,7 @@ describe('S11 — chaos events, breakers and timelines', () => {
     ).not.toEqual([]);
     expect(CHAOS_EVENT_KINDS).toContain('nodeOutage');
     expect(CHAOS_EVENT_KINDS).toContain('coldStartBurst');
-    expect(CHAOS_EVENT_KINDS).toHaveLength(15);
+    expect(CHAOS_EVENT_KINDS).toHaveLength(16);
   });
 
   it('checks that new events point at nodes on the board', () => {
