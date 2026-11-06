@@ -17,7 +17,8 @@
     "format:check": "prettier --check .",
     "e2e": "pnpm -r e2e",
     "runner": "./runner/start.sh",
-    "runner:test": "mvn -q -f runner/pom.xml test"
+    "runner:test": "mvn -q -f runner/pom.xml test",
+    "javalab:record": "node apps/javalab/scripts/record.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

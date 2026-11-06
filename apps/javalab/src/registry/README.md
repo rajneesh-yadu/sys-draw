@@ -66,9 +66,16 @@ export const myLesson = defineLesson({
 - `buildRegistry(folders)` — the same from explicit globs (tests).
 - `allPaletteItems(registry, 'lessons' | 'patterns' | 'lld')`, `filterPaletteItems(items, { query, group })`,
   `PALETTE_FILTERS` (track / category / level), `LESSON_TRACK_LABELS`, `PATTERN_CATEGORY_LABELS`.
+- `recordingTargets(registry)`, `targetsUnder(targets, folder)`, `RecordingTarget` (J10).
 
 ## Seeds (J03)
 
 `lesson.core.pass-by-value`, `pattern.strategy`, `lld.parking-lot` (requirements only),
-`rule.switch-on-type` (stub, reports nothing). Their `trace.json` files are hand-written to the
-Trace format until J10 re-records them with the runner.
+`rule.switch-on-type` (stub, reports nothing). Their `trace.json` files were recorded with the
+runner in J10 (`pnpm javalab:record --all`).
+
+## Recording
+
+`recordingTargets(registry)` lists every trace an entry names with the code it runs (lesson
+`files`, pattern `example`, quiz `files`); `targetsUnder(targets, folder)` filters by folder. Used by
+`pnpm javalab:record` (see src/runner-client/README.md).

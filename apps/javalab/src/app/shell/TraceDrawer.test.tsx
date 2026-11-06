@@ -25,6 +25,8 @@ async function start() {
       delayMs: 5,
     });
   });
+  // The editor is a lazy chunk: wait for it instead of relying on mount's timing.
+  await screen.findByRole('textbox', { name: /^Source of / });
   return () => {
     act(() => unmount());
     el.remove();

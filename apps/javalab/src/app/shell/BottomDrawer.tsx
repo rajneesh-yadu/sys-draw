@@ -1,15 +1,18 @@
 /**
  * Bottom drawer: execution and review views. With a trace open on the active board, the player
- * bar sits on top and the Memory and Console tabs show the current step (J08). Other tabs are
- * filled by later sessions.
+ * bar sits on top and the Memory and Console tabs show the current step (J08). Tests shows the
+ * latest JUnit results (J10). Other tabs are filled by later sessions.
  */
 import { SAMPLE_BOARD_NAME, SAMPLE_TRACE } from './sample-trace';
-import { ConsoleView, MemoryView, PlayerBar, usePlayer } from '@/views';
+import { ConsoleView, MemoryView, PlayerBar, TestsView, usePlayer } from '@/views';
 import type { TracePlayer } from '@/trace';
 import { DRAWER_TABS, type DrawerTab } from '../prefs';
 import {
   activeBoard,
   codeChangedSince,
+  isBusy,
+  useBoardRun,
+  useStartRun,
   useBoardPlayer,
   useTraceSessionsStore,
   useWorkspace,
@@ -21,7 +24,11 @@ const TABS: Record<DrawerTab, { label: string; empty: string }> = {
   sequence: { label: 'Sequence', empty: 'Sequence diagram generated from a trace (J11).' },
   threads: { label: 'Threads', empty: 'Thread lanes, locks and deadlocks (J13).' },
   console: { label: 'Console', empty: 'Program output up to the current step.' },
-  tests: { label: 'Tests', empty: 'Visible and hidden JUnit results (J10, J15).' },
+  tests: {
+    label: 'Tests',
+    empty:
+      'No test results yet. Add a JUnit 5 test class (a file ending in Test.java) and press Test.',
+  },
   findings: { label: 'Findings', empty: 'Design review: SOLID and OOP findings (J14).' },
 };
 
@@ -43,6 +50,13 @@ export function BottomDrawer({
   const sessions = useTraceSessionsStore();
   const player = useBoardPlayer(board.id);
   const stale = player !== null && codeChangedSince(player.trace, board.files);
+  const run = useBoardRun(board.id);
+  const startRun = useStartRun((t) => {
+    onTab(t);
+    onOpen(true);
+  });
+  // Results of this session's run (with test methods, so they can be traced), else the saved ones.
+  const testRows = run?.tests ?? board.lastTests;
 
   const openSample = () => {
     const r = store.getState().createBoardFromFiles(SAMPLE_BOARD_NAME, SAMPLE_TRACE.files);
@@ -109,12 +123,19 @@ export function BottomDrawer({
         >
           {player && traceTab ? (
             <TraceTab player={player} tab={tab} />
+          ) : tab === 'tests' && testRows && testRows.length > 0 ? (
+            <TestsView
+              results={testRows}
+              busy={isBusy(run)}
+              onTrace={(ref) => startRun(board.id, 'trace', { traceTest: ref })}
+            />
           ) : (
             <>
               <p>{TABS[tab].empty}</p>
               {traceTab && (
                 <p className="mt-2">
-                  No trace on this board yet. Running your own code arrives with the runner (J10).{' '}
+                  No trace on this board yet. Press Trace to run your code step by step (needs the
+                  local runner), or:{' '}
                   <button
                     type="button"
                     onClick={openSample}

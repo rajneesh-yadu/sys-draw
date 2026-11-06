@@ -10,7 +10,7 @@ import { ErrorBoundary } from '@repo/platform/ui';
 import { decodeWorkspace, STORAGE_SCOPE } from '@/core';
 import { loadPrefs } from './prefs';
 import { basePath, boardIdFromPath } from './routes';
-import { AppShell } from './shell';
+import { AppShell, type ShellRunner } from './shell';
 import {
   createWorkspaceStore,
   openWorkspace,
@@ -24,6 +24,8 @@ export interface MountOptions {
   /** Storage to use (tests); default: the shared IndexedDB, scope 'javalab'. */
   adapter?: StorageAdapter;
   delayMs?: number | undefined;
+  /** Runner client/monitor (tests); default: the local runner at 127.0.0.1:7071. */
+  runner?: ShellRunner;
 }
 
 export async function mount(el: HTMLElement, options: MountOptions = {}): Promise<() => void> {
@@ -65,7 +67,11 @@ export async function mount(el: HTMLElement, options: MountOptions = {}): Promis
     <StrictMode>
       <ErrorBoundary name="JavaLab" app="javalab">
         <WorkspaceContext.Provider value={store}>
-          <AppShell base={base} initialPrefs={loadPrefs()} />
+          <AppShell
+            base={base}
+            initialPrefs={loadPrefs()}
+            {...(options.runner ? { runner: options.runner } : {})}
+          />
         </WorkspaceContext.Provider>
       </ErrorBoundary>
     </StrictMode>,

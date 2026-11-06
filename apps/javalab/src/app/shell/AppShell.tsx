@@ -5,13 +5,22 @@
 import { useEffect, useState } from 'react';
 import { ErrorBoundary, THEME_LABEL, useThemePreference, type ThemePref } from '@repo/platform/ui';
 import { boardPath } from '../routes';
-import { savePrefs, type UiPrefs } from '../prefs';
+import {
+  createRunnerClient,
+  createRunnerMonitor,
+  type RunnerClient,
+  type RunnerMonitor,
+} from '@/runner-client';
+import { savePrefs, type DrawerTab, type UiPrefs } from '../prefs';
 import {
   activeBoard,
   BoardModelProvider,
   CodeLinksContext,
   createCodeLinksStore,
+  createRunsStore,
   createTraceSessionsStore,
+  RunnerContext,
+  type RunnerServices,
   TraceSessionsContext,
   useBoardPlayer,
   useWorkspace,
@@ -23,6 +32,23 @@ import { DiagramPane } from './DiagramPane';
 import { Inspector } from './Inspector';
 import { Palette } from './Palette';
 import { ProjectsPanel } from './ProjectsPanel';
+import { RunBar } from './RunBar';
+import { RunnerStatusDot } from './RunnerStatus';
+
+/** Runner wiring; tests pass a fake client (and a monitor that never polls). */
+export interface ShellRunner {
+  client?: RunnerClient;
+  monitor?: RunnerMonitor;
+}
+
+function createRunnerServices(runner: ShellRunner = {}): RunnerServices {
+  const client = runner.client ?? createRunnerClient();
+  return {
+    client,
+    monitor: runner.monitor ?? createRunnerMonitor(client),
+    runs: createRunsStore(),
+  };
+}
 
 /** Keeps the active board's trace player in step with the editor's breakpoints. */
 function BreakpointSync() {
@@ -46,17 +72,24 @@ export function AppShell({
   base,
   initialPrefs,
   syncUrl = true,
+  runner,
 }: {
   /** '/javalab' in the host, '' standalone. */
   base: string;
   initialPrefs: UiPrefs;
   /** Keep the address bar on `/javalab/board/<id>` for the active board. */
   syncUrl?: boolean;
+  runner?: ShellRunner;
 }) {
   const [prefs, setPrefsState] = useState(initialPrefs);
   const [notice, setNotice] = useState<string | null>(null);
   const [links] = useState(createCodeLinksStore);
   const [traces] = useState(createTraceSessionsStore);
+  const [services] = useState(() => createRunnerServices(runner));
+  useEffect(() => {
+    services.monitor.start();
+    return () => services.monitor.stop();
+  }, [services]);
   const setPrefs = (patch: Partial<UiPrefs>) =>
     setPrefsState((p) => {
       const next = { ...p, ...patch };
@@ -64,6 +97,7 @@ export function AppShell({
       return next;
     });
   const theme = useThemePreference(prefs.theme);
+  const showTab = (drawerTab: DrawerTab) => setPrefs({ drawerTab, drawerOpen: true });
 
   const activeBoardId = useWorkspace((s) => s.activeBoardId);
   const saveState = useWorkspace((s) => s.saveState);
@@ -84,89 +118,89 @@ export function AppShell({
   }, [notice]);
 
   return (
-    <div
-      data-testid="javalab-shell"
-      className="flex h-full flex-col bg-white text-slate-800 dark:bg-slate-950 dark:text-slate-100"
-    >
-      <header className="flex h-10 shrink-0 items-center gap-3 border-b border-slate-200 px-3 dark:border-slate-800">
-        <h1 className="text-sm font-semibold">JavaLab</h1>
-        <a href="/sysdraw" className="text-xs text-indigo-600 hover:underline dark:text-indigo-400">
-          SysDraw
-        </a>
-        {notice !== null && (
-          <p role="alert" className="text-xs text-red-700 dark:text-red-400">
-            {notice}
-          </p>
-        )}
-        <div className="ml-auto flex items-center gap-3 text-xs">
-          <span
-            data-testid="runner-status"
-            data-state="offline"
-            className="flex items-center gap-1 text-slate-500"
-            title="The local Java runner is connected in J10. Lessons and recorded traces work without it."
+    <RunnerContext.Provider value={services}>
+      <div
+        data-testid="javalab-shell"
+        className="flex h-full flex-col bg-white text-slate-800 dark:bg-slate-950 dark:text-slate-100"
+      >
+        <header className="flex h-10 shrink-0 items-center gap-3 border-b border-slate-200 px-3 dark:border-slate-800">
+          <h1 className="text-sm font-semibold">JavaLab</h1>
+          <a
+            href="/sysdraw"
+            className="text-xs text-indigo-600 hover:underline dark:text-indigo-400"
           >
-            <span className="inline-block h-2 w-2 rounded-full bg-slate-400" aria-hidden />
-            Runner
-          </span>
-          <span
-            data-testid="save-status"
-            data-state={saveState}
-            title={saveError}
-            className={saveState === 'error' ? 'text-red-600' : 'text-slate-500'}
-          >
-            {SAVE_LABEL[saveState]}
-          </span>
-          <button
-            type="button"
-            className="rounded px-2 py-0.5 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
-            onClick={() => setPrefs({ theme: NEXT_THEME[prefs.theme] })}
-            title="Change theme"
-          >
-            Theme: {THEME_LABEL[prefs.theme]}
-          </button>
-        </div>
-      </header>
+            SysDraw
+          </a>
+          {notice !== null && (
+            <p role="alert" className="text-xs text-red-700 dark:text-red-400">
+              {notice}
+            </p>
+          )}
+          <div className="ml-auto flex items-center gap-3 text-xs">
+            <RunnerStatusDot />
+            <span
+              data-testid="save-status"
+              data-state={saveState}
+              title={saveError}
+              className={saveState === 'error' ? 'text-red-600' : 'text-slate-500'}
+            >
+              {SAVE_LABEL[saveState]}
+            </span>
+            <button
+              type="button"
+              className="rounded px-2 py-0.5 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
+              onClick={() => setPrefs({ theme: NEXT_THEME[prefs.theme] })}
+              title="Change theme"
+            >
+              Theme: {THEME_LABEL[prefs.theme]}
+            </button>
+          </div>
+        </header>
 
-      <div className="flex min-h-0 flex-1">
-        <ErrorBoundary name="Projects" app="javalab" compact>
-          <ProjectsPanel onError={setNotice} />
-        </ErrorBoundary>
-        <ErrorBoundary name="Palette" app="javalab" compact>
-          <Palette
-            section={prefs.palette}
-            onSection={(palette) => setPrefs({ palette })}
-            onError={setNotice}
-          />
-        </ErrorBoundary>
-        <TraceSessionsContext.Provider value={traces}>
-          <BreakpointSync />
-          <main className="flex min-w-0 flex-1 flex-col">
-            <BoardTabs onError={setNotice} />
-            <CodeLinksContext.Provider value={links}>
-              <BoardModelProvider>
-                <div className="grid min-h-0 flex-1 grid-cols-2">
-                  <ErrorBoundary name="Code" app="javalab" resetKey={activeBoardId}>
-                    <CodePane onError={setNotice} theme={theme} />
-                  </ErrorBoundary>
-                  <ErrorBoundary name="Diagram" app="javalab" resetKey={activeBoardId}>
-                    <DiagramPane theme={theme} />
-                  </ErrorBoundary>
-                </div>
-              </BoardModelProvider>
-            </CodeLinksContext.Provider>
-            <BottomDrawer
-              open={prefs.drawerOpen}
-              tab={prefs.drawerTab}
-              onOpen={(drawerOpen) => setPrefs({ drawerOpen })}
-              onTab={(drawerTab) => setPrefs({ drawerTab })}
+        <div className="flex min-h-0 flex-1">
+          <ErrorBoundary name="Projects" app="javalab" compact>
+            <ProjectsPanel onError={setNotice} />
+          </ErrorBoundary>
+          <ErrorBoundary name="Palette" app="javalab" compact>
+            <Palette
+              section={prefs.palette}
+              onSection={(palette) => setPrefs({ palette })}
               onError={setNotice}
             />
-          </main>
-        </TraceSessionsContext.Provider>
-        <ErrorBoundary name="Inspector" app="javalab" compact resetKey={activeBoardId}>
-          <Inspector onError={setNotice} />
-        </ErrorBoundary>
+          </ErrorBoundary>
+          <TraceSessionsContext.Provider value={traces}>
+            <BreakpointSync />
+            <main className="flex min-w-0 flex-1 flex-col">
+              <BoardTabs onError={setNotice} />
+              <ErrorBoundary name="Run" app="javalab" compact resetKey={activeBoardId}>
+                <RunBar onResult={showTab} />
+              </ErrorBoundary>
+              <CodeLinksContext.Provider value={links}>
+                <BoardModelProvider>
+                  <div className="grid min-h-0 flex-1 grid-cols-2">
+                    <ErrorBoundary name="Code" app="javalab" resetKey={activeBoardId}>
+                      <CodePane onError={setNotice} theme={theme} />
+                    </ErrorBoundary>
+                    <ErrorBoundary name="Diagram" app="javalab" resetKey={activeBoardId}>
+                      <DiagramPane theme={theme} />
+                    </ErrorBoundary>
+                  </div>
+                </BoardModelProvider>
+              </CodeLinksContext.Provider>
+              <BottomDrawer
+                open={prefs.drawerOpen}
+                tab={prefs.drawerTab}
+                onOpen={(drawerOpen) => setPrefs({ drawerOpen })}
+                onTab={(drawerTab) => setPrefs({ drawerTab })}
+                onError={setNotice}
+              />
+            </main>
+          </TraceSessionsContext.Provider>
+          <ErrorBoundary name="Inspector" app="javalab" compact resetKey={activeBoardId}>
+            <Inspector onError={setNotice} />
+          </ErrorBoundary>
+        </div>
       </div>
-    </div>
+    </RunnerContext.Provider>
   );
 }

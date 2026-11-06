@@ -466,3 +466,74 @@ Known gaps / follow-ups:
 - `pnpm runner` assumes a POSIX shell (macOS/Linux).
 - Tested in the Linux cloud workspace (JDK 21.0.12); not yet on macOS.
   Next suggested session: J10
+
+## J10 — Connect the UI to the runner — 2026-11-06
+
+Status: done
+Changed:
+
+- src/runner-client (new code): `client.ts`, `protocol.ts`, `diagnostics.ts`, `status.ts`,
+  `board-files.ts`, `record.ts`, `index.ts`, `README.md`, `runner-client.test.ts`.
+- src/app: `workspace/runs.ts` + `runs.test.ts`, `workspace/run-hooks.ts`, `workspace/store.ts`
+  (`recordRun`), `workspace/index.ts`; `shell/RunBar.tsx` + `RunBar.test.tsx`,
+  `shell/RunnerStatus.tsx`, `shell/RunnerE2E.test.tsx`, `shell/AppShell.tsx`,
+  `shell/BottomDrawer.tsx` (Tests tab), `shell/CodePane.tsx` (compiler markers), `shell/index.ts`,
+  `shell/TraceDrawer.test.tsx` (waits for the lazy editor), `mount.tsx` (`runner` option),
+  `record/cli.ts` + `cli.test.ts`, `README.md`.
+- src/views/tests (new): `TestsView.tsx`, `test-ref.ts`, `index.ts`, `README.md`; views
+  `index.ts`, `README.md`.
+- src/registry: `recording.ts` (new), `build.ts` (`tracesNamedBy` exported internally),
+  `index.ts`, `README.md`; re-recorded `lessons/core/pass-by-value/trace.json` (29 steps, narration
+  steps remapped in `entry.ts`) and `patterns/strategy/trace.json` (45 steps).
+- apps/javalab: `scripts/record.mjs` (new), `eslint.config.js` (Node globals for scripts/),
+  docs/TRACE-AND-RUNNER.md ("Runner client and UI notes (J10)"). Root `package.json`: script
+  `javalab:record`.
+
+Public APIs added/changed:
+
+- runner-client: `createRunnerClient(opts) → RunnerClient { health, compile, trace, test,
+bytecode }`, `RunnerError { kind: 'offline' | 'http' | 'invalid-response' | 'aborted' }`,
+  `isRunnerError`, `createRunnerMonitor(client, opts) → RunnerMonitor`, `toEditorDiagnostics`,
+  `diagnosticSummary`, `splitTestFiles`, `isTestFile`, `recordTrace`, `traceJson`,
+  `RecordingError`, `DEFAULT_RUNNER_URL`, `RUNNER_START_COMMAND`, response schemas.
+- registry: `recordingTargets(registry)`, `targetsUnder(targets, folder)`, `RecordingTarget`.
+- views: `TestsView({ results, onTrace?, busy? })`, `testRef`, `TestRow`.
+- app: store `recordRun(boardId, { lastTrace?, lastTests? })`; `createRunsStore`, `runBoard(ctx,
+boardId, kind, { traceTest? }) → { phase, tab? }`, `compileDiagnosticsFor`, `mergeDiagnostics`,
+  `RunnerContext`, `useRunnerServices`, `useBoardRun`, `useStartRun`, `useRunnerStatus`;
+  `mount(el, { runner? })`, `AppShell({ runner? })`, `ShellRunner`.
+- CLI: `pnpm javalab:record <folder>... | --all [--main <class>] [--url <url>] [--dry-run]`.
+
+Registry entries added: none (two traces re-recorded).
+Tests: +35 (runner-client 13, runs 10, record CLI 6, run bar through the shell 5, real-runner E2E
+1). javalab 243 with `JAVALAB_RUNNER_URL` set (242 + 1 skipped without it). `pnpm -r test`,
+`pnpm -r build`, lint, typecheck and prettier green.
+Done-when:
+
+- J-F8: with the runner offline the dot is grey, Run says "start it with `pnpm runner`" and calls
+  nothing, and the sample/recorded traces still play (RunBar.test.tsx). Lessons never call the
+  runner.
+- A Sandbox program traces end to end on the real runner (RunnerE2E.test.tsx, run here against
+  the J09 runner on JDK 21): compile error → marker on line 3; Run → console "2 4 6"; Trace →
+  Memory tab, stepping into `twice` shows its frame.
+- `pnpm javalab:record --all` re-recorded both seeded traces; re-recording is byte-identical.
+
+Known gaps / follow-ups:
+
+- Run it on the Mac: `pnpm runner`, then `pnpm dev` → /javalab → Run / Trace / Test on a Sandbox
+  board; and `JAVALAB_RUNNER_URL=http://127.0.0.1:7071 pnpm --filter @repo/javalab test RunnerE2E`.
+  If your JDK records different steps, `pnpm javalab:record --all` and re-check the pass-by-value
+  narration steps (0, 8, 9, 11, 14, 23, 25, 26).
+- Run is a full trace (no plain "run" endpoint), so a long program hits the 10 s/50k-step limit
+  sooner than a plain JVM would. A `/run` endpoint would make Run faster.
+- Cancel only frees the UI; the runner finishes the program up to its limit (no `/cancel`).
+- Traces from runs aren't persisted: after a reload the board shows nothing until you run again
+  (it keeps `lastTrace`/`lastTests`). A Dexie trace store would fix it.
+- Tests: only the board's own `*Test.java` files (visible). Hidden tests and the problem view are
+  J15. The runner's `/test` still wasn't run here with the pom's JUnit 5.11 (Maven Central is
+  blocked in this workspace); the Test button was tested with a fake runner.
+- No UI for stdin or program args yet. Bytecode view (`client.bytecode`) has no UI yet.
+- Not checked in a real browser (no browser here): check the run bar layout, the green/grey dot
+  and that Chrome allows the page to call 127.0.0.1:7071 (the runner sends the CORS and
+  private-network headers).
+  Next suggested session: J11

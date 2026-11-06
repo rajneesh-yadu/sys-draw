@@ -104,3 +104,19 @@ examples and the full recording rules. What the app can rely on:
 - **Size**: changed objects are re-sent whole, so a loop that mutates a 50-element list costs
   about 1 KB per step (≈3 MB for 2,600 steps). Fine for lessons; J21's perf pass may want
   element-level diffs or gzip on disk.
+
+## Runner client and UI notes (J10)
+
+- **Run** = `/compile` then `/trace`, output in the Console. **Trace** = the same, opening the
+  Memory tab on step 0. **Test** = `/test` with the board's JUnit files (`*Test.java` mentioning
+  `org.junit`) as visible tests and the rest as code; results go to the Tests tab and the board's
+  `lastTests`. A failing test's **Trace** button replays that one test (`traceTest`).
+- Compiling first costs ~50 ms and gives warnings, error markers and the main classes (a picker
+  appears when there are several). Compiler markers show only while the file still has the
+  content that was compiled, and not on lines the browser parser already flags.
+- Every run checks `/health` first; offline, the run bar says `pnpm runner` (JDK 21 + Maven) and
+  that lessons and recorded traces still work. The header dot polls `/health` (3 s offline, 10 s
+  online); clicking it checks at once.
+- **Cancel** aborts the request; the runner keeps going until its own limit (no cancel endpoint).
+- The board saves only a `TraceRef` (`lastTrace`); the trace itself lives in the in-memory player
+  and is gone after a reload (run again). Recorded traces are unaffected.

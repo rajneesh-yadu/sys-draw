@@ -2,6 +2,7 @@
  * Left half of the centre: the editor module wired to the workspace store. Every change becomes
  * an undoable board command. Diagnostics come from the shared CodeModel (model module, J05);
  * diagram clicks select code here and the caret position goes back to the diagram (J06).
+ * Compiler messages from the last run (J10) join them while their file is unchanged.
  */
 import { useMemo } from 'react';
 import { CodeEditor, type EditorStep } from '@/editor';
@@ -10,7 +11,10 @@ import {
   activeBoard,
   canRedo,
   canUndo,
+  compileDiagnosticsFor,
+  mergeDiagnostics,
   useBoardModel,
+  useBoardRun,
   useBoardPlayer,
   useCodeLinks,
   useWorkspace,
@@ -31,8 +35,13 @@ export function CodePane({
   const s = useWorkspaceStore().getState(); // actions only: they never change
   const undoable = useWorkspace((st) => canUndo(st));
   const redoable = useWorkspace((st) => canRedo(st));
-  const { diagnostics } = useBoardModel();
+  const { diagnostics: parsed } = useBoardModel();
   const id = board.id;
+  const run = useBoardRun(id);
+  const diagnostics = useMemo(
+    () => mergeDiagnostics(parsed, compileDiagnosticsFor(run, board.files)),
+    [parsed, run, board.files],
+  );
   const playing = usePlayer(useBoardPlayer(id));
   const stepFile = playing?.exec.step.file;
   const stepLine = playing?.exec.step.line;

@@ -14,22 +14,22 @@ export const passByValue = defineLesson({
       step: 0,
       text: "`a` will be a local on main's stack frame; objects always live on the heap.",
     },
-    { step: 4, text: '`a` holds a reference (an arrow) to the Point, not the Point itself.' },
+    { step: 8, text: '`a` holds a reference (an arrow) to the Point, not the Point itself.' },
     {
-      step: 5,
+      step: 9,
       text: 'Calling move(a) copies the value of `a` into `p`. The value is a reference, so `p` and `a` point at the same object.',
     },
-    { step: 6, text: 'Writing p.x changes the one shared object, so `a` sees x = 5.' },
-    { step: 8, text: 'reassign(a) also gets a copy of the reference.' },
+    { step: 11, text: 'Writing p.x changes the one shared object, so `a` sees x = 5.' },
+    { step: 14, text: 'reassign(a) also gets a copy of the reference.' },
     {
-      step: 11,
+      step: 23,
       text: 'Assigning `p` only changes the copy: `p` now points at a new Point, `a` still points at the old one.',
     },
     {
-      step: 12,
+      step: 25,
       text: 'Back in main, nothing reaches Point(9, 9) any more: it is collectable (greyed out).',
     },
-    { step: 13, text: 'Prints 5,2 — the mutation stuck, the reassignment did not.' },
+    { step: 26, text: 'Prints 5,2 — the mutation stuck, the reassignment did not.' },
   ],
   predict: [
     {

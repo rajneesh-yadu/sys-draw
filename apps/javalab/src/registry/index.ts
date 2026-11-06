@@ -22,6 +22,7 @@ export {
   type RegistryFolder,
 } from './build';
 export { registry, REGISTRY_FOLDERS } from './registry';
+export { recordingTargets, targetsUnder, type RecordingTarget } from './recording';
 export {
   allPaletteItems,
   filterPaletteItems,

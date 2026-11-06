@@ -23,6 +23,8 @@ import {
   type JavaLabData,
   type JavaVersion,
   type SourceFile,
+  type TestResult,
+  type TraceRef,
   type WorkspaceDeps,
 } from '@/core';
 import {
@@ -96,6 +98,14 @@ export interface WorkspaceState {
    * re-parse, and stored as one undoable command. Refused edits change nothing.
    */
   editFromDiagram(boardId: string, edit: DiagramEdit): DispatchResult;
+  /**
+   * Remember the board's latest run (J10): the trace's ref and/or the test results. Not undoable:
+   * run results are not code. Fields left out keep their value.
+   */
+  recordRun(
+    boardId: string,
+    run: { lastTrace?: TraceRef; lastTests?: TestResult[] },
+  ): DispatchResult;
   setSaveState(state: SaveState, error?: string): void;
 }
 
@@ -337,6 +347,16 @@ export function createWorkspaceStore(
       },
       redo(boardId) {
         return travel(boardId ?? get().activeBoardId, 'redo');
+      },
+      recordRun(boardId, run) {
+        return attempt(() => {
+          const board = kit.requireBoard(get().data, boardId);
+          putBoard({
+            ...board,
+            ...(run.lastTrace ? { lastTrace: run.lastTrace } : {}),
+            ...(run.lastTests ? { lastTests: run.lastTests } : {}),
+          });
+        });
       },
       setJavaVersion(boardId, version) {
         return attempt(() => {

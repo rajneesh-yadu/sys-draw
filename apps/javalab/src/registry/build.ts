@@ -63,7 +63,7 @@ function normalise(path: string): string {
   return out.join('/');
 }
 
-function tracesNamedBy(kind: RegistryKind, entry: RegistryEntry): string[] {
+export function tracesNamedBy(kind: RegistryKind, entry: RegistryEntry): string[] {
   const out: string[] = [];
   if (kind === 'lesson') {
     const l = entry as Lesson;

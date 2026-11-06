@@ -2,7 +2,7 @@
 
 Composition root: wires every module into the running app. May import any module (via `index.ts`).
 
-- `mount.tsx` — `mount(el, { adapter?, delayMs? }) → unmount`, used by the host at `/javalab` and
+- `mount.tsx` — `mount(el, { adapter?, delayMs?, runner? }) → unmount`, used by the host at `/javalab` and
   by `main.tsx` standalone. Opens the workspace (shared IndexedDB, scope `'javalab'`), opens the
   board in the URL, autosaves; falls back to an unsaved in-memory workspace without IndexedDB.
 - `workspace/` — Zustand store over the core `workspaceKit` (`createWorkspaceStore`, actions return
@@ -12,5 +12,13 @@ Composition root: wires every module into the running app. May import any module
   (`BoardTabs`, `CodePane` left, `DiagramPane` right, `BottomDrawer` with Memory, Sequence,
   Threads, Console, Tests, Findings) | `Inspector`. Panes owned by later sessions are placeholders
   that name the session.
+- Runner (J10): `workspace/runs.ts` — `createRunsStore` (one run per board: phase, message,
+  compiler output with the file contents it belongs to, main classes, test results),
+  `runBoard(ctx, boardId, 'run' | 'trace' | 'test', { traceTest? })`, `compileDiagnosticsFor`,
+  `mergeDiagnostics`, `RunnerContext`; `workspace/run-hooks.ts` — `useStartRun`, `useRunnerStatus`.
+  `shell/RunBar.tsx` (Run / Trace / Test / Cancel, main class picker, status line with the offline
+  guidance), `shell/RunnerStatus.tsx` (header dot). Store action `recordRun` saves `lastTrace` /
+  `lastTests` on the board.
+- `record/cli.ts` — `runRecord(argv, deps)` behind `pnpm javalab:record` (scripts/record.mjs).
 - `routes.ts` — `/javalab/board/<id>` URLs (`basePath`, `boardIdFromPath`, `boardPath`).
 - `prefs.ts` — per-device UI prefs in localStorage `javalab.ui` (theme, drawer, palette section).
