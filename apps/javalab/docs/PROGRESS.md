@@ -170,3 +170,49 @@ Changed:
   Cmd+S format. Monaco is a lazy ~4 MB chunk; the host build still prints its existing >1500 kB warning.
 - Run `pnpm install` on the Mac (new deps; node_modules there has macOS binaries, tests ran on Linux).
   Next suggested session: J05
+
+## J05 — Parser to CodeModel — 2026-11-06
+
+Status: done
+Changed:
+
+- apps/javalab/src/model: new `syntax.ts`, `cst.ts`, `extract.ts`, `project.ts`, `types.ts`,
+  `java-lang.ts`, `session.ts`, `protocol.ts`, `worker.ts`, `client.ts`, `fixtures/` (types.ts,
+  index.ts, f01–f10), `model.test.ts`; `index.ts`, README.md (rules and conventions documented there).
+- apps/javalab/src/app/workspace: new `code-model.ts` (`useCodeModel`), `index.ts` re-export.
+- apps/javalab/src/app/shell/CodePane.tsx: diagnostics now come from the CodeModel.
+- apps/javalab/src/editor: deleted `stub-diagnostics.ts` and its tests; `decorations.ts`
+  (`markersFor` converts the inclusive range end to Monaco's exclusive end); `index.ts`, README.md.
+- apps/javalab/package.json (+ `java-parser` ^3.0.1); pnpm-lock.yaml.
+  Public APIs added/changed:
+- model: `parseProject(files) → CodeModel`, `ModelSession.update(files) → CodeModel`,
+  `createModelClient(opts?: { createWorker? }) → ModelClient { sync, parseSync, parse, dispose }`,
+  `EMPTY_MODEL`, `parseTypeRef(text) → TypeRef`, `simpleName`, `elementOf`.
+- app: `useCodeModel(files) → CodeModel`.
+- editor: `stubDiagnostics` removed. `markersFor` end column is now `range.endColumn + 1` always.
+  Registry entries added: none.
+  Tests: 48 added in model (10 fixtures × 4 checks: schema-valid, types, relations, diagnostics;
+  plus ranges, session cache/recovery, type refs, client coalescing, 2,000-line perf), 3 stub tests
+  removed. `pnpm -r test`, `pnpm -r build` and javalab lint green. J-F1 check (CodePane) passes on
+  the parser's diagnostics.
+  Done-when: 10 fixtures give the expected types and relations; 2,820 lines parse in ~100 ms
+  alone, ~150–175 ms while the whole monorepo's tests run (best of 3, budget 300 ms).
+  Known gaps / follow-ups:
+- `useCodeModel` creates one worker per hook instance. J06 should lift it into one provider per
+  board so the diagram and the editor share a model (and one worker).
+- The parser (~260 kB) is in the main javalab chunk as well as the worker, because `@/model`
+  re-exports `parseProject` (needed by J14 rule fixtures) and java-parser has module side effects.
+  Fix later with a separate main-thread entry for the client if bundle size matters.
+- J-F2 says a `List<Spot>` field gives `1..*`; J05's rule (followed) gives `0..*`. J06/J07 should
+  decide whether the diagram shows `1..*` for "never empty" collections (e.g. created and filled
+  in the constructor).
+- java-parser stops at the first syntax error per file, and for a missing `;` before `}` it
+  points at the start of the declaration (`int x` → error on `int`). The file keeps its last good
+  declarations meanwhile, so the diagram doesn't flicker.
+- Name resolution is best effort (see model/README.md "Limits"): flattened block scopes, first
+  overload wins, no generic substitution, lambda params untyped. `POST /parse` in the runner
+  (JavaParser with symbol resolution) is the accurate fallback the spec mentions.
+- Not checked in a real browser (no browser in the Linux VM): run `pnpm install` then `pnpm dev`,
+  open /javalab and confirm the "javalab-parser" worker appears in DevTools and squiggles update.
+- Tests ran on a Linux copy again (Mac node_modules has macOS-only binaries).
+  Next suggested session: J06

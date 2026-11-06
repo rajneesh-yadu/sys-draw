@@ -1,10 +1,16 @@
 /**
  * Left half of the centre: the editor module wired to the workspace store. Every change becomes
- * an undoable board command. Diagnostics come from the J04 stub until J05's parser replaces it.
+ * an undoable board command. Diagnostics come from the parsed CodeModel (model module, J05).
  */
-import { useMemo } from 'react';
-import { CodeEditor, stubDiagnostics, type EditorStep } from '@/editor';
-import { activeBoard, canRedo, canUndo, useWorkspace, useWorkspaceStore } from '../workspace';
+import { CodeEditor, type EditorStep } from '@/editor';
+import {
+  activeBoard,
+  canRedo,
+  canUndo,
+  useCodeModel,
+  useWorkspace,
+  useWorkspaceStore,
+} from '../workspace';
 
 export function CodePane({
   onError,
@@ -20,7 +26,7 @@ export function CodePane({
   const s = useWorkspaceStore().getState(); // actions only: they never change
   const undoable = useWorkspace((st) => canUndo(st));
   const redoable = useWorkspace((st) => canRedo(st));
-  const diagnostics = useMemo(() => stubDiagnostics(board.files), [board.files]);
+  const { diagnostics } = useCodeModel(board.files);
   const id = board.id;
 
   return (

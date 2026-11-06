@@ -12,7 +12,6 @@ import {
   pathProblem,
   renameTypeInFile,
   setPackage,
-  stubDiagnostics,
   toggleBreakpoint,
 } from './index';
 
@@ -144,54 +143,6 @@ describe('formatJava', () => {
   });
   it('is idempotent', () => {
     expect(formatJava(expected)).toBe(expected);
-  });
-});
-
-describe('stub diagnostics', () => {
-  const files = [
-    {
-      path: 'parking/Lot.java',
-      content:
-        'package parking;\n\nimport java.util.List;\n\npublic class Lot {\n    private List<Floor> floors;\n    Ticket park(Vehicle v) { return new Ticket(v); }\n}\n',
-    },
-    { path: 'parking/Floor.java', content: 'package parking;\npublic class Floor {}\n' },
-    {
-      path: 'parking/Ticket.java',
-      content: 'package parking;\npublic record Ticket(Vehicle v) {}\n',
-    },
-    {
-      path: 'parking/Vehicle.java',
-      content:
-        'package parking;\npublic abstract class Vehicle {\n    String plate; // Unknown here\n}\n',
-    },
-  ];
-
-  it('is quiet on consistent code', () => {
-    expect(stubDiagnostics(files)).toEqual([]);
-  });
-
-  it('flags a misnamed public type and missing symbols with exact ranges', () => {
-    const broken = files.map((f) =>
-      f.path === 'parking/Floor.java'
-        ? { ...f, content: 'package parking;\npublic class Level {}\n' }
-        : f,
-    );
-    const d = stubDiagnostics(broken);
-    expect(
-      d.map((x) => `${x.file}:${x.range.startLine}:${x.range.startColumn} ${x.message}`),
-    ).toEqual([
-      'parking/Lot.java:6:18 cannot find symbol: class Floor',
-      'parking/Floor.java:2:14 class Level is public, should be declared in a file named Level.java',
-    ]);
-    expect(d[0]!.range.endColumn).toBe(23);
-  });
-
-  it('needs imports for JDK types outside java.lang, skips wildcard imports and type params', () => {
-    const d = stubDiagnostics([
-      { path: 'A.java', content: 'class A<T> { Map<String, T> m; Integer i; }' },
-      { path: 'B.java', content: 'import java.util.*;\nclass B { Map<String, Nope> m; }' },
-    ]);
-    expect(d.map((x) => x.message)).toEqual(['cannot find symbol: class Map']);
   });
 });
 

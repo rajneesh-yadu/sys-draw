@@ -1,0 +1,30 @@
+/**
+ * useCodeModel: the parsed CodeModel of a board's files. In the browser it parses in a Web Worker
+ * (latest-wins); without Worker support (tests) it parses synchronously during render.
+ */
+import { useEffect, useMemo, useState } from 'react';
+import type { CodeModel, SourceFile } from '@/core';
+import { createModelClient, EMPTY_MODEL, type ModelClient } from '@/model';
+
+export function useCodeModel(files: readonly SourceFile[]): CodeModel {
+  const [client] = useState<ModelClient>(() => createModelClient());
+  useEffect(() => () => client.dispose(), [client]);
+
+  const syncModel = useMemo(() => (client.sync ? client.parseSync(files) : null), [client, files]);
+  const [asyncModel, setAsyncModel] = useState<CodeModel>(EMPTY_MODEL);
+  useEffect(() => {
+    if (client.sync) return;
+    let alive = true;
+    client.parse(files).then(
+      (m) => {
+        if (alive) setAsyncModel(m);
+      },
+      () => {}, // disposed or worker error: keep the last model
+    );
+    return () => {
+      alive = false;
+    };
+  }, [client, files]);
+
+  return syncModel ?? asyncModel;
+}

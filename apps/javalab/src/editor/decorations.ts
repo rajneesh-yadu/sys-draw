@@ -29,7 +29,7 @@ export interface DecorationSpec {
   kind: 'breakpoint' | 'current-line';
 }
 
-/** Markers for one file. A zero-width range is widened by one column so it stays visible. */
+/** Markers for one file. Diagnostic ranges end on their last character; Monaco's end is exclusive. */
 export function markersFor(diagnostics: readonly Diagnostic[], path: string): MarkerSpec[] {
   return diagnostics
     .filter((d) => d.file === path)
@@ -40,10 +40,7 @@ export function markersFor(diagnostics: readonly Diagnostic[], path: string): Ma
       startLineNumber: d.range.startLine,
       startColumn: d.range.startColumn,
       endLineNumber: d.range.endLine,
-      endColumn:
-        d.range.endLine === d.range.startLine && d.range.endColumn === d.range.startColumn
-          ? d.range.endColumn + 1
-          : d.range.endColumn,
+      endColumn: d.range.endColumn + 1,
     }));
 }
 

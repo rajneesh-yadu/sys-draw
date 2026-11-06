@@ -33,4 +33,3 @@ export {
   setPackage,
   type CharKind,
 } from './java-text';
-export { stubDiagnostics } from './stub-diagnostics';
