@@ -1,0 +1,15 @@
+/* Breakpoint dot in the glyph margin and the trace player's current line. */
+.javalab-breakpoint {
+  background: #dc2626;
+  border-radius: 9999px;
+  width: 10px !important;
+  height: 10px !important;
+  margin-left: 5px;
+  margin-top: 4px;
+}
+.javalab-current-line {
+  background: rgba(250, 204, 21, 0.25);
+}
+.javalab-current-line-gutter {
+  border-left: 3px solid #eab308;
+}

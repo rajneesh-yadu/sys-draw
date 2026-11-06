@@ -1,0 +1,241 @@
+/**
+ * The editor module's main component: file tree | open-file tabs + Monaco. Fully controlled —
+ * files, diagnostics, breakpoints and the current step come in as props; every change goes out
+ * through a callback so the app can turn it into an undoable board command.
+ */
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
+import type { DispatchResult } from '@repo/platform';
+import { uiClasses } from '@repo/platform/ui';
+import type { Diagnostic, SourceFile } from '@/core';
+import {
+  decorationsFor,
+  errorCounts,
+  markersFor,
+  type Breakpoint,
+  type EditorStep,
+} from './decorations';
+import { FileTree } from './FileTree';
+
+const MonacoView = lazy(() => import('./monaco/MonacoView'));
+
+export interface CodeEditorProps {
+  /** Identifies the board; switching boards resets open tabs. */
+  boardId: string;
+  files: readonly SourceFile[];
+  diagnostics: readonly Diagnostic[];
+  breakpoints: readonly Breakpoint[];
+  /** The trace player's position: opens that file and highlights the line. */
+  currentStep?: EditorStep | null;
+  theme: 'light' | 'dark';
+  readOnly?: boolean;
+  onChange(path: string, content: string): DispatchResult;
+  onAddFile(path: string): DispatchResult;
+  onRenameFile(from: string, to: string): DispatchResult;
+  onDeleteFile(path: string): DispatchResult;
+  onToggleBreakpoint(path: string, line: number): DispatchResult;
+  /** Cmd/Ctrl+S on a file: the app formats it. */
+  onSave(path: string): DispatchResult;
+  onUndo?(): void;
+  onRedo?(): void;
+  canUndo?: boolean;
+  canRedo?: boolean;
+  onError(message: string): void;
+}
+
+interface Tabs {
+  boardId: string;
+  open: string[];
+  active: string | undefined;
+}
+
+/**
+ * Open tabs follow the board: renamed files keep their tab (the app reports renames by calling
+ * `onRenameFile`, and the tab list is repaired from the file list on the next render).
+ */
+export function CodeEditor(props: CodeEditorProps) {
+  const { boardId, files, diagnostics, breakpoints, currentStep } = props;
+  const paths = useMemo(() => files.map((f) => f.path), [files]);
+  const [tabs, setTabs] = useState<Tabs>(() => initialTabs(boardId, paths));
+
+  // Reset on board switch; drop tabs of deleted files; keep something open.
+  let view = tabs;
+  if (view.boardId !== boardId) view = initialTabs(boardId, paths);
+  const open = view.open.filter((p) => paths.includes(p));
+  let active = view.active !== undefined && paths.includes(view.active) ? view.active : open[0];
+  if (active === undefined) active = paths[0];
+  if (active !== undefined && !open.includes(active)) open.push(active);
+
+  // The player's current file always wins.
+  const stepFile = currentStep && paths.includes(currentStep.file) ? currentStep.file : undefined;
+  useEffect(() => {
+    if (stepFile) openTab(stepFile);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [stepFile, currentStep?.line]);
+
+  function openTab(path: string) {
+    setTabs({ boardId, open: open.includes(path) ? open : [...open, path], active: path });
+  }
+  function closeTab(path: string) {
+    const rest = open.filter((p) => p !== path);
+    const i = open.indexOf(path);
+    setTabs({
+      boardId,
+      open: rest,
+      active: path === active ? (rest[i] ?? rest[i - 1]) : active,
+    });
+  }
+  const report = (r: DispatchResult) => {
+    if (!r.ok) props.onError(r.reason);
+    return r;
+  };
+
+  const file = files.find((f) => f.path === active);
+  const counts = useMemo(() => errorCounts(diagnostics), [diagnostics]);
+  const markers = useMemo(
+    () => (active ? markersFor(diagnostics, active) : []),
+    [diagnostics, active],
+  );
+  const decorations = useMemo(
+    () => (active ? decorationsFor(active, breakpoints, currentStep) : []),
+    [active, breakpoints, currentStep],
+  );
+  const fileErrors = active ? (counts[active] ?? 0) : 0;
+  const totalErrors = Object.values(counts).reduce((a, b) => a + b, 0);
+
+  return (
+    <div data-testid="code-editor" className="flex min-h-0 flex-1">
+      <FileTree
+        paths={paths}
+        activePath={active}
+        errorCounts={counts}
+        onOpen={openTab}
+        onAdd={(p) => {
+          const r = report(props.onAddFile(p));
+          if (r.ok) setTabs({ boardId, open: [...open, p], active: p });
+          return { ok: true };
+        }}
+        onRename={(from, to) => {
+          const r = report(props.onRenameFile(from, to));
+          if (r.ok) {
+            setTabs({
+              boardId,
+              open: open.map((p) => (p === from ? to : p)),
+              active: active === from ? to : active,
+            });
+          }
+          return { ok: true };
+        }}
+        onDelete={(p) => {
+          report(props.onDeleteFile(p));
+          return { ok: true };
+        }}
+        onError={props.onError}
+      />
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+        <div className="flex items-center border-b border-slate-200 dark:border-slate-800">
+          <div
+            role="tablist"
+            aria-label="Open files"
+            className="flex min-w-0 flex-1 gap-px overflow-x-auto"
+          >
+            {open.map((p) => (
+              <div
+                key={p}
+                className={`group flex items-center gap-1 px-2 py-0.5 font-mono text-[11px] ${
+                  p === active
+                    ? 'bg-slate-200 dark:bg-slate-800'
+                    : 'text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-900'
+                }`}
+              >
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={p === active}
+                  title={p}
+                  onClick={() => openTab(p)}
+                  className={
+                    (counts[p] ?? 0) > 0 ? 'underline decoration-red-500 decoration-wavy' : ''
+                  }
+                >
+                  {p.slice(p.lastIndexOf('/') + 1)}
+                </button>
+                <button
+                  type="button"
+                  aria-label={`Close ${p}`}
+                  className="text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+                  onClick={() => closeTab(p)}
+                >
+                  ×
+                </button>
+              </div>
+            ))}
+          </div>
+          {props.onUndo && (
+            <div className="flex shrink-0 gap-1 px-1">
+              <button
+                type="button"
+                className={uiClasses.button}
+                disabled={!props.canUndo}
+                onClick={props.onUndo}
+                title="Undo board change"
+              >
+                Undo
+              </button>
+              <button
+                type="button"
+                className={uiClasses.button}
+                disabled={!props.canRedo}
+                onClick={props.onRedo}
+                title="Redo board change"
+              >
+                Redo
+              </button>
+            </div>
+          )}
+        </div>
+        {file ? (
+          <div className="min-h-0 flex-1" data-testid="editor-surface" data-path={file.path}>
+            <Suspense fallback={<p className="p-3 text-xs text-slate-500">Loading editor…</p>}>
+              <MonacoView
+                boardId={boardId}
+                path={file.path}
+                value={file.content}
+                knownPaths={paths}
+                markers={markers}
+                decorations={decorations}
+                revealLine={currentStep?.file === file.path ? currentStep.line : undefined}
+                theme={props.theme}
+                readOnly={props.readOnly ?? false}
+                onChange={(v) => report(props.onChange(file.path, v))}
+                onToggleBreakpoint={(line) => report(props.onToggleBreakpoint(file.path, line))}
+                onSave={() => report(props.onSave(file.path))}
+              />
+            </Suspense>
+          </div>
+        ) : (
+          <p className="p-3 text-xs text-slate-500">
+            {paths.length === 0
+              ? 'This board has no files. Add one with + in the file tree.'
+              : 'No file open.'}
+          </p>
+        )}
+        <p
+          data-testid="editor-status"
+          className="flex gap-3 border-t border-slate-200 px-2 py-0.5 text-[10px] text-slate-500 dark:border-slate-800"
+        >
+          <span className={totalErrors > 0 ? uiClasses.badText : uiClasses.okText}>
+            {totalErrors === 0
+              ? 'No errors'
+              : `${totalErrors} error${totalErrors === 1 ? '' : 's'} on this board`}
+          </span>
+          {fileErrors > 0 && <span>{fileErrors} in this file</span>}
+          <span className="ml-auto">⌘/Ctrl+S formats · click the gutter for a breakpoint</span>
+        </p>
+      </div>
+    </div>
+  );
+}
+
+function initialTabs(boardId: string, paths: readonly string[]): Tabs {
+  return { boardId, open: paths.slice(0, 1), active: paths[0] };
+}

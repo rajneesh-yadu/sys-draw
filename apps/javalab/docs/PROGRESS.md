@@ -96,7 +96,7 @@ Changed:
   Public APIs added/changed:
 - `defineLesson`, `definePattern`, `defineLldProblem`, `defineRule`, `defineRenderer`, `defineQuiz`,
   `registryKit`, `REGISTRY_KINDS`, `RegistryKind` (`'lesson' | 'pattern' | 'lldProblem' | 'rule' |
-  'renderer' | 'quiz'`), `javaFiles(globResult, under = 'files') → SourceFile[]`.
+'renderer' | 'quiz'`), `javaFiles(globResult, under = 'files') → SourceFile[]`.
 - `buildRegistry(folders: RegistryFolder[]) → JavaLabRegistry` (platform `RegistryIndex` plus
   `lessons()`/`patterns()`/`lldProblems()`/`rules()`/`renderers()`/`quizzes()`, `folderOf(id)`,
   `loadTrace(id, path?) → Promise<Trace>`), `folderPathOf(id)`, `registry`, `REGISTRY_FOLDERS`.
@@ -123,3 +123,50 @@ Changed:
 - Kind key is `lldProblem` (so kit messages say `defineLldProblem`); the folder is still `lld/`.
 - Tests ran on a Linux copy again (Mac node_modules has macOS-only rolldown binaries).
   Next suggested session: J04
+
+## J04 — Code editor — 2026-11-06
+
+Status: done
+Changed:
+
+- apps/javalab/src/editor: new `CodeEditor.tsx`, `FileTree.tsx`, `decorations.ts`, `paths.ts`,
+  `java-text.ts`, `format.ts`, `stub-diagnostics.ts`, `editor.test.ts`, `monaco/` (`MonacoView.tsx`,
+  `MonacoView.stub.tsx`, `setup.ts`, `types.ts`, `editor.css`); `index.ts`, README.md.
+- apps/javalab/src/app/workspace/store.ts (file commands + per-board undo), new `store.test.ts`.
+- apps/javalab/src/app/shell/CodePane.tsx (now the Monaco editor), new `CodePane.test.tsx`;
+  AppShell.tsx (passes the resolved theme).
+- apps/javalab/src/test/setup.ts (Monaco → textarea stub in all unit tests).
+- apps/javalab/package.json (+ `@monaco-editor/react` ^4.7.0, `monaco-editor` ^0.57.0),
+  vite.config.ts (`chunkSizeWarningLimit` for the lazy Monaco chunk); pnpm-lock.yaml.
+  Public APIs added/changed:
+- editor: `CodeEditor(props: CodeEditorProps)`, `FileTree`, `MonacoViewProps`; `markersFor`,
+  `decorationsFor`, `toggleBreakpoint`, `errorCounts`, types `Breakpoint`, `EditorStep`, `MarkerSpec`,
+  `DecorationSpec`; `buildFileTree`, `normalizeNewPath`, `pathProblem`, `newFileContent`, `packageOf`,
+  `typeNameOf`, `folderOf`; `formatJava`; `scanJava`, `maskJava`, `renameTypeInFile`, `setPackage`,
+  `declaredPackage`; `stubDiagnostics` (temporary).
+- Workspace store: `history: Record<boardId, BoardHistory>`, `addFile(boardId, path, content?)`,
+  `renameFile(boardId, from, to)`, `deleteFile`, `formatFile`, `toggleBreakpoint(boardId, file, line)`,
+  `undo(boardId?)`, `redo(boardId?)`; selectors `canUndo(s, boardId?)`, `canRedo`; `TYPING_MERGE_MS`.
+  `setFileContent` is now an undoable command. `createWorkspaceStore(initial, deps, clock?)`.
+- `CodePane` takes `theme` and optional `currentStep`.
+  Registry entries added: none.
+  Tests: 27 added (16 editor pure, 7 store, 4 CodePane incl. the J-F1 acceptance check on a 5-file
+  project); `pnpm -r test`, `pnpm -r build` and javalab lint green.
+  Known gaps / follow-ups:
+- Undo model: board-level history (Immer patches via platform `executeCommand`) covers typing
+  (keystrokes < 1 s apart merge into one step), add/rename/delete/format. Monaco's own Ctrl+Z still
+  undoes text inside the editor; the toolbar Undo/Redo is the board history. History is in memory only.
+- Rename updates the type name inside the renamed file (declaration, constructors, self-uses) and
+  its package line; other files are left broken on purpose (J-F1). Renaming a whole package folder
+  is not supported yet.
+- Breakpoints are stored by line and don't move when lines are inserted above them (J08 may want
+  Monaco's tracked decorations to rewrite them).
+- `stubDiagnostics` is regex-based (wildcard imports turn off unknown-type checks for that file).
+  J05 should replace it with `CodeModel.diagnostics` in CodePane and delete the file.
+- Formatter is the simple bracket-depth one, not prettier-plugin-java (switch/case bodies are not
+  indented an extra level; chained calls get no continuation indent).
+- Monaco was not opened in a real browser this session (no browser in the Linux VM): tests use the
+  textarea stub. Check `pnpm dev` → /javalab: Java highlighting, red squiggles, gutter breakpoints,
+  Cmd+S format. Monaco is a lazy ~4 MB chunk; the host build still prints its existing >1500 kB warning.
+- Run `pnpm install` on the Mac (new deps; node_modules there has macOS binaries, tests ran on Linux).
+  Next suggested session: J05

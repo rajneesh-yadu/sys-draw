@@ -3,7 +3,17 @@
  * and the save status. Every edit goes through the core `workspaceKit`, so untouched boards keep
  * their identity and autosave writes only what changed.
  */
-import { WorkspaceError, type DispatchResult } from '@repo/platform';
+import {
+  CommandError,
+  executeCommand,
+  pushHistory,
+  redoStep,
+  undoStep,
+  WorkspaceError,
+  type DispatchResult,
+  type HistoryEntry,
+} from '@repo/platform';
+import type { Draft } from 'immer';
 import { createStore, type StoreApi } from 'zustand/vanilla';
 import {
   defaultDeps,
@@ -13,8 +23,29 @@ import {
   type JavaVersion,
   type WorkspaceDeps,
 } from '@/core';
+import {
+  formatJava,
+  newFileContent,
+  packageOf,
+  pathProblem,
+  renameTypeInFile,
+  setPackage,
+  toggleBreakpoint,
+  typeNameOf,
+} from '@/editor';
 
 export type SaveState = 'saved' | 'unsaved' | 'saving' | 'error' | 'off';
+
+/** Undo history of one board (in memory only, not saved). */
+export interface BoardHistory {
+  past: HistoryEntry[];
+  future: HistoryEntry[];
+  /** Last typing edit, so keystrokes within `TYPING_MERGE_MS` merge into one undo step. */
+  lastEdit?: { key: string; at: number } | undefined;
+}
+
+/** Typing pauses shorter than this merge into the same undo step. */
+export const TYPING_MERGE_MS = 1000;
 
 export interface WorkspaceState {
   data: JavaLabData;
@@ -31,7 +62,24 @@ export interface WorkspaceState {
   createBoard(projectId?: string, name?: string): DispatchResult;
   renameBoard(boardId: string, name: string): DispatchResult;
   deleteBoard(boardId: string): DispatchResult;
+  /** Undo history per board id. */
+  history: Record<string, BoardHistory>;
+  /** Typing: undoable, and edits close together in time merge into one undo step. */
   setFileContent(boardId: string, path: string, content: string): DispatchResult;
+  /** New file; `content` defaults to a package line and an empty public class. */
+  addFile(boardId: string, path: string, content?: string): DispatchResult;
+  /**
+   * Rename or move a file. The type declared in it is renamed and its package line updated
+   * (references in other files are not — they show errors until fixed). Breakpoints follow.
+   */
+  renameFile(boardId: string, from: string, to: string): DispatchResult;
+  deleteFile(boardId: string, path: string): DispatchResult;
+  /** Format on save (one undo step; no-op when already formatted). */
+  formatFile(boardId: string, path: string): DispatchResult;
+  /** Breakpoints are not part of undo history. */
+  toggleBreakpoint(boardId: string, file: string, line: number): DispatchResult;
+  undo(boardId?: string): DispatchResult;
+  redo(boardId?: string): DispatchResult;
   setJavaVersion(boardId: string, version: JavaVersion): DispatchResult;
   setSaveState(state: SaveState, error?: string): void;
 }
@@ -55,17 +103,100 @@ export function activeBoard(s: Pick<WorkspaceState, 'data' | 'activeBoardId'>): 
   return kit.requireBoard(s.data, s.activeBoardId);
 }
 
+export function canUndo(s: WorkspaceState, boardId = s.activeBoardId): boolean {
+  return (s.history[boardId]?.past.length ?? 0) > 0;
+}
+export function canRedo(s: WorkspaceState, boardId = s.activeBoardId): boolean {
+  return (s.history[boardId]?.future.length ?? 0) > 0;
+}
+
+const EMPTY_HISTORY: BoardHistory = { past: [], future: [] };
+
+function fileIndex(board: Draft<CodeBoard>, path: string): number {
+  const i = board.files.findIndex((f) => f.path === path);
+  if (i === -1) throw new CommandError(`No file "${path}" in this board`);
+  return i;
+}
+
 export function createWorkspaceStore(
   initial: { data: JavaLabData; activeBoardId: string },
   deps: WorkspaceDeps = defaultDeps,
+  /** Milliseconds clock for merging typing into undo steps (tests pass a fake). */
+  clock: () => number = Date.now,
 ): WorkspaceStore {
   return createStore<WorkspaceState>()((set, get) => {
     const putBoard = (board: CodeBoard) => set({ data: kit.putBoard(get().data, deps, board) });
+
+    /**
+     * Run an undoable command on one board. With `mergeKey`, a command that follows another with
+     * the same key within TYPING_MERGE_MS joins its undo step instead of adding one.
+     */
+    const command = (
+      boardId: string,
+      label: string,
+      apply: (draft: Draft<CodeBoard>) => void,
+      mergeKey?: string,
+    ): DispatchResult => {
+      let board: CodeBoard;
+      try {
+        board = kit.requireBoard(get().data, boardId);
+      } catch (e) {
+        if (e instanceof WorkspaceError) return { ok: false, reason: e.message };
+        throw e;
+      }
+      const r = executeCommand(board, apply, label);
+      if (!r.ok) return r;
+      if (!r.entry) return ok;
+      const h = get().history[boardId] ?? EMPTY_HISTORY;
+      const now = clock();
+      const prev = h.past[h.past.length - 1];
+      const merge =
+        mergeKey !== undefined &&
+        prev !== undefined &&
+        h.lastEdit?.key === mergeKey &&
+        now - h.lastEdit.at < TYPING_MERGE_MS;
+      const past = merge
+        ? [
+            ...h.past.slice(0, -1),
+            {
+              label: prev.label,
+              patches: [...prev.patches, ...r.entry.patches],
+              inverse: [...r.entry.inverse, ...prev.inverse],
+            },
+          ]
+        : pushHistory(h.past, r.entry);
+      set({
+        data: kit.putBoard(get().data, deps, r.doc),
+        history: {
+          ...get().history,
+          [boardId]: {
+            past,
+            future: [],
+            lastEdit: mergeKey === undefined ? undefined : { key: mergeKey, at: now },
+          },
+        },
+      });
+      return ok;
+    };
+
+    const travel = (boardId: string, dir: 'undo' | 'redo'): DispatchResult => {
+      const h = get().history[boardId] ?? EMPTY_HISTORY;
+      return attempt(() => {
+        const board = kit.requireBoard(get().data, boardId);
+        const step = (dir === 'undo' ? undoStep : redoStep)({ doc: board, ...h });
+        if (!step) return;
+        set({
+          data: kit.putBoard(get().data, deps, step.doc),
+          history: { ...get().history, [boardId]: { past: step.past, future: step.future } },
+        });
+      });
+    };
 
     return {
       data: initial.data,
       activeBoardId: initial.activeBoardId,
       saveState: 'saved',
+      history: {},
 
       selectBoard(boardId) {
         kit.requireBoard(get().data, boardId);
@@ -108,16 +239,67 @@ export function createWorkspaceStore(
         });
       },
       setFileContent(boardId, path, content) {
+        return command(
+          boardId,
+          `Edit ${path}`,
+          (b) => {
+            const f = b.files[fileIndex(b, path)]!;
+            if (f.content !== content) f.content = content;
+          },
+          `edit:${path}`,
+        );
+      },
+      addFile(boardId, path, content) {
+        return command(boardId, `Add ${path}`, (b) => {
+          const problem = pathProblem(
+            path,
+            b.files.map((f) => f.path),
+          );
+          if (problem) throw new CommandError(problem);
+          b.files.push({ path, content: content ?? newFileContent(path) });
+        });
+      },
+      renameFile(boardId, from, to) {
+        if (from === to) return ok;
+        return command(boardId, `Rename ${from} → ${to}`, (b) => {
+          const i = fileIndex(b, from);
+          const others = b.files.filter((f) => f.path !== from).map((f) => f.path);
+          const problem = pathProblem(to, others);
+          if (problem) throw new CommandError(problem);
+          const f = b.files[i]!;
+          let content = renameTypeInFile(f.content, typeNameOf(from), typeNameOf(to));
+          if (packageOf(from) !== packageOf(to)) content = setPackage(content, packageOf(to));
+          b.files[i] = { path: to, content };
+          for (const bp of b.breakpoints) if (bp.file === from) bp.file = to;
+        });
+      },
+      deleteFile(boardId, path) {
+        return command(boardId, `Delete ${path}`, (b) => {
+          b.files.splice(fileIndex(b, path), 1);
+          b.breakpoints = b.breakpoints.filter((bp) => bp.file !== path);
+        });
+      },
+      formatFile(boardId, path) {
+        return command(boardId, `Format ${path}`, (b) => {
+          const f = b.files[fileIndex(b, path)]!;
+          const formatted = formatJava(f.content);
+          if (formatted !== f.content) f.content = formatted;
+        });
+      },
+      toggleBreakpoint(boardId, file, line) {
         return attempt(() => {
           const board = kit.requireBoard(get().data, boardId);
-          const file = board.files.find((f) => f.path === path);
-          if (!file) throw new WorkspaceError(`No file "${path}" in this board`);
-          if (file.content === content) return;
-          putBoard({
-            ...board,
-            files: board.files.map((f) => (f.path === path ? { ...f, content } : f)),
-          });
+          if (!board.files.some((f) => f.path === file)) {
+            throw new WorkspaceError(`No file "${file}" in this board`);
+          }
+          putBoard({ ...board, breakpoints: toggleBreakpoint(board.breakpoints, file, line) });
         });
+      },
+      undo(boardId) {
+        return travel(boardId ?? get().activeBoardId, 'undo');
+      },
+      redo(boardId) {
+        return travel(boardId ?? get().activeBoardId, 'redo');
       },
       setJavaVersion(boardId, version) {
         return attempt(() => {

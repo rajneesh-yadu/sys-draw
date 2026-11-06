@@ -10,6 +10,8 @@ export default defineConfig({
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },
   worker: { format: 'es' },
+  // Monaco (J04) is one lazy ~4 MB chunk loaded only when a code board opens.
+  build: { chunkSizeWarningLimit: 4500 },
   test: {
     environment: 'jsdom',
     globals: false,

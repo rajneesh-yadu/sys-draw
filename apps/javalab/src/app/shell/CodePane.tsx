@@ -1,19 +1,27 @@
 /**
- * Left half of the centre: the board's Java files. J01 edits them in a plain text area so a code
- * board can be changed and saved; the Monaco editor (editor module, J04) replaces this pane.
+ * Left half of the centre: the editor module wired to the workspace store. Every change becomes
+ * an undoable board command. Diagnostics come from the J04 stub until J05's parser replaces it.
  */
-import { useState } from 'react';
-import { activeBoard, useWorkspace } from '../workspace';
+import { useMemo } from 'react';
+import { CodeEditor, stubDiagnostics, type EditorStep } from '@/editor';
+import { activeBoard, canRedo, canUndo, useWorkspace, useWorkspaceStore } from '../workspace';
 
-export function CodePane({ onError }: { onError: (message: string) => void }) {
+export function CodePane({
+  onError,
+  theme,
+  currentStep = null,
+}: {
+  onError: (message: string) => void;
+  theme: 'light' | 'dark';
+  /** The trace player's position (J08). */
+  currentStep?: EditorStep | null;
+}) {
   const board = useWorkspace(activeBoard);
-  const setFileContent = useWorkspace((s) => s.setFileContent);
-  const [selected, setSelected] = useState<{ boardId: string; path: string } | null>(null);
-  const path =
-    selected?.boardId === board.id && board.files.some((f) => f.path === selected.path)
-      ? selected.path
-      : board.files[0]?.path;
-  const file = board.files.find((f) => f.path === path);
+  const s = useWorkspaceStore().getState(); // actions only: they never change
+  const undoable = useWorkspace((st) => canUndo(st));
+  const redoable = useWorkspace((st) => canRedo(st));
+  const diagnostics = useMemo(() => stubDiagnostics(board.files), [board.files]);
+  const id = board.id;
 
   return (
     <section
@@ -21,41 +29,25 @@ export function CodePane({ onError }: { onError: (message: string) => void }) {
       data-testid="code-pane"
       className="flex min-h-0 min-w-0 flex-col border-r border-slate-200 dark:border-slate-800"
     >
-      <div role="tablist" aria-label="Files" className="flex gap-1 overflow-x-auto px-2 py-1">
-        {board.files.map((f) => (
-          <button
-            key={f.path}
-            type="button"
-            role="tab"
-            aria-selected={f.path === path}
-            onClick={() => setSelected({ boardId: board.id, path: f.path })}
-            className={`rounded px-2 py-0.5 font-mono text-[11px] ${
-              f.path === path
-                ? 'bg-slate-200 dark:bg-slate-800'
-                : 'text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-900'
-            }`}
-          >
-            {f.path}
-          </button>
-        ))}
-      </div>
-      {file ? (
-        <textarea
-          aria-label={`Source of ${file.path}`}
-          spellCheck={false}
-          className="min-h-0 flex-1 resize-none bg-slate-50 p-3 font-mono text-xs leading-5 outline-none dark:bg-slate-900"
-          value={file.content}
-          onChange={(e) => {
-            const r = setFileContent(board.id, file.path, e.target.value);
-            if (!r.ok) onError(r.reason);
-          }}
-        />
-      ) : (
-        <p className="p-3 text-xs text-slate-500">This board has no files.</p>
-      )}
-      <p className="border-t border-slate-200 px-2 py-0.5 text-[10px] text-slate-400 dark:border-slate-800">
-        Plain editor — Monaco with highlighting and errors arrives in J04.
-      </p>
+      <CodeEditor
+        boardId={id}
+        files={board.files}
+        diagnostics={diagnostics}
+        breakpoints={board.breakpoints}
+        currentStep={currentStep}
+        theme={theme}
+        onChange={(path, content) => s.setFileContent(id, path, content)}
+        onAddFile={(path) => s.addFile(id, path)}
+        onRenameFile={(from, to) => s.renameFile(id, from, to)}
+        onDeleteFile={(path) => s.deleteFile(id, path)}
+        onToggleBreakpoint={(path, line) => s.toggleBreakpoint(id, path, line)}
+        onSave={(path) => s.formatFile(id, path)}
+        onUndo={() => s.undo(id)}
+        onRedo={() => s.redo(id)}
+        canUndo={undoable}
+        canRedo={redoable}
+        onError={onError}
+      />
     </section>
   );
 }

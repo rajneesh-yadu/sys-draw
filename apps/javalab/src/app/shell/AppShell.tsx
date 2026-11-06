@@ -44,7 +44,7 @@ export function AppShell({
       savePrefs(next);
       return next;
     });
-  useThemePreference(prefs.theme);
+  const theme = useThemePreference(prefs.theme);
 
   const activeBoardId = useWorkspace((s) => s.activeBoardId);
   const saveState = useWorkspace((s) => s.saveState);
@@ -123,7 +123,7 @@ export function AppShell({
           <BoardTabs onError={setNotice} />
           <div className="grid min-h-0 flex-1 grid-cols-2">
             <ErrorBoundary name="Code" app="javalab" resetKey={activeBoardId}>
-              <CodePane onError={setNotice} />
+              <CodePane onError={setNotice} theme={theme} />
             </ErrorBoundary>
             <ErrorBoundary name="Diagram" app="javalab" resetKey={activeBoardId}>
               <DiagramPane />
