@@ -1,5 +1,5 @@
 {
-  "name": "sysdraw",
+  "name": "learning-labs",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -8,30 +8,14 @@
     "node": ">=20"
   },
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
-    "preview": "vite preview",
-    "typecheck": "tsc -b",
-    "lint": "eslint .",
-    "lint:fix": "eslint . --fix",
+    "dev": "pnpm --filter @repo/host dev",
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "lint": "pnpm -r lint",
+    "typecheck": "pnpm -r typecheck",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "vitest run",
-    "test:watch": "vitest",
-    "e2e": "playwright test"
-  },
-  "dependencies": {
-    "@xyflow/react": "^12.12.0",
-    "comlink": "^4.4.2",
-    "dexie": "^4.4.7",
-    "elkjs": "^0.12.1",
-    "immer": "^11.2.9",
-    "lucide-react": "^1.66.0",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "recharts": "^3.10.1",
-    "zod": "^4.6.7",
-    "zustand": "^5.0.16"
+    "e2e": "pnpm -r e2e"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

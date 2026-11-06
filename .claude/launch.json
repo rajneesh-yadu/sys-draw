@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "host",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["dev", "--port", "5180", "--strictPort"],
+      "port": 5180
+    },
+    {
+      "name": "sysdraw-standalone",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["--filter", "@repo/sysdraw", "dev", "--port", "5181", "--strictPort"],
+      "port": 5181
+    }
+  ]
+}

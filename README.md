@@ -1,26 +1,25 @@
-# SysDraw
+# Learning labs monorepo
 
-A flight simulator for system design: draw a system, throw realistic global traffic at it,
-watch where it breaks, and fix it. Runs fully in the browser.
+Two browser learning apps on one shared platform, served from one origin so they share one local workspace.
 
-## Getting started
+| Path                | What                                                                                         |
+| ------------------- | -------------------------------------------------------------------------------------------- |
+| `apps/sysdraw`      | SysDraw: system design (HLD) simulator. Docs in `apps/sysdraw/docs/`                         |
+| `apps/host`         | Thin shell: mounts SysDraw at `/sysdraw`, JavaLab at `/javalab` (coming soon)                |
+| `packages/platform` | Shared kits: registry, workspace/tabs, persistence, links, modes, problems, progress, UI kit |
 
 ```sh
 corepack enable        # once, provides the pinned pnpm
 pnpm install
-pnpm dev               # http://localhost:5173
+pnpm dev               # host on http://localhost:5173 → /sysdraw
 ```
 
-| Command       | What it does                                                                   |
-| ------------- | ------------------------------------------------------------------------------ |
-| `pnpm dev`    | Vite dev server                                                                |
-| `pnpm build`  | Type-check (`tsc -b`) and production build                                     |
-| `pnpm test`   | Vitest unit tests (includes the module-boundary lint test)                     |
-| `pnpm lint`   | ESLint, including module-boundary rules                                        |
-| `pnpm format` | Prettier                                                                       |
-| `pnpm e2e`    | Playwright smoke test (run `pnpm exec playwright install chromium` once first) |
+| Command      | What it does                                                   |
+| ------------ | -------------------------------------------------------------- |
+| `pnpm dev`   | Host dev server (every app, one origin)                        |
+| `pnpm build` | `pnpm -r build`: type-check and build every package            |
+| `pnpm test`  | `pnpm -r test`: Vitest in every package                        |
+| `pnpm lint`  | `pnpm -r lint`: ESLint incl. module and package boundaries     |
+| `pnpm e2e`   | `pnpm -r e2e`: SysDraw's suite (standalone) + host smoke tests |
 
-## Docs
-
-Start with `docs/ARCHITECTURE.md` and `docs/PROGRESS.md`. Then `DATA-MODEL.md`, `ENGINE.md`,
-`NETWORK-SECURITY.md`, `MODES.md`, `ROADMAP.md`. Each module in `src/` has a short `README.md`.
+Run `pnpm exec playwright install chromium` once per machine before `pnpm e2e`. A single app can still run on its own: `pnpm --filter @repo/sysdraw dev`.
