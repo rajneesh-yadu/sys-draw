@@ -745,3 +745,83 @@ Known gaps / follow-ups:
   effects); J17 should teach it as a labelled illustration.
 - Collections drawn by a renderer don't show the monitor badge (Raw fields does).
 - Next suggested session: J14
+
+## J14 — Design review — 2026-11-06
+
+Status: done
+Changed:
+
+- core: `schemas/code-model.ts` (`BodyModelSchema`, optional `MethodModel.body`,
+  `FieldModel.volatile`), `schemas/registry.ts` (optional `Rule.fixtures`, principle `oop`).
+- model: `body.ts` (new: body facts), `extract.ts` (volatile, synchronized), `project.ts`
+  (computes `method.body`), `body.test.ts` (new), README.
+- registry/rules: `rule-kit.ts` (new helpers), `switch-on-type/` implemented, 11 new rule folders
+  (`god-class`, `refused-bequest`, `fat-interface`, `new-in-high-level`, `public-mutable-field`,
+  `equals-without-hashcode`, `mutable-static-state`, `unsafe-singleton`, `inheritance-for-reuse`,
+  `anemic-domain`, `catch-all-exception`), each `entry.ts` + `files/failing` + `files/passing`; README.
+- rules (new code): `engine.ts`, `patterns.ts`, `review.ts`, `index.ts`, `fixtures/patterns.ts`,
+  `rules.test.ts`, README.
+- diagram: `overlay.ts` (new), `UmlNode.tsx` (role chip/ring, dimming, finding badge),
+  `ClassDiagram.tsx` (`overlay`, `badges` props, legend; StrictMode layout fix), `index.ts`, tests, README.
+- app: `workspace/BoardModelProvider.tsx` (runs the review), `workspace/code-model.ts`
+  (`BoardReviewContext`, `useBoardReview`), `workspace/code-links.ts` (`overlay`, `setOverlay`),
+  `shell/FindingsPanel.tsx` (new), `shell/BottomDrawer.tsx` (Findings tab + count),
+  `shell/DiagramPane.tsx` (Patterns selector, overlay, badges), `shell/AppShell.tsx` (drawer moved
+  inside the model/links providers), `shell/Findings.test.tsx` (new).
+- docs: DATA-MODEL.md (Rule.fixtures, Finding, body facts), MODES-RULES.md (implementation notes).
+
+Public APIs added/changed:
+
+- rules: `reviewModel(model, rules?) → Review { findings, patterns, errors }`, `EMPTY_REVIEW`,
+  `runRules(model, rules?) → { findings, errors }`, `compareFindings`, `errorFindings`,
+  `findingLines`, `detectPatterns(model) → PatternMatch[]`, `confidenceOf`, `PATTERN_ROLES`,
+  `PATTERN_NAMES`, `DETECTED_PATTERNS`, `MIN_SCORE`; types `PatternMatch`, `PatternRole`,
+  `DetectedPattern`, `Confidence`, `RuleRun`, `Review`.
+- core: `BodyModelSchema`/`BodyModel`; `MethodModel.body?`, `FieldModel.volatile?`,
+  `Rule.fixtures?: { failing, passing, expect: 'path:line'[] }`.
+- diagram: `ClassDiagram` props `overlay?: DiagramOverlay | null`, `badges?: DiagramBadges`;
+  `overlayFrom`, `badgesFrom`, `TONE_CLASSES`, `BADGE_CLASSES`, types `DiagramOverlay`,
+  `DiagramBadges`, `OverlayTone`, `BadgeSeverity`.
+- app/workspace: `useBoardReview()`, `BoardReviewContext`; code-links `overlay`, `setOverlay(boardId, key | null)`.
+
+Registry entries added: `rule.god-class`, `rule.refused-bequest`, `rule.fat-interface`,
+`rule.new-in-high-level`, `rule.public-mutable-field`, `rule.equals-without-hashcode`,
+`rule.mutable-static-state`, `rule.unsafe-singleton`, `rule.inheritance-for-reuse`,
+`rule.anemic-domain`, `rule.catch-all-exception` (and `rule.switch-on-type` is now real).
+Tests: +81 javalab (rules 66, body facts 9, diagram 5, shell 1). javalab 375 (+1 skipped without
+`JAVALAB_RUNNER_URL`), sysdraw 1380, platform 18, host 2. lint, typecheck, prettier, builds green.
+Done-when:
+
+- J-F9: `switch (vehicle.type())` over `VehicleType { CAR, BIKE, TRUCK, EV }` in
+  `FeeCalculator.calculate` gives a `rule.switch-on-type` warning (OCP) at the switch line, naming
+  the cases, with `suggestPattern: 'pattern.strategy'`; the Findings row shows "Suggested
+  refactor: Strategy" with the pattern's intent; the registry's Strategy example has no such
+  finding and is detected as Strategy (high). Tested in `rules.test.ts` and through the shell
+  (`Findings.test.tsx`: count badge, jump to `Main.java:17`, diagram badge, overlay on/off, fixing
+  the code clears it). Seen in Chrome (headless, built host app): panel, badges and overlay.
+- 12 rules, each with failing/passing fixtures giving exactly the expected `path:line` findings;
+  pattern detection for Strategy, State, Observer, Singleton, Decorator, Factory (+ Factory
+  Method), Builder with score/confidence/evidence, plus a look-alike fixture with no matches.
+
+Known gaps / follow-ups:
+
+- **Fixed a J06 bug on the way:** under React StrictMode (the shell in `pnpm dev`) the class
+  diagram never placed boxes, because the `mounted` ref was cleared by StrictMode's simulated
+  unmount and never set back (auto-layout results were dropped). Production builds were unaffected,
+  which is why the earlier Chrome checks (built app) looked fine. Regression test added.
+- Rules are heuristics on syntax: names matter (`*Service` for DIP, `*Type` enums for
+  switch-on-type, `*Dto` exemptions for anemic-domain); calls through untyped lambdas or `var` of
+  a method result are not resolved. Thresholds live at the top of each `entry.ts`.
+- Only `pattern.strategy` exists, so it is the only `suggestPattern` link; J18 can add
+  `suggestPattern` / `Pattern.detect` links as the other pattern entries land. `PatternMatch.patternId`
+  already names them (`pattern.factory` → `pattern.factory-method`).
+- Findings are not yet editor markers (only panel + diagram badges); a later session could merge
+  them into the editor's diagnostics as info squiggles.
+- The review runs on the main thread in a `useMemo` (fast at fixture sizes; ~2,000-line perf not
+  measured for rules). If it shows up in J21's perf pass, move `reviewModel` into the model worker
+  (rules are pure and serialisable except `check` itself, so the worker would import the registry).
+- The pattern legend sits bottom-right (a top-right legend covered the wrapped toolbar in a
+  narrow pane); it can cover a box near the bottom edge, pan or turn it off.
+- J15 can use `errorFindings` for `rules:no-errors`, `rule.<id>` rubric checks via `runRules`, and
+  `detectPatterns` for `pattern:<slug>` checks and the `pattern-used` step check.
+- Next suggested session: J15

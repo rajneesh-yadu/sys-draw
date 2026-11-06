@@ -42,9 +42,68 @@ export const FieldModelSchema = z.object({
   visibility: VisibilitySchema,
   static: z.boolean(),
   final: z.boolean(),
+  /** Set (true) only for `volatile` fields (J14, unsafe-singleton). */
+  volatile: z.boolean().optional(),
   range: RangeSchema,
 });
 export type FieldModel = z.infer<typeof FieldModelSchema>;
+
+/**
+ * Facts about a method or constructor body for the design-review rules (J14). Field names are the
+ * declaring type's own fields (instance and static), as written.
+ */
+export const BodyModelSchema = z.object({
+  /** Statements directly in the body block (0 = empty). */
+  statements: z.number().int().min(0),
+  /** Empty, `return;`, `return <literal/null>;` or a single `throw`: does nothing real. */
+  trivial: z.boolean(),
+  /** Throws `new UnsupportedOperationException(...)` somewhere. */
+  throwsUnsupported: z.boolean(),
+  /** The method is declared `synchronized`. */
+  synchronized: z.boolean(),
+  /** `synchronized (…) { }` blocks inside. */
+  lockBlocks: z.number().int().min(0),
+  /** Own fields read or written (`f`, `this.f`, `Owner.f`). */
+  uses: z.array(z.string()),
+  /** Own fields assigned (`=`, `+=`, `++`) or mutated through a collection call (`f.add(x)`). */
+  writes: z.array(z.string()),
+  /** Own fields returned as they are (`return f;`). */
+  returnsFields: z.array(z.string()),
+  /** Own fields assigned inside `if (f == null)` (lazy initialisation). */
+  lazyInit: z.array(z.string()),
+  switches: z.array(
+    z.object({
+      /** Selector text, e.g. `vehicle.getType()`. */
+      selector: z.string(),
+      /** Case constants as written (`CAR`, `VehicleType.CAR`, `"car"`); no `default`. */
+      labels: z.array(z.string()),
+      /** Types of `case Car c ->` patterns. */
+      patterns: z.array(z.string()),
+      range: RangeSchema,
+    }),
+  ),
+  /** if / else-if chains of two or more type tests (`instanceof`, `x == K`, `x.equals(K)`). */
+  typeTests: z.array(
+    z.object({
+      subject: z.string(),
+      kind: z.enum(['instanceof', 'equals']),
+      /** Tested types or constants, in order. */
+      tests: z.array(z.string()),
+      range: RangeSchema,
+    }),
+  ),
+  catches: z.array(
+    z.object({
+      types: z.array(z.string()),
+      /** No statements in the catch block. */
+      empty: z.boolean(),
+      /** The block contains a `throw`. */
+      rethrows: z.boolean(),
+      range: RangeSchema,
+    }),
+  ),
+});
+export type BodyModel = z.infer<typeof BodyModelSchema>;
 
 export const MethodModelSchema = z.object({
   /** `<init>` is not used: constructors are methods named after the type with `returns: ''`. */
@@ -59,6 +118,8 @@ export const MethodModelSchema = z.object({
   calls: z.array(z.string()),
   /** Types created with `new` in this method. */
   instantiates: z.array(z.string()),
+  /** Body facts (J14); absent for abstract and native methods. */
+  body: BodyModelSchema.optional(),
   range: RangeSchema,
 });
 export type MethodModel = z.infer<typeof MethodModelSchema>;

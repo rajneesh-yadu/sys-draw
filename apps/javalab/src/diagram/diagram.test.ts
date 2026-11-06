@@ -6,6 +6,7 @@ import { allRelationsFiles } from './fixtures/all-relations';
 import { elkPositions, layoutNewTypes, NEW_BLOCK_GAP, placedBounds } from './layout';
 import { borderPoint, floatingEnds, NOTATION, parallelOffsets } from './notation';
 import { boxSize, buildView, findAtCursor, lineTarget, shortType, toBox } from './uml';
+import { badgesFrom, overlayFrom } from './overlay';
 
 const lot = fixtures.parkingLotModel;
 const all = parseProject(allRelationsFiles);
@@ -187,5 +188,36 @@ describe('elk layout', () => {
       expect(pos.x).toBeGreaterThanOrEqual(bounds.minX);
     }
     expect(await layoutNewTypes(v.boxes, v.lines, { ...saved, ...p })).toEqual({});
+  });
+});
+
+describe('review overlays (J14)', () => {
+  it('counts findings per type with the worst severity', () => {
+    expect(
+      badgesFrom([
+        { severity: 'info', types: ['a.A', 'a.B'] },
+        { severity: 'error', types: ['a.A'] },
+        { severity: 'warn', types: ['a.A', 'a.A'] },
+      ]),
+    ).toEqual({ 'a.A': { count: 3, severity: 'error' }, 'a.B': { count: 1, severity: 'info' } });
+  });
+
+  it('gives each role a tone by its order and lists only used roles', () => {
+    const o = overlayFrom(
+      'Strategy',
+      ['Context', 'Strategy', 'ConcreteStrategy'],
+      [
+        { fqn: 'a.Impl', role: 'ConcreteStrategy' },
+        { fqn: 'a.Ctx', role: 'Context' },
+      ],
+    );
+    expect(o.roles).toEqual({
+      'a.Impl': { role: 'ConcreteStrategy', tone: 2 },
+      'a.Ctx': { role: 'Context', tone: 0 },
+    });
+    expect(o.legend).toEqual([
+      { role: 'Context', tone: 0 },
+      { role: 'ConcreteStrategy', tone: 2 },
+    ]);
   });
 });

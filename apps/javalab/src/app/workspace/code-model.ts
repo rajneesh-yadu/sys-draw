@@ -5,6 +5,7 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import type { CodeModel, SourceFile } from '@/core';
 import { createModelClient, EMPTY_MODEL, type ModelClient } from '@/model';
+import { EMPTY_REVIEW, type Review } from '@/rules';
 
 export function useCodeModel(files: readonly SourceFile[]): CodeModel {
   const [client] = useState<ModelClient>(() => createModelClient());
@@ -37,4 +38,11 @@ export function useBoardModel(): CodeModel {
   if (!model)
     throw new Error('BoardModelContext is missing (wrap the panes in BoardModelProvider)');
   return model;
+}
+
+/** The active board's design review (J14): rule findings and pattern matches of its CodeModel. */
+export const BoardReviewContext = createContext<Review | null>(null);
+
+export function useBoardReview(): Review {
+  return useContext(BoardReviewContext) ?? EMPTY_REVIEW;
 }

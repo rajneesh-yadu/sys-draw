@@ -36,3 +36,23 @@ Progress (attempts, scores, time, weak topics) is stored locally and shown on a 
 | catch-all-exception     | Java          | `catch (Exception e)` swallowing errors                                                | Specific exceptions, rethrow       |
 
 **Pattern detection** recognises roles structurally: an interface with several implementations injected into a class that calls it (Strategy), a class holding a list of listeners and calling them (Observer), a private constructor with a static instance (Singleton), a class wrapping the same interface it implements (Decorator/Proxy). It is a heuristic and labels its confidence.
+
+## Review implementation notes (J14)
+
+- **Where it runs.** `BoardModelProvider` runs `rules.reviewModel(model)` in a `useMemo` on every
+  CodeModel change (the parser already debounces/coalesces), so findings follow typing. The rule
+  checks are pure functions in registry entries; one throwing rule is logged and skipped.
+- **Rules** live in `src/registry/rules/<slug>/` with failing/passing fixtures; the exact
+  heuristics are tabled in `src/rules/README.md`. Severities: `error` for
+  equals-without-hashcode and unsafe-singleton; `info` for inheritance-for-reuse and
+  anemic-domain; `warn` for the rest. The LLD rubric's `rules:no-errors` counts error findings
+  (`rules.errorFindings`).
+- **Body facts.** Rules that need code inside methods (switches, catches, field writes, lazy
+  init…) read `MethodModel.body`, computed by the parser (DATA-MODEL.md "Body facts").
+- **Findings panel** (bottom drawer, Findings tab; the tab shows the count coloured by the worst
+  severity): rule title, principle, message, `File.java:line` button that selects the code,
+  and "Why it matters and how to fix it" (explain, fix hint, suggested pattern from the registry).
+- **Patterns** (same tab, right column): name, roles, confidence chip, evidence, and "Show on
+  diagram", which colours the roles on the class diagram (also from the diagram's "Patterns"
+  selector); types without a role are dimmed and a legend says it is a heuristic. Boxes also
+  carry a badge with the number of findings on that type.

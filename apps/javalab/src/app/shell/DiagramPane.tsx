@@ -2,10 +2,12 @@
  * Right half of the centre: the UML class diagram (diagram module, J06) of the shared CodeModel.
  * Box moves and collapses save into the board's layout; clicks select code in the editor; the
  * editor's caret highlights the type and member it is in. Diagram edits (J07) become code
- * through the store's `editFromDiagram`, one undo step each.
+ * through the store's `editFromDiagram`, one undo step each. Design-review findings show as
+ * badges on boxes and a detected pattern can be coloured by role (J14).
  */
-import { useState } from 'react';
-import { ClassDiagram } from '@/diagram';
+import { useMemo, useState } from 'react';
+import { badgesFrom, ClassDiagram, overlayFrom } from '@/diagram';
+import { PATTERN_ROLES } from '@/rules';
 import { ObjectDiagram, usePlayer } from '@/views';
 import type { TracePlayer } from '@/trace';
 import type { DiagramLayout } from '@/core';
@@ -15,6 +17,7 @@ import {
   canUndo,
   useBoardModel,
   useBoardPlayer,
+  useBoardReview,
   useCodeLinks,
   useWorkspace,
   useWorkspaceStore,
@@ -33,6 +36,22 @@ export function DiagramPane({ theme }: { theme: 'light' | 'dark' }) {
   const redoable = useWorkspace((s) => canRedo(s));
   const player = useBoardPlayer(boardId);
   const [view, setView] = useState<'class' | 'objects'>('class');
+  const review = useBoardReview();
+  const overlayKey = useCodeLinks((l) => (l.overlay?.boardId === boardId ? l.overlay.key : null));
+  const setOverlay = useCodeLinks((l) => l.setOverlay);
+  const badges = useMemo(() => badgesFrom(review.findings), [review.findings]);
+  const shown = review.patterns.find((p) => p.key === overlayKey);
+  const overlay = useMemo(
+    () =>
+      shown
+        ? overlayFrom(
+            `${shown.name} · ${shown.confidence} confidence`,
+            PATTERN_ROLES[shown.pattern],
+            shown.roles,
+          )
+        : null,
+    [shown],
+  );
 
   return (
     <section
@@ -57,6 +76,29 @@ export function DiagramPane({ theme }: { theme: 'light' | 'dark' }) {
             {v === 'class' ? 'Classes' : 'Objects'}
           </button>
         ))}
+        {view === 'class' && review.patterns.length > 0 && (
+          <label className="ml-auto flex items-center gap-1 text-slate-500">
+            Patterns
+            <select
+              aria-label="Pattern overlay"
+              className="max-w-56 rounded border border-slate-300 bg-white px-1 py-0.5 text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+              value={shown?.key ?? ''}
+              onChange={(e) => setOverlay(boardId, e.target.value || null)}
+            >
+              <option value="">Off</option>
+              {review.patterns.map((p) => (
+                <option key={p.key} value={p.key}>
+                  {p.name} ·{' '}
+                  {p.key
+                    .slice(p.key.indexOf(':') + 1)
+                    .split(/[.$]/)
+                    .pop()}{' '}
+                  ({p.confidence})
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
       </div>
       {view === 'objects' ? (
         <div className="min-h-0 flex-1 overflow-auto">
@@ -86,6 +128,8 @@ export function DiagramPane({ theme }: { theme: 'light' | 'dark' }) {
           onRedo={() => store.getState().redo(boardId)}
           canUndo={undoable}
           canRedo={redoable}
+          overlay={overlay}
+          badges={badges}
         />
       )}
     </section>

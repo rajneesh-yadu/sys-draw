@@ -185,15 +185,16 @@ export function AppShell({
                       <DiagramPane theme={theme} />
                     </ErrorBoundary>
                   </div>
+                  {/* inside the providers: the Findings tab reads the board's review (J14) */}
+                  <BottomDrawer
+                    open={prefs.drawerOpen}
+                    tab={prefs.drawerTab}
+                    onOpen={(drawerOpen) => setPrefs({ drawerOpen })}
+                    onTab={(drawerTab) => setPrefs({ drawerTab })}
+                    onError={setNotice}
+                  />
                 </BoardModelProvider>
               </CodeLinksContext.Provider>
-              <BottomDrawer
-                open={prefs.drawerOpen}
-                tab={prefs.drawerTab}
-                onOpen={(drawerOpen) => setPrefs({ drawerOpen })}
-                onTab={(drawerTab) => setPrefs({ drawerTab })}
-                onError={setNotice}
-              />
             </main>
           </TraceSessionsContext.Provider>
           <ErrorBoundary name="Inspector" app="javalab" compact resetKey={activeBoardId}>

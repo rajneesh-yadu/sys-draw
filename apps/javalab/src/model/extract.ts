@@ -40,6 +40,8 @@ export interface BodyFact {
   params: { name: string; type: string }[];
   /** Whether the member is visible outside the type (exposing a field through it counts). */
   exported: boolean;
+  /** Declared `synchronized` (J14). */
+  synchronized?: boolean;
   body: CstNode | undefined;
 }
 
@@ -230,6 +232,7 @@ function fieldDeclaration(ctx: Ctx, t: TypeFact, node: CstNode, inInterface: boo
         visibility: visibilityOf(mods.modifiers, inInterface ? 'public' : 'package'),
         static: isStatic,
         final: isFinal,
+        ...(mods.modifiers.includes('volatile') ? { volatile: true } : {}),
         range: rangeOf(node),
       },
       { enumConstant: false, recordComponent: false, ...(init ? { initializer: init } : {}) },
@@ -272,6 +275,7 @@ function methodDeclaration(ctx: Ctx, t: TypeFact, node: CstNode, inInterface: bo
     method: t.model.methods.length,
     params: ps,
     exported: visibility !== 'private',
+    synchronized: mods.modifiers.includes('synchronized'),
     body,
   });
   t.model.methods.push(m);

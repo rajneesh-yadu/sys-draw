@@ -6,6 +6,7 @@
 import { Handle, Position, type Node, type NodeProps } from '@xyflow/react';
 import { memo } from 'react';
 import type { Range } from '@/core';
+import { BADGE_CLASSES, TONE_CLASSES, type BadgeSeverity, type OverlayTone } from './overlay';
 import { BOX_MAX_WIDTH, BOX_MIN_WIDTH, headerRange, type UmlBox, type UmlMember } from './uml';
 
 export interface UmlNodeData extends Record<string, unknown> {
@@ -21,6 +22,10 @@ export interface UmlNodeData extends Record<string, unknown> {
   connecting: boolean;
   onAdd(fqn: string): void;
   onEditMember(fqn: string, memberId: string): void;
+  /** Pattern overlay (J14): this box's role, or null when an overlay is on but it has none. */
+  role?: { role: string; tone: OverlayTone } | null | undefined;
+  /** Design-review findings on this type (J14). */
+  badge?: { count: number; severity: BadgeSeverity } | undefined;
 }
 export type UmlFlowNode = Node<UmlNodeData, 'uml'>;
 
@@ -126,23 +131,55 @@ function Section({
 }
 
 function UmlNodeView({ data, selected }: NodeProps<UmlFlowNode>) {
-  const { box, collapsed, highlight, onReveal, onToggleCollapsed, editable, connecting } = data;
+  const {
+    box,
+    collapsed,
+    highlight,
+    onReveal,
+    onToggleCollapsed,
+    editable,
+    connecting,
+    role,
+    badge,
+  } = data;
   const lit = highlight !== undefined;
+  const tone = role ? TONE_CLASSES[role.tone] : undefined;
   const onEdit = editable ? (memberId: string) => data.onEditMember(box.fqn, memberId) : undefined;
   return (
     <div
       data-testid={`uml-box-${box.fqn}`}
       data-kind={box.kind}
       data-highlight={lit || undefined}
+      data-role={role?.role}
       style={{ minWidth: BOX_MIN_WIDTH, maxWidth: BOX_MAX_WIDTH }}
-      className={`group/box rounded border bg-white font-mono text-[11px] text-slate-800 shadow-sm dark:bg-slate-900 dark:text-slate-100 ${
+      className={`group/box relative rounded border bg-white font-mono text-[11px] text-slate-800 shadow-sm dark:bg-slate-900 dark:text-slate-100 ${
         lit
           ? 'border-amber-500 ring-2 ring-amber-300 dark:ring-amber-700'
-          : selected
-            ? 'border-indigo-500 ring-2 ring-indigo-300 dark:ring-indigo-700'
-            : 'border-slate-400 dark:border-slate-600'
-      }`}
+          : tone
+            ? tone.box
+            : selected
+              ? 'border-indigo-500 ring-2 ring-indigo-300 dark:ring-indigo-700'
+              : 'border-slate-400 dark:border-slate-600'
+      } ${role === null ? 'opacity-50' : ''}`}
     >
+      {role && tone && (
+        <span
+          data-testid="uml-role"
+          className={`pointer-events-none absolute -top-2.5 left-2 z-10 rounded px-1.5 font-sans text-[10px] leading-4 shadow-sm ${tone.chip}`}
+        >
+          {role.role}
+        </span>
+      )}
+      {badge && (
+        <span
+          data-testid="uml-badge"
+          data-severity={badge.severity}
+          title={`${badge.count} design finding${badge.count === 1 ? '' : 's'} (see Findings)`}
+          className={`pointer-events-none absolute -right-2 -top-2 z-10 min-w-4 rounded-full px-1 text-center font-sans text-[10px] font-semibold leading-4 shadow-sm ${BADGE_CLASSES[badge.severity]}`}
+        >
+          {badge.count}
+        </span>
+      )}
       <Handle
         type="target"
         position={Position.Top}

@@ -2,6 +2,16 @@
 export { ClassDiagram, type ClassDiagramProps, type DiagramCursor } from './ClassDiagram';
 export { packageFrames } from './frames';
 export {
+  badgesFrom,
+  overlayFrom,
+  BADGE_CLASSES,
+  TONE_CLASSES,
+  type BadgeSeverity,
+  type DiagramBadges,
+  type DiagramOverlay,
+  type OverlayTone,
+} from './overlay';
+export {
   buildView,
   boxSize,
   findAtCursor,

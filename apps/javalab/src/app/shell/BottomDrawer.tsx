@@ -2,7 +2,7 @@
  * Bottom drawer: execution and review views. With a trace open on the active board, the player
  * bar sits on top and the Memory, Sequence (J11), Collections (J12), Threads (J13) and Console tabs
  * show the current step (J08). The Threads tab also offers recorded concurrency examples. Tests shows the
- * latest JUnit results (J10). Other tabs are filled by later sessions.
+ * latest JUnit results (J10). Findings shows the design review of the board's code (J14).
  */
 import { SAMPLE_BOARD_NAME, SAMPLE_TRACE } from './sample-trace';
 import { useMemo } from 'react';
@@ -21,6 +21,7 @@ import {
 } from '@/views';
 import { stateAt, type TracePlayer } from '@/trace';
 import { DRAWER_TABS, type DrawerTab } from '../prefs';
+import { FindingsPanel } from './FindingsPanel';
 import {
   activeBoard,
   codeChangedSince,
@@ -28,6 +29,9 @@ import {
   useBoardRun,
   useStartRun,
   useBoardPlayer,
+  useBoardModel,
+  useBoardReview,
+  useCodeLinks,
   useTraceSessionsStore,
   useWorkspace,
   useWorkspaceStore,
@@ -50,7 +54,7 @@ const TABS: Record<DrawerTab, { label: string; empty: string }> = {
     empty:
       'No test results yet. Add a JUnit 5 test class (a file ending in Test.java) and press Test.',
   },
-  findings: { label: 'Findings', empty: 'Design review: SOLID and OOP findings (J14).' },
+  findings: { label: 'Findings', empty: 'Design review: SOLID and OOP findings.' },
 };
 
 export function BottomDrawer({
@@ -78,6 +82,12 @@ export function BottomDrawer({
   });
   // Results of this session's run (with test methods, so they can be traced), else the saved ones.
   const testRows = run?.tests ?? board.lastTests;
+  const review = useBoardReview();
+  const typeCount = useBoardModel().types.length;
+  const revealCode = useCodeLinks((l) => l.revealCode);
+  const setOverlay = useCodeLinks((l) => l.setOverlay);
+  const overlayKey = useCodeLinks((l) => (l.overlay?.boardId === board.id ? l.overlay.key : null));
+  const worst = review.findings[0]?.severity;
 
   const traceTab =
     tab === 'memory' ||
@@ -141,6 +151,14 @@ export function BottomDrawer({
               }`}
             >
               {TABS[t].label}
+              {t === 'findings' && review.findings.length > 0 && (
+                <span
+                  data-testid="findings-count"
+                  className={`ml-1 rounded-full px-1 text-[10px] text-white ${worst === 'error' ? 'bg-red-600' : worst === 'warn' ? 'bg-amber-500' : 'bg-sky-500'}`}
+                >
+                  {review.findings.length}
+                </span>
+              )}
             </button>
           ))}
         </div>
@@ -164,10 +182,18 @@ export function BottomDrawer({
         <div
           role="tabpanel"
           aria-label={TABS[tab].label}
-          className={`${(player && (tab === 'memory' || tab === 'sequence' || tab === 'collections' || tab === 'threads')) || (!player && tab === 'threads') ? 'h-72' : 'h-36'} overflow-auto px-3 py-2 text-xs text-slate-500`}
+          className={`${(player && (tab === 'memory' || tab === 'sequence' || tab === 'collections' || tab === 'threads')) || (!player && tab === 'threads') || tab === 'findings' ? 'h-72' : 'h-36'} overflow-auto px-3 py-2 text-xs text-slate-500`}
         >
           {player && traceTab ? (
             <TraceTab player={player} tab={tab} />
+          ) : tab === 'findings' ? (
+            <FindingsPanel
+              review={review}
+              typeCount={typeCount}
+              overlayKey={overlayKey}
+              onReveal={(f) => revealCode(board.id, f.file, f.range)}
+              onOverlay={(key) => setOverlay(board.id, key)}
+            />
           ) : tab === 'tests' && testRows && testRows.length > 0 ? (
             <TestsView
               results={testRows}

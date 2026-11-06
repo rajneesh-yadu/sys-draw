@@ -89,8 +89,10 @@ interface LldProblem { id; title; level: 1|2|3|4|5; tags: string[];
   rubric: { id: string; weight: number; check: 'tests' | RuleId | 'pattern:' + string }[];
   followUps: { prompt: string; tests: SourceFile[] }[];      // "add EV charging"
   referenceSolutions: { name: string; files: SourceFile[]; notes: string }[] }
-interface Rule { id; title; severity: 'info' | 'warn' | 'error'; principle?: 'SRP'|'OCP'|'LSP'|'ISP'|'DIP'|'encapsulation'|'java';
-  check(model: CodeModel): Finding[]; explain: string; fixHint: string; suggestPattern?: string }
+interface Rule { id; title; severity: 'info' | 'warn' | 'error'; principle?: 'SRP'|'OCP'|'LSP'|'ISP'|'DIP'|'encapsulation'|'java'|'oop';
+  check(model: CodeModel): Finding[]; explain: string; fixHint: string; suggestPattern?: string;
+  fixtures?: { failing: SourceFile[]; passing: SourceFile[]; expect: string[] /* 'path:line' */ } }
+interface Finding { ruleId; severity; message; file; range: Range; types: string[]; suggestPattern?: string }
 interface Renderer { id; matches: string[] /* class names */; component: string; description: string }
 interface Quiz { id; kind: 'predict-output' | 'mcq' | 'spot-the-bug'; prompt; files?: SourceFile[];
   options?: string[]; answer: string; explanation: string; trace?: string }
@@ -150,3 +152,29 @@ followup-files:<n> | rule.<slug> | pattern:<slug>`; weights must add up to 100.
   is validated as a function. `Rule.principle` also allows `oop` (for inheritance-for-reuse,
   anemic-domain).
 - Quiz: an `mcq` needs ≥ 2 options; when options exist the answer must be one of them.
+
+## Body facts for review rules (J14)
+
+The rules need a little more than signatures, so the parser adds two optional, derived fields
+(never saved, like the rest of the CodeModel):
+
+- `FieldModel.volatile?: true` for `volatile` fields.
+- `MethodModel.body?: BodyModel` for every method/constructor with a body (absent for abstract
+  and interface methods):
+
+```ts
+interface BodyModel {
+  statements: number; // top-level statements (0 = empty)
+  trivial: boolean; // empty, `return;`, `return <literal|null>;` or a single throw
+  throwsUnsupported: boolean; // throws new UnsupportedOperationException
+  synchronized: boolean; // declared synchronized
+  lockBlocks: number; // synchronized (…) { } blocks inside
+  uses: string[];
+  writes: string[]; // own fields (f, this.f, Owner.f); writes = =, +=, ++, f.add(…)…
+  returnsFields: string[]; // `return f;`
+  lazyInit: string[]; // fields assigned inside `if (f == null)`
+  switches: { selector; labels: string[]; patterns: string[]; range }[];
+  typeTests: { subject; kind: 'instanceof' | 'equals'; tests: string[]; range }[]; // if/else-if chains ≥ 2
+  catches: { types: string[]; empty: boolean; rethrows: boolean; range }[];
+}
+```

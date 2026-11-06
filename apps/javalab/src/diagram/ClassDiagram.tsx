@@ -32,6 +32,7 @@ import type { EditOutcome } from './edit-forms';
 import { layoutAll, layoutNewTypes, unplaced } from './layout';
 import { packageFrames } from './frames';
 import { Markers } from './Markers';
+import { TONE_CLASSES, type DiagramBadges, type DiagramOverlay } from './overlay';
 import { parallelOffsets } from './notation';
 import { UmlEdge, type UmlFlowEdge } from './UmlEdge';
 import { PackageNode, UmlNode, type PackageFlowNode, type UmlFlowNode } from './UmlNode';
@@ -68,6 +69,10 @@ export interface ClassDiagramProps {
   onRedo?: (() => void) | undefined;
   canUndo?: boolean | undefined;
   canRedo?: boolean | undefined;
+  /** Pattern roles to colour (J14); boxes without a role are dimmed. */
+  overlay?: DiagramOverlay | null | undefined;
+  /** Finding counts per type (J14). */
+  badges?: DiagramBadges | undefined;
 }
 
 const nodeTypes: NodeTypes = { uml: UmlNode, package: PackageNode };
@@ -93,6 +98,8 @@ function Diagram({
   onRedo,
   canUndo = false,
   canRedo = false,
+  overlay,
+  badges,
 }: ClassDiagramProps) {
   const prefix = `uml${useId().replace(/[^\w-]/g, '')}`;
   const [filter, setFilter] = useState<DiagramFilter>(DEFAULT_FILTER);
@@ -173,11 +180,15 @@ function Diagram({
             connecting,
             onAdd: openAdd,
             onEditMember: openEditMember,
+            role: overlay ? (overlay.roles[box.fqn] ?? null) : undefined,
+            badge: badges?.[box.fqn],
           },
         };
         return [node];
       }),
     [
+      overlay,
+      badges,
       view,
       layout,
       highlight,
@@ -241,12 +252,13 @@ function Diagram({
   // Auto-layout types that have no saved position yet (new classes, or a fresh board).
   const pending = useRef('');
   const mounted = useRef(true);
-  useEffect(
-    () => () => {
+  useEffect(() => {
+    // set again on (re)mount: StrictMode runs effects mount → cleanup → mount in dev
+    mounted.current = true;
+    return () => {
       mounted.current = false;
-    },
-    [],
-  );
+    };
+  }, []);
   useEffect(() => {
     const fresh = unplaced(all.boxes, layout);
     const key = fresh.map((b) => b.fqn).join('\n');
@@ -428,6 +440,29 @@ function Diagram({
             </button>
           </div>
         </Panel>
+        {overlay && (
+          // bottom-right: the toolbar wraps in a narrow pane and would sit under a top-right legend
+          <Panel position="bottom-right" className="!mb-6">
+            <div
+              data-testid="pattern-legend"
+              className="rounded border border-slate-200 bg-white/90 px-2 py-1 text-xs shadow-sm dark:border-slate-700 dark:bg-slate-900/90"
+            >
+              <p className="font-medium">{overlay.title}</p>
+              <ul className="mt-0.5 flex flex-col gap-0.5">
+                {overlay.legend.map((l) => (
+                  <li key={l.role} className="flex items-center gap-1.5">
+                    <span
+                      aria-hidden
+                      className={`h-2.5 w-2.5 rounded-sm ${TONE_CLASSES[l.tone].swatch}`}
+                    />
+                    {l.role}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-0.5 text-[10px] text-slate-500">Detected by a heuristic</p>
+            </div>
+          </Panel>
+        )}
       </ReactFlow>
       {model.types.length === 0 && (
         <p className="pointer-events-none absolute inset-0 flex items-center justify-center p-4 text-center text-xs text-slate-500">

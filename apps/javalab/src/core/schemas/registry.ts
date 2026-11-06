@@ -295,6 +295,20 @@ export const RuleSchema = z.object({
   explain: nonEmpty('explain'),
   fixHint: nonEmpty('fixHint'),
   suggestPattern: PatternIdSchema.optional(),
+  /**
+   * Java fixtures (J14): `failing` gives exactly the findings in `expect` (`path:line` of each
+   * finding's start, any order), `passing` gives none. Loaded from `files/failing` and
+   * `files/passing` in the rule's folder.
+   */
+  fixtures: z
+    .object({
+      failing: SourceFilesSchema.refine((f) => f.length > 0, 'failing fixture has no files'),
+      passing: SourceFilesSchema.refine((f) => f.length > 0, 'passing fixture has no files'),
+      expect: z
+        .array(z.string().regex(/^.+\.java:\d+$/, 'must look like "fees/Fee.java:12"'))
+        .min(1, 'the failing fixture must expect at least one finding'),
+    })
+    .optional(),
 });
 export type Rule = z.infer<typeof RuleSchema>;
 

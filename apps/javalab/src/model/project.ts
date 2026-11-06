@@ -15,6 +15,7 @@
  */
 import type { Diagnostic, Relation, TypeModel } from '@/core';
 import { findAll, kid, kids, toks, typeText, type CstNode } from './cst';
+import { bodyFacts, type FieldRef } from './body';
 import type { BodyFact, FileFacts, TypeFact } from './extract';
 import { JAVA_LANG } from './java-lang';
 import {
@@ -679,6 +680,38 @@ export function buildProject(files: readonly FileFacts[]): ProjectResult {
     if (method) {
       method.calls = calls;
       method.instantiates = instantiates;
+      // J14: body facts for the review rules
+      const fieldOf = (primary: CstNode): FieldRef | undefined => {
+        const segs = segments(primary);
+        let at = -1;
+        let field: string | undefined;
+        const [a, b] = segs;
+        if (a?.k === 'name' && !locals.has(a.name) && ownField(a.name)) {
+          at = 0;
+          field = a.name;
+        } else if (a?.k === 'this' && b?.k === 'name' && ownField(b.name)) {
+          at = 1;
+          field = b.name;
+        } else if (
+          a?.k === 'name' &&
+          a.name === e.fact.model.name &&
+          b?.k === 'name' &&
+          ownField(b.name) &&
+          segs[2]?.k !== 'call'
+        ) {
+          at = 1;
+          field = b.name;
+        }
+        if (field === undefined) return undefined;
+        const next = segs[at + 1];
+        const after = segs[at + 2];
+        return {
+          field,
+          rest: segs.length - at - 1,
+          ...(next?.k === 'name' && after?.k === 'call' ? { call: next.name } : {}),
+        };
+      };
+      method.body = bodyFacts({ src, fieldOf, solePrimary }, body.body, body.synchronized ?? false);
     }
   }
 

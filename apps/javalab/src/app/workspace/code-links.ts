@@ -21,11 +21,20 @@ export interface CodeReveal {
   nonce: number;
 }
 
+/** Which detected pattern the class diagram colours (J14); `key` is a PatternMatch key. */
+export interface PatternOverlayChoice {
+  boardId: string;
+  key: string;
+}
+
 export interface CodeLinksState {
   cursor: CodeCursor | null;
   reveal: CodeReveal | null;
+  overlay: PatternOverlayChoice | null;
   setCursor(boardId: string, file: string, line: number): void;
   revealCode(boardId: string, file: string, range: Range): void;
+  /** Show a pattern's roles on the diagram (null = off). */
+  setOverlay(boardId: string, key: string | null): void;
 }
 export type CodeLinksStore = StoreApi<CodeLinksState>;
 
@@ -33,6 +42,7 @@ export function createCodeLinksStore(): CodeLinksStore {
   return createStore<CodeLinksState>()((set, get) => ({
     cursor: null,
     reveal: null,
+    overlay: null,
     setCursor(boardId, file, line) {
       const c = get().cursor;
       if (c?.boardId !== boardId || c.file !== file || c.line !== line) {
@@ -41,6 +51,9 @@ export function createCodeLinksStore(): CodeLinksStore {
     },
     revealCode(boardId, file, range) {
       set({ reveal: { boardId, file, range, nonce: (get().reveal?.nonce ?? 0) + 1 } });
+    },
+    setOverlay(boardId, key) {
+      set({ overlay: key === null ? null : { boardId, key } });
     },
   }));
 }

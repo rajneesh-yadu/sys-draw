@@ -1,5 +1,6 @@
 /** The class diagram in the DOM: boxes, UML line ends, labels, clicks, highlight, filters. */
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { StrictMode } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { fixtures, type CodeModel, type DiagramLayout } from '@/core';
 import { parseProject } from '@/model';
@@ -171,6 +172,22 @@ describe('ClassDiagram — all six relationships', () => {
     rerender({ layout: saved });
     expect(screen.getAllByTestId(/^uml-box-/)).toHaveLength(9);
     expect(onLayoutChange).toHaveBeenCalledTimes(1);
+  });
+
+  it('auto-layout still saves under StrictMode (effects run twice in dev)', async () => {
+    const onLayoutChange = vi.fn<(p: DiagramLayout) => void>();
+    render(
+      <StrictMode>
+        <ClassDiagram
+          model={model}
+          layout={{}}
+          theme="light"
+          onLayoutChange={onLayoutChange}
+          onReveal={() => {}}
+        />
+      </StrictMode>,
+    );
+    await waitFor(() => expect(onLayoutChange).toHaveBeenCalled());
   });
 
   it('every kind with its own line and end', async () => {
@@ -375,5 +392,42 @@ describe('ClassDiagram — editing (J07)', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Undo' }));
     expect(onUndo).toHaveBeenCalled();
     expect(screen.getByRole('button', { name: 'Redo' })).toBeDisabled();
+  });
+});
+
+describe('ClassDiagram — review overlays (J14)', () => {
+  const model = fixtures.parkingLotModel;
+  const layout = fixtures.parkingLotLayout;
+  const [a, b, c] = model.types.map((t) => t.fqn) as [string, string, string];
+
+  it('colours pattern roles, dims the rest, and shows a legend', () => {
+    show({
+      model,
+      layout,
+      overlay: {
+        title: 'Strategy · high confidence',
+        roles: { [a]: { role: 'Context', tone: 0 }, [b]: { role: 'Strategy', tone: 1 } },
+        legend: [
+          { role: 'Context', tone: 0 },
+          { role: 'Strategy', tone: 1 },
+        ],
+      },
+    });
+    expect(boxEl(a)).toHaveAttribute('data-role', 'Context');
+    expect(within(boxEl(a)).getByTestId('uml-role')).toHaveTextContent('Context');
+    expect(boxEl(b)).toHaveAttribute('data-role', 'Strategy');
+    expect(boxEl(c)).not.toHaveAttribute('data-role');
+    expect(boxEl(c).className).toContain('opacity-50');
+    expect(screen.getByTestId('pattern-legend')).toHaveTextContent('Strategy · high confidence');
+    expect(screen.getByTestId('pattern-legend')).toHaveTextContent('ContextStrategy');
+  });
+
+  it('shows finding badges with the worst severity', () => {
+    show({ model, layout, badges: { [a]: { count: 2, severity: 'error' } } });
+    const badge = within(boxEl(a)).getByTestId('uml-badge');
+    expect(badge).toHaveTextContent('2');
+    expect(badge).toHaveAttribute('data-severity', 'error');
+    expect(within(boxEl(b)).queryByTestId('uml-badge')).toBeNull();
+    expect(screen.queryByTestId('pattern-legend')).toBeNull();
   });
 });
