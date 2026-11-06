@@ -4,6 +4,7 @@ import type { ThemePref } from '@repo/platform/ui';
 export const DRAWER_TABS = [
   'memory',
   'sequence',
+  'collections',
   'threads',
   'console',
   'tests',

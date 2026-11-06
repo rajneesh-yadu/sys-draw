@@ -1,10 +1,12 @@
 /**
  * Memory view: stack frames per thread (left) and the heap (right), with an arrow for every
  * reference. Bands for static fields and the String pool; objects nothing reaches are greyed.
- * Hovering a value or an object highlights its arrows.
+ * Hovering a value or an object highlights its arrows. Collections with a renderer (J12) are drawn
+ * by it (buckets, backing arrays, trees); "Raw fields" shows their real fields instead.
  */
 import { useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { ExecState } from '@/trace';
+import { CollectionBox, CollectionEnvContext, previous, type CollectionEnv } from '../collections';
 import { objectPreview, primitiveText, shortClass } from '../format';
 import { memoryModel, type Cell, type ObjectView, type ThreadView } from './model';
 
@@ -16,9 +18,26 @@ type Ends = Record<string, { from: Point; to: Point }>;
 
 const arrowKey = (from: string, to: string) => `${from}->${to}`;
 
-export function MemoryView({ exec }: { exec: ExecState }) {
-  const model = useMemo(() => memoryModel(exec), [exec]);
+export function MemoryView({ exec, prev }: { exec: ExecState; prev?: ExecState | null }) {
+  const [rawAll, setRawAll] = useState(false);
+  const [rawIds, setRawIds] = useState<ReadonlySet<string>>(() => new Set());
+  const model = useMemo(
+    () => memoryModel(exec, { raw: rawAll ? 'all' : rawIds }),
+    [exec, rawAll, rawIds],
+  );
   const [hover, setHover] = useState<string | null>(null);
+  const env = useMemo<CollectionEnv>(
+    () => ({ heap: exec.heap, arrows: true, onHover: setHover, stamp: exec.index }),
+    [exec],
+  );
+  const hasCollections = model.heap.some((o) => o.collection) || rawAll || rawIds.size > 0;
+  const toggleRaw = (id: string) =>
+    setRawIds((cur) => {
+      const next = new Set(cur);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
   const box = useRef<HTMLDivElement>(null);
   const [ends, setEnds] = useState<Ends>({});
 
@@ -90,11 +109,47 @@ export function MemoryView({ exec }: { exec: ExecState }) {
             ))}
           </Band>
         )}
-        <Band label="Heap" testId="band-heap">
+        <Band
+          label="Heap"
+          testId="band-heap"
+          action={
+            hasCollections && (
+              <label className="flex items-center gap-1 font-sans text-[10px] font-normal normal-case tracking-normal text-slate-500">
+                <input
+                  type="checkbox"
+                  checked={rawAll}
+                  onChange={(e) => {
+                    setRawAll(e.target.checked);
+                    setRawIds(new Set());
+                  }}
+                />
+                Raw fields
+              </label>
+            )
+          }
+        >
           {model.heap.length === 0 && <p className="text-slate-400">Empty</p>}
-          {model.heap.map((o) => (
-            <ObjectBox key={o.id} o={o} hot={targetOfHover === o.id} onHover={setHover} />
-          ))}
+          <CollectionEnvContext.Provider value={env}>
+            {model.heap.map((o) =>
+              o.collection ? (
+                <CollectionFrame key={o.id} o={o} hot={targetOfHover === o.id} onHover={setHover}>
+                  <CollectionBox
+                    rc={o.collection}
+                    prev={prev ? previous(prev, o.id) : null}
+                    onRaw={() => toggleRaw(o.id)}
+                  />
+                </CollectionFrame>
+              ) : (
+                <ObjectBox
+                  key={o.id}
+                  o={o}
+                  hot={targetOfHover === o.id}
+                  onHover={setHover}
+                  onDrawn={!rawAll && rawIds.has(o.id) ? () => toggleRaw(o.id) : undefined}
+                />
+              ),
+            )}
+          </CollectionEnvContext.Provider>
         </Band>
         {model.pool.length > 0 && (
           <Band label="String pool" testId="band-pool">
@@ -107,6 +162,8 @@ export function MemoryView({ exec }: { exec: ExecState }) {
           <p className="font-sans text-[10px] text-slate-400">
             Greyed objects are unreachable from any frame or static field (collectable). This shows
             reachability, not when the JVM&apos;s garbage collector actually runs.
+            {model.hiddenGarbage > 0 &&
+              ` ${model.hiddenGarbage} collectable collection internals (replaced nodes or tables) are hidden; Raw fields shows them.`}
           </p>
         )}
       </div>
@@ -179,14 +236,27 @@ function Heading({ children }: { children: ReactNode }) {
   );
 }
 
-function Band({ label, testId, children }: { label: string; testId: string; children: ReactNode }) {
+function Band({
+  label,
+  testId,
+  action,
+  children,
+}: {
+  label: string;
+  testId: string;
+  action?: ReactNode;
+  children: ReactNode;
+}) {
   return (
     <section
       aria-label={label}
       data-testid={testId}
       className="rounded border border-dashed border-slate-200 p-2 dark:border-slate-800"
     >
-      <Heading>{label}</Heading>
+      <div className="flex items-center gap-2">
+        <Heading>{label}</Heading>
+        {action && <span className="ml-auto">{action}</span>}
+      </div>
       <div className="mt-1 flex flex-wrap items-start gap-x-8 gap-y-3">{children}</div>
     </section>
   );
@@ -260,16 +330,50 @@ function CellRow({ cell, onHover }: { cell: Cell; onHover: (k: string | null) =>
   );
 }
 
+/** The outer box of a drawn collection (arrow target, greyed when collectable). */
+function CollectionFrame({
+  o,
+  hot,
+  onHover,
+  children,
+}: {
+  o: ObjectView;
+  hot: boolean;
+  onHover: (k: string | null) => void;
+  children: ReactNode;
+}) {
+  return (
+    <div
+      data-heap-id={o.id}
+      data-collectable={o.collectable}
+      onMouseEnter={() => onHover(o.id)}
+      className={`max-w-full overflow-x-auto rounded border bg-white dark:bg-slate-900 ${hot ? 'ring-2 ring-indigo-400' : ''} ${
+        o.collectable
+          ? 'border-dashed border-slate-300 opacity-40 dark:border-slate-700'
+          : 'border-slate-300 dark:border-slate-700'
+      }`}
+    >
+      {children}
+      {o.collectable && (
+        <div className="px-2 pb-0.5 font-sans text-[9px] text-slate-400">collectable</div>
+      )}
+    </div>
+  );
+}
+
 function ObjectBox({
   o,
   title,
   hot,
   onHover,
+  onDrawn,
 }: {
   o: ObjectView;
   title?: string;
   hot: boolean;
   onHover: (k: string | null) => void;
+  /** A collection shown raw on request: button back to its renderer. */
+  onDrawn?: (() => void) | undefined;
 }) {
   const kind = o.object.kind;
   return (
@@ -286,6 +390,15 @@ function ObjectBox({
       <div className="flex items-baseline gap-2 border-b border-inherit px-2 py-0.5">
         <span className="font-semibold">{title ?? shortClass(o.object.cls)}</span>
         <span className="ml-auto text-[10px] text-slate-400">{o.id}</span>
+        {onDrawn && (
+          <button
+            type="button"
+            onClick={onDrawn}
+            className="rounded px-1 font-sans text-[10px] text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
+          >
+            drawn
+          </button>
+        )}
       </div>
       {kind === 'string' && (
         <div className="px-2 py-0.5 text-emerald-700 dark:text-emerald-400">

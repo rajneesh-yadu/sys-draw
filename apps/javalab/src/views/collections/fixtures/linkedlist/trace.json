@@ -1,0 +1,665 @@
+{
+  "version": 1,
+  "source": "recorded",
+  "files": [
+    {
+      "path": "demo/Queue.java",
+      "content": "package demo;\n\nimport java.util.LinkedList;\n\n/** Doubly linked nodes: adding at either end never copies anything. */\npublic class Queue {\n  public static void main(String[] args) {\n    LinkedList<String> line = new LinkedList<>();\n    line.add(\"ana\");\n    line.add(\"ben\");\n    line.add(\"cai\");\n    line.addFirst(\"vip\");\n    String last = line.removeLast();\n    System.out.println(line + \" \" + last);\n  }\n}\n"
+    }
+  ],
+  "mainClass": "demo.Queue",
+  "steps": [
+    {
+      "i": 0,
+      "threadId": 1,
+      "file": "demo/Queue.java",
+      "line": 8,
+      "event": "thread-start",
+      "snapshot": true,
+      "stacks": [
+        {
+          "threadId": 1,
+          "frames": [
+            {
+              "method": "main",
+              "cls": "demo.Queue",
+              "line": 8,
+              "locals": [
+                {
+                  "name": "args",
+                  "type": "String[]",
+                  "value": {
+                    "k": "ref",
+                    "id": "@1"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@1": {
+          "id": "@1",
+          "cls": "java.lang.String[]",
+          "kind": "array",
+          "elements": []
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 1,
+      "threadId": 1,
+      "file": "demo/Queue.java",
+      "line": 9,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "demo.Queue",
+          "line": 9,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "line",
+              "type": "LinkedList<String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.LinkedList",
+          "kind": "object",
+          "renderHint": "java.util.LinkedList",
+          "fields": {
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            },
+            "first": {
+              "k": "null"
+            },
+            "last": {
+              "k": "null"
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 2,
+      "threadId": 1,
+      "file": "demo/Queue.java",
+      "line": 10,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "demo.Queue",
+          "line": 10,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "line",
+              "type": "LinkedList<String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.LinkedList",
+          "kind": "object",
+          "renderHint": "java.util.LinkedList",
+          "fields": {
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 1
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 1
+            },
+            "first": {
+              "k": "ref",
+              "id": "@3"
+            },
+            "last": {
+              "k": "ref",
+              "id": "@3"
+            }
+          }
+        },
+        "@3": {
+          "id": "@3",
+          "cls": "java.util.LinkedList$Node",
+          "kind": "object",
+          "fields": {
+            "item": {
+              "k": "ref",
+              "id": "@4"
+            },
+            "next": {
+              "k": "null"
+            },
+            "prev": {
+              "k": "null"
+            }
+          }
+        },
+        "@4": {
+          "id": "@4",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "ana",
+          "interned": true
+        }
+      }
+    },
+    {
+      "i": 3,
+      "threadId": 1,
+      "file": "demo/Queue.java",
+      "line": 11,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "demo.Queue",
+          "line": 11,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "line",
+              "type": "LinkedList<String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.LinkedList",
+          "kind": "object",
+          "renderHint": "java.util.LinkedList",
+          "fields": {
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 2
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 2
+            },
+            "first": {
+              "k": "ref",
+              "id": "@3"
+            },
+            "last": {
+              "k": "ref",
+              "id": "@5"
+            }
+          }
+        },
+        "@3": {
+          "id": "@3",
+          "cls": "java.util.LinkedList$Node",
+          "kind": "object",
+          "fields": {
+            "item": {
+              "k": "ref",
+              "id": "@4"
+            },
+            "next": {
+              "k": "ref",
+              "id": "@5"
+            },
+            "prev": {
+              "k": "null"
+            }
+          }
+        },
+        "@5": {
+          "id": "@5",
+          "cls": "java.util.LinkedList$Node",
+          "kind": "object",
+          "fields": {
+            "item": {
+              "k": "ref",
+              "id": "@6"
+            },
+            "next": {
+              "k": "null"
+            },
+            "prev": {
+              "k": "ref",
+              "id": "@3"
+            }
+          }
+        },
+        "@6": {
+          "id": "@6",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "ben",
+          "interned": true
+        }
+      }
+    },
+    {
+      "i": 4,
+      "threadId": 1,
+      "file": "demo/Queue.java",
+      "line": 12,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "demo.Queue",
+          "line": 12,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "line",
+              "type": "LinkedList<String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.LinkedList",
+          "kind": "object",
+          "renderHint": "java.util.LinkedList",
+          "fields": {
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 3
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 3
+            },
+            "first": {
+              "k": "ref",
+              "id": "@3"
+            },
+            "last": {
+              "k": "ref",
+              "id": "@7"
+            }
+          }
+        },
+        "@7": {
+          "id": "@7",
+          "cls": "java.util.LinkedList$Node",
+          "kind": "object",
+          "fields": {
+            "item": {
+              "k": "ref",
+              "id": "@8"
+            },
+            "next": {
+              "k": "null"
+            },
+            "prev": {
+              "k": "ref",
+              "id": "@5"
+            }
+          }
+        },
+        "@5": {
+          "id": "@5",
+          "cls": "java.util.LinkedList$Node",
+          "kind": "object",
+          "fields": {
+            "item": {
+              "k": "ref",
+              "id": "@6"
+            },
+            "next": {
+              "k": "ref",
+              "id": "@7"
+            },
+            "prev": {
+              "k": "ref",
+              "id": "@3"
+            }
+          }
+        },
+        "@8": {
+          "id": "@8",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "cai",
+          "interned": true
+        }
+      }
+    },
+    {
+      "i": 5,
+      "threadId": 1,
+      "file": "demo/Queue.java",
+      "line": 13,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "demo.Queue",
+          "line": 13,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "line",
+              "type": "LinkedList<String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.LinkedList",
+          "kind": "object",
+          "renderHint": "java.util.LinkedList",
+          "fields": {
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 4
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 4
+            },
+            "first": {
+              "k": "ref",
+              "id": "@9"
+            },
+            "last": {
+              "k": "ref",
+              "id": "@7"
+            }
+          }
+        },
+        "@9": {
+          "id": "@9",
+          "cls": "java.util.LinkedList$Node",
+          "kind": "object",
+          "fields": {
+            "item": {
+              "k": "ref",
+              "id": "@10"
+            },
+            "next": {
+              "k": "ref",
+              "id": "@3"
+            },
+            "prev": {
+              "k": "null"
+            }
+          }
+        },
+        "@10": {
+          "id": "@10",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "vip",
+          "interned": true
+        },
+        "@3": {
+          "id": "@3",
+          "cls": "java.util.LinkedList$Node",
+          "kind": "object",
+          "fields": {
+            "item": {
+              "k": "ref",
+              "id": "@4"
+            },
+            "next": {
+              "k": "ref",
+              "id": "@5"
+            },
+            "prev": {
+              "k": "ref",
+              "id": "@9"
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 6,
+      "threadId": 1,
+      "file": "demo/Queue.java",
+      "line": 14,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "demo.Queue",
+          "line": 14,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "line",
+              "type": "LinkedList<String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "last",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@8"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.LinkedList",
+          "kind": "object",
+          "renderHint": "java.util.LinkedList",
+          "fields": {
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 5
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 3
+            },
+            "first": {
+              "k": "ref",
+              "id": "@9"
+            },
+            "last": {
+              "k": "ref",
+              "id": "@5"
+            }
+          }
+        },
+        "@5": {
+          "id": "@5",
+          "cls": "java.util.LinkedList$Node",
+          "kind": "object",
+          "fields": {
+            "item": {
+              "k": "ref",
+              "id": "@6"
+            },
+            "next": {
+              "k": "null"
+            },
+            "prev": {
+              "k": "ref",
+              "id": "@3"
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 7,
+      "threadId": 1,
+      "file": "demo/Queue.java",
+      "line": 15,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "demo.Queue",
+          "line": 15,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "line",
+              "type": "LinkedList<String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "last",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@8"
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "[vip, ana, ben] cai\n"
+    },
+    {
+      "i": 8,
+      "threadId": 1,
+      "file": "demo/Queue.java",
+      "line": 15,
+      "event": "return"
+    },
+    {
+      "i": 9,
+      "threadId": 1,
+      "file": "demo/Queue.java",
+      "line": 15,
+      "event": "thread-end",
+      "frames": [],
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "TERMINATED",
+          "holds": []
+        }
+      ]
+    }
+  ],
+  "stdout": "[vip, ana, ben] cai\n",
+  "stderr": "",
+  "outcome": "ok"
+}

@@ -277,6 +277,38 @@ class TraceBehaviourTest {
   }
 
   @Test
+  void renderHintsReachDeepLinkedNodes() throws IOException {
+    SourceFile f = file("demo/Chain.java", """
+        package demo;
+
+        import java.util.LinkedList;
+
+        public class Chain {
+            public static void main(String[] args) {
+                LinkedList<Integer> list = new LinkedList<>();
+                for (int i = 0; i < 40; i++) {
+                    list.add(i);
+                }
+                System.out.println(list.size());
+            }
+        }
+        """);
+    ObjectNode t = trace("demo.Chain", null, List.of("java.util.LinkedList"), f);
+    Map<String, JsonNode> heap = new HashMap<>();
+    for (JsonNode s : t.get("steps")) {
+      for (Iterator<Map.Entry<String, JsonNode>> it = s.path("heapChanges").fields(); it.hasNext(); ) {
+        Map.Entry<String, JsonNode> e = it.next();
+        heap.put(e.getKey(), e.getValue());
+      }
+    }
+    long nodes = heap.values().stream()
+        .filter(o -> !o.isNull() && o.get("cls").asText().equals("java.util.LinkedList$Node"))
+        .filter(o -> o.at("/fields/item").isObject()) // expanded, not a stub
+        .count();
+    assertEquals(40, nodes);
+  }
+
+  @Test
   void workFoldersAreDeleted() throws IOException {
     Path tmp = Path.of(System.getProperty("java.io.tmpdir"));
     int before = countRunDirs(tmp);

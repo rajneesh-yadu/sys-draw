@@ -5,6 +5,7 @@
  */
 import type { Frame, HeapObject, ThreadState, Value } from '@/core';
 import { compareHeapIds, type ExecState } from '@/trace';
+import { renderCollections, type RenderedCollection } from '../collections';
 
 /** A value cell: a primitive's text, or the heap id a reference points at. */
 export interface Cell {
@@ -37,7 +38,10 @@ export interface ObjectView {
   id: string;
   object: HeapObject;
   collectable: boolean;
+  /** Fields / elements; for a drawn collection, the values it draws as arrows. */
   cells: Cell[];
+  /** Drawn by a renderer (J12) instead of as raw fields. */
+  collection?: RenderedCollection;
 }
 
 export interface Arrow {
@@ -51,6 +55,18 @@ export interface MemoryModel {
   heap: ObjectView[];
   pool: ObjectView[];
   arrows: Arrow[];
+  /** Heap ids not drawn as boxes: collection internals, and values written inside a collection. */
+  hidden: ReadonlySet<string>;
+  /** Collectable JDK internals hidden while renderers draw (old nodes after treeify, …). */
+  hiddenGarbage: number;
+}
+
+export interface MemoryOptions {
+  /**
+   * Collections to show as raw fields instead of their renderer: 'all', or a set of heap ids.
+   * Default: every collection with a matching renderer is drawn.
+   */
+  raw?: 'all' | ReadonlySet<string>;
 }
 
 function frameView(threadId: number, f: Frame, i: number): FrameView {
@@ -65,7 +81,17 @@ function frameView(threadId: number, f: Frame, i: number): FrameView {
   return { key, method: f.method, cls: f.cls, line: f.line, cells, top: i === 0 };
 }
 
-function objectView(o: HeapObject, collectable: boolean): ObjectView {
+function objectView(
+  o: HeapObject,
+  collectable: boolean,
+  collection: RenderedCollection | undefined,
+): ObjectView {
+  if (collection) {
+    const cells: Cell[] = collection.slots
+      .filter((sl) => sl.value.k === 'ref' && !collection.inline.has(sl.value.id))
+      .map((sl) => ({ key: sl.key, label: '', value: sl.value }));
+    return { id: o.id, object: o, collectable, cells, collection };
+  }
   const cells: Cell[] = [];
   if (o.kind === 'array') {
     (o.elements ?? []).forEach((v, i) =>
@@ -79,7 +105,71 @@ function objectView(o: HeapObject, collectable: boolean): ObjectView {
   return { id: o.id, object: o, collectable, cells };
 }
 
-export function memoryModel(s: ExecState): MemoryModel {
+/**
+ * Collections drawn by renderers hide their internals (owned) and the values they write in place
+ * (inline), unless something else visible points at those values too.
+ */
+function collectionsOf(s: ExecState, raw: MemoryOptions['raw']) {
+  const rendered =
+    raw === 'all'
+      ? new Map<string, RenderedCollection>()
+      : renderCollections(s.heap, raw ? (id) => raw.has(id) : undefined);
+  const hidden = new Set<string>();
+  const inline = new Set<string>();
+  for (const rc of rendered.values()) {
+    for (const id of rc.owned) hidden.add(id);
+    for (const id of rc.inline) inline.add(id);
+  }
+  for (const id of rendered.keys()) inline.delete(id);
+  for (const id of inline) hidden.add(id);
+  // replaced internals (nodes before treeify, a table's old nodes) are garbage: hide them too
+  let hiddenGarbage = 0;
+  if (rendered.size > 0) {
+    for (const o of s.heap.values()) {
+      if (s.collectable.has(o.id) && /^java\..*\$/.test(o.cls) && !hidden.has(o.id)) {
+        hidden.add(o.id);
+        hiddenGarbage++;
+      }
+    }
+  }
+  // fixpoint: an inline value stays visible when a visible frame or object points at it
+  const refsOf = (o: HeapObject): string[] => {
+    const rc = rendered.get(o.id);
+    const vals = rc
+      ? rc.slots.map((x) => x.value).filter((v) => v.k === 'ref' && !rc.inline.has(v.id))
+      : [...Object.values(o.fields ?? {}), ...(o.elements ?? [])];
+    return vals.flatMap((v) => (v.k === 'ref' ? [v.id] : []));
+  };
+  const reached = new Set<string>();
+  for (const frames of s.stacks.values())
+    for (const f of frames) {
+      if (f.thisRef) reached.add(f.thisRef);
+      for (const l of f.locals) if (l.value.k === 'ref') reached.add(l.value.id);
+    }
+  let changed = true;
+  while (changed) {
+    changed = false;
+    for (const id of reached) {
+      if (inline.has(id) && hidden.has(id)) {
+        hidden.delete(id);
+        changed = true;
+      }
+    }
+    for (const o of s.heap.values()) {
+      if (hidden.has(o.id) || s.collectable.has(o.id)) continue;
+      for (const id of refsOf(o)) {
+        if (!reached.has(id)) {
+          reached.add(id);
+          if (inline.has(id) && hidden.has(id)) changed = true;
+        }
+      }
+    }
+  }
+  return { rendered, hidden, hiddenGarbage };
+}
+
+export function memoryModel(s: ExecState, options: MemoryOptions = {}): MemoryModel {
+  const { rendered, hidden, hiddenGarbage } = collectionsOf(s, options.raw);
   const known = new Map(s.threads.map((t) => [t.id, t]));
   const ids = [...new Set([...s.threads.map((t) => t.id), ...s.stacks.keys()])].sort(
     (a, b) => a - b,
@@ -99,8 +189,9 @@ export function memoryModel(s: ExecState): MemoryModel {
   const heap: ObjectView[] = [];
   const pool: ObjectView[] = [];
   for (const id of [...s.heap.keys()].sort(compareHeapIds)) {
+    if (hidden.has(id)) continue;
     const o = s.heap.get(id)!;
-    const v = objectView(o, s.collectable.has(id));
+    const v = objectView(o, s.collectable.has(id), rendered.get(id));
     if (o.kind === 'class-static') statics.push(v);
     else if (o.kind === 'string' && o.interned === true) pool.push(v);
     else heap.push(v);
@@ -109,11 +200,11 @@ export function memoryModel(s: ExecState): MemoryModel {
   const arrows: Arrow[] = [];
   const add = (cells: readonly Cell[]) => {
     for (const c of cells) {
-      if (c.value.k === 'ref' && s.heap.has(c.value.id))
+      if (c.value.k === 'ref' && s.heap.has(c.value.id) && !hidden.has(c.value.id))
         arrows.push({ from: c.key, to: c.value.id });
     }
   };
   for (const t of threads) for (const f of t.frames) add(f.cells);
   for (const o of [...statics, ...heap, ...pool]) add(o.cells);
-  return { threads, statics, heap, pool, arrows };
+  return { threads, statics, heap, pool, arrows, hidden, hiddenGarbage };
 }

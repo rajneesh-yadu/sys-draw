@@ -13,6 +13,7 @@ import {
   type RunnerClient,
 } from '@/runner-client';
 import type { JavaLabRegistry } from '@/registry';
+import { renderHints } from '@/views';
 
 export const RECORD_USAGE = `Usage: pnpm javalab:record <folder>... | --all  [--main <class>] [--url <runner url>] [--dry-run]
 
@@ -146,7 +147,10 @@ export async function runRecord(argv: readonly string[], deps: RecordDeps): Prom
   for (const t of targets) {
     const label = `${t.folder}/${t.trace}`;
     try {
-      const trace = await recordTrace(client, t.files, args.main ? { mainClass: args.main } : {});
+      const trace = await recordTrace(client, t.files, {
+        ...(args.main ? { mainClass: args.main } : {}),
+        renderHints: renderHints(),
+      });
       const path = join(deps.registryDir, t.folder, t.trace);
       const json = traceJson(trace);
       await deps.writeFile(path, deps.format ? await deps.format(json, path) : json);

@@ -1,0 +1,746 @@
+{
+  "version": 1,
+  "source": "recorded",
+  "files": [
+    {
+      "path": "demo/Tags.java",
+      "content": "package demo;\n\nimport java.util.HashSet;\nimport java.util.Set;\n\n/** A HashSet is a HashMap whose values are one shared dummy object. */\npublic class Tags {\n  public static void main(String[] args) {\n    Set<String> tags = new HashSet<>();\n    tags.add(\"java\");\n    tags.add(\"oop\");\n    tags.add(\"lld\");\n    boolean added = tags.add(\"java\");\n    System.out.println(tags.size() + \" \" + added);\n  }\n}\n"
+    }
+  ],
+  "mainClass": "demo.Tags",
+  "steps": [
+    {
+      "i": 0,
+      "threadId": 1,
+      "file": "demo/Tags.java",
+      "line": 9,
+      "event": "thread-start",
+      "snapshot": true,
+      "stacks": [
+        {
+          "threadId": 1,
+          "frames": [
+            {
+              "method": "main",
+              "cls": "demo.Tags",
+              "line": 9,
+              "locals": [
+                {
+                  "name": "args",
+                  "type": "String[]",
+                  "value": {
+                    "k": "ref",
+                    "id": "@1"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@1": {
+          "id": "@1",
+          "cls": "java.lang.String[]",
+          "kind": "array",
+          "elements": []
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 1,
+      "threadId": 1,
+      "file": "demo/Tags.java",
+      "line": 10,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "demo.Tags",
+          "line": 10,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "tags",
+              "type": "Set<String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.HashSet",
+          "kind": "object",
+          "renderHint": "java.util.HashSet",
+          "fields": {
+            "map": {
+              "k": "ref",
+              "id": "@3"
+            }
+          }
+        },
+        "@3": {
+          "id": "@3",
+          "cls": "java.util.HashMap",
+          "kind": "object",
+          "renderHint": "java.util.HashMap",
+          "fields": {
+            "keySet": {
+              "k": "null"
+            },
+            "values": {
+              "k": "null"
+            },
+            "table": {
+              "k": "null"
+            },
+            "entrySet": {
+              "k": "null"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            },
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            },
+            "threshold": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            },
+            "loadFactor": {
+              "k": "prim",
+              "type": "float",
+              "v": 0.75
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 2,
+      "threadId": 1,
+      "file": "demo/Tags.java",
+      "line": 11,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "demo.Tags",
+          "line": 11,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "tags",
+              "type": "Set<String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@3": {
+          "id": "@3",
+          "cls": "java.util.HashMap",
+          "kind": "object",
+          "renderHint": "java.util.HashMap",
+          "fields": {
+            "keySet": {
+              "k": "null"
+            },
+            "values": {
+              "k": "null"
+            },
+            "table": {
+              "k": "ref",
+              "id": "@4"
+            },
+            "entrySet": {
+              "k": "null"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 1
+            },
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 1
+            },
+            "threshold": {
+              "k": "prim",
+              "type": "int",
+              "v": 12
+            },
+            "loadFactor": {
+              "k": "prim",
+              "type": "float",
+              "v": 0.75
+            }
+          }
+        },
+        "@4": {
+          "id": "@4",
+          "cls": "java.util.HashMap$Node[]",
+          "kind": "array",
+          "elements": [
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "ref",
+              "id": "@5"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            }
+          ]
+        },
+        "@5": {
+          "id": "@5",
+          "cls": "java.util.HashMap$Node",
+          "kind": "object",
+          "fields": {
+            "hash": {
+              "k": "prim",
+              "type": "int",
+              "v": 3254803
+            },
+            "key": {
+              "k": "ref",
+              "id": "@6"
+            },
+            "value": {
+              "k": "ref",
+              "id": "@7"
+            },
+            "next": {
+              "k": "null"
+            }
+          }
+        },
+        "@6": {
+          "id": "@6",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "java",
+          "interned": true
+        },
+        "@7": {
+          "id": "@7",
+          "cls": "java.lang.Object",
+          "kind": "object",
+          "fields": {}
+        }
+      }
+    },
+    {
+      "i": 3,
+      "threadId": 1,
+      "file": "demo/Tags.java",
+      "line": 12,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "demo.Tags",
+          "line": 12,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "tags",
+              "type": "Set<String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@3": {
+          "id": "@3",
+          "cls": "java.util.HashMap",
+          "kind": "object",
+          "renderHint": "java.util.HashMap",
+          "fields": {
+            "keySet": {
+              "k": "null"
+            },
+            "values": {
+              "k": "null"
+            },
+            "table": {
+              "k": "ref",
+              "id": "@4"
+            },
+            "entrySet": {
+              "k": "null"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 2
+            },
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 2
+            },
+            "threshold": {
+              "k": "prim",
+              "type": "int",
+              "v": 12
+            },
+            "loadFactor": {
+              "k": "prim",
+              "type": "float",
+              "v": 0.75
+            }
+          }
+        },
+        "@4": {
+          "id": "@4",
+          "cls": "java.util.HashMap$Node[]",
+          "kind": "array",
+          "elements": [
+            {
+              "k": "null"
+            },
+            {
+              "k": "ref",
+              "id": "@8"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "ref",
+              "id": "@5"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            }
+          ]
+        },
+        "@8": {
+          "id": "@8",
+          "cls": "java.util.HashMap$Node",
+          "kind": "object",
+          "fields": {
+            "hash": {
+              "k": "prim",
+              "type": "int",
+              "v": 110225
+            },
+            "key": {
+              "k": "ref",
+              "id": "@9"
+            },
+            "value": {
+              "k": "ref",
+              "id": "@7"
+            },
+            "next": {
+              "k": "null"
+            }
+          }
+        },
+        "@9": {
+          "id": "@9",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "oop",
+          "interned": true
+        }
+      }
+    },
+    {
+      "i": 4,
+      "threadId": 1,
+      "file": "demo/Tags.java",
+      "line": 13,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "demo.Tags",
+          "line": 13,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "tags",
+              "type": "Set<String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@3": {
+          "id": "@3",
+          "cls": "java.util.HashMap",
+          "kind": "object",
+          "renderHint": "java.util.HashMap",
+          "fields": {
+            "keySet": {
+              "k": "null"
+            },
+            "values": {
+              "k": "null"
+            },
+            "table": {
+              "k": "ref",
+              "id": "@4"
+            },
+            "entrySet": {
+              "k": "null"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 3
+            },
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 3
+            },
+            "threshold": {
+              "k": "prim",
+              "type": "int",
+              "v": 12
+            },
+            "loadFactor": {
+              "k": "prim",
+              "type": "float",
+              "v": 0.75
+            }
+          }
+        },
+        "@4": {
+          "id": "@4",
+          "cls": "java.util.HashMap$Node[]",
+          "kind": "array",
+          "elements": [
+            {
+              "k": "null"
+            },
+            {
+              "k": "ref",
+              "id": "@8"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "ref",
+              "id": "@5"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "ref",
+              "id": "@10"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            }
+          ]
+        },
+        "@10": {
+          "id": "@10",
+          "cls": "java.util.HashMap$Node",
+          "kind": "object",
+          "fields": {
+            "hash": {
+              "k": "prim",
+              "type": "int",
+              "v": 107237
+            },
+            "key": {
+              "k": "ref",
+              "id": "@11"
+            },
+            "value": {
+              "k": "ref",
+              "id": "@7"
+            },
+            "next": {
+              "k": "null"
+            }
+          }
+        },
+        "@11": {
+          "id": "@11",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "lld",
+          "interned": true
+        }
+      }
+    },
+    {
+      "i": 5,
+      "threadId": 1,
+      "file": "demo/Tags.java",
+      "line": 14,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "demo.Tags",
+          "line": 14,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "tags",
+              "type": "Set<String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "added",
+              "type": "boolean",
+              "value": {
+                "k": "prim",
+                "type": "boolean",
+                "v": false
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 6,
+      "threadId": 1,
+      "file": "demo/Tags.java",
+      "line": 15,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "demo.Tags",
+          "line": 15,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "tags",
+              "type": "Set<String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "added",
+              "type": "boolean",
+              "value": {
+                "k": "prim",
+                "type": "boolean",
+                "v": false
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "3 false\n"
+    },
+    {
+      "i": 7,
+      "threadId": 1,
+      "file": "demo/Tags.java",
+      "line": 15,
+      "event": "return"
+    },
+    {
+      "i": 8,
+      "threadId": 1,
+      "file": "demo/Tags.java",
+      "line": 15,
+      "event": "thread-end",
+      "frames": [],
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "TERMINATED",
+          "holds": []
+        }
+      ]
+    }
+  ],
+  "stdout": "3 false\n",
+  "stderr": "",
+  "outcome": "ok"
+}

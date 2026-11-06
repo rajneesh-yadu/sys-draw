@@ -13,4 +13,7 @@ Memory view: stack frames with locals; heap objects with reference arrows; Strin
   Every arrow path carries `data-from` / `data-to` / `data-highlighted`, so tests check arrows
   without layout. Hovering a value highlights its arrow and target; hovering an object highlights
   every arrow into it.
-- Collection internals (renderHint) are drawn as raw fields until J12.
+- Collections with a renderer entry (J12) are drawn by it (`ObjectView.collection`); their internals
+  and in-place values are hidden (`MemoryModel.hidden`). `memoryModel(exec, { raw })` and the
+  "Raw fields" toggle / per-collection button show real fields. `MemoryView` takes `prev` (the step
+  before) for change highlights and resize notes.

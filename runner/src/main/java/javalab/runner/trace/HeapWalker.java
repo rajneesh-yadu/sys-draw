@@ -43,13 +43,20 @@ import javalab.runner.Json;
  *       kinds. JDK objects are <b>summarised</b> (a list's elements, a map's entries keyed by key
  *       text) unless a renderer hint names their class: then their real internals are sent
  *       ({@code HashMap.table}, nodes, ...), and so are the JDK objects inside them.
- *   <li>Each walk expands at most {@link #MAX_OBJECTS} objects to depth {@link #MAX_DEPTH}. Beyond
+ *   <li>Each walk expands at most {@link #MAX_OBJECTS} objects to depth {@link #MAX_DEPTH} ({@link
+ *       #MAX_INTERNALS_DEPTH} inside a renderer's internals). Beyond
  *       that an object already on the heap keeps its last state; a new one is sent as a stub (class
  *       and kind only), so every reference still points at something.
  * </ul>
  */
 final class HeapWalker {
   static final int MAX_DEPTH = 16;
+  /**
+   * Depth limit inside a renderer's internals (linked nodes, tree nodes, bucket chains): a
+   * 40-element LinkedList is 20 nodes deep from either end, so {@link #MAX_DEPTH} would cut it.
+   * {@link #MAX_OBJECTS} still bounds the walk.
+   */
+  static final int MAX_INTERNALS_DEPTH = 128;
   static final int MAX_OBJECTS = 400;
   static final int MAX_ELEMENTS = 100;
   static final int MAX_STRING_CHARS = 2_000;
@@ -233,7 +240,8 @@ final class HeapWalker {
     if (BOXED.contains(cls)) {
       return boxed(o, id, type);
     }
-    boolean limited = p.depth() > MAX_DEPTH || expanded >= MAX_OBJECTS;
+    int maxDepth = p.internals() || hintFor(type) != null ? MAX_INTERNALS_DEPTH : MAX_DEPTH;
+    boolean limited = p.depth() > maxDepth || expanded >= MAX_OBJECTS;
     if (limited) {
       return heap.containsKey(id) ? null : stub(o, id);
     }

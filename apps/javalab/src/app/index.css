@@ -21,3 +21,10 @@ body {
     -apple-system,
     sans-serif;
 }
+
+/* Collection renderers (views/collections): one-shot highlight of a value that changed this step. */
+@keyframes jl-flash {
+  from {
+    background-color: rgb(251 191 36 / 0.6);
+  }
+}

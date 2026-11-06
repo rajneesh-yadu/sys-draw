@@ -3,6 +3,7 @@ export { PlayerBar } from './PlayerBar';
 export { usePlayer } from './use-player';
 export { objectPreview, primitiveText, shortClass } from './format';
 export * from './memory';
+export * from './collections';
 export * from './console';
 export * from './objects';
 export * from './tests';

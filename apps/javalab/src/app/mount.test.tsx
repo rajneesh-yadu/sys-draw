@@ -84,6 +84,7 @@ describe('JavaLab at /javalab', () => {
     expect([...views.querySelectorAll('[role="tab"]')].map((t) => t.textContent)).toEqual([
       'Memory',
       'Sequence',
+      'Collections',
       'Threads',
       'Console',
       'Tests',

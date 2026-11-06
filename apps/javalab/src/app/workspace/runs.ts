@@ -24,6 +24,7 @@ import {
   type RunnerMonitor,
   type RunnerTestResult,
 } from '@/runner-client';
+import { renderHints } from '@/views';
 import type { DrawerTab } from '../prefs';
 import type { WorkspaceStore } from './store';
 import type { TraceSessionsStore } from './trace-sessions';
@@ -298,7 +299,9 @@ export async function runBoard(
           files: code,
           tests: { visible: tests, hidden: [] },
           javaVersion,
-          ...(options.traceTest ? { traceTest: options.traceTest } : {}),
+          ...(options.traceTest
+            ? { traceTest: options.traceTest, renderHints: renderHints() }
+            : {}),
         },
         signal,
       );
@@ -383,7 +386,11 @@ export async function runBoard(
       mainClass,
     });
     const started = now();
-    const trace = await ctx.client.trace({ files: code, mainClass, javaVersion }, signal);
+    // render hints: the runner sends collection internals the J12 renderers draw
+    const trace = await ctx.client.trace(
+      { files: code, mainClass, javaVersion, renderHints: renderHints() },
+      signal,
+    );
     if (signal.aborted) return { phase: 'cancelled' };
     openTrace(ctx, boardId, trace, now);
     return {

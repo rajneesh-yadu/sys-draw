@@ -39,3 +39,42 @@ clicking an arrow (or Enter on it) seeks the player to that step, so the editor 
 follow. The details line under the diagram shows the step, file:line, named arguments and, for
 exceptions, the stack. "Collapse JDK calls" hides frames of classes outside the trace's files
 (on by default). Long traces draw a window of 300 messages around the current one.
+
+## Collection renderers implementation notes (J12)
+
+- **Registry:** `renderer.hashmap`, `renderer.hashset`, `renderer.arraylist`, `renderer.linkedlist`,
+  `renderer.treemap` (TreeMap and TreeSet), `renderer.priorityqueue`, `renderer.arraydeque`,
+  `renderer.concurrenthashmap`. Each entry's `component` names a model in
+  `views/collections/render.ts` (`COLLECTION_MODELS`) and a component in
+  `views/collections/components.ts` (`RENDERER_COMPONENTS`); a test checks both exist.
+- **Render hints:** `renderHints()` (every `matches` of every entry) goes with every Trace, traced
+  test and `pnpm javalab:record`, so the runner sends real internals (`table`, nodes,
+  `elementData`, `root`, `head`/`tail`…). The runner's `renderHint` is the hinted class the object
+  is, or extends: a LinkedHashMap is drawn by the HashMap renderer. A trace recorded without hints
+  only has summaries; its collections show as raw fields.
+- **Models (pure):** `renderCollection(heap, object)` → `{ model, slots, owned, inline }`. Slots are
+  the keys/values/elements drawn, with step-stable keys (`<collection>#<node>.key`, `#[i]`), so the
+  memory view draws arrows from them and `collectionChange(cur, prev)` diffs two steps: changed
+  slots (amber, with a one-shot flash) and a note — first allocation, resize ("16 → 32 because size
+  13 passed the threshold 12", entries that changed bucket marked "was [i]"), resize instead of
+  treeify (table < 64), treeify, ArrayList/ArrayDeque/PriorityQueue growth, TreeMap new root.
+- **Memory view:** a collection with a renderer is drawn in the heap band in place of its raw
+  fields. Objects the drawing replaces (`owned`: everything reachable from the collection without
+  passing a drawn value) are hidden, and so are values written in place (strings, boxed values,
+  enum constants, value objects with ≤ 3 primitive/string fields such as `Key(3)`) unless a
+  visible frame or object also points at them. Collectable JDK internals (old nodes after treeify)
+  are hidden while renderers are on, with a count in the footnote. **Raw fields** (heap band
+  checkbox) turns every renderer off; each drawn collection also has a **raw fields** button
+  (and a **drawn** button back).
+- **Collections tab** (drawer, after Sequence): every live collection at the current step, larger,
+  references written as `Class @id` (no arrows).
+- **HashMap / HashSet / ConcurrentHashMap:** bucket strip (blue chain, green tree bin, violet
+  forwarding node; number = entries), then one row per non-empty bucket: chain of `key = value`
+  nodes, or the tree bin as a red-black tree. Long chain under 64 buckets gets the "doubles the
+  table instead" note. ConcurrentHashMap shows `sizeCtl` and `baseCount + counter cells`.
+- **ArrayList:** backing array with used vs free slots (`size` / `capacity`, 0 = the shared empty
+  array). **LinkedList:** nodes first → last. **ArrayDeque:** ring of slots with head/tail (a row
+  above 48 slots). **TreeMap/TreeSet:** red-black tree by in-order rank. **PriorityQueue:** heap as
+  a tree and as the array.
+- **Fixtures:** `views/collections/fixtures/<name>/files/demo/*.java` + `trace.json`, recorded with
+  `node scripts/record-collection-fixtures.mjs [name…]` (runner on).

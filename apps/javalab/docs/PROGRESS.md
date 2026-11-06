@@ -596,3 +596,81 @@ Known gaps / follow-ups:
   treated as exceptional exits). A `thrown: true` flag on return steps from the runner would make
   it exact.
 - Next suggested session: J12
+
+## J12 — Collection internals — 2026-11-06
+
+Status: done
+Changed:
+
+- src/views/collections (new code): `common.ts`, `hash.ts`, `lists.ts`, `trees.ts`, `render.ts`,
+  `env.ts`, `parts.tsx`, `Renderers.tsx`, `components.ts`, `CollectionBox.tsx`, `index.ts`,
+  `README.md`, `collections.test.tsx`; fixtures `fixtures/index.ts` and 9 programs with recorded
+  traces (`hashmap-treeify`, `hashmap-resize`, `hashset`, `arraylist`, `linkedlist`, `treemap`,
+  `priorityqueue`, `arraydeque`, `concurrenthashmap`).
+- src/registry/renderers: 8 entry folders, `README.md`.
+- src/views/memory: `model.ts` (collections, hidden objects, `raw` option), `MemoryView.tsx`
+  (renderers in the heap band, Raw fields toggle, per-collection raw/drawn, `prev`), `README.md`.
+- src/views/index.ts (exports collections).
+- src/app: `prefs.ts` (Collections drawer tab), `shell/BottomDrawer.tsx` (Collections tab, passes
+  the previous step), `workspace/runs.ts` (render hints on Trace and traced tests),
+  `record/cli.ts` (render hints when recording), `index.css` (`jl-flash` keyframes),
+  `mount.test.tsx`, `workspace/runs.test.ts`.
+- scripts/record-collection-fixtures.mjs (new).
+- runner: `HeapWalker.java` (depth limit 128 inside render-hinted internals),
+  `TraceBehaviourTest.java` (+1 test: 40-node LinkedList arrives whole), `README.md`.
+- docs: VIEWS.md ("Collection renderers implementation notes (J12)"), TRACE-AND-RUNNER.md.
+
+Public APIs added/changed:
+
+- views: `renderCollection(heap, o) → RenderedCollection | null`, `renderCollections(heap, skip?)`,
+  `renderHints() → string[]`, `rendererFor(o)`, `previous(exec, id)`,
+  `collectionChange(cur, prev) → { changed, movedFrom, note }`, `NO_CHANGE`, `COLLECTION_MODELS`,
+  `RENDERER_COMPONENTS`, `CollectionBox`, `CollectionsView({ exec, prev? })`,
+  `CollectionEnvContext`, `inlineText`, `layoutTree`, `treeifyNote`, `TREEIFY_THRESHOLD`,
+  `MIN_TREEIFY_CAPACITY`; model types `HashModel`, `ArrayListModel`, `LinkedListModel`,
+  `ArrayDequeModel`, `TreeMapModel`, `PriorityQueueModel`, `CollectionModel`, `Slot`, `TreeLayout`.
+- `memoryModel(exec, { raw?: 'all' | Set<id> })`; `MemoryModel` gains `hidden`, `hiddenGarbage`;
+  `ObjectView.collection?`. `MemoryView({ exec, prev? })`.
+- app: drawer tab `'collections'`.
+
+Registry entries added: `renderer.hashmap`, `renderer.hashset`, `renderer.arraylist`,
+`renderer.linkedlist`, `renderer.treemap`, `renderer.priorityqueue`, `renderer.arraydeque`,
+`renderer.concurrenthashmap`.
+Tests: +20 javalab (collections), +1 runner. javalab 280 (+1 skipped without
+`JAVALAB_RUNNER_URL`), sysdraw 1380, platform 18, host 2; runner 32 (run with javac + the JUnit
+launcher against the jars in your built `javalab-runner.jar`; Maven Central is blocked here).
+lint, typecheck, prettier, `pnpm -r build` green. The 2,000-line parse perf test again failed
+once when every package tested in parallel on this 2-CPU workspace and passed alone (202 ms).
+Done-when:
+
+- J-F6: `hashmap-treeify` — 2 to 8 colliding keys sit in one chain in bucket 7; the 9th turns it
+  into a red-black tree bin (checked: root black, no red-red, equal black height) with note
+  "Treeified: bucket 7…"; the same keys in a 16-bucket map make it double to 32 instead (note says
+  why: fewer than 64 buckets). Plus resize 16 → 32 at the 13th entry with re-indexing checked at
+  every step, and every other renderer's shape (collections.test.tsx).
+- Memory view uses the renderer when renderHint matches; "Raw fields" (all) and per-collection
+  "raw fields" / "drawn" switch back and forth (tested). Seen in Chrome (headless, temporary
+  preview page): treeify, resize, deque ring, heap, CHM TreeBin, HashSet all lay out correctly.
+- Runner sends the needed internals: the existing hint mechanism covered every class; the depth
+  limit was the gap (fixed, tested). Re-recording the two seeded registry traces with hints gives
+  identical files (they have no collections).
+
+Known gaps / follow-ups:
+
+- On your Mac: `mvn -f runner/pom.xml test` (then `pnpm runner`, Trace a Sandbox program with a
+  HashMap and open the Memory and Collections tabs). The goldens didn't change.
+- No lesson uses the renderers yet: J17's collections lessons (HashMap internals, ArrayList vs
+  LinkedList, TreeMap, PriorityQueue…) can copy the fixture programs and record with
+  `pnpm javalab:record` (hints are automatic).
+- "Resize animation" is a per-step highlight (amber flash on changed values, "was [i]" on moved
+  entries, a note), not entries sliding between buckets.
+- ConcurrentHashMap forwarding nodes only appear if a step lands mid-resize, which a
+  single-threaded trace never does (the transfer runs inside `put`); the model and drawing handle
+  them but no fixture shows one. A J13 multi-thread lesson could.
+- Hidden objects: values drawn inside a collection (e.g. `Key(3)`) are hidden from the heap band
+  unless something else visible points at them; mutating such a key after insertion is still
+  visible (the text updates) but has no separate box — use Raw fields for that lesson.
+- Not drawn yet: LinkedHashMap's before/after order (drawn as a HashMap), TreeMap with a
+  comparator shows the comparator as a reference only, `IdentityHashMap`, `EnumMap`, `CopyOnWriteArrayList`.
+- Fixture traces total ~0.8 MB (the treeify one is 404 steps: `hashCode` calls are traced).
+  Next suggested session: J13

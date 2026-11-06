@@ -68,7 +68,13 @@ describe('runBoard', () => {
     const r = await runBoard(ctx, id, 'run');
     expect(r).toEqual({ phase: 'done', tab: 'console' });
     expect(ctx.client.trace).toHaveBeenCalledWith(
-      { files: board().files, mainClass: 'Main', javaVersion: 21 },
+      {
+        files: board().files,
+        mainClass: 'Main',
+        javaVersion: 21,
+        // collection internals for the J12 renderers
+        renderHints: expect.arrayContaining(['java.util.HashMap', 'java.util.ArrayList']),
+      },
       expect.any(AbortSignal),
     );
     expect(ctx.sessions.getState().players[id]?.trace).toBe(TRACE);

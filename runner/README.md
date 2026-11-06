@@ -94,7 +94,7 @@ curl -s -X POST http://127.0.0.1:7071/bytecode -H 'Content-Type: application/jso
    previous step. Each step reads the event thread's user frames (top 100) with locals and
    `this`, every shown thread's state, held monitors and awaited monitor, and new output.
 5. Heap: objects reachable from those frames, from user classes' static fields and from monitors
-   (at most 400 expanded per step, depth 16). Ids are `@1, @2, ...` in order of first sight,
+   (at most 400 expanded per step, depth 16; 128 inside render-hinted internals). Ids are `@1, @2, ...` in order of first sight,
    statics are `@static:<class>`, so traces are identical run to run.
    - User objects show their own fields (plus `name`/`ordinal` for enums, `message` for
      exceptions). Strings, boxed values, arrays (first 100 elements; `fields.length` when cut) and

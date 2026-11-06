@@ -94,7 +94,10 @@ examples and the full recording rules. What the app can rely on:
   compile-time constants). Gap: `intern()` of a string not yet in the pool still says false.
 - **JDK objects** are summarised (lists/sets/queues → `elements` + `fields.size`; maps → `fields`
   keyed by key text; `renderHint` = class name). `renderHints: ['java.util.HashMap']` in the
-  request sends real internals instead (for J12 renderers).
+  request sends real internals instead (for J12 renderers). The app sends every class the
+  renderer registry matches (`renderHints()` in views/collections) with Trace, traced tests and
+  `pnpm javalab:record`. Inside internals the depth limit is 128 (not 16), so long LinkedLists
+  and bucket chains arrive whole; the 400-objects-per-walk limit still applies.
 - **Limits**: per-request `limits: { timeoutMs, maxSteps, maxOutputBytes }` (defaults 10 s, 50k,
   1 MB; caps 60 s, 200k, 4 MB). The output limit ends with outcome `step-limit` and
   `error.type: 'OutputLimit'` (the outcome enum has no output-limit value).

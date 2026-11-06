@@ -4,8 +4,17 @@
  * latest JUnit results (J10). Other tabs are filled by later sessions.
  */
 import { SAMPLE_BOARD_NAME, SAMPLE_TRACE } from './sample-trace';
-import { ConsoleView, MemoryView, PlayerBar, SequenceView, TestsView, usePlayer } from '@/views';
-import type { TracePlayer } from '@/trace';
+import { useMemo } from 'react';
+import {
+  CollectionsView,
+  ConsoleView,
+  MemoryView,
+  PlayerBar,
+  SequenceView,
+  TestsView,
+  usePlayer,
+} from '@/views';
+import { stateAt, type TracePlayer } from '@/trace';
 import { DRAWER_TABS, type DrawerTab } from '../prefs';
 import {
   activeBoard,
@@ -22,6 +31,10 @@ import {
 const TABS: Record<DrawerTab, { label: string; empty: string }> = {
   memory: { label: 'Memory', empty: 'Stack frames and heap objects of the current step.' },
   sequence: { label: 'Sequence', empty: 'Sequence diagram of every call in the trace.' },
+  collections: {
+    label: 'Collections',
+    empty: 'HashMap buckets, ArrayList capacity, TreeMap trees… of the current step.',
+  },
   threads: { label: 'Threads', empty: 'Thread lanes, locks and deadlocks (J13).' },
   console: { label: 'Console', empty: 'Program output up to the current step.' },
   tests: {
@@ -58,7 +71,8 @@ export function BottomDrawer({
   // Results of this session's run (with test methods, so they can be traced), else the saved ones.
   const testRows = run?.tests ?? board.lastTests;
 
-  const traceTab = tab === 'memory' || tab === 'console' || tab === 'sequence';
+  const traceTab =
+    tab === 'memory' || tab === 'console' || tab === 'sequence' || tab === 'collections';
   const openSample = () => {
     const r = store.getState().createBoardFromFiles(SAMPLE_BOARD_NAME, SAMPLE_TRACE.files);
     if (!r.ok) {
@@ -119,7 +133,7 @@ export function BottomDrawer({
         <div
           role="tabpanel"
           aria-label={TABS[tab].label}
-          className={`${player && (tab === 'memory' || tab === 'sequence') ? 'h-72' : 'h-36'} overflow-auto px-3 py-2 text-xs text-slate-500`}
+          className={`${player && (tab === 'memory' || tab === 'sequence' || tab === 'collections') ? 'h-72' : 'h-36'} overflow-auto px-3 py-2 text-xs text-slate-500`}
         >
           {player && traceTab ? (
             <TraceTab player={player} tab={tab} />
@@ -158,10 +172,16 @@ function TraceTab({
   tab,
 }: {
   player: TracePlayer;
-  tab: 'memory' | 'console' | 'sequence';
+  tab: 'memory' | 'console' | 'sequence' | 'collections';
 }) {
   const snap = usePlayer(player)!;
-  if (tab === 'memory') return <MemoryView exec={snap.exec} />;
+  // the step before, for collection change highlights (resize, growth, new entries)
+  const prev = useMemo(
+    () => (snap.index > 0 ? stateAt(player.prepared, snap.index - 1) : null),
+    [player, snap.index],
+  );
+  if (tab === 'memory') return <MemoryView exec={snap.exec} prev={prev} />;
+  if (tab === 'collections') return <CollectionsView exec={snap.exec} prev={prev} />;
   if (tab === 'sequence') {
     return <SequenceView trace={player.trace} index={snap.index} onSeek={(i) => player.seek(i)} />;
   }
