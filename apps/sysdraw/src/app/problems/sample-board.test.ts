@@ -134,7 +134,7 @@ describe('S22 sample board — e-commerce storefront', () => {
     expect(regions).toEqual(['us-east', 'us-west-2']);
   });
 
-  it('simulates at peak with headroom and passes the full design review', () => {
+  it('simulates at peak with headroom and passes the design review (bar the M04 follow-ups)', () => {
     const scenario = sample.scenario;
     const result = simulate({ graph, scenario, providerId: 'generic' }, registry);
     expect(result.system.bottlenecks).toEqual([]);
@@ -142,6 +142,14 @@ describe('S22 sample board — e-commerce storefront', () => {
       expect(n.utilization, id).toBeLessThan(0.75);
     expect(result.system.rps).toBeCloseTo(100_000, -2);
     const review = reviewDesign({ graph, scenario, result, registry });
-    expect(review.findings.map((f) => `${f.severity}: ${f.title}`)).toEqual([]);
+    // M04 microservice rules: the storefront and checkout services share three stores, and the
+    // two consumers have no dead-letter queue (documented follow-up for this sample).
+    expect(review.findings.map((f) => `${f.severity}: ${f.title}`)).toEqual([
+      'warning: "Event workers (index, analytics, DR)" has no dead-letter queue',
+      'warning: "Order emails (serverless)" has no dead-letter queue',
+      'warning: "Carts (key-value)" is shared by 2 services',
+      'warning: "Orders, catalog & idempotency keys (Postgres HA)" is shared by 2 services',
+      'warning: "Product search (Elasticsearch)" is shared by 2 services',
+    ]);
   });
 });

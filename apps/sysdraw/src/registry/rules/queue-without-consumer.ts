@@ -1,10 +1,11 @@
 /**
  * S19 design review: messages are published to a queue/topic/log that nothing consumes, so they
- * pile up until retention drops them. Fix: add a worker that consumes it.
+ * pile up until retention drops them. Fix: add a worker that consumes it. Dead-letter queues are
+ * exempt (M04): nothing should consume them automatically.
  */
 import type { Finding } from '@/core';
 import { defineRule } from '../define';
-import { defOf, incoming, isMessagingDef, outgoing } from '../design-tools';
+import { defOf, incoming, isDeadLetterDef, isMessagingDef, outgoing } from '../design-tools';
 
 const ID = 'rule.queue-without-consumer';
 
@@ -18,7 +19,9 @@ export default defineRule({
   check: (ctx) => {
     const out: Finding[] = [];
     for (const n of ctx.graph.nodes) {
-      if (!isMessagingDef(defOf(ctx, n))) continue;
+      const def = defOf(ctx, n);
+      // M04: a dead-letter queue is drained by people (alarm + redrive), not by a consumer.
+      if (!isMessagingDef(def) || isDeadLetterDef(def)) continue;
       if (incoming(ctx.graph, n.id).length === 0 || outgoing(ctx.graph, n.id).length > 0) continue;
       out.push({
         ruleId: ID,

@@ -107,11 +107,20 @@ const S19_RULES = [
   'rule.queue-without-consumer',
   'rule.cross-region-sync-call',
 ];
+const M04_RULES = [
+  'rule.shared-database',
+  'rule.distributed-monolith',
+  'rule.chatty-services',
+  'rule.no-dlq-on-consumer',
+  'rule.non-idempotent-retried-writes',
+  'rule.missing-timeouts',
+  'rule.cyclic-service-dependencies',
+];
 
 describe('seeded registry', () => {
   const all = registry.list();
 
-  it('loads the 14 generic + 15 S13 + 7 S16 security + 12 M02 microservice + 2 provider-only components, 33 protocols, 4 providers, 8 security + 20 design rules and 14 problems (10 + S22, S23, S24 and S25 samples)', () => {
+  it('loads the 14 generic + 15 S13 + 7 S16 security + 12 M02 microservice + 2 provider-only components, 33 protocols, 4 providers, 8 security + 20 design + 7 M04 microservice rules and 18 problems (10 + S22, S23, S24 and S25 samples + 4 M04 microservice problems)', () => {
     expect(
       registry
         .list({ kind: 'component' })
@@ -131,7 +140,7 @@ describe('seeded registry', () => {
         .list({ kind: 'rule' })
         .map((r) => r.id)
         .sort(),
-    ).toEqual([...S16_RULES, ...S19_RULES].sort());
+    ).toEqual([...S16_RULES, ...S19_RULES, ...M04_RULES].sort());
     expect(
       registry
         .list({ kind: 'protocol' })
@@ -144,8 +153,8 @@ describe('seeded registry', () => {
       'gcp',
       'generic',
     ]);
-    expect(registry.list({ kind: 'problem' })).toHaveLength(14); // S17 + S22, S23, S24 and S25 sample boards
-    expect(registry.size).toBe(134);
+    expect(registry.list({ kind: 'problem' })).toHaveLength(18); // S17 + S22, S23, S24, S25 sample boards + 4 M04 problems
+    expect(registry.size).toBe(145);
   });
 
   it('has unique ids across all kinds', () => {

@@ -163,6 +163,7 @@ describe('S24 sample workflow — Redis, Kafka, RabbitMQ on Kubernetes', () => {
   it('design review reports only the documented scope gaps (single region, secrets)', () => {
     const review = reviewDesign({ graph, scenario: sample.scenario, registry });
     expect([...new Set(review.findings.map((f) => f.ruleId))].sort()).toEqual([
+      'rule.no-dlq-on-consumer', // M04: the three consumers have no dead-letter queue (follow-up)
       'rule.secrets-in-config',
       'rule.single-region-data',
     ]);

@@ -1308,3 +1308,91 @@ Files touched:
 - `src/store/index.ts`
 - `src/metrics-ui/{MetricsDrawer.tsx, chaos.ts, index.ts, README.md}`, `src/metrics-ui/{TransactionsPanel.tsx, transactions.ts, transactions.test.tsx}` (new)
 - `docs/{ENGINE,DATA-MODEL,PROGRESS}.md`
+
+## M04 — Microservice problems and anti-pattern rules — 2026-11-06
+
+Status: done
+
+**Rules (7, registry `rules/`, all tagged `microservices`).** Each has a failing and a passing fixture.
+
+| Rule                                 | Flags                                                                                                                                                                                                                                                                                           | Severity                               | One-click fix                                                         |
+| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- | --------------------------------------------------------------------- |
+| `rule.shared-database`               | A database used directly by ≥ 2 services. Callers whose labels share a first word count as one service. Workers fed only by queues, jobs with no callers, outbox relays and read models are exempt.                                                                                             | warning                                | —                                                                     |
+| `rule.distributed-monolith`          | ≥ 4 services in one chain of sync calls (longest chain per root). Message gives 0.999ⁿ availability.                                                                                                                                                                                            | warning, error at ≥ 6                  | —                                                                     |
+| `rule.chatty-services`               | ≥ 6 sync service→service calls reachable from an entry service (one called by a client, gateway or LB). With a result, the message adds measured calls per request (Σ edge rps ÷ entry rps).                                                                                                    | warning                                | —                                                                     |
+| `rule.no-dlq-on-consumer`            | A service consuming a queue/topic with no dead-letter queue on the consumer or the broker                                                                                                                                                                                                       | warning                                | adds a DLQ from the consumer                                          |
+| `rule.non-idempotent-retried-writes` | A sync edge with `retries` > 0 and no `idempotencyKey` (M02 edge setting), unless the scenario shows the target only reads                                                                                                                                                                      | warning; error for payment-like labels | sets `idempotencyKey`                                                 |
+| `rule.missing-timeouts`              | (1) No timeout on a sync call through a microservice component (saga → step, BFF, strangler). Plain compute → compute calls stay with `rule.no-timeout-sync-call`. (2) Inverted timeouts: timeout × attempts ≥ what the caller waits (caller edge timeout, else the caller node's `timeoutMs`). | warning                                | 1 s or 3 × p99; for inverted, 80 % of the caller's budget per attempt |
+| `rule.cyclic-service-dependencies`   | Cycles of sync service→service calls (Tarjan SCC), one finding per cycle                                                                                                                                                                                                                        | error                                  | —                                                                     |
+
+"Service" = `compute`, or a `microservices` component that runs logic: saga orchestrator/choreography, CQRS command, BFF, strangler, outbox relay. Discovery, config server and sidecar are excluded.
+
+**Problems (4, tag `microservices`, 2 debug variants each).** References are on Kubernetes workloads with database-per-service.
+
+- `problem.order-saga` (level 4)
+  - Reference: orders → saga orchestrator → inventory / payments / shipping. Steps have a 500 ms timeout, 2 retries with exp backoff, an idempotency key and a breaker. Order status is cached in Redis; the event stream feeds a notifier with a DLQ.
+  - Variants: payment retries without a key; payments calls orders back (cycle).
+- `problem.food-delivery` (level 4)
+  - Reference: short sync order path (orders → pricing quote → commit → publish). Dispatch and the restaurant notifier react to events, each with a DLQ. Courier locations are in a Redis GEO index.
+  - Variants: events made into a sync chain orders → pricing → dispatch → notifier (distributed monolith); DLQ swapped for a plain queue.
+- `problem.payments-outbox` (level 4)
+  - Reference: Payments API with idempotency keys and a card-network adapter (2 s × 2 attempts inside a 5 s budget, key, breaker). Payment and outbox are written in one Postgres transaction; a log-tailing relay publishes to Kafka. Ledger and webhook consumers are idempotent (`idempotencyKey` on the consumer edges), with a DLQ.
+  - Variants: PSP retry without a key; PSP timeout 10 s (inverted).
+- `problem.monolith-strangler` (level 3)
+  - Reference: gateway → strangler facade → monolith (legacy DB + Redis) or the new Catalog service (own DB + cache). CDC carries data from the legacy DB to the Catalog DB: relay → Kafka → sync consumer with a DLQ.
+  - Variants: catalog reads the legacy DB (shared database); facade → monolith with no timeout.
+- Simulated on their presets, all four keep every node < 85 %, flow errors at 0 and availability ≥ the rubric. Measured p99 vs target:
+  - saga: place 229 / 300 ms, status 94 / 150 ms
+  - food: place 142 / 250 ms, menus 94 / 150 ms
+  - payments: pay 159 / 300 ms, status 95 / 150 ms
+  - strangler: catalog 95 / 150 ms, legacy 80 / 200 ms
+
+Every M04 rule, every rubric rule and every generic design rule reports nothing on the four references, except `single-region-data`, which is not in their rubrics. The saga and outbox references feed the M03 transaction timeline.
+
+**Small changes to existing registry data and rules (additive, registry module only):**
+
+- `database.postgres`: new out port `changes` (postgres-wire / tls13 / tcp: logical replication / CDC). Before this, the M02 outbox relay could not be connected from Postgres by hand (`checkConnection` failed).
+- `rule.queue-without-consumer` skips dead-letter queues. They used to be flagged as "nothing consumes".
+- `rule.no-idempotency-payments` also accepts an incoming edge with `idempotencyKey: true` (the M02 setting).
+- `design-tools.isBalancerDef` counts strangler facades as balancers (it is a routing proxy), so `no-lb-before-replicas` stays quiet behind one.
+
+Public APIs added/changed: registry-internal helpers `isServiceDef`, `isDeadLetterDef`, `syncServiceEdges`, `serviceKey` in `design-tools.ts` (not exported from index.ts). No module's index.ts changed. No schema change, no migration.
+
+Registry entries added: the 7 rules + 4 problems above (registry 134 → 145 entries; 35 rules; 18 problems).
+
+Tests:
+
+- 100 added (1380 in sysdraw; platform 16, host 3, all passing):
+  - `registry/rules/microservice-rules.test.ts` (26): fixtures, fixes, worker/relay exemptions, chain severity, measured chattiness, inverted-timeout fix 1200 ms, DLQ / payments / strangler interactions with S19 rules.
+  - `app/problems/microservice-problems.test.ts` (11).
+  - Per-problem cases in the existing `problems.test.ts`, `references.test.ts` and `modes/debug.test.ts`. The 8 new variants are drawable, broken, and healthy again once restored.
+- Count updates in `registry.test.ts`, `problems.test.ts`, `references.test.ts`, `library.test.ts`, `ProblemBrowser.test.tsx`, `review.test.ts`.
+- `tsc -b`, `eslint .` and `pnpm -r build` are green. Prettier is clean on every touched file; `prettier --check` still flags the untouched `docs/SPEC.MD`, which was already like that.
+
+Known gaps / follow-ups:
+
+- **The new rules find real gaps on four sample boards.** Their tests now list these findings explicitly instead of failing:
+  - S22 storefront: 3 × shared-database (storefront + checkout share carts, Postgres, Elasticsearch), 2 × no-dlq.
+  - S23 portal: shared-database on patient records, on both the broken and the corrected board. NOTES.md still says 22 findings; the review now gives 23.
+  - S24: 3 × no-dlq.
+  - S25: Orders → Payments retries 2 × 1.5 s with no idempotency key, and that outlives the gateway's 3 s.
+  - A content session should fix these boards and their NOTES.md, then tighten the tests again.
+- Library boards flagged in the Review panel (no tests pin these): no-dlq on chat, Instagram, news feed, notifications, payments, Uber, YouTube; shared-database on YouTube.
+- **Chattiness is structural.** The model has no "calls per request" on an edge, so N fine-grained calls to the same service cannot be drawn or simulated. An additive `EdgeConfig.callsPerRequest` (engine multiplies load and latency) would make it measurable, with a matching debug variant. There is no chatty debug variant today.
+- `shared-database` decides ownership from labels (first word) and from the worker heuristic. A real `ownerService` field would be more exact.
+- Explicit flow paths: a hop with no edge from a cache (Redis) to a service gave flow errors (seen while authoring payments: `idem → psp`). The reference avoids it by ordering the path `psp → idem`. This is worth checking in the engine.
+- Strangler splitting only applies to inferred flows (M02 gap). The strangler preset uses explicit paths whose shares are the routing split.
+- Not checked in a browser. Tests ran in a Linux VM copy with Linux native bindings; run `pnpm -r test` once on the Mac to confirm.
+
+Next suggested session: a content session to apply the M04 rules to the S22–S25 samples (DLQs, database ownership, the S25 retry budget), or J01.
+
+Files touched:
+
+- `src/registry/rules/{shared-database, distributed-monolith, chatty-services, no-dlq-on-consumer, non-idempotent-retried-writes, missing-timeouts, cyclic-service-dependencies, microservice-rules.test}.ts` (new)
+- `src/registry/rules/{queue-without-consumer, no-idempotency-payments}.ts`
+- `src/registry/design-tools.ts`, `src/registry/components/database/postgres.ts`, `src/registry/README.md`
+- `src/registry/problems/{order-saga, food-delivery, payments-outbox, monolith-strangler}/index.ts` (new)
+- `src/registry/{registry.test.ts, problems/problems.test.ts}`
+- `src/app/problems/microservice-problems.test.ts` (new); `src/app/problems/{references, sample-board, antipattern-board, order-events-sample, identity-access-sample}.test.ts`
+- `src/problems/{library.test.ts, ProblemBrowser.test.tsx}`, `src/engine/review/review.test.ts`
+- `docs/PROGRESS.md`

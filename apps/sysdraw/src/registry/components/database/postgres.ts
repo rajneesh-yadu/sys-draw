@@ -14,7 +14,11 @@ export default defineComponent({
     gcp: 'Cloud SQL for PostgreSQL',
     azure: 'Azure Database for PostgreSQL',
   },
-  ports: [{ id: 'in', direction: 'in', protocols: ['postgres-wire', 'tls13', 'tcp'] }],
+  ports: [
+    { id: 'in', direction: 'in', protocols: ['postgres-wire', 'tls13', 'tcp'] },
+    // M04: the change log (logical replication / CDC) read by an outbox relay or a replica.
+    { id: 'changes', direction: 'out', protocols: ['postgres-wire', 'tls13', 'tcp'] },
+  ],
   configSchema: z
     .object({
       readReplicas: z

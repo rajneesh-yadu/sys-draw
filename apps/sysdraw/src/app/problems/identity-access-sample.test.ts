@@ -239,8 +239,13 @@ describe('S25 sample workflow — authentication, authorization & secrets', () =
 
   it('design review reports only the documented scope cuts (single region, uncached order reads)', () => {
     // After a run (as in the app): the uncached Orders DB reads are flagged too.
-    expect(ruleIds(graph, run())).toEqual(['rule.no-cache-hot-read', 'rule.single-region-data']);
-    expect(ruleIds(graph)).toEqual(['rule.single-region-data']);
+    // M04: Orders → Payments retries 2× at 1.5 s without an idempotency key, which also outlives the
+    // gateway's 3 s wait (documented follow-up for this sample).
+    const m04 = ['rule.missing-timeouts', 'rule.non-idempotent-retried-writes'];
+    expect(ruleIds(graph, run())).toEqual(
+      [...m04, 'rule.no-cache-hot-read', 'rule.single-region-data'].sort(),
+    );
+    expect(ruleIds(graph)).toEqual([...m04, 'rule.single-region-data'].sort());
   });
 
   it('existing security rules fire when an identity control is removed', () => {

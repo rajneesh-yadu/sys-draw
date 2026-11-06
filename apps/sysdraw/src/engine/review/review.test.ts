@@ -59,7 +59,7 @@ const SCENARIO: Scenario = {
 describe('reviewDesign', () => {
   it('runs every registry rule (security included) and reports SPOFs worst first', () => {
     const r = reviewDesign({ graph: GRAPH, scenario: SCENARIO, registry });
-    expect(designRules(registry).length).toBe(28);
+    expect(designRules(registry).length).toBe(35); // 8 security + 20 S19 design + 7 M04 microservice rules;
     const spof = r.findings.filter((f) => f.ruleId === 'rule.spof');
     expect(spof.map((f) => f.targetIds[0]).sort()).toEqual(['node_app', 'node_db']);
     expect(spof[0]).toMatchObject({

@@ -21,10 +21,14 @@ const EXPECTED = [
   'problem.antipattern-patient-portal', // S23 anti-pattern sample board
   'problem.sample-order-events', // S24 sample workflow (Redis, Kafka, RabbitMQ, Kubernetes)
   'problem.sample-identity-access', // S25 sample workflow (authentication, authorization, secrets)
+  'problem.order-saga', // M04 microservice problems
+  'problem.food-delivery',
+  'problem.payments-outbox',
+  'problem.monolith-strangler',
 ];
 
 describe('problem library content (S17)', () => {
-  it('ships the ten problems from basic to expert, plus the S22/S23/S24/S25 sample boards', () => {
+  it('ships the ten problems from basic to expert, plus the S22/S23/S24/S25 sample boards and the M04 microservice problems', () => {
     expect(problems.map((p) => p.id).sort()).toEqual([...EXPECTED].sort());
     const levels = new Set(problems.map((p) => p.level));
     expect([...levels].sort()).toEqual([1, 2, 3, 4, 5]);

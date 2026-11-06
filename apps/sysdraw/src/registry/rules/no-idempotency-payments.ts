@@ -1,12 +1,13 @@
 /**
  * S19 design review: a payment-like service (label matches pay / checkout / billing / charge /
  * ledger / wallet) with no idempotency-key store, so a retried or redelivered request can charge
- * twice. Satisfied by a node it calls whose label mentions idempotency or dedup. Fix: add an
+ * twice. Satisfied by a node it calls whose label mentions idempotency or dedup, or (M04) by a
+ * caller edge that sends an idempotency key (edge `idempotencyKey`, M02). Fix: add an
  * "Idempotency keys" key-value store and connect the service to it.
  */
 import type { Finding } from '@/core';
 import { defineRule } from '../define';
-import { defOf, isComputeDef, nodeMap, outgoing } from '../design-tools';
+import { defOf, incoming, isComputeDef, nodeMap, outgoing } from '../design-tools';
 
 const ID = 'rule.no-idempotency-payments';
 const PAYMENT = /pay|checkout|billing|charge|ledger|wallet|stripe/i;
@@ -24,9 +25,9 @@ export default defineRule({
     const out: Finding[] = [];
     for (const n of ctx.graph.nodes) {
       if (!isComputeDef(defOf(ctx, n)) || !PAYMENT.test(n.label)) continue;
-      const guarded = outgoing(ctx.graph, n.id).some((e) =>
-        IDEMPOTENCY.test(byId.get(e.target)?.label ?? ''),
-      );
+      const guarded =
+        outgoing(ctx.graph, n.id).some((e) => IDEMPOTENCY.test(byId.get(e.target)?.label ?? '')) ||
+        incoming(ctx.graph, n.id).some((e) => e.config.idempotencyKey === true);
       if (guarded) continue;
       out.push({
         ruleId: ID,

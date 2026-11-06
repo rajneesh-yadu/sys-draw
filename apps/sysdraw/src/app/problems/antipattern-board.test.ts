@@ -47,6 +47,8 @@ const EXPECTED: Record<
   'rule.no-circuit-breaker': { info: 1 },
   'rule.secrets-in-config': { info: 1 },
   'rule.no-autoscaling': { info: 1 },
+  // M04: portal, lab service and admin console all use the patient records DB (not yet in NOTES.md).
+  'rule.shared-database': { warning: 1 },
 };
 
 function tally(findings: { ruleId: string; severity: string }[]) {
@@ -134,6 +136,8 @@ describe('S23 anti-pattern sample — clinic patient portal', () => {
   it('the corrected board clears every issue except the documented single-region warning', () => {
     const findings = review(fixed);
     expect(findings.map((f) => `${f.severity} ${f.ruleId}`)).toEqual([
+      // M04 microservice review: the three apps still share the patient records DB (follow-up).
+      'warning rule.shared-database',
       'warning rule.single-region-data',
     ]);
     const r = run(fixed);

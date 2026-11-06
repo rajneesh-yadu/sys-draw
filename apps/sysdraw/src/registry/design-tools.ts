@@ -29,13 +29,17 @@ export const isCacheDef = (d: ComponentDefinition | undefined) =>
   d?.category === 'cache' || (d?.behaviors ?? []).includes('cache');
 export const isMessagingDef = (d: ComponentDefinition | undefined) => d?.category === 'messaging';
 
-/** Spreads requests over targets: load balancers, proxies, meshes, DNS, WAF/DDoS front doors. */
+/**
+ * Spreads requests over targets: load balancers, proxies, meshes, DNS, WAF/DDoS front doors and
+ * (M04) strangler facades.
+ */
 export function isBalancerDef(d: ComponentDefinition | undefined): boolean {
   if (!d) return false;
   const b = d.behaviors ?? [];
   return (
     b.includes('loadBalancer') ||
     b.includes('dns') ||
+    b.includes('strangler') || // M04: a strangler facade is a routing proxy in front of replicas
     d.tags.includes('load-balancer') ||
     d.id === 'network.api-gateway'
   );
@@ -139,3 +143,53 @@ export const round = (v: number, digits = 0) => {
   const f = 10 ** digits;
   return Math.round(v * f) / f;
 };
+
+// ---------- M04: microservice helpers ----------
+
+/** Microservice components that run business logic and call other services. */
+const SERVICE_BEHAVIORS = [
+  'sagaOrchestrator',
+  'sagaChoreography',
+  'cqrsCommand',
+  'bff',
+  'strangler',
+  'outboxRelay',
+];
+
+/**
+ * M04: a node that is a service in the microservice sense: compute (app servers, Kubernetes
+ * workloads, functions) or a microservice component that calls others (saga orchestrator, BFF,
+ * strangler facade, CQRS command handler, outbox relay). Discovery, config servers and sidecars
+ * are infrastructure, not services.
+ */
+export function isServiceDef(d: ComponentDefinition | undefined): boolean {
+  if (!d) return false;
+  if (d.category === 'compute') return true;
+  return (
+    d.category === 'microservices' && (d.behaviors ?? []).some((b) => SERVICE_BEHAVIORS.includes(b))
+  );
+}
+
+/** M04: a dead-letter queue (parks messages a consumer failed to process). */
+export const isDeadLetterDef = (d: ComponentDefinition | undefined) =>
+  (d?.behaviors ?? []).includes('deadLetter');
+
+/** M04: synchronous edges from one service to another (the runtime dependency graph). */
+export function syncServiceEdges(ctx: Pick<RuleContext, 'graph' | 'components'>): EdgeInstance[] {
+  const byId = nodeMap(ctx.graph);
+  return ctx.graph.edges.filter(
+    (e) =>
+      e.sync &&
+      isServiceDef(defOf(ctx, byId.get(e.source))) &&
+      isServiceDef(defOf(ctx, byId.get(e.target))),
+  );
+}
+
+/** M04: "Orders API" and "Orders worker" are one service (same first word of the label). */
+export function serviceKey(n: NodeInstance): string {
+  const word = n.label
+    .trim()
+    .toLowerCase()
+    .split(/[^a-z0-9]+/)[0];
+  return word && word.length > 0 ? word : n.id;
+}
