@@ -1,11 +1,12 @@
 /**
- * What registry entry files import: the six `define*` helpers (platform registry kit bound to the
+ * What registry entry files import: the `define*` helpers (platform registry kit bound to the
  * JavaLab schemas) and `javaFiles` for turning an entry folder's `files/**\/*.java` into
  * SourceFiles. Entry files import this file directly (not index.ts) to avoid an import cycle with
  * discovery.
  */
 import { createRegistryKit, safeParseReadable } from '@repo/platform';
 import {
+  DebugItemSchema,
   LessonSchema,
   LldProblemSchema,
   PatternSchema,
@@ -24,6 +25,7 @@ export const registryKit = createRegistryKit({
   rule: RuleSchema,
   renderer: RendererSchema,
   quiz: QuizSchema,
+  debugItem: DebugItemSchema,
 });
 export type RegistryKind = (typeof registryKit.kinds)[number];
 export const REGISTRY_KINDS = registryKit.kinds;
@@ -37,6 +39,7 @@ export const defineLldProblem = (input: In<'lldProblem'>) =>
 export const defineRule = (input: In<'rule'>) => registryKit.define('rule', input);
 export const defineRenderer = (input: In<'renderer'>) => registryKit.define('renderer', input);
 export const defineQuiz = (input: In<'quiz'>) => registryKit.define('quiz', input);
+export const defineDebugItem = (input: In<'debugItem'>) => registryKit.define('debugItem', input);
 
 /**
  * `import.meta.glob('./files/**\/*.java', { query: '?raw', import: 'default', eager: true })`

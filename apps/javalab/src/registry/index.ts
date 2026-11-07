@@ -9,6 +9,7 @@ export {
   defineRule,
   defineRenderer,
   defineQuiz,
+  defineDebugItem,
   javaFiles,
   registryKit,
   REGISTRY_KINDS,

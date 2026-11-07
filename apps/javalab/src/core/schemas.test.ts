@@ -4,6 +4,7 @@ import {
   CodeBoardSchema,
   CodeModelSchema,
   CURRENT_SCHEMA_VERSION,
+  DebugItemSchema,
   DiagramLayoutSchema,
   fixtures,
   LessonSchema,
@@ -65,6 +66,30 @@ describe('code board', () => {
     expect(errors.some((e) => e.startsWith('lastTrace.source:'))).toBe(true);
     expect(errors.some((e) => e.startsWith('lastTrace.stepCount:'))).toBe(true);
     expect(errors.some((e) => e.startsWith('lastTests[0].status:'))).toBe(true);
+  });
+
+  it('practice and interview progress (J20) parse, with readable errors', () => {
+    const board = {
+      ...parkingLotBoard,
+      mode: 'debug' as const,
+      practice: {
+        kind: 'debug' as const,
+        id: 'debug.parking-npe',
+        startedAt: '2026-11-07T00:00:00.000Z',
+        answers: {},
+        hints: 1,
+      },
+    };
+    expect(safeParseReadable(CodeBoardSchema, board).ok).toBe(true);
+    expect(
+      errorsOf(CodeBoardSchema, {
+        ...board,
+        practice: { ...board.practice, kind: 'x', hints: -1 },
+      }),
+    ).toEqual([
+      expect.stringMatching(/^practice\.kind:/),
+      expect.stringMatching(/^practice\.hints:/),
+    ]);
   });
 
   it('test results need a duration', () => {
@@ -295,18 +320,50 @@ describe('registry entries', () => {
   });
 });
 
+describe('debug items (J20)', () => {
+  const item = {
+    id: 'debug.parking-npe',
+    title: 'Unpark crashes',
+    level: 1,
+    bug: 'npe',
+    topic: 'core',
+    symptom: 'NullPointerException in unpark',
+    files: [{ path: 'p/Lot.java', content: 'package p; class Lot {}' }],
+    tests: [{ path: 'p/LotTest.java', content: 'package p; class LotTest {}' }],
+    hints: ['Look at the map lookup'],
+    explanation: 'get returns null for an unknown ticket.',
+    solution: [{ path: 'p/Lot.java', content: 'package p; class Lot {}' }],
+    related: ['lesson.core.stack-vs-heap'],
+  };
+  it('parses a complete item and names what is missing', () => {
+    expect(safeParseReadable(DebugItemSchema, item).ok).toBe(true);
+    const errors = errorsOf(DebugItemSchema, {
+      ...item,
+      id: 'npe',
+      bug: 'typo',
+      tests: [],
+      hints: [],
+    });
+    expect(errors).toContain('id: must look like "debug.parking-npe"');
+    expect(errors.some((e) => e.startsWith('bug:'))).toBe(true);
+    expect(errors).toContain('tests: A debug item needs a fixing test');
+    expect(errors).toContain('hints: A debug item needs at least one hint');
+  });
+});
+
 describe('migrations', () => {
   it('v1 workspaces migrate to the current version', () => {
-    expect(CURRENT_SCHEMA_VERSION).toBe(3);
+    expect(CURRENT_SCHEMA_VERSION).toBe(4);
     const res = migrateWorkspaceDoc({
       schemaVersion: 1,
       settings: { defaultJavaVersion: 21 },
       projects: [],
     });
-    expect(res.doc.schemaVersion).toBe(3);
+    expect(res.doc.schemaVersion).toBe(4);
     expect(res.applied).toEqual([
       'v1→v2: code boards remember their last trace and test results',
       'v2→v3: LLD problem boards remember their progress',
+      'v3→v4: practice boards and interview attempts remember their progress',
     ]);
   });
 });

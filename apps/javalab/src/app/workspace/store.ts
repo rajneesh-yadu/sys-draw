@@ -24,6 +24,8 @@ import {
   type JavaVersion,
   type FollowUp,
   type LldProblem,
+  type ModeId,
+  type Practice,
   type ProblemProgress,
   type SourceFile,
   type TestResult,
@@ -41,6 +43,7 @@ import {
   typeNameOf,
 } from '@/editor';
 import { editCode, ModelSession, type DiagramEdit } from '@/model';
+import { PRACTICE_KIND_OF_MODE } from '@/modes';
 import { isStarterCode, newProgress, problemBoardFiles } from '@/problems';
 
 export type SaveState = 'saved' | 'unsaved' | 'saving' | 'error' | 'off';
@@ -115,7 +118,40 @@ export interface WorkspaceState {
    * Guided LLD mode, fresh progress with these answers. `confirmed` = the answers were reviewed
    * on the start screen (counts as clarified before coding). The board becomes active.
    */
-  startProblem(problem: LldProblem, answers: readonly string[], confirmed: boolean): DispatchResult;
+  startProblem(
+    problem: LldProblem,
+    answers: readonly string[],
+    confirmed: boolean,
+    /** 'guided-lld' (default) or 'interview' (J20). */
+    mode?: 'guided-lld' | 'interview',
+  ): DispatchResult;
+  /**
+   * Switch a board's mode (J20). Guided LLD and Interview need a problem board; Learn, Predict,
+   * Debug and Refactor need a practice board of their kind; Sandbox works on any board.
+   * Not undoable: the mode is not code.
+   */
+  setMode(boardId: string, mode: ModeId): DispatchResult;
+  /**
+   * New practice board (J20) in the active project: these files, this mode, a fresh `practice`
+   * record (`lessonId` too for a lesson). The board becomes active.
+   */
+  startPractice(input: {
+    name: string;
+    mode: ModeId;
+    kind: Practice['kind'];
+    id: string;
+    files: readonly SourceFile[];
+  }): DispatchResult;
+  /**
+   * Put another practice item on an existing board (Predict's "Next question"): files, name and
+   * practice are replaced, undo history, breakpoints and the last run are cleared.
+   */
+  loadPractice(
+    boardId: string,
+    input: { name: string; kind: Practice['kind']; id: string; files: readonly SourceFile[] },
+  ): DispatchResult;
+  /** Change a practice board's progress. Not undoable: progress is not code. */
+  updatePractice(boardId: string, update: (p: Practice) => Practice): DispatchResult;
   /** Change a problem board's progress. Not undoable: progress is not code. */
   updateProblem(boardId: string, update: (p: ProblemProgress) => ProblemProgress): DispatchResult;
   /**
@@ -134,6 +170,12 @@ export interface WorkspaceState {
 export type WorkspaceStore = StoreApi<WorkspaceState>;
 
 const ok: DispatchResult = { ok: true };
+
+/** Board names are at most 120 characters (a quiz prompt can be longer). */
+const cleanBoardName = (name: string) => {
+  const one = name.replace(/\s+/g, ' ').trim();
+  return one.length > 120 ? `${one.slice(0, 117)}…` : one || 'Practice';
+};
 
 /** Run a kit op; a `WorkspaceError` becomes `{ ok: false, reason }` instead of a throw. */
 function attempt(fn: () => void): DispatchResult {
@@ -428,22 +470,83 @@ export function createWorkspaceStore(
           for (const path of r.created) b.files.push({ path, content: content.get(path)! });
         });
       },
-      startProblem(problem, answers, confirmed) {
+      startProblem(problem, answers, confirmed, mode = 'guided-lld') {
         return attempt(() => {
           const pid = activeBoard(get()).projectId;
-          const r = kit.createBoard(get().data, deps, pid, problem.title);
+          const name = mode === 'interview' ? `Interview: ${problem.title}` : problem.title;
+          const r = kit.createBoard(get().data, deps, pid, name);
           const board = kit.requireBoard(r.data, r.boardId);
           const progress = newProgress(problem, deps.now(), answers);
           set({
             data: kit.putBoard(r.data, deps, {
               ...board,
               files: problemBoardFiles(problem),
-              mode: 'guided-lld',
+              mode,
               problemId: problem.id,
               problem: confirmed ? { ...progress, clarified: 'before-coding' } : progress,
             }),
             activeBoardId: r.boardId,
           });
+        });
+      },
+      setMode(boardId, mode) {
+        return attempt(() => {
+          const board = kit.requireBoard(get().data, boardId);
+          if (board.mode === mode) return;
+          if ((mode === 'guided-lld' || mode === 'interview') && !board.problem) {
+            throw new WorkspaceError('Guided LLD and Interview need an LLD problem board');
+          }
+          const kinds = PRACTICE_KIND_OF_MODE[mode];
+          if (kinds && !(board.practice && kinds.includes(board.practice.kind))) {
+            throw new WorkspaceError(`This board has nothing to practise in ${mode} mode`);
+          }
+          putBoard({ ...board, mode });
+        });
+      },
+      startPractice({ name, mode, kind, id, files }) {
+        return attempt(() => {
+          const pid = activeBoard(get()).projectId;
+          const r = kit.createBoard(get().data, deps, pid, cleanBoardName(name));
+          const board = kit.requireBoard(r.data, r.boardId);
+          set({
+            data: kit.putBoard(r.data, deps, {
+              ...board,
+              files: files.map((f) => ({ ...f })),
+              mode,
+              ...(kind === 'lesson' ? { lessonId: id } : {}),
+              practice: { kind, id, startedAt: deps.now(), answers: {}, hints: 0 },
+            }),
+            activeBoardId: r.boardId,
+          });
+        });
+      },
+      loadPractice(boardId, { name, kind, id, files }) {
+        return attempt(() => {
+          const board = kit.requireBoard(get().data, boardId);
+          const rest = { ...board };
+          delete rest.lastTrace;
+          delete rest.lastTests;
+          delete rest.lessonId;
+          const renamed = kit.renameBoard(get().data, deps, boardId, cleanBoardName(name));
+          set({
+            data: kit.putBoard(renamed, deps, {
+              ...rest,
+              name: kit.requireBoard(renamed, boardId).name,
+              files: files.map((f) => ({ ...f })),
+              breakpoints: [],
+              ...(kind === 'lesson' ? { lessonId: id } : {}),
+              practice: { kind, id, startedAt: deps.now(), answers: {}, hints: 0 },
+            }),
+            history: { ...get().history, [boardId]: { past: [], future: [] } },
+          });
+        });
+      },
+      updatePractice(boardId, update) {
+        return attempt(() => {
+          const board = kit.requireBoard(get().data, boardId);
+          if (!board.practice) throw new WorkspaceError('This board is not a practice board');
+          const next = update(board.practice);
+          if (next !== board.practice) putBoard({ ...board, practice: next });
         });
       },
       updateProblem(boardId, update) {

@@ -2,8 +2,26 @@
  * The JavaLab shell (platform layout, same as SysDraw):
  * projects | palette | centre (board tabs, code left / diagram right, bottom drawer) | inspector.
  */
-import { useEffect, useState } from 'react';
-import { ErrorBoundary, THEME_LABEL, useThemePreference, type ThemePref } from '@repo/platform/ui';
+import { useEffect, useMemo, useState } from 'react';
+import { useStore } from 'zustand';
+import {
+  Dialog,
+  ErrorBoundary,
+  THEME_LABEL,
+  useThemePreference,
+  type ThemePref,
+} from '@repo/platform/ui';
+import type { ModeId } from '@/core';
+import {
+  modeItems,
+  modeRegistry,
+  ModePicker,
+  ModeSwitcher,
+  nextPredictItem,
+  predictItems,
+  ProgressPage,
+  type Suggestion,
+} from '@/modes';
 import { registry } from '@/registry';
 import { boardPath } from '../routes';
 import {
@@ -20,18 +38,25 @@ import {
   problemOf,
   createCodeLinksStore,
   createRunsStore,
+  createModeServices,
   createTraceSessionsStore,
+  ModeHostRunner,
+  ModeServicesContext,
+  type ModeServices,
   RunnerContext,
   type RunnerServices,
   TraceSessionsContext,
   useBoardPlayer,
   useWorkspace,
+  useWorkspaceStore,
 } from '../workspace';
 import { BoardTabs } from './BoardTabs';
 import { BottomDrawer } from './BottomDrawer';
 import { CodePane } from './CodePane';
 import { DiagramPane } from './DiagramPane';
 import { Inspector } from './Inspector';
+import { modeLabel, practiceKindFor, startPracticeItem, switchMode } from './mode-actions';
+import { PracticeColumn } from './PracticeColumn';
 import { Palette } from './Palette';
 import { ProblemColumn, ProblemStartDialog } from './ProblemColumn';
 import { ProjectsPanel } from './ProjectsPanel';
@@ -61,7 +86,7 @@ function BreakpointSync() {
   return null;
 }
 
-/** The LLD guide for a problem board (J15), else the board inspector. */
+/** The LLD guide for a problem board (J15), the mode panel of a practice board (J20), else the inspector. */
 function RightColumn({
   theme,
   onError,
@@ -84,6 +109,9 @@ function RightColumn({
       />
     );
   }
+  if (board.practice && ['learn', 'predict', 'debug', 'refactor'].includes(board.mode)) {
+    return <PracticeColumn board={board} />;
+  }
   return <Inspector onError={onError} />;
 }
 
@@ -102,6 +130,7 @@ export function AppShell({
   initialPrefs,
   syncUrl = true,
   runner,
+  modes,
 }: {
   /** '/javalab' in the host, '' standalone. */
   base: string;
@@ -109,14 +138,24 @@ export function AppShell({
   /** Keep the address bar on `/javalab/board/<id>` for the active board. */
   syncUrl?: boolean;
   runner?: ShellRunner;
+  /** Mode and progress services (tests pass their own progress store and clock). */
+  modes?: ModeServices;
 }) {
   const [prefs, setPrefsState] = useState(initialPrefs);
   const [notice, setNotice] = useState<string | null>(null);
-  /** LLD problem whose start screen is open (J15). */
-  const [startProblem, setStartProblem] = useState<string | null>(null);
+  /** LLD problem whose start screen is open (J15), and in which mode (J20). */
+  const [startProblem, setStartProblem] = useState<{
+    id: string;
+    mode: 'guided-lld' | 'interview';
+  } | null>(null);
   const startingProblem = startProblem
-    ? registry.lldProblems().find((p) => p.id === startProblem)
+    ? registry.lldProblems().find((p) => p.id === startProblem.id)
     : undefined;
+  /** Mode picker or Progress page (J20). */
+  const [modeDialog, setModeDialog] = useState<
+    { kind: 'pick'; mode: ModeId } | { kind: 'progress' } | null
+  >(null);
+  const [modeServices] = useState(() => modes ?? createModeServices());
   const [links] = useState(createCodeLinksStore);
   const [traces] = useState(createTraceSessionsStore);
   const [services] = useState(() => createRunnerServices(runner));
@@ -134,6 +173,32 @@ export function AppShell({
   const showTab = (drawerTab: DrawerTab) => setPrefs({ drawerTab, drawerOpen: true });
 
   const activeBoardId = useWorkspace((s) => s.activeBoardId);
+  const activeMode = useWorkspace((s) => s.data.boards[s.activeBoardId]?.mode ?? 'sandbox');
+  const workspace = useWorkspaceStore();
+  const attempts = useStore(modeServices.progress, (s) => s.attempts);
+  const doneIds = useMemo(
+    () => new Set(attempts.filter((a) => a.completed).map((a) => a.subjectId)),
+    [attempts],
+  );
+  const report = (r: { ok: boolean; reason?: string }) => {
+    if (!r.ok && r.reason) setNotice(r.reason);
+  };
+  const pickMode = (mode: ModeId) => {
+    const r = switchMode(workspace, mode);
+    if (r.kind === 'pick') setModeDialog({ kind: 'pick', mode });
+    if (r.kind === 'error') setNotice(r.reason);
+  };
+  /** Start `mode` on an item (picker, palette, Progress page). */
+  const startItem = (mode: ModeId, kind: string, id: string) => {
+    setModeDialog(null);
+    if (kind === 'problem') {
+      setStartProblem({ id, mode: mode === 'interview' ? 'interview' : 'guided-lld' });
+      return;
+    }
+    report(
+      startPracticeItem(workspace, modeServices.registry, mode, practiceKindFor(mode, kind), id),
+    );
+  };
   const saveState = useWorkspace((s) => s.saveState);
   const saveError = useWorkspace((s) => s.saveError);
 
@@ -152,99 +217,159 @@ export function AppShell({
   }, [notice]);
 
   return (
-    <RunnerContext.Provider value={services}>
-      <div
-        data-testid="javalab-shell"
-        className="flex h-full flex-col bg-white text-slate-800 dark:bg-slate-950 dark:text-slate-100"
-      >
-        <header className="flex h-10 shrink-0 items-center gap-3 border-b border-slate-200 px-3 dark:border-slate-800">
-          <h1 className="text-sm font-semibold">JavaLab</h1>
-          <a
-            href="/sysdraw"
-            className="text-xs text-indigo-600 hover:underline dark:text-indigo-400"
-          >
-            SysDraw
-          </a>
-          {notice !== null && (
-            <p role="alert" className="text-xs text-red-700 dark:text-red-400">
-              {notice}
-            </p>
-          )}
-          <div className="ml-auto flex items-center gap-3 text-xs">
-            <RunnerStatusDot />
-            <span
-              data-testid="save-status"
-              data-state={saveState}
-              title={saveError}
-              className={saveState === 'error' ? 'text-red-600' : 'text-slate-500'}
+    <ModeServicesContext.Provider value={modeServices}>
+      <RunnerContext.Provider value={services}>
+        <div
+          data-testid="javalab-shell"
+          className="flex h-full flex-col bg-white text-slate-800 dark:bg-slate-950 dark:text-slate-100"
+        >
+          <header className="flex h-10 shrink-0 items-center gap-3 border-b border-slate-200 px-3 dark:border-slate-800">
+            <h1 className="text-sm font-semibold">JavaLab</h1>
+            <a
+              href="/sysdraw"
+              className="text-xs text-indigo-600 hover:underline dark:text-indigo-400"
             >
-              {SAVE_LABEL[saveState]}
-            </span>
-            <button
-              type="button"
-              className="rounded px-2 py-0.5 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
-              onClick={() => setPrefs({ theme: NEXT_THEME[prefs.theme] })}
-              title="Change theme"
-            >
-              Theme: {THEME_LABEL[prefs.theme]}
-            </button>
-          </div>
-        </header>
+              SysDraw
+            </a>
+            {notice !== null && (
+              <p role="alert" className="text-xs text-red-700 dark:text-red-400">
+                {notice}
+              </p>
+            )}
+            <div className="ml-auto flex items-center gap-3 text-xs">
+              <ModeSwitcher modes={modeRegistry.list()} current={activeMode} onPick={pickMode} />
+              <button
+                type="button"
+                className="rounded px-2 py-0.5 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
+                onClick={() => setModeDialog({ kind: 'progress' })}
+              >
+                Progress
+              </button>
+              <RunnerStatusDot />
+              <span
+                data-testid="save-status"
+                data-state={saveState}
+                title={saveError}
+                className={saveState === 'error' ? 'text-red-600' : 'text-slate-500'}
+              >
+                {SAVE_LABEL[saveState]}
+              </span>
+              <button
+                type="button"
+                className="rounded px-2 py-0.5 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
+                onClick={() => setPrefs({ theme: NEXT_THEME[prefs.theme] })}
+                title="Change theme"
+              >
+                Theme: {THEME_LABEL[prefs.theme]}
+              </button>
+            </div>
+          </header>
 
-        <div className="flex min-h-0 flex-1">
-          <ErrorBoundary name="Projects" app="javalab" compact>
-            <ProjectsPanel onError={setNotice} />
-          </ErrorBoundary>
-          <ErrorBoundary name="Palette" app="javalab" compact>
-            <Palette
-              section={prefs.palette}
-              onSection={(palette) => setPrefs({ palette })}
-              onError={setNotice}
-              onOpenProblem={(id) => setStartProblem(id)}
-            />
-          </ErrorBoundary>
-          <TraceSessionsContext.Provider value={traces}>
-            <BreakpointSync />
-            <CodeLinksContext.Provider value={links}>
-              <BoardModelProvider>
-                <main className="flex min-w-0 flex-1 flex-col">
-                  <BoardTabs onError={setNotice} />
-                  <ErrorBoundary name="Run" app="javalab" compact resetKey={activeBoardId}>
-                    <RunBar onResult={showTab} />
+          <div className="flex min-h-0 flex-1">
+            <ErrorBoundary name="Projects" app="javalab" compact>
+              <ProjectsPanel onError={setNotice} />
+            </ErrorBoundary>
+            <ErrorBoundary name="Palette" app="javalab" compact>
+              <Palette
+                section={prefs.palette}
+                onSection={(palette) => setPrefs({ palette })}
+                onError={setNotice}
+                onOpenProblem={(id) => setStartProblem({ id, mode: 'guided-lld' })}
+                onOpenLearn={(kind, id) => startItem('learn', kind, id)}
+              />
+            </ErrorBoundary>
+            <TraceSessionsContext.Provider value={traces}>
+              <BreakpointSync />
+              <CodeLinksContext.Provider value={links}>
+                <BoardModelProvider>
+                  <ModeHostRunner onResult={showTab} onError={setNotice} />
+                  <main className="flex min-w-0 flex-1 flex-col">
+                    <BoardTabs onError={setNotice} />
+                    <ErrorBoundary name="Run" app="javalab" compact resetKey={activeBoardId}>
+                      <RunBar onResult={showTab} />
+                    </ErrorBoundary>
+                    <div className="grid min-h-0 flex-1 grid-cols-2">
+                      <ErrorBoundary name="Code" app="javalab" resetKey={activeBoardId}>
+                        <CodePane onError={setNotice} theme={theme} />
+                      </ErrorBoundary>
+                      <ErrorBoundary name="Diagram" app="javalab" resetKey={activeBoardId}>
+                        <DiagramPane theme={theme} />
+                      </ErrorBoundary>
+                    </div>
+                    {/* inside the providers: the Findings tab reads the board's review (J14) */}
+                    <BottomDrawer
+                      open={prefs.drawerOpen}
+                      tab={prefs.drawerTab}
+                      onOpen={(drawerOpen) => setPrefs({ drawerOpen })}
+                      onTab={(drawerTab) => setPrefs({ drawerTab })}
+                      onError={setNotice}
+                    />
+                  </main>
+                  {/* right column: the LLD guide on problem boards (J15), else the inspector */}
+                  <ErrorBoundary name="Inspector" app="javalab" compact resetKey={activeBoardId}>
+                    <RightColumn theme={theme} onError={setNotice} onResult={showTab} />
                   </ErrorBoundary>
-                  <div className="grid min-h-0 flex-1 grid-cols-2">
-                    <ErrorBoundary name="Code" app="javalab" resetKey={activeBoardId}>
-                      <CodePane onError={setNotice} theme={theme} />
-                    </ErrorBoundary>
-                    <ErrorBoundary name="Diagram" app="javalab" resetKey={activeBoardId}>
-                      <DiagramPane theme={theme} />
-                    </ErrorBoundary>
-                  </div>
-                  {/* inside the providers: the Findings tab reads the board's review (J14) */}
-                  <BottomDrawer
-                    open={prefs.drawerOpen}
-                    tab={prefs.drawerTab}
-                    onOpen={(drawerOpen) => setPrefs({ drawerOpen })}
-                    onTab={(drawerTab) => setPrefs({ drawerTab })}
-                    onError={setNotice}
-                  />
-                </main>
-                {/* right column: the LLD guide on problem boards (J15), else the inspector */}
-                <ErrorBoundary name="Inspector" app="javalab" compact resetKey={activeBoardId}>
-                  <RightColumn theme={theme} onError={setNotice} onResult={showTab} />
-                </ErrorBoundary>
-              </BoardModelProvider>
-            </CodeLinksContext.Provider>
-          </TraceSessionsContext.Provider>
+                </BoardModelProvider>
+              </CodeLinksContext.Provider>
+            </TraceSessionsContext.Provider>
+          </div>
+          {startingProblem && startProblem && (
+            <ProblemStartDialog
+              problem={startingProblem}
+              mode={startProblem.mode}
+              onClose={() => setStartProblem(null)}
+              onError={setNotice}
+            />
+          )}
+          {modeDialog?.kind === 'pick' && (
+            <Dialog
+              title={`${modeLabel(modeDialog.mode)}: what do you want to practise?`}
+              onClose={() => setModeDialog(null)}
+              wide
+              testId="mode-picker-dialog"
+            >
+              <ModePicker
+                mode={modeRegistry.require(modeDialog.mode)}
+                items={modeItems(modeServices.registry, modeDialog.mode)}
+                done={doneIds}
+                onPick={(item) => startItem(modeDialog.mode, item.kind, item.id)}
+                onCancel={() => setModeDialog(null)}
+                extra={
+                  modeDialog.mode === 'predict'
+                    ? {
+                        label: 'Start practising (next unanswered question)',
+                        onClick: () => {
+                          const next = nextPredictItem(
+                            predictItems(modeServices.registry),
+                            attempts,
+                          );
+                          if (next) startItem('predict', 'quiz', next.quiz.id);
+                        },
+                      }
+                    : undefined
+                }
+              />
+            </Dialog>
+          )}
+          {modeDialog?.kind === 'progress' && (
+            <Dialog
+              title="Progress"
+              onClose={() => setModeDialog(null)}
+              wide
+              testId="progress-dialog"
+            >
+              <ProgressPage
+                attempts={attempts}
+                registry={modeServices.registry}
+                modeLabel={modeLabel}
+                others={modeServices.otherApps()}
+                onPractice={(s: Suggestion) => startItem(s.mode, s.kind, s.id)}
+                onClear={() => modeServices.progress.getState().clear()}
+              />
+            </Dialog>
+          )}
         </div>
-        {startingProblem && (
-          <ProblemStartDialog
-            problem={startingProblem}
-            onClose={() => setStartProblem(null)}
-            onError={setNotice}
-          />
-        )}
-      </div>
-    </RunnerContext.Provider>
+      </RunnerContext.Provider>
+    </ModeServicesContext.Provider>
   );
 }

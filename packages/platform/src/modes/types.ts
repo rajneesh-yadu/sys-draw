@@ -4,9 +4,15 @@
  * the app supplies the context type (what every hook sees) and its mode ids.
  */
 
-/** What a progress record is about: a problem or a lesson. */
+/**
+ * What a progress record is about. SysDraw uses 'problem' and 'lesson'; JavaLab (J20) adds
+ * 'pattern' (Refactor exercises), 'quiz' (Predict items) and 'debug' (Debug items).
+ */
+export const SUBJECT_KINDS = ['problem', 'lesson', 'pattern', 'quiz', 'debug'] as const;
+export type SubjectKind = (typeof SUBJECT_KINDS)[number];
+
 export interface ModeSubject {
-  kind: 'problem' | 'lesson';
+  kind: SubjectKind;
   id: string;
   title: string;
 }

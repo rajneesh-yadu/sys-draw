@@ -32,6 +32,11 @@ export interface ProblemPanelProps {
   onShowPatterns(): void;
   onStartFollowUp(id: string): void;
   onCompare(): void;
+  /**
+   * Interview mode (J20): `false` hides the hints, the reference comparison and the follow-up
+   * start button (follow-ups arrive on the interview clock). Default: Guided LLD, all shown.
+   */
+  guided?: boolean | undefined;
 }
 
 const STATUS_ICON = { pass: '✓', partial: '◐', fail: '✗', pending: '·' } as const;
@@ -50,7 +55,8 @@ export function ProblemPanel(props: ProblemPanelProps) {
       <div>
         <h2 className="text-sm font-semibold">{problem.title}</h2>
         <p className="text-slate-500">
-          Guided LLD · {doneCount}/{steps.length} steps done
+          {props.guided === false ? 'Interview' : 'Guided LLD'} · {doneCount}/{steps.length} steps
+          done
         </p>
       </div>
       <div className="flex items-center gap-2">
@@ -89,9 +95,11 @@ export function ProblemPanel(props: ProblemPanelProps) {
 
       <Rubric score={score} />
 
-      <button type="button" className={uiClasses.button} onClick={props.onCompare}>
-        Compare with the reference solutions
-      </button>
+      {props.guided !== false && (
+        <button type="button" className={uiClasses.button} onClick={props.onCompare}>
+          Compare with the reference solutions
+        </button>
+      )}
     </div>
   );
 }
@@ -146,7 +154,7 @@ function StepItem({
           >
             {status.detail}
           </p>
-          {step.hints.slice(0, shown).map((h) => (
+          {(props.guided === false ? [] : step.hints.slice(0, shown)).map((h) => (
             <p
               key={h}
               data-testid="step-hint"
@@ -156,7 +164,7 @@ function StepItem({
             </p>
           ))}
           <div className="flex flex-wrap gap-1">
-            {shown < step.hints.length && (
+            {props.guided !== false && shown < step.hints.length && (
               <button
                 type="button"
                 className={uiClasses.button}
@@ -407,7 +415,7 @@ function GroupSummary({ groups }: { groups: readonly GroupResult[] }) {
   );
 }
 
-function FollowUps({ problem, followUps, onStartFollowUp }: ProblemPanelProps) {
+function FollowUps({ problem, followUps, onStartFollowUp, guided }: ProblemPanelProps) {
   const next = followUps.find((f) => !f.started);
   return (
     <div data-testid="follow-ups" className="space-y-2">
@@ -443,7 +451,9 @@ function FollowUps({ problem, followUps, onStartFollowUp }: ProblemPanelProps) {
             </div>
           );
         })}
-      {next ? (
+      {next && guided === false ? (
+        <p className="text-slate-500">Follow-ups arrive on the interview clock.</p>
+      ) : next ? (
         <button
           type="button"
           className={uiClasses.primary}

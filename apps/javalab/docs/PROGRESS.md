@@ -1131,3 +1131,100 @@ Known gaps / follow-ups:
 - `pattern.state` (the vending step check) has a J14 detector but no registry entry yet (J18b);
   the check works on the detector id.
 - Next suggested session: J19b (or J18b)
+
+## J20 — Modes and progress — 2026-11-07
+
+Status: done
+Changed:
+
+- platform: `modes/types.ts` (`SUBJECT_KINDS`, `SubjectKind`; `ModeSubject.kind` widened to
+  problem/lesson/pattern/quiz/debug), `progress/index.ts` (Attempt `subjectKind` uses it; old
+  files still parse, no migration), `kits.test.ts`, README.
+- core: `schemas/board.ts` (`PracticeSchema`, `PracticeRunSchema`, `InterviewSchema`,
+  `CodeBoard.practice`, `ProblemProgress.interview`), `schemas/registry.ts` (`DebugItemSchema`,
+  `BUG_KINDS`, `TOPIC_IDS`/`TopicIdSchema`, `DebugItemIdSchema`; `RegistryIdSchema` accepts
+  `debug.*`), `migrations.ts` (v3→v4), `schemas.test.ts`.
+- registry: new kind `debugItem` (`kit.ts` `defineDebugItem`, `build.ts` `debugItems()`,
+  `registry.ts`, `index.ts`), `debug/` (10 items + README), README.
+- modes (new code): `types.ts`, `registry.ts`, `host.ts`, `practice.ts`, `interview.ts`,
+  `topics.ts`, `catalog.ts`, `controller-kit.ts`, `controllers/{learn,sandbox,guided-lld,
+interview,debug,predict,refactor}.ts`, `ui/{common,LearnPanel,PredictPanel,DebugPanel,
+RefactorPanel,InterviewBar,ModeSwitcher,ModePicker,ProgressPage}.tsx`, `modes.test.ts`,
+  `index.ts`, README.
+- problems: `ProblemPanel.tsx` (`guided` prop: Interview hides hints, the reference comparison
+  and manual follow-up starts).
+- app: `workspace/store.ts` (`setMode`, `startPractice`, `loadPractice`, `updatePractice`,
+  `startProblem(…, mode)`; interview boards are named "Interview: …"), `workspace/practice-runs.ts`,
+  `workspace/mode-services.ts`, `workspace/ModeHostRunner.tsx`, `workspace/index.ts`,
+  `shell/AppShell.tsx` (mode switcher + Progress button in the header, mode picker and Progress
+  dialogs, mode host, practice column), `shell/PracticeColumn.tsx`, `shell/mode-actions.ts`,
+  `shell/ProblemColumn.tsx` (interview bar, start dialog mode), `shell/Palette.tsx` (lessons and
+  patterns open in Learn), `mount.tsx` (`modes` option), tests `debug.catalog.test.ts`,
+  `debug.runner.test.ts`, `shell/Modes.test.tsx`, `workspace/store.test.ts`.
+- docs: MODES-RULES.md (J20 notes), DATA-MODEL.md (practice, interview, debug items, v4),
+  PROGRESS.md.
+
+Public APIs added/changed:
+
+- platform: `SUBJECT_KINDS`, `type SubjectKind`.
+- core: `PracticeSchema`/`Practice`, `PracticeRunSchema`/`PracticeRun`,
+  `InterviewSchema`/`Interview`, `DebugItemSchema`/`DebugItem`, `DebugItemIdSchema`, `BUG_KINDS`,
+  `TOPIC_IDS`, `TopicIdSchema`/`TopicId`; `CURRENT_SCHEMA_VERSION` = 4.
+- registry: `defineDebugItem`, `registry.debugItems()`.
+- modes: `modeRegistry`; `createModeHost({ modes, store, progress, perform, recordEveryMs? })`
+  → `{ sync(ctx, why?), tick(ctx), act(action, ctx), key() }`, `sessionKey`, `attemptIdOf`;
+  `ModeContext`, `ModeEffect`, `ModeStateBase`, `JavaLabModeController`,
+  `PRACTICE_KIND_OF_MODE`; practice: `applySolution`, `predictItems`, `findPredictItem`,
+  `nextPredictItem`, `predictStreak`, `practiceTarget`, `boardTarget`, `targetTitle`,
+  `practiceBoardFiles`, `newPractice`, `practiceTests`, `practiceTestRequest`, `runStatus`,
+  `practiceRunIsStale`, `designChecks`, `hintedScore`; interview: `INTERVIEW_MS`,
+  `FIRST_FOLLOW_UP_MS`, `FOLLOW_UP_EVERY_MS`, `interviewSchedule`, `interviewClock`,
+  `formatClock`; topics: `TOPIC_LABELS`, `topicOf`, `topicItems`, `topicStrengths`,
+  `firstSteps`, `WEAK_BELOW`; `modeItems`; state types per controller; components
+  `LearnPanel`, `PredictPanel`, `DebugPanel`, `RefactorPanel`, `InterviewBar`, `ModeSwitcher`,
+  `ModePicker`, `ProgressPage`.
+- app/workspace: store actions above; `runPracticeTests(ctx, boardId, registry?)`;
+  `createModeServices({ progress?, otherApps?, registry?, now? })`, `ModeServicesContext`,
+  `useModeServices`, `useModeSession`, `useModeAct`, `useAttempts`, `ModeDriver`,
+  `ModeHostRunner`, `PROGRESS_KEY` ('javalab.progress'), `SYSDRAW_PROGRESS_KEY`.
+- problems: `ProblemPanelProps.guided?`.
+
+Registry entries added: `debug.{parking-npe, price-lookup, session-cleanup, bank-deadlock,
+session-leak, discount-singleton, overbooked-seats, admin-check, stock-tie, cart-mutable-key}`
+(one per bug kind).
+Tests: +56 javalab (modes 16, shell modes 6, debug catalog 21, debug runner 10, store 1,
+schemas 2), +1 platform. javalab 667 passing with a runner (617 + 50 skipped without one),
+sysdraw 1380, platform 19, host 2; lint, typecheck, prettier, builds green. The `model.test.ts`
+"2,000 lines in under 300 ms" check failed once in the no-runner run on this (cloud) machine
+(316 ms) and passed in the runner run; the model is untouched. The debug runner suite ran 3×
+with 0 failures (JDK 21.0.12, `runner/target/javalab-runner.jar`, cloud workspace).
+Done-when: "each mode works end to end on at least one item": `app/shell/Modes.test.tsx` through
+the real shell — Learn (string-pool lesson from the palette: trace opens, predict point wrong then
+right, timeline to the end, end quiz, "Lesson quiz passed · 50%", attempt recorded), Predict
+(right answer → streak 1 + trace, Next question loads another quiz, wrong answer → streak 0, the
+Progress page shows the streak, a weak topic and SysDraw), Debug (parking-npe: failing run, hint,
+fix typed in the editor, passing run, explanation, score 80), Refactor (Strategy exercise: goal
+tests sent hidden, new files and rewritten Checkout typed in, all design checks green, passing
+run, score 100), Interview (start from the picker, 45:00, no hints/compare, the first follow-up
+arrives at minute 20, finish → score kept, compare opens), Guided → Interview in place, Sandbox
+back to the inspector. Guided LLD end to end stays `shell/Problem.test.tsx` (J15). Also seen in
+headless Chrome on the built host (Learn, Debug, Interview clock ticking, Predict, Progress).
+
+Known gaps / follow-ups:
+
+- **Progress is per browser** (localStorage), like SysDraw's; the "shared progress store" is the
+  same platform store/format with a JavaLab key, and the Progress page reads SysDraw's key
+  read-only. SysDraw's own Progress page does not show JavaLab yet (a SysDraw session could read
+  `javalab.progress` the same way).
+- Learn does not lock the player at predict points: the predict-output quiz is shown first with
+  a "before you play" prompt, but stepping is allowed. Lessons have no narration-step predict
+  points in the schema (quizzes have no step); a schema session could add `Quiz.atStep`.
+- Interview: answers still don't select tests (J15 gap); there is no pause; restarting an
+  interview means starting a new interview board from the picker.
+- Predict items are the lesson quizzes (44 today); the stand-alone `quizzes/` folder is still
+  empty (J21 adds the 150-item bank — Predict picks them up when they have files and options).
+- Mode sessions are judged on the active board only; attempts on other boards keep their last
+  recorded state until reopened.
+- Weak-topic suggestions skip LLD problems in Interview mode (Guided first) and patterns in Learn
+  (Refactor first).
+- Next suggested session: J21 (or the open content sessions J16b, J17b/c, J18b/c, J19b–d)

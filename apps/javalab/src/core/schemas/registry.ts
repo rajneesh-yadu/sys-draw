@@ -35,11 +35,12 @@ export const RuleIdSchema = idOf('rule', 'rule.switch-on-type');
 export type RuleId = z.infer<typeof RuleIdSchema>;
 export const RendererIdSchema = idOf('renderer', 'renderer.hashmap');
 export const QuizIdSchema = idOf('quiz', 'quiz.string-pool-01');
+export const DebugItemIdSchema = idOf('debug', 'debug.parking-npe');
 /** Any registry id (for `related` links). */
 export const RegistryIdSchema = z
   .string()
   .regex(
-    new RegExp(`^(lesson\\.[a-z]+|pattern|lld|rule|renderer|quiz)\\.${SLUG}$`),
+    new RegExp(`^(lesson\\.[a-z]+|pattern|lld|rule|renderer|quiz|debug)\\.${SLUG}$`),
     'must be a registry id like "pattern.strategy"',
   );
 
@@ -424,6 +425,56 @@ export const RuleSchema = z.object({
     .optional(),
 });
 export type Rule = z.infer<typeof RuleSchema>;
+
+// ---------- Debug item (J20) ----------
+
+/**
+ * Practice topics (J20): the lesson tracks plus patterns and LLD. Every lesson, quiz, pattern,
+ * LLD problem and debug item belongs to one, so the Progress page can name weak topics.
+ */
+export const TOPIC_IDS = [...LESSON_TRACKS, 'patterns', 'lld'] as const;
+export const TopicIdSchema = z.enum(TOPIC_IDS);
+export type TopicId = z.infer<typeof TopicIdSchema>;
+
+/** What kind of bug a Debug item hides (MODES-RULES.md, Debug mode). */
+export const BUG_KINDS = [
+  'npe',
+  'equals-hashcode',
+  'concurrent-modification',
+  'deadlock',
+  'memory-leak',
+  'wrong-pattern',
+  'race-condition',
+  'string-identity',
+  'integer-cache',
+  'mutable-key',
+] as const;
+
+/**
+ * A Debug-mode item (J20): code with one hidden bug, the symptom the user would see, and JUnit
+ * tests that fail on the buggy code and pass once it is fixed. Loaded from `files/buggy`,
+ * `files/tests` and `files/solution` in the item's folder.
+ */
+export const DebugItemSchema = z.object({
+  id: DebugItemIdSchema,
+  title: nonEmpty('title'),
+  level: LevelSchema,
+  bug: z.enum(BUG_KINDS),
+  topic: TopicIdSchema,
+  /** What goes wrong, as the user would report it (an exception, wrong output, a hang). */
+  symptom: nonEmpty('symptom'),
+  /** The buggy code the board starts with. */
+  files: SourceFilesSchema.refine((f) => f.length > 0, 'A debug item needs code'),
+  /** JUnit tests: at least one fails on `files`, all pass on `solution`. */
+  tests: SourceFilesSchema.refine((f) => f.length > 0, 'A debug item needs a fixing test'),
+  hints: z.array(z.string().min(1)).min(1, 'A debug item needs at least one hint'),
+  /** Why it broke and how the fix works (shown once the tests pass). */
+  explanation: nonEmpty('explanation'),
+  /** A fixed version (files replacing `files` by path). */
+  solution: SourceFilesSchema.refine((f) => f.length > 0, 'A debug item needs a solution'),
+  related: z.array(RegistryIdSchema),
+});
+export type DebugItem = z.infer<typeof DebugItemSchema>;
 
 // ---------- Renderer ----------
 

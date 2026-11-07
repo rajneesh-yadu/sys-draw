@@ -4,6 +4,10 @@ import { z } from 'zod';
 import {
   CommandError,
   createModeRegistryOf,
+  createProgressStore,
+  memoryProgressStorage,
+  progressSummary,
+  SUBJECT_KINDS,
   createRegistryKit,
   createWorkspaceKit,
   defineMode,
@@ -194,5 +198,45 @@ describe('modes and problems', () => {
     ]);
     expect(filterProblems(list, { query: 'amazon' })).toHaveLength(1);
     expect(problemFacets(list).companies).toEqual([{ id: 'amazon', label: 'Amazon', count: 1 }]);
+  });
+});
+
+describe('progress subjects', () => {
+  it('records every subject kind (J20 adds pattern, quiz and debug) and keeps old files', () => {
+    expect(SUBJECT_KINDS).toEqual(['problem', 'lesson', 'pattern', 'quiz', 'debug']);
+    const old = JSON.stringify({
+      schemaVersion: 1,
+      attempts: [
+        {
+          id: 'a1',
+          subjectKind: 'problem',
+          subjectId: 'p',
+          title: 'P',
+          mode: 'guided',
+          boardId: 'b',
+          startedAt: '2026-01-01T00:00:00.000Z',
+          durationMs: 20_000,
+          completed: true,
+          score: 80,
+        },
+      ],
+    });
+    const store = createProgressStore(memoryProgressStorage(old));
+    expect(store.getState().warning).toBeNull();
+    store.getState().record({
+      id: 'a2',
+      subjectKind: 'debug',
+      subjectId: 'debug.npe',
+      title: 'NPE',
+      mode: 'debug',
+      boardId: 'b2',
+      startedAt: '2026-01-02T00:00:00.000Z',
+      durationMs: 30_000,
+      completed: false,
+    });
+    expect(progressSummary(store.getState().attempts).map((r) => r.subjectKind)).toEqual([
+      'debug',
+      'problem',
+    ]);
   });
 });

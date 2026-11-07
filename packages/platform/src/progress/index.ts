@@ -6,6 +6,7 @@
  */
 import { z } from 'zod';
 import { createStore, type StoreApi } from 'zustand/vanilla';
+import { SUBJECT_KINDS } from '../modes/types';
 
 export const PROGRESS_SCHEMA_VERSION = 1;
 /** Sessions shorter than this that did not finish are not counted as attempts. */
@@ -13,7 +14,8 @@ export const MIN_ATTEMPT_MS = 10_000;
 
 export const AttemptSchema = z.object({
   id: z.string().min(1),
-  subjectKind: z.enum(['problem', 'lesson']),
+  // Widened in J20 (pattern, quiz, debug); older files only hold problem/lesson, so no migration.
+  subjectKind: z.enum(SUBJECT_KINDS),
   subjectId: z.string().min(1),
   title: z.string().min(1),
   mode: z.string().min(1),

@@ -1,6 +1,7 @@
 # registry
 
-Registry entries: lessons, patterns, LLD problems, rules, renderers, quizzes. One folder per item,
+Registry entries: lessons, patterns, LLD problems, rules, renderers, quizzes, debug items (J20).
+One folder per item,
 discovered automatically: **adding a folder is all it takes** for an item to appear (palette,
 lookups, tests). No list to edit anywhere.
 
@@ -19,6 +20,7 @@ lookups, tests). No list to edit anywhere.
 | rule (`defineRule`)             | `rules/<slug>/entry.ts`           | `rule.<slug>`           |
 | renderer (`defineRenderer`)     | `renderers/<slug>/entry.ts`       | `renderer.<slug>`       |
 | quiz (`defineQuiz`)             | `quizzes/<slug>/entry.ts`         | `quiz.<slug>`           |
+| debugItem (`defineDebugItem`)   | `debug/<slug>/entry.ts`           | `debug.<slug>`          |
 
 Inside a folder:
 
@@ -29,6 +31,7 @@ files/<pkg>/X.java  Java sources (package folders, lower case); patterns use fil
                     keep-green,goal,solution}/
 trace.json          recorded trace (lessons, patterns, quizzes with a trace); path named by `trace`
 tests/              JUnit tests (LLD problems, J15)
+files/{buggy,tests,solution}/   debug items (J20): the bug, its fixing JUnit tests, the fix
 ```
 
 Load Java files with `javaFiles` (the glob options must be written inline — Vite only accepts

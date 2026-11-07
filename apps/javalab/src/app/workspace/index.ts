@@ -8,3 +8,6 @@ export * from './trace-sessions';
 export * from './runs';
 export * from './run-hooks';
 export * from './problem-runs';
+export * from './practice-runs';
+export * from './mode-services';
+export { ModeHostRunner } from './ModeHostRunner';

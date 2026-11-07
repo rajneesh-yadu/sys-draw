@@ -60,3 +60,28 @@ Progress (attempts, scores, time, weak topics) is stored locally and shown on a 
   dependencies (a parking lot returning tickets and receipts is not a god class), and
   record-style accessors (`id()` returning the field `id`) count as accessors in every rule that
   uses `accessorOf`, like `getId()`.
+
+## Modes implementation notes (J20)
+
+- Controllers live in `src/modes/controllers` (see src/modes/README.md for the full table). They
+  are pure and derive their state from the board; changes go through effects the app performs.
+- **Learn** opens the lesson's recorded trace by itself and shows the narration of the current
+  step; `predict-output` quizzes are predict points before playing, the other quizzes open at
+  the end of the trace. Patterns open in Learn too (their example and trace; success = played to
+  the end).
+- **Predict** uses one board and walks the questions; streaks come from the recorded attempts.
+- **Debug** ships 10 items (`src/registry/debug`), one per bug kind: NPE, equals/hashCode,
+  ConcurrentModificationException, deadlock, memory leak, wrong pattern (Singleton holding
+  per-use state), race condition, String identity, Integer cache, mutable hash key. The board's
+  code is judged against the registry's tests, never the board's copies.
+- **Refactor** uses the J18 exercises: keep-green tests visible, goal tests sent hidden, design
+  checks (`rule.*` no findings, `pattern:*` detected with ≥ medium confidence) live on the code.
+- **Interview**: 45 minutes, follow-ups at 20/28/36 min (`interviewSchedule`), auto-finish at
+  time-up, score = rubric total at the finish. Switching a Guided board to Interview starts the
+  clock on the same board; a fresh interview starts from the mode picker (board "Interview: …").
+- **Mode switcher** (header): a mode that fits the board switches in place (Sandbox always;
+  Guided/Interview on problem boards; practice modes on boards of their kind); otherwise a picker
+  lists what the mode can start on. Lessons and patterns in the palette open in Learn.
+- **Progress** is stored per attempt in localStorage `javalab.progress` with the platform progress
+  store (subject kinds widened to `pattern`, `quiz`, `debug`); the Progress page also shows
+  SysDraw's attempts from `sysdraw.progress`.

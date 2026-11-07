@@ -6,6 +6,7 @@
 import { useMemo, useState } from 'react';
 import { Dialog } from '@repo/platform/ui';
 import type { CodeBoard, LldProblem } from '@/core';
+import { InterviewBar, type InterviewState } from '@/modes';
 import {
   checkSteps,
   followUpStatus,
@@ -23,6 +24,8 @@ import {
   useBoardReview,
   useBoardRun,
   useCodeLinks,
+  useModeAct,
+  useModeSession,
   useRunnerServices,
   useTraceSessionsStore,
   useWorkspaceStore,
@@ -52,6 +55,14 @@ export function ProblemColumn({
   const setOverlay = useCodeLinks((l) => l.setOverlay);
   const [dialog, setDialog] = useState<'answers' | 'compare' | null>(null);
   const progress = board.problem;
+  const session = useModeSession();
+  const act = useModeAct();
+  const interview =
+    board.mode === 'interview' && session?.boardId === board.id && session.modeId === 'interview'
+      ? (session.state as InterviewState)
+      : undefined;
+  // Interview: no hints, references or manual follow-ups until it is finished.
+  const guided = board.mode !== 'interview' || progress.interview?.finishedAt !== undefined;
 
   const inputs: ProblemInputs = useMemo(
     () => ({
@@ -84,7 +95,15 @@ export function ProblemColumn({
       data-testid="problem-column"
       className="flex w-80 shrink-0 flex-col overflow-auto border-l border-slate-200 p-3 dark:border-slate-800"
     >
+      {board.mode === 'interview' && interview && (
+        <InterviewBar
+          state={interview}
+          act={act}
+          followUpTitle={(id) => problem.followUps.find((f) => f.id === id)?.title ?? id}
+        />
+      )}
       <ProblemPanel
+        guided={guided}
         problem={problem}
         progress={progress}
         steps={steps}
@@ -167,24 +186,35 @@ export function ProblemColumn({
 /** The start screen opened from the palette: start a new problem board or continue one. */
 export function ProblemStartDialog({
   problem,
+  mode = 'guided-lld',
   onClose,
   onError,
 }: {
   problem: LldProblem;
+  /** Start in Guided LLD (default) or Interview mode (J20). */
+  mode?: 'guided-lld' | 'interview';
   onClose(): void;
   onError(message: string): void;
 }) {
   const store = useWorkspaceStore();
   const existing = Object.values(store.getState().data.boards)
-    .filter((b) => b.problem?.problemId === problem.id)
+    .filter(
+      (b) =>
+        b.problem?.problemId === problem.id && (b.mode === 'interview') === (mode === 'interview'),
+    )
     .map((b) => ({ id: b.id, name: b.name }));
   return (
-    <Dialog title={problem.title} onClose={onClose} wide testId="problem-start-dialog">
+    <Dialog
+      title={mode === 'interview' ? `Interview: ${problem.title}` : problem.title}
+      onClose={onClose}
+      wide
+      testId="problem-start-dialog"
+    >
       <ProblemStart
         problem={problem}
         existing={existing}
         onStart={(answers, confirmed) => {
-          const r = store.getState().startProblem(problem, answers, confirmed);
+          const r = store.getState().startProblem(problem, answers, confirmed, mode);
           if (!r.ok) onError(r.reason);
           onClose();
         }}

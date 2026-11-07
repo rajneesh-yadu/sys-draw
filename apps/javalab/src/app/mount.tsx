@@ -16,6 +16,7 @@ import {
   openWorkspace,
   WorkspaceContext,
   type Autosave,
+  type ModeServices,
   type WorkspaceStore,
 } from './workspace';
 import './index.css';
@@ -26,6 +27,8 @@ export interface MountOptions {
   delayMs?: number | undefined;
   /** Runner client/monitor (tests); default: the local runner at 127.0.0.1:7071. */
   runner?: ShellRunner;
+  /** Mode and progress services (tests); default: progress in localStorage, the real clock. */
+  modes?: ModeServices;
 }
 
 export async function mount(el: HTMLElement, options: MountOptions = {}): Promise<() => void> {
@@ -71,6 +74,7 @@ export async function mount(el: HTMLElement, options: MountOptions = {}): Promis
             base={base}
             initialPrefs={loadPrefs()}
             {...(options.runner ? { runner: options.runner } : {})}
+            {...(options.modes ? { modes: options.modes } : {})}
           />
         </WorkspaceContext.Provider>
       </ErrorBoundary>

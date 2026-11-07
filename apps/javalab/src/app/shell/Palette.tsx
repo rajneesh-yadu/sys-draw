@@ -1,7 +1,7 @@
 /**
  * Palette: Lessons, Patterns, LLD problems and Sandbox. Lists come from the registry with a
  * search box and one filter per section (track, category, level). An LLD problem opens its start
- * screen (J15); lessons and patterns open with Learn mode (J20). Sandbox creates a new code board.
+ * screen (J15); lessons and patterns open in Learn mode (J20). Sandbox creates a new code board.
  */
 import { useMemo, useState } from 'react';
 import { uiClasses } from '@repo/platform/ui';
@@ -40,6 +40,7 @@ export function Palette({
   onSection,
   onError,
   onOpenProblem,
+  onOpenLearn,
   registry = defaultRegistry,
 }: {
   section: PaletteSection;
@@ -47,6 +48,8 @@ export function Palette({
   onError: (message: string) => void;
   /** Open an LLD problem's start screen (J15). */
   onOpenProblem?: (id: string) => void;
+  /** Open a lesson or a pattern in Learn mode (J20). */
+  onOpenLearn?: (kind: 'lesson' | 'pattern', id: string) => void;
   /** Tests pass their own registry. */
   registry?: JavaLabRegistry;
 }) {
@@ -100,7 +103,13 @@ export function Palette({
             registry={registry}
             section={current.id}
             empty={current.empty}
-            onOpen={current.id === 'lld' ? onOpenProblem : undefined}
+            onOpen={
+              current.id === 'lld'
+                ? onOpenProblem
+                : onOpenLearn &&
+                  ((id: string) =>
+                    onOpenLearn(current.id === 'patterns' ? 'pattern' : 'lesson', id))
+            }
           />
         )}
       </div>
@@ -117,7 +126,7 @@ function RegistryList({
   registry: JavaLabRegistry;
   section: PaletteListSection;
   empty: string;
-  /** Items can be opened (LLD problems, J15); lessons and patterns open in J20. */
+  /** Items can be opened: LLD problems (J15), lessons and patterns in Learn mode (J20). */
   onOpen?: ((id: string) => void) | undefined;
 }) {
   const [query, setQuery] = useState('');

@@ -176,3 +176,47 @@ describe('diagram edits (J07)', () => {
     expect(canUndo(s())).toBe(true);
   });
 });
+
+describe('modes and practice boards (J20)', () => {
+  it('starts a practice board, guards mode switches, loads the next item', () => {
+    const { s, id, board } = setup();
+    expect(s().setMode(id, 'debug')).toEqual({
+      ok: false,
+      reason: 'This board has nothing to practise in debug mode',
+    });
+    expect(s().setMode(id, 'interview').ok).toBe(false);
+    const files = [{ path: 'p/A.java', content: 'package p;\nclass A {}\n' }];
+    expect(
+      s().startPractice({ name: 'Debug: A', mode: 'debug', kind: 'debug', id: 'debug.a', files }),
+    ).toEqual({ ok: true });
+    expect(board()).toMatchObject({
+      name: 'Debug: A',
+      mode: 'debug',
+      files,
+      practice: { kind: 'debug', id: 'debug.a', answers: {}, hints: 0 },
+    });
+    const practiceBoard = board().id;
+    expect(practiceBoard).not.toBe(id);
+    expect(s().setMode(practiceBoard, 'sandbox')).toEqual({ ok: true });
+    expect(s().setMode(practiceBoard, 'debug')).toEqual({ ok: true });
+    expect(s().setMode(practiceBoard, 'learn').ok).toBe(false);
+
+    s().updatePractice(practiceBoard, (p) => ({ ...p, hints: 2 }));
+    s().setFileContent(practiceBoard, 'p/A.java', 'package p;\nclass A { int x; }\n');
+    expect(canUndo(s())).toBe(true);
+    const next = [{ path: 'q/B.java', content: 'package q;\nclass B {}\n' }];
+    s().loadPractice(practiceBoard, {
+      name: 'Debug: B',
+      kind: 'debug',
+      id: 'debug.b',
+      files: next,
+    });
+    expect(board()).toMatchObject({
+      name: 'Debug: B',
+      files: next,
+      practice: { id: 'debug.b', hints: 0 },
+    });
+    expect(canUndo(s())).toBe(false);
+    expect(s().updatePractice(id, (p) => p).ok).toBe(false);
+  });
+});

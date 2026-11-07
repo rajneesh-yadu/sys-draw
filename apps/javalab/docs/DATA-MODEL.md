@@ -24,6 +24,7 @@ interface CodeBoard {
   lastTests?: TestResult[];
   snapshots: { id: string; label: string; at: string; files: SourceFile[] }[];
   problem?: ProblemProgress; // LLD problem boards only (J15, schema v3)
+  practice?: Practice; // practice boards (J20, schema v4)
 }
 interface ProblemProgress {
   // everything a step check / the rubric needs besides code
@@ -353,3 +354,47 @@ interface BodyModel {
   catches: { types: string[]; empty: boolean; rethrows: boolean; range }[];
 }
 ```
+
+## Practice, interview and debug items (J20, schema v4)
+
+```ts
+interface CodeBoard {
+  // …
+  practice?: Practice; // Learn / Predict / Debug / Refactor boards
+}
+interface Practice {
+  kind: 'lesson' | 'pattern' | 'quiz' | 'debug' | 'refactor'; // refactor: id = the pattern
+  id: string;
+  startedAt: string;
+  answers: Record<string, string[]>; // quiz id → options chosen, in order (first = first try)
+  furthestStep?: number; // Learn: furthest trace step reached
+  hints: number; // Debug / Refactor hints revealed
+  lastRun?: { at; outcome: 'ok' | 'compile-error' | 'timeout'; results: TestResult[]; files };
+  completedAt?: string; // first time the success condition held
+}
+interface ProblemProgress {
+  // …
+  interview?: {
+    startedAt: string;
+    durationMs: number;
+    schedule: { id: string; atMs: number }[]; // follow-up arrival times
+    finishedAt?: string;
+    score?: number; // rubric total at the finish
+  };
+}
+interface DebugItem {
+  id: `debug.${string}`; title; level: 1..5;
+  bug: 'npe' | 'equals-hashcode' | 'concurrent-modification' | 'deadlock' | 'memory-leak'
+     | 'wrong-pattern' | 'race-condition' | 'string-identity' | 'integer-cache' | 'mutable-key';
+  topic: TopicId; // lesson track | 'patterns' | 'lld'
+  symptom: string; files: SourceFile[]; tests: SourceFile[]; hints: string[];
+  explanation: string; solution: SourceFile[]; related: RegistryId[];
+}
+```
+
+- **Schema v4** (J20): migration v3→v4 converts nothing (both fields optional); the bump keeps
+  older JavaLabs from dropping them.
+- `TOPIC_IDS` = the six lesson tracks + `patterns` + `lld` (weak topics on the Progress page).
+- `RegistryIdSchema` accepts `debug.*` ids.
+- Progress attempts (platform, not the workspace file): `subjectKind` is now
+  `problem | lesson | pattern | quiz | debug` (`SUBJECT_KINDS`); old progress files still parse.

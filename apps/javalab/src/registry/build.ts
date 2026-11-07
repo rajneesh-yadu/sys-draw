@@ -10,6 +10,7 @@
 import { RegistryLoadError, safeParseReadable, type RegistryIndex } from '@repo/platform';
 import {
   TraceSchema,
+  type DebugItem,
   type Lesson,
   type LldProblem,
   type Pattern,
@@ -20,7 +21,7 @@ import {
 } from '@/core';
 import { registryKit, type RegistryKind } from './kit';
 
-export type RegistryEntry = Lesson | Pattern | LldProblem | Rule | Renderer | Quiz;
+export type RegistryEntry = Lesson | Pattern | LldProblem | Rule | Renderer | Quiz | DebugItem;
 type TraceLoader = () => Promise<unknown>;
 
 export interface RegistryFolder {
@@ -40,6 +41,8 @@ export interface JavaLabRegistry extends RegistryIndex<RegistryKind, RegistryEnt
   rules(): Rule[];
   renderers(): Renderer[];
   quizzes(): Quiz[];
+  /** Debug-mode items (J20). */
+  debugItems(): DebugItem[];
   /** Folder of an entry relative to src/registry, e.g. 'patterns/strategy'. */
   folderOf(id: string): string | undefined;
   /**
@@ -144,6 +147,7 @@ export function buildRegistry(folders: readonly RegistryFolder[]): JavaLabRegist
     rules: () => ofKind<Rule>('rule'),
     renderers: () => ofKind<Renderer>('renderer'),
     quizzes: () => ofKind<Quiz>('quiz'),
+    debugItems: () => ofKind<DebugItem>('debugItem'),
     folderOf: (id) => dirOf.get(id),
     async loadTrace(id, path) {
       const entry = idx.get(id);

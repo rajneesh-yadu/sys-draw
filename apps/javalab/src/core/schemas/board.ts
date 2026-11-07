@@ -13,7 +13,7 @@ export const JAVA_VERSIONS = [17, 21] as const;
 export const JavaVersionSchema = z.union([z.literal(17), z.literal(21)]);
 export type JavaVersion = z.infer<typeof JavaVersionSchema>;
 
-/** Modes (MODES-RULES.md). Controllers arrive in J20; a board only remembers which one it is in. */
+/** Modes (MODES-RULES.md); the controllers live in src/modes (J20). */
 export const MODE_IDS = [
   'learn',
   'sandbox',
@@ -44,6 +44,54 @@ export type Snapshot = z.infer<typeof SnapshotSchema>;
  * checks and the rubric need that is not in the code: answers, actors/use cases, follow-ups
  * started (with the snapshot taken just before), the latest full test run.
  */
+/**
+ * Interview mode on an LLD problem board (J20, schema v4): a timed attempt. Follow-ups arrive at
+ * fixed times (ms after the start); hints and the references stay hidden until it is finished.
+ */
+export const InterviewSchema = z.object({
+  startedAt: z.string(),
+  durationMs: z.number().int().positive(),
+  /** When each follow-up arrives, in the problem's order. */
+  schedule: z.array(z.object({ id: z.string().min(1), atMs: z.number().int().min(0) })),
+  /** Set when the user finishes or the time runs out. */
+  finishedAt: z.string().optional(),
+  /** Rubric score at the finish. */
+  score: z.number().min(0).max(100).optional(),
+});
+export type Interview = z.infer<typeof InterviewSchema>;
+
+/** A run of a practice item's own tests (Debug, Refactor): what the checks read. */
+export const PracticeRunSchema = z.object({
+  at: z.string(),
+  outcome: z.enum(['ok', 'compile-error', 'timeout']),
+  results: z.array(TestResultSchema),
+  /** The code exactly as tested. */
+  files: SourceFilesSchema,
+});
+export type PracticeRun = z.infer<typeof PracticeRunSchema>;
+
+/**
+ * What a non-LLD practice board is for (J20, schema v4): a lesson or pattern played in Learn
+ * mode, a Predict quiz, a Debug item or a Refactor exercise (`id` = the pattern). Only what the
+ * code does not hold is saved; the mode controllers derive everything else.
+ */
+export const PracticeSchema = z.object({
+  kind: z.enum(['lesson', 'pattern', 'quiz', 'debug', 'refactor']),
+  id: z.string().min(1),
+  startedAt: z.string(),
+  /** Learn and Predict: options chosen per quiz id, in order (the first is the first try). */
+  answers: z.record(z.string(), z.array(z.string())),
+  /** Learn: furthest trace step reached. */
+  furthestStep: z.number().int().min(0).optional(),
+  /** Hints revealed (Debug, Refactor). */
+  hints: z.number().int().min(0),
+  /** Debug and Refactor: the latest run of the item's own tests. */
+  lastRun: PracticeRunSchema.optional(),
+  /** Set once the success condition first held. */
+  completedAt: z.string().optional(),
+});
+export type Practice = z.infer<typeof PracticeSchema>;
+
 export const ProblemProgressSchema = z.object({
   problemId: z.string().min(1),
   startedAt: z.string(),
@@ -76,6 +124,8 @@ export const ProblemProgressSchema = z.object({
       files: SourceFilesSchema,
     })
     .optional(),
+  /** Interview mode (J20, schema v4). */
+  interview: InterviewSchema.optional(),
 });
 export type ProblemProgress = z.infer<typeof ProblemProgressSchema>;
 
@@ -97,6 +147,8 @@ export const CodeBoardSchema = z.object({
   lastTests: z.array(TestResultSchema).optional(),
   /** LLD problem progress (J15, schema v3); only on boards started from a problem. */
   problem: ProblemProgressSchema.optional(),
+  /** Learn / Predict / Debug / Refactor practice (J20, schema v4). */
+  practice: PracticeSchema.optional(),
 });
 export type CodeBoard = z.infer<typeof CodeBoardSchema>;
 

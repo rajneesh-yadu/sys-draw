@@ -29,6 +29,14 @@ export const MIGRATIONS: readonly Migration[] = [
     description: 'LLD problem boards remember their progress',
     up: (doc) => ({ ...doc, schemaVersion: 3 }),
   },
+  {
+    // Practice boards (Learn, Predict, Debug, Refactor) carry `practice`; problem boards in
+    // Interview mode carry `problem.interview`. Optional, so nothing converts (see 1 → 2).
+    from: 3,
+    to: 4,
+    description: 'practice boards and interview attempts remember their progress',
+    up: (doc) => ({ ...doc, schemaVersion: 4 }),
+  },
 ];
 
 export const CURRENT_SCHEMA_VERSION = MIGRATIONS.length;
