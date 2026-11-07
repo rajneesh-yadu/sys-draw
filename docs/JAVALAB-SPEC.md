@@ -795,7 +795,7 @@ Done when: each mode works end to end on at least one item.
 ```markdown
 TASK J21 — Question bank + polish.
 Build: 150 quiz items (predict output, spot the bug, MCQ) linked to lessons; random
-practice set by topic; keyboard shortcuts; onboarding tour; performance pass (50k-step trace,
+practice set by topic; keyboard shortcuts; performance pass (50k-step trace,
 2,000-line project); empty and error states.
 Done when: Lighthouse accessibility >= 90; perf fixtures pass.
 ```

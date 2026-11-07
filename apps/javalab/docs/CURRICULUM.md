@@ -36,6 +36,11 @@ the completeness tests: `src/registry/patterns/README.md`.
 
 **LLD problems (initial set)**
 
+Status: **parking lot** (J15) and **vending machine, logger framework, LRU cache, library
+management** (J19a) shipped. Next (J19b): tic-tac-toe / snake and ladder, ATM, elevator, rate
+limiter; then J19c (Splitwise, BookMyShow, hotel booking) and J19d (chess, food delivery).
+Folder layout and the completeness tests: `src/registry/lld/README.md`.
+
 | Problem                        | Level | Patterns it naturally uses                                                                               |
 | ------------------------------ | ----- | -------------------------------------------------------------------------------------------------------- |
 | Parking lot                    | 2     | Strategy (pricing), Factory (spots/vehicles), Singleton (debate), Observer (display board), State (spot) |

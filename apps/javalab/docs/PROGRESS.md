@@ -1029,7 +1029,7 @@ Changed:
 
 - core/schemas/registry.ts: `RefactorExerciseSchema` and an optional `Pattern.refactor`.
 - registry/patterns (new folders, each `entry.ts`, `files/{structure,example,variants/<name>,
-  refactor/{starter,keep-green,goal,solution}}/<pkg>/*.java`, recorded `trace.json`):
+refactor/{starter,keep-green,goal,solution}}/<pkg>/*.java`, recorded `trace.json`):
   `singleton`, `factory-method`, `abstract-factory`, `builder`, `prototype`, `adapter`, `bridge`,
   `composite`, `decorator`, `facade`, `flyweight`, `proxy`.
 - registry/patterns/strategy: Refactor exercise (switch on plan name → FeeStrategy) in
@@ -1075,3 +1075,59 @@ Known gaps / follow-ups:
 - The singleton example's `MetricsRegistry` and the flyweight starter's static counter raise
   only warn/info findings (none at error level).
 - Next suggested session: J18b
+
+## J19a — LLD problem library: vending machine, logger, LRU cache, library — 2026-11-07
+
+Status: partial (J19 is "3–4 per session": these 4 done; the rest of CURRICULUM.md's list is
+J19b–d)
+Changed:
+
+- registry/lld (new folders, each `entry.ts` + `files/{starter,visible,hidden,concurrency,
+followups/<id>,reference/<name>/{base,followups/<id>}}/<pkg>/*.java`, same layout as
+  parking-lot): `vending-machine` (pkg `vending`), `logger` (`logging`), `lru-cache` (`cache`),
+  `library` (`library`); `lld/README.md`.
+- app/lld.catalog.test.ts (new): completeness of every LLD problem without a runner (see
+  lld/README.md); includes the parking lot.
+- app/problems.runner.test.ts: a J19 block over every other problem (starter compiles and fails
+  every hidden test; each reference passes every test at every stage and ends at 100/100).
+- docs: CURRICULUM.md (status), LLD-WORKFLOW.md (optional concurrency, manual steps, rule
+  checks, "concurrency tests must fail an unsynchronised version"), PROGRESS.md.
+
+Public APIs added/changed: none (content + tests only; no schema change).
+Registry entries added: `lld.vending-machine` (8 steps, no concurrency; follow-ups maintenance,
+card-payment; 2 refs), `lld.logger` (9 steps; key-value, async-sink; 1 ref), `lld.lru-cache`
+(9 steps, 3 manual; ttl, eviction-listener; 2 refs), `lld.library` (9 steps; premium, renewal;
+1 ref).
+Tests: +32 (catalog 22, runner 10). javalab 611 passing with a runner (570 + 40 skipped without
+one, plus the known `model.test.ts` "2,000 lines in under 300 ms" failure on this cloud machine
+in the run without a runner; it passed in the runner run; model untouched), sysdraw 1380,
+platform 18, host 2; lint, typecheck, builds green; prettier green except PROGRESS.md, which
+was already unformatted before this session (formatted now). The real-runner suite ran 3× with
+0 failures. Runner: `runner/target/javalab-runner.jar` on JDK 21.0.12 in the cloud workspace
+(the Mac's sandbox VM has JDK 11).
+Done-when: "reference solutions score 100% in the rubric": all 6 references end at 100/100 after
+their last follow-up on a real runner, every test passing at every stage (base scores 80–85
+because the follow-up rubric items are still pending). Each starter compiles and fails every
+hidden test. Each concurrency test was checked against the reference with its locks stripped
+(synchronized, Lock, ConcurrentHashMap → HashMap): it fails 3 runs out of 3.
+
+Known gaps / follow-ups:
+
+- **J19b:** tic-tac-toe / snake and ladder, ATM, elevator, rate limiter (class level). Then
+  J19c Splitwise, BookMyShow, hotel booking; J19d chess, food delivery. Copy one of the J19a
+  folders; `lld.catalog.test.ts` and the runner test pick new problems up automatically.
+- **Rule calibration (J14 rules, warnings only, scores unaffected):** `fat-interface` counts a
+  method that returns a constant as "empty" (StandardMembership.maxLoans(), the vending states'
+  allowsAdmin()), and throwing defaults/overrides on state interfaces (refusing an action is
+  the State pattern's point). `public-mutable-field` flags a getter returning a field that was
+  built with `List.copyOf` (CannotMakeChangeException.refund()). A rules session could fix
+  both.
+- Vending reference 1 gets a `god-class` warning after the card-payment follow-up (methods in
+  unrelated groups); mentioned in its notes as the cost of keeping sale data in the context.
+- Pattern detection has no Chain of Responsibility, Facade or Repository detector, so the logger
+  scores Strategy (its formatter) and the library scores "no god class" instead. LRU has no
+  pattern item; its entity/relationship/pattern steps are manual.
+- Answers still don't select tests (J15 gap): hidden tests check the defaults.
+- `pattern.state` (the vending step check) has a J14 detector but no registry entry yet (J18b);
+  the check works on the detector id.
+- Next suggested session: J19b (or J18b)

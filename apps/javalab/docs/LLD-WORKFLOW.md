@@ -57,6 +57,15 @@ At the end, the app shows your design next to one or two reference solutions wit
   scores only once the follow-up's tests pass.
 - **Rubric** items are `pass | partial | fail | pending` (pending = tests not run / follow-up not
   started); tests give partial credit (passed / total).
+- **Optional parts (J19):** a problem without shared state (vending machine) has no
+  `tests.concurrency` and no `concurrency` step; the catalog test requires the two to go
+  together. Steps whose answer is a judgement rather than a named class (LRU cache: which
+  structures, compose vs extend) use `check: { kind: 'manual' }`. A step check or rubric item
+  may name a rule (`no-findings: ['rule.god-class']`, rubric `rule.god-class`) when the lesson is
+  a responsibility split rather than a pattern.
+- **Concurrency tests must fail an unsynchronised version.** Check by stripping the reference's
+  locks: with 2 cores a plain ArrayList sink rarely loses lines, so the logger test uses a sink
+  that detects two threads inside it (and yields half-way to make overlap likely).
 - **Reference comparison**: your class diagram (tests left out) next to the reference's at the
   stage matching your progress, trade-off notes per stage, files the reference changed per
   follow-up, classes only one side has, "open as a board".
