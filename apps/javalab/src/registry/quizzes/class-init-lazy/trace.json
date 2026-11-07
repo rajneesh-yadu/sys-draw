@@ -1,0 +1,291 @@
+{
+  "version": 1,
+  "source": "recorded",
+  "files": [
+    {
+      "path": "classinitlazy/Main.java",
+      "content": "package classinitlazy;\n\nclass Heavy {\n    static final int CONSTANT = 7;\n    static int counter = 0;\n    static { System.out.println(\"Heavy initialised\"); }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        System.out.println(\"start \" + Heavy.CONSTANT);\n        Heavy[] none = new Heavy[3];\n        System.out.println(\"array \" + none.length);\n        System.out.println(\"counter \" + Heavy.counter);\n    }\n}\n"
+    }
+  ],
+  "mainClass": "classinitlazy.Main",
+  "steps": [
+    {
+      "i": 0,
+      "threadId": 1,
+      "file": "classinitlazy/Main.java",
+      "line": 11,
+      "event": "thread-start",
+      "snapshot": true,
+      "stacks": [
+        {
+          "threadId": 1,
+          "frames": [
+            {
+              "method": "main",
+              "cls": "classinitlazy.Main",
+              "line": 11,
+              "locals": [
+                {
+                  "name": "args",
+                  "type": "String[]",
+                  "value": {
+                    "k": "ref",
+                    "id": "@1"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@1": {
+          "id": "@1",
+          "cls": "java.lang.String[]",
+          "kind": "array",
+          "elements": []
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 1,
+      "threadId": 1,
+      "file": "classinitlazy/Main.java",
+      "line": 12,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "classinitlazy.Main",
+          "line": 12,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "start 7\n"
+    },
+    {
+      "i": 2,
+      "threadId": 1,
+      "file": "classinitlazy/Main.java",
+      "line": 13,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "classinitlazy.Main",
+          "line": 13,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "none",
+              "type": "Heavy[]",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "classinitlazy.Heavy[]",
+          "kind": "array",
+          "elements": [
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "i": 3,
+      "threadId": 1,
+      "file": "classinitlazy/Main.java",
+      "line": 14,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "classinitlazy.Main",
+          "line": 14,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "none",
+              "type": "Heavy[]",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "array 3\n"
+    },
+    {
+      "i": 4,
+      "threadId": 1,
+      "file": "classinitlazy/Main.java",
+      "line": 5,
+      "event": "call",
+      "frames": [
+        {
+          "method": "<clinit>",
+          "cls": "classinitlazy.Heavy",
+          "line": 6,
+          "locals": []
+        },
+        {
+          "method": "main",
+          "cls": "classinitlazy.Main",
+          "line": 14,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "none",
+              "type": "Heavy[]",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 5,
+      "threadId": 1,
+      "file": "classinitlazy/Main.java",
+      "line": 6,
+      "event": "return",
+      "stdoutAppend": "Heavy initialised\n"
+    },
+    {
+      "i": 6,
+      "threadId": 1,
+      "file": "classinitlazy/Main.java",
+      "line": 15,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "classinitlazy.Main",
+          "line": 15,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "none",
+              "type": "Heavy[]",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@static:classinitlazy.Heavy": {
+          "id": "@static:classinitlazy.Heavy",
+          "cls": "classinitlazy.Heavy",
+          "kind": "class-static",
+          "fields": {
+            "CONSTANT": {
+              "k": "prim",
+              "type": "int",
+              "v": 7
+            },
+            "counter": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            }
+          }
+        }
+      },
+      "stdoutAppend": "counter 0\n"
+    },
+    {
+      "i": 7,
+      "threadId": 1,
+      "file": "classinitlazy/Main.java",
+      "line": 15,
+      "event": "return"
+    },
+    {
+      "i": 8,
+      "threadId": 1,
+      "file": "classinitlazy/Main.java",
+      "line": 15,
+      "event": "thread-end",
+      "frames": [],
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "TERMINATED",
+          "holds": []
+        }
+      ]
+    }
+  ],
+  "stdout": "start 7\narray 3\nHeavy initialised\ncounter 0\n",
+  "stderr": "",
+  "outcome": "ok"
+}

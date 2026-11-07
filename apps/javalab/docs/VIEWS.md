@@ -28,6 +28,30 @@ The screen keeps SysDraw's layout (projects | palette | centre | inspector | bot
 - Layout is the only diagram data that is saved; everything else is re-derived from code.
 - JVM concepts that can't be traced line by line (class loading, JIT, GC generations, memory areas) are taught as authored animations in lessons, clearly labelled as illustrations.
 
+## Workspace layout controls (J22)
+
+Saved **per board** in the board's optional `shell` field (`ShellLayoutSchema`, no schema bump; a
+bad value falls back to its default). Not undoable; autosaved with the board. Code:
+`app/shell/layout.ts` (rules + `useShellLayout`), `Dock.tsx`, `SplitPane.tsx`, `BottomDrawer.tsx`.
+
+- **Side docks.** Left = projects + palette, right = inspector / LLD guide / practice panel. Each
+  has a thin strip on its inner edge (chevron) that collapses it toward its own screen edge; the
+  centre takes the freed width and the same strip, now at the edge, reopens it. Collapsed content
+  stays mounted, so panel state is kept. Fields `leftOpen` / `rightOpen` (default open). Dock
+  widths are fixed (no dock resizing in J22), so reopening restores the same width.
+- **Coding | Workflow split.** `role="separator"` divider: drag with the mouse (live, saved on
+  release), arrow keys (5% steps) or double-click / Home to restore 50%. Field `split` = Coding
+  share, limited to 20–80% and to at least 240 px per pane when the width allows.
+- **Drawer tabs.** All seven tabs reorder by dragging (5 px threshold; the click that ends a drag
+  is swallowed so the tab is not activated; text selection is suppressed) or with the keyboard.
+  Fields `drawerOrder` (completed with missing tabs when read) and `drawerTab` (the tab shown on
+  this board; the device pref is the fallback). Open/closed state of the drawer stays per device.
+- **Shortcuts** (all ignored in text fields and dialogs, listed in the Shortcuts help): Ctrl/⌘+\
+  both docks (closes both if either is open, else opens both), Ctrl/⌘+Alt+←/→ left / right dock,
+  Ctrl/⌘+Alt+↑/↓ give Coding / Workflow 5% more, Ctrl/⌘+Alt+0 default split, Ctrl/⌘+Shift+←/→
+  move the focused drawer tab (does nothing when no drawer tab has the focus). Alt+1…7 keep
+  selecting tabs by name, not by position.
+
 ## Sequence view implementation notes (J11)
 
 Code in `src/views/sequence` (README there). `buildSequence(trace)` turns the whole trace into

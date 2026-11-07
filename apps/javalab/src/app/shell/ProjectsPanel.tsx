@@ -51,7 +51,7 @@ export function ProjectsPanel({ onError }: { onError: (message: string) => void 
                 onError={onError}
                 className="truncate"
               />
-              <span className="text-slate-400">{p.boardIds.length}</span>
+              <span className="text-slate-500 dark:text-slate-400">{p.boardIds.length}</span>
             </button>
           </li>
         ))}

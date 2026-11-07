@@ -53,7 +53,11 @@ export function RefactorPanel({
           {state.checks.map((c) => (
             <li key={c.check} data-ok={c.ok} className="flex gap-1.5">
               <span
-                className={c.ok ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400'}
+                className={
+                  c.ok
+                    ? 'text-emerald-600 dark:text-emerald-400'
+                    : 'text-slate-500 dark:text-slate-400'
+                }
                 aria-label={c.ok ? 'passes' : 'not yet'}
               >
                 {c.ok ? '✓' : '○'}

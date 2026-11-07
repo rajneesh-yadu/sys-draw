@@ -37,11 +37,11 @@ export function CollectionBox({
       <div className="flex items-baseline gap-2 border-b border-inherit px-2 py-0.5">
         <span className="font-semibold">{shortClass(cls)}</span>
         {rc.object.renderHint && rc.object.renderHint !== cls && (
-          <span className="font-sans text-[10px] text-slate-400">
+          <span className="font-sans text-[10px] text-slate-500 dark:text-slate-400">
             drawn as {shortClass(rc.object.renderHint)}
           </span>
         )}
-        <span className="ml-auto text-[10px] text-slate-400">{rc.id}</span>
+        <span className="ml-auto text-[10px] text-slate-500 dark:text-slate-400">{rc.id}</span>
         {onRaw && (
           <button
             type="button"
@@ -84,7 +84,7 @@ export function CollectionsView({ exec, prev }: { exec: ExecState; prev?: ExecSt
         className="flex flex-col gap-3 font-mono text-[11px] text-slate-700 dark:text-slate-200"
       >
         {live.length === 0 && (
-          <p className="font-sans text-slate-400">
+          <p className="font-sans text-slate-500 dark:text-slate-400">
             No collections at this step.
             {summarised &&
               ' (This trace has collection summaries only: trace it again to see the internals.)'}

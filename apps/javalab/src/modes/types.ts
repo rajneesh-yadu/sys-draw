@@ -6,7 +6,7 @@
  * performs it and clears the queue.
  */
 import type { Attempt, ModeController } from '@repo/platform';
-import type { CodeBoard, CodeModel, ModeId, Practice } from '@/core';
+import type { CodeBoard, CodeModel, ModeId, Practice, PracticeSet } from '@/core';
 import type { JavaLabRegistry } from '@/registry';
 import type { Review } from '@/rules';
 
@@ -33,6 +33,10 @@ export type ModeEffect =
   | { type: 'open-trace' }
   /** Predict: load another quiz onto this board. */
   | { type: 'load-quiz'; quizId: string }
+  /** Predict: draw a new random practice set on this topic and load its first question (J21). */
+  | { type: 'start-set'; topic: PracticeSet['topic']; size: number }
+  /** Predict: open the lesson that explains a question, in Learn mode (J21). */
+  | { type: 'open-lesson'; lessonId: string }
   /** Debug / Refactor: reveal one more hint. */
   | { type: 'reveal-hint' }
   /** Debug / Refactor: run the item's own tests. */

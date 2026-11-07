@@ -128,7 +128,7 @@ export function MemoryView({ exec, prev }: { exec: ExecState; prev?: ExecState |
             )
           }
         >
-          {model.heap.length === 0 && <p className="text-slate-400">Empty</p>}
+          {model.heap.length === 0 && <p className="text-slate-500 dark:text-slate-400">Empty</p>}
           <CollectionEnvContext.Provider value={env}>
             {model.heap.map((o) =>
               o.collection ? (
@@ -159,7 +159,7 @@ export function MemoryView({ exec, prev }: { exec: ExecState; prev?: ExecState |
           </Band>
         )}
         {exec.collectable.size > 0 && (
-          <p className="font-sans text-[10px] text-slate-400">
+          <p className="font-sans text-[10px] text-slate-500 dark:text-slate-400">
             Greyed objects are unreachable from any frame or static field (collectable). This shows
             reachability, not when the JVM&apos;s garbage collector actually runs.
             {model.hiddenGarbage > 0 &&
@@ -230,7 +230,7 @@ export function MemoryView({ exec, prev }: { exec: ExecState; prev?: ExecState |
 
 function Heading({ children }: { children: ReactNode }) {
   return (
-    <h3 className="font-sans text-[10px] font-semibold uppercase tracking-wide text-slate-400">
+    <h3 className="font-sans text-[10px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
       {children}
     </h3>
   );
@@ -303,7 +303,9 @@ function ThreadColumn({
           )}
         </div>
       )}
-      {thread.frames.length === 0 && <p className="text-slate-400">No frames</p>}
+      {thread.frames.length === 0 && (
+        <p className="text-slate-500 dark:text-slate-400">No frames</p>
+      )}
       {thread.frames.map((f) => (
         <div
           key={f.key}
@@ -312,9 +314,13 @@ function ThreadColumn({
         >
           <div className="border-b border-inherit px-2 py-0.5 font-semibold">
             {shortClass(f.cls)}.{f.method === '<init>' ? shortClass(f.cls) : f.method}
-            <span className="ml-1 font-normal text-slate-400">line {f.line}</span>
+            <span className="ml-1 font-normal text-slate-500 dark:text-slate-400">
+              line {f.line}
+            </span>
           </div>
-          {f.cells.length === 0 && <div className="px-2 py-0.5 text-slate-400">no locals</div>}
+          {f.cells.length === 0 && (
+            <div className="px-2 py-0.5 text-slate-500 dark:text-slate-400">no locals</div>
+          )}
           {f.cells.map((c) => (
             <CellRow key={c.key} cell={c} onHover={onHover} />
           ))}
@@ -355,7 +361,11 @@ function CellRow({ cell, onHover }: { cell: Cell; onHover: (k: string | null) =>
       </span>
       <span className="ml-auto flex items-center">
         {text !== null ? (
-          <span className={cell.value.k === 'null' ? 'italic text-slate-400' : ''}>{text}</span>
+          <span
+            className={cell.value.k === 'null' ? 'italic text-slate-500 dark:text-slate-400' : ''}
+          >
+            {text}
+          </span>
         ) : (
           <span
             data-anchor={cell.key}
@@ -393,7 +403,9 @@ function CollectionFrame({
     >
       {children}
       {o.collectable && (
-        <div className="px-2 pb-0.5 font-sans text-[9px] text-slate-400">collectable</div>
+        <div className="px-2 pb-0.5 font-sans text-[9px] text-slate-500 dark:text-slate-400">
+          collectable
+        </div>
       )}
     </div>
   );
@@ -427,7 +439,7 @@ function ObjectBox({
     >
       <div className="flex items-baseline gap-2 border-b border-inherit px-2 py-0.5">
         <span className="font-semibold">{title ?? shortClass(o.object.cls)}</span>
-        <span className="ml-auto text-[10px] text-slate-400">{o.id}</span>
+        <span className="ml-auto text-[10px] text-slate-500 dark:text-slate-400">{o.id}</span>
         {o.monitor && <MonitorBadge m={o.monitor} />}
         {onDrawn && (
           <button
@@ -447,7 +459,7 @@ function ObjectBox({
       {kind === 'lambda' && <div className="px-2 py-0.5 text-slate-500">λ</div>}
       {kind === 'array' ? (
         o.cells.length === 0 ? (
-          <div className="px-2 py-0.5 text-slate-400">length 0</div>
+          <div className="px-2 py-0.5 text-slate-500 dark:text-slate-400">length 0</div>
         ) : (
           <div className="flex">
             {o.cells.map((c) => (
@@ -455,7 +467,7 @@ function ObjectBox({
                 key={c.key}
                 className="flex flex-col items-center border-r border-slate-200 px-2 py-0.5 last:border-r-0 dark:border-slate-700"
               >
-                <span className="text-[9px] text-slate-400">{c.label}</span>
+                <span className="text-[9px] text-slate-500 dark:text-slate-400">{c.label}</span>
                 <ElementValue cell={c} onHover={onHover} />
               </div>
             ))}
@@ -465,7 +477,9 @@ function ObjectBox({
         o.cells.map((c) => <CellRow key={c.key} cell={c} onHover={onHover} />)
       )}
       {o.collectable && (
-        <div className="px-2 pb-0.5 font-sans text-[9px] text-slate-400">collectable</div>
+        <div className="px-2 pb-0.5 font-sans text-[9px] text-slate-500 dark:text-slate-400">
+          collectable
+        </div>
       )}
     </div>
   );

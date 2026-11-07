@@ -20,12 +20,14 @@ import {
   workspaceKit as kit,
   type CodeBoard,
   type DiagramLayout,
+  type ShellLayout,
   type JavaLabData,
   type JavaVersion,
   type FollowUp,
   type LldProblem,
   type ModeId,
   type Practice,
+  type PracticeSet,
   type ProblemProgress,
   type SourceFile,
   type TestResult,
@@ -45,6 +47,9 @@ import {
 import { editCode, ModelSession, type DiagramEdit } from '@/model';
 import { PRACTICE_KIND_OF_MODE } from '@/modes';
 import { isStarterCode, newProgress, problemBoardFiles } from '@/problems';
+
+/** Fields of a ShellLayout to change; `undefined` resets one to its default. */
+export type ShellLayoutPatch = { [K in keyof ShellLayout]?: ShellLayout[K] | undefined };
 
 export type SaveState = 'saved' | 'unsaved' | 'saving' | 'error' | 'off';
 
@@ -101,6 +106,12 @@ export interface WorkspaceState {
    */
   updateLayout(boardId: string, patch: DiagramLayout): DispatchResult;
   /**
+   * Merge fields into a board's workspace layout (J22: docks, split, drawer tabs). A key set to
+   * `undefined` is removed (back to the default). Not undoable; unchanged values leave the state
+   * untouched.
+   */
+  setShellLayout(boardId: string, patch: ShellLayoutPatch): DispatchResult;
+  /**
    * An edit made in the class diagram (J07): turned into minimal code edits, confirmed by a
    * re-parse, and stored as one undoable command. Refused edits change nothing.
    */
@@ -141,6 +152,8 @@ export interface WorkspaceState {
     kind: Practice['kind'];
     id: string;
     files: readonly SourceFile[];
+    /** Predict: the practice set the question opens (J21). */
+    set?: PracticeSet;
   }): DispatchResult;
   /**
    * Put another practice item on an existing board (Predict's "Next question"): files, name and
@@ -148,7 +161,14 @@ export interface WorkspaceState {
    */
   loadPractice(
     boardId: string,
-    input: { name: string; kind: Practice['kind']; id: string; files: readonly SourceFile[] },
+    input: {
+      name: string;
+      kind: Practice['kind'];
+      id: string;
+      files: readonly SourceFile[];
+      /** A new practice set (J21); absent = keep the current set when `id` is one of its questions. */
+      set?: PracticeSet;
+    },
   ): DispatchResult;
   /** Change a practice board's progress. Not undoable: progress is not code. */
   updatePractice(boardId: string, update: (p: Practice) => Practice): DispatchResult;
@@ -450,6 +470,21 @@ export function createWorkspaceStore(
           if (changed) set({ data: kit.putBoard(data, deps, board, next) });
         });
       },
+      setShellLayout(boardId, patch) {
+        return attempt(() => {
+          const board = kit.requireBoard(get().data, boardId);
+          const next: Record<string, unknown> = { ...board.shell };
+          let changed = false;
+          for (const [key, value] of Object.entries(patch)) {
+            const same = JSON.stringify(next[key]) === JSON.stringify(value);
+            if (same) continue;
+            if (value === undefined) delete next[key];
+            else next[key] = value;
+            changed = true;
+          }
+          if (changed) putBoard({ ...board, shell: next as ShellLayout });
+        });
+      },
       editFromDiagram(boardId, edit) {
         let board: CodeBoard;
         try {
@@ -503,7 +538,7 @@ export function createWorkspaceStore(
           putBoard({ ...board, mode });
         });
       },
-      startPractice({ name, mode, kind, id, files }) {
+      startPractice({ name, mode, kind, id, files, set: newSet }) {
         return attempt(() => {
           const pid = activeBoard(get()).projectId;
           const r = kit.createBoard(get().data, deps, pid, cleanBoardName(name));
@@ -514,19 +549,29 @@ export function createWorkspaceStore(
               files: files.map((f) => ({ ...f })),
               mode,
               ...(kind === 'lesson' ? { lessonId: id } : {}),
-              practice: { kind, id, startedAt: deps.now(), answers: {}, hints: 0 },
+              practice: {
+                kind,
+                id,
+                startedAt: deps.now(),
+                answers: {},
+                hints: 0,
+                ...(newSet ? { set: newSet } : {}),
+              },
             }),
             activeBoardId: r.boardId,
           });
         });
       },
-      loadPractice(boardId, { name, kind, id, files }) {
+      loadPractice(boardId, { name, kind, id, files, set: newSet }) {
         return attempt(() => {
           const board = kit.requireBoard(get().data, boardId);
           const rest = { ...board };
           delete rest.lastTrace;
           delete rest.lastTests;
           delete rest.lessonId;
+          // A question of the current set keeps the set; any other question leaves it.
+          const kept =
+            newSet ?? (board.practice?.set?.ids.includes(id) ? board.practice.set : undefined);
           const renamed = kit.renameBoard(get().data, deps, boardId, cleanBoardName(name));
           set({
             data: kit.putBoard(renamed, deps, {
@@ -535,7 +580,14 @@ export function createWorkspaceStore(
               files: files.map((f) => ({ ...f })),
               breakpoints: [],
               ...(kind === 'lesson' ? { lessonId: id } : {}),
-              practice: { kind, id, startedAt: deps.now(), answers: {}, hints: 0 },
+              practice: {
+                kind,
+                id,
+                startedAt: deps.now(),
+                answers: {},
+                hints: 0,
+                ...(kept ? { set: kept } : {}),
+              },
             }),
             history: { ...get().history, [boardId]: { past: [], future: [] } },
           });

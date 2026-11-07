@@ -11,7 +11,13 @@ import { act, fireEvent, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createDexieAdapter, createProgressStore, memoryProgressStorage } from '@repo/platform';
 import { STORAGE_SCOPE, type SourceFile } from '@/core';
-import { FIRST_FOLLOW_UP_MS, predictItems, TOPIC_LABELS } from '@/modes';
+import {
+  drawPracticeSet,
+  findPredictItem,
+  FIRST_FOLLOW_UP_MS,
+  predictItems,
+  TOPIC_LABELS,
+} from '@/modes';
 import { sameCode } from '@/problems';
 import { registry } from '@/registry';
 import type { RunnerClient, RunnerMonitor, RunnerStatus, TestRequest } from '@/runner-client';
@@ -84,7 +90,7 @@ const hasCode = (solution: readonly SourceFile[]) => (req: TestRequest) =>
 
 const T0 = Date.parse('2026-11-07T10:00:00.000Z');
 
-async function start(name: string, client: RunnerClient) {
+async function start(name: string, client: RunnerClient, options: { random?: () => number } = {}) {
   window.history.replaceState(null, '', '/javalab');
   const clock = { now: T0 };
   const progress = createProgressStore(memoryProgressStorage());
@@ -92,6 +98,7 @@ async function start(name: string, client: RunnerClient) {
     progress,
     otherApps: () => [{ app: 'SysDraw', attempts: [] }],
     now: () => clock.now,
+    ...(options.random ? { random: options.random } : {}),
   });
   const el = document.createElement('div');
   document.body.append(el);
@@ -223,6 +230,59 @@ describe('modes in the shell (J20)', () => {
     expect(page.getByText('SysDraw')).toBeInTheDocument();
     fireEvent.click(page.getByRole('button', { name: /Practise next:/ }));
     expect(screen.queryByTestId('progress-dialog')).toBeNull();
+  }, 30_000);
+
+  it('Predict practice set (J21): a topic, the set walked, the score, a missed lesson', async () => {
+    const { progress } = await start(
+      'modes-set',
+      judgingClient(() => true),
+      { random: () => 0 },
+    );
+    const expected = drawPracticeSet(predictItems(registry), 'collections', 5, () => 0)!;
+    chooseMode('Predict');
+    const setPicker = within(screen.getByTestId('practice-set-picker'));
+    fireEvent.change(setPicker.getByLabelText('Topic'), { target: { value: 'collections' } });
+    fireEvent.change(setPicker.getByLabelText('Questions'), { target: { value: '5' } });
+    fireEvent.click(setPicker.getByRole('button', { name: 'Start a set of 5' }));
+    let missed: string | undefined;
+    for (let k = 0; k < 5; k++) {
+      const quiz = findPredictItem(registry, expected.ids[k]!)!.quiz;
+      const panel = within(await screen.findByTestId('predict-panel'));
+      await waitFor(() =>
+        expect(panel.getByTestId('predict-set')).toHaveTextContent(`question ${k + 1} of 5`),
+      );
+      expect(panel.getByText(quiz.prompt)).toBeInTheDocument();
+      expect(panel.getByTestId('predict-set')).toHaveTextContent(
+        `Practice set · Collections: question ${k + 1} of 5 · ${k <= 1 ? k : k - 1} right`,
+      );
+      const wrong = k === 1;
+      if (wrong) missed = quiz.id;
+      fireEvent.click(
+        panel.getByRole('button', {
+          name: wrong ? quiz.options!.find((o) => o !== quiz.answer)! : quiz.answer,
+        }),
+      );
+      expect(panel.getByTestId('predict-result')).toHaveTextContent(
+        wrong ? 'Not this time' : 'Right!',
+      );
+      // every bank question names the lesson that explains it, when there is one
+      if (quiz.lesson) expect(panel.getByTestId('predict-lesson')).toBeInTheDocument();
+      if (k < 4) fireEvent.click(panel.getByRole('button', { name: 'Next question' }));
+    }
+    const summary = within(await screen.findByTestId('predict-set-summary'));
+    expect(summary.getByText('Set finished: 4/5 right (80%)')).toBeInTheDocument();
+    await waitFor(() => expect(progress.getState().attempts).toHaveLength(5));
+    expect(screen.queryByRole('button', { name: 'Next question' })).toBeNull();
+
+    // the missed question's lesson opens in Learn
+    const lesson = registry
+      .lessons()
+      .find((l) => l.id === findPredictItem(registry, missed!)!.lesson!.id)!;
+    fireEvent.click(summary.getByRole('button', { name: `Lesson: ${lesson.title}` }));
+    await waitFor(() =>
+      expect(screen.getByTestId('practice-column')).toHaveAttribute('data-mode', 'learn'),
+    );
+    expect(within(screen.getByTestId('learn-panel')).getByText(lesson.title)).toBeInTheDocument();
   }, 30_000);
 
   it('Debug: the symptom, a failing run, the fix, a passing run', async () => {

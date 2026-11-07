@@ -1,0 +1,490 @@
+{
+  "version": 1,
+  "source": "recorded",
+  "files": [
+    {
+      "path": "unboxingnullnpe/Main.java",
+      "content": "package unboxingnullnpe;\n\nimport java.util.HashMap;\nimport java.util.Map;\n\npublic class Main {\n    public static void main(String[] args) {\n        Map<String, Integer> stock = new HashMap<>();\n        stock.put(\"pen\", 3);\n        try {\n            int pencils = stock.get(\"pencil\");\n            System.out.println(\"pencils \" + pencils);\n        } catch (NullPointerException e) {\n            System.out.println(\"NPE\");\n        }\n        System.out.println(\"pens \" + stock.getOrDefault(\"pen\", 0));\n    }\n}\n"
+    }
+  ],
+  "mainClass": "unboxingnullnpe.Main",
+  "steps": [
+    {
+      "i": 0,
+      "threadId": 1,
+      "file": "unboxingnullnpe/Main.java",
+      "line": 8,
+      "event": "thread-start",
+      "snapshot": true,
+      "stacks": [
+        {
+          "threadId": 1,
+          "frames": [
+            {
+              "method": "main",
+              "cls": "unboxingnullnpe.Main",
+              "line": 8,
+              "locals": [
+                {
+                  "name": "args",
+                  "type": "String[]",
+                  "value": {
+                    "k": "ref",
+                    "id": "@1"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@1": {
+          "id": "@1",
+          "cls": "java.lang.String[]",
+          "kind": "array",
+          "elements": []
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 1,
+      "threadId": 1,
+      "file": "unboxingnullnpe/Main.java",
+      "line": 9,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "unboxingnullnpe.Main",
+          "line": 9,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "stock",
+              "type": "Map<String, Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.HashMap",
+          "kind": "object",
+          "fields": {
+            "keySet": {
+              "k": "null"
+            },
+            "values": {
+              "k": "null"
+            },
+            "table": {
+              "k": "null"
+            },
+            "entrySet": {
+              "k": "null"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            },
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            },
+            "threshold": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            },
+            "loadFactor": {
+              "k": "prim",
+              "type": "float",
+              "v": 0.75
+            }
+          },
+          "renderHint": "java.util.HashMap"
+        }
+      }
+    },
+    {
+      "i": 2,
+      "threadId": 1,
+      "file": "unboxingnullnpe/Main.java",
+      "line": 11,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "unboxingnullnpe.Main",
+          "line": 11,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "stock",
+              "type": "Map<String, Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.HashMap",
+          "kind": "object",
+          "fields": {
+            "keySet": {
+              "k": "null"
+            },
+            "values": {
+              "k": "null"
+            },
+            "table": {
+              "k": "ref",
+              "id": "@3"
+            },
+            "entrySet": {
+              "k": "null"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 1
+            },
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 1
+            },
+            "threshold": {
+              "k": "prim",
+              "type": "int",
+              "v": 12
+            },
+            "loadFactor": {
+              "k": "prim",
+              "type": "float",
+              "v": 0.75
+            }
+          },
+          "renderHint": "java.util.HashMap"
+        },
+        "@3": {
+          "id": "@3",
+          "cls": "java.util.HashMap$Node[]",
+          "kind": "array",
+          "elements": [
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "ref",
+              "id": "@4"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            }
+          ]
+        },
+        "@4": {
+          "id": "@4",
+          "cls": "java.util.HashMap$Node",
+          "kind": "object",
+          "fields": {
+            "hash": {
+              "k": "prim",
+              "type": "int",
+              "v": 110872
+            },
+            "key": {
+              "k": "ref",
+              "id": "@5"
+            },
+            "value": {
+              "k": "ref",
+              "id": "@6"
+            },
+            "next": {
+              "k": "null"
+            }
+          }
+        },
+        "@5": {
+          "id": "@5",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "pen",
+          "interned": true
+        },
+        "@6": {
+          "id": "@6",
+          "cls": "java.lang.Integer",
+          "kind": "boxed",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 3,
+      "threadId": 1,
+      "file": "unboxingnullnpe/Main.java",
+      "line": 11,
+      "event": "exception",
+      "note": "NullPointerException — caught in main (line 13)"
+    },
+    {
+      "i": 4,
+      "threadId": 1,
+      "file": "unboxingnullnpe/Main.java",
+      "line": 13,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "unboxingnullnpe.Main",
+          "line": 13,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "stock",
+              "type": "Map<String, Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 5,
+      "threadId": 1,
+      "file": "unboxingnullnpe/Main.java",
+      "line": 14,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "unboxingnullnpe.Main",
+          "line": 14,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "stock",
+              "type": "Map<String, Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "e",
+              "type": "NullPointerException",
+              "value": {
+                "k": "ref",
+                "id": "@7"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@7": {
+          "id": "@7",
+          "cls": "java.lang.NullPointerException",
+          "kind": "object",
+          "fields": {
+            "message": {
+              "k": "null"
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 6,
+      "threadId": 1,
+      "file": "unboxingnullnpe/Main.java",
+      "line": 16,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "unboxingnullnpe.Main",
+          "line": 16,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "stock",
+              "type": "Map<String, Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "NPE\n"
+    },
+    {
+      "i": 7,
+      "threadId": 1,
+      "file": "unboxingnullnpe/Main.java",
+      "line": 17,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "unboxingnullnpe.Main",
+          "line": 17,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "stock",
+              "type": "Map<String, Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "pens 3\n"
+    },
+    {
+      "i": 8,
+      "threadId": 1,
+      "file": "unboxingnullnpe/Main.java",
+      "line": 17,
+      "event": "return"
+    },
+    {
+      "i": 9,
+      "threadId": 1,
+      "file": "unboxingnullnpe/Main.java",
+      "line": 17,
+      "event": "thread-end",
+      "frames": [],
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "TERMINATED",
+          "holds": []
+        }
+      ]
+    }
+  ],
+  "stdout": "NPE\npens 3\n",
+  "stderr": "",
+  "outcome": "ok"
+}

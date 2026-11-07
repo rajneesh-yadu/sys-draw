@@ -1,0 +1,180 @@
+{
+  "version": 1,
+  "source": "recorded",
+  "files": [
+    {
+      "path": "integercacheproperty/Main.java",
+      "content": "package integercacheproperty;\n\npublic class Main {\n    public static void main(String[] args) {\n        Integer a = 100, b = 100;\n        System.out.println(a == b);\n    }\n}\n"
+    }
+  ],
+  "mainClass": "integercacheproperty.Main",
+  "steps": [
+    {
+      "i": 0,
+      "threadId": 1,
+      "file": "integercacheproperty/Main.java",
+      "line": 5,
+      "event": "thread-start",
+      "snapshot": true,
+      "stacks": [
+        {
+          "threadId": 1,
+          "frames": [
+            {
+              "method": "main",
+              "cls": "integercacheproperty.Main",
+              "line": 5,
+              "locals": [
+                {
+                  "name": "args",
+                  "type": "String[]",
+                  "value": {
+                    "k": "ref",
+                    "id": "@1"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@1": {
+          "id": "@1",
+          "cls": "java.lang.String[]",
+          "kind": "array",
+          "elements": []
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 1,
+      "threadId": 1,
+      "file": "integercacheproperty/Main.java",
+      "line": 6,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "integercacheproperty.Main",
+          "line": 6,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "a",
+              "type": "Integer",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "b",
+              "type": "Integer",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.lang.Integer",
+          "kind": "boxed",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 100
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 2,
+      "threadId": 1,
+      "file": "integercacheproperty/Main.java",
+      "line": 7,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "integercacheproperty.Main",
+          "line": 7,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "a",
+              "type": "Integer",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "b",
+              "type": "Integer",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "true\n"
+    },
+    {
+      "i": 3,
+      "threadId": 1,
+      "file": "integercacheproperty/Main.java",
+      "line": 7,
+      "event": "return"
+    },
+    {
+      "i": 4,
+      "threadId": 1,
+      "file": "integercacheproperty/Main.java",
+      "line": 7,
+      "event": "thread-end",
+      "frames": [],
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "TERMINATED",
+          "holds": []
+        }
+      ]
+    }
+  ],
+  "stdout": "true\n",
+  "stderr": "",
+  "outcome": "ok"
+}

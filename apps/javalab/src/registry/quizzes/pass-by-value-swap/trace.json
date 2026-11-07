@@ -1,0 +1,512 @@
+{
+  "version": 1,
+  "source": "recorded",
+  "files": [
+    {
+      "path": "passbyvalueswap/Main.java",
+      "content": "package passbyvalueswap;\n\npublic class Main {\n    static void swap(String a, String b) {\n        String t = a;\n        a = b;\n        b = t;\n    }\n\n    public static void main(String[] args) {\n        String x = \"left\", y = \"right\";\n        swap(x, y);\n        System.out.println(x + \" \" + y);\n    }\n}\n"
+    }
+  ],
+  "mainClass": "passbyvalueswap.Main",
+  "steps": [
+    {
+      "i": 0,
+      "threadId": 1,
+      "file": "passbyvalueswap/Main.java",
+      "line": 11,
+      "event": "thread-start",
+      "snapshot": true,
+      "stacks": [
+        {
+          "threadId": 1,
+          "frames": [
+            {
+              "method": "main",
+              "cls": "passbyvalueswap.Main",
+              "line": 11,
+              "locals": [
+                {
+                  "name": "args",
+                  "type": "String[]",
+                  "value": {
+                    "k": "ref",
+                    "id": "@1"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@1": {
+          "id": "@1",
+          "cls": "java.lang.String[]",
+          "kind": "array",
+          "elements": []
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 1,
+      "threadId": 1,
+      "file": "passbyvalueswap/Main.java",
+      "line": 12,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "passbyvalueswap.Main",
+          "line": 12,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "x",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "y",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "left",
+          "interned": true
+        },
+        "@3": {
+          "id": "@3",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "right",
+          "interned": true
+        }
+      }
+    },
+    {
+      "i": 2,
+      "threadId": 1,
+      "file": "passbyvalueswap/Main.java",
+      "line": 5,
+      "event": "call",
+      "frames": [
+        {
+          "method": "swap",
+          "cls": "passbyvalueswap.Main",
+          "line": 5,
+          "locals": [
+            {
+              "name": "a",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "b",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            }
+          ]
+        },
+        {
+          "method": "main",
+          "cls": "passbyvalueswap.Main",
+          "line": 12,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "x",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "y",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 3,
+      "threadId": 1,
+      "file": "passbyvalueswap/Main.java",
+      "line": 5,
+      "event": "line"
+    },
+    {
+      "i": 4,
+      "threadId": 1,
+      "file": "passbyvalueswap/Main.java",
+      "line": 6,
+      "event": "line",
+      "frames": [
+        {
+          "method": "swap",
+          "cls": "passbyvalueswap.Main",
+          "line": 6,
+          "locals": [
+            {
+              "name": "a",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "b",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            },
+            {
+              "name": "t",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        },
+        {
+          "method": "main",
+          "cls": "passbyvalueswap.Main",
+          "line": 12,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "x",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "y",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 5,
+      "threadId": 1,
+      "file": "passbyvalueswap/Main.java",
+      "line": 7,
+      "event": "line",
+      "frames": [
+        {
+          "method": "swap",
+          "cls": "passbyvalueswap.Main",
+          "line": 7,
+          "locals": [
+            {
+              "name": "a",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            },
+            {
+              "name": "b",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            },
+            {
+              "name": "t",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        },
+        {
+          "method": "main",
+          "cls": "passbyvalueswap.Main",
+          "line": 12,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "x",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "y",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 6,
+      "threadId": 1,
+      "file": "passbyvalueswap/Main.java",
+      "line": 8,
+      "event": "line",
+      "frames": [
+        {
+          "method": "swap",
+          "cls": "passbyvalueswap.Main",
+          "line": 8,
+          "locals": [
+            {
+              "name": "a",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            },
+            {
+              "name": "b",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "t",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        },
+        {
+          "method": "main",
+          "cls": "passbyvalueswap.Main",
+          "line": 12,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "x",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "y",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 7,
+      "threadId": 1,
+      "file": "passbyvalueswap/Main.java",
+      "line": 8,
+      "event": "return"
+    },
+    {
+      "i": 8,
+      "threadId": 1,
+      "file": "passbyvalueswap/Main.java",
+      "line": 13,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "passbyvalueswap.Main",
+          "line": 13,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "x",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "y",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 9,
+      "threadId": 1,
+      "file": "passbyvalueswap/Main.java",
+      "line": 14,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "passbyvalueswap.Main",
+          "line": 14,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "x",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "y",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "left right\n"
+    },
+    {
+      "i": 10,
+      "threadId": 1,
+      "file": "passbyvalueswap/Main.java",
+      "line": 14,
+      "event": "return"
+    },
+    {
+      "i": 11,
+      "threadId": 1,
+      "file": "passbyvalueswap/Main.java",
+      "line": 14,
+      "event": "thread-end",
+      "frames": [],
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "TERMINATED",
+          "holds": []
+        }
+      ]
+    }
+  ],
+  "stdout": "left right\n",
+  "stderr": "",
+  "outcome": "ok"
+}

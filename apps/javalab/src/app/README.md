@@ -26,4 +26,9 @@ Composition root: wires every module into the running app. May import any module
   with a reference solution (`solveWith`, `passingClient`, `evaluateBoard`).
 - `record/cli.ts` — `runRecord(argv, deps)` behind `pnpm javalab:record` (scripts/record.mjs).
 - `routes.ts` — `/javalab/board/<id>` URLs (`basePath`, `boardIdFromPath`, `boardPath`).
+- Layout (J22): board field `shell` + store action `setShellLayout(boardId, patch)`;
+  `shell/layout.ts` (`useShellLayout`, `clampSplit`, `moveTab`, `normalizeOrder`),
+  `shell/Dock.tsx` (collapsible side dock), `shell/SplitPane.tsx` (Coding | Workflow divider),
+  drag-to-reorder tabs in `shell/BottomDrawer.tsx`; layout shortcuts in `shell/shortcuts.ts` /
+  `GlobalShortcuts.tsx`.
 - `prefs.ts` — per-device UI prefs in localStorage `javalab.ui` (theme, drawer, palette section).

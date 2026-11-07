@@ -24,6 +24,7 @@ export {
   practiceTests,
   predictItems,
   predictStreak,
+  predictTopic,
   runStatus,
   targetTitle,
   type AttemptLike,
@@ -51,7 +52,21 @@ export {
   type Suggestion,
   type TopicStrength,
 } from './topics';
+export {
+  DEFAULT_SET_SIZE,
+  drawPracticeSet,
+  itemsOfTopic,
+  nextInSet,
+  recordSetAnswer,
+  SET_SIZES,
+  setProgress,
+  setTopicLabel,
+  setTopics,
+  type SetProgress,
+  type SetTopic,
+} from './practice-set';
 export { modeItems, type ModeItem } from './catalog';
+export { PracticeSetPicker } from './ui/PracticeSetPicker';
 export type { LearnState, LearnQuiz } from './controllers/learn';
 export type { PredictState } from './controllers/predict';
 export type { DebugState } from './controllers/debug';

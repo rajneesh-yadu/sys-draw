@@ -16,7 +16,7 @@ export function ValueChip({ slot, changed }: { slot: Slot; changed?: boolean }) 
         key={k}
         data-cell-key={slot.key}
         data-changed={changed || undefined}
-        className={`${cls} ${slot.value.k === 'null' ? 'italic text-slate-400' : ''} ${
+        className={`${cls} ${slot.value.k === 'null' ? 'italic text-slate-500' : ''} ${
           slot.value.k === 'ref' && heap.get(slot.value.id)?.kind === 'string'
             ? 'text-emerald-700 dark:text-emerald-400'
             : ''
@@ -41,7 +41,8 @@ export function ValueChip({ slot, changed }: { slot: Slot; changed?: boolean }) 
         <span data-anchor={slot.key} className="inline-block h-2 w-2 rounded-full bg-indigo-500" />
       ) : (
         <span className="text-indigo-600 dark:text-indigo-400">
-          {target ? shortClass(target.cls) : 'ref'} <span className="text-slate-400">{id}</span>
+          {target ? shortClass(target.cls) : 'ref'}{' '}
+          <span className="text-slate-500 dark:text-slate-400">{id}</span>
         </span>
       )}
     </span>
@@ -72,7 +73,7 @@ export function Note({
 export function Stat({ label, value }: { label: string; value: ReactNode }) {
   return (
     <span className="whitespace-nowrap">
-      <span className="text-slate-400">{label}</span> {value}
+      <span className="text-slate-500 dark:text-slate-400">{label}</span> {value}
     </span>
   );
 }
@@ -148,7 +149,9 @@ export function TreeDiagram({
                 <ValueChip slot={n.value} />
               </span>
             )}
-            {n.note && <span className="text-[9px] text-slate-400">{n.note}</span>}
+            {n.note && (
+              <span className="text-[9px] text-slate-500 dark:text-slate-400">{n.note}</span>
+            )}
           </div>
         );
       })}
@@ -184,7 +187,7 @@ export function ArrayRow({
                 : 'border-dashed border-slate-200 text-slate-300 dark:border-slate-800 dark:text-slate-600'
             } ${mark ? 'border-indigo-400' : ''}`}
           >
-            <span className="text-[9px] text-slate-400">{s.index}</span>
+            <span className="text-[9px] text-slate-500 dark:text-slate-400">{s.index}</span>
             {s.used ? (
               <ValueChip slot={s.slot} changed={changed.has(s.slot.key)} />
             ) : (

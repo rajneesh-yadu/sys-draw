@@ -67,7 +67,7 @@ function Row({
           active ? 'bg-amber-100 dark:bg-amber-900/50' : ''
         }`}
       >
-        <span aria-hidden className="w-2.5 shrink-0 text-slate-400">
+        <span aria-hidden className="w-2.5 shrink-0 text-slate-500 dark:text-slate-400">
           {m.symbol}
         </span>
         <span
@@ -87,7 +87,7 @@ function Row({
             e.stopPropagation();
             onEdit(m.id);
           }}
-          className="nodrag absolute right-0.5 top-0 rounded px-1 font-sans leading-[17px] text-slate-400 opacity-0 hover:bg-slate-200 hover:text-slate-700 focus:opacity-100 group-hover/row:opacity-100 dark:hover:bg-slate-700 dark:hover:text-slate-200"
+          className="nodrag absolute right-0.5 top-0 rounded px-1 font-sans leading-[17px] text-slate-500 dark:text-slate-400 opacity-0 hover:bg-slate-200 hover:text-slate-700 focus:opacity-100 group-hover/row:opacity-100 dark:hover:bg-slate-700 dark:hover:text-slate-200"
         >
           ✎
         </button>
@@ -199,7 +199,6 @@ function UmlNodeView({ data, selected }: NodeProps<UmlFlowNode>) {
           position={Position.Right}
           className={DRAW_HANDLE}
           title={`Drag to another box to draw a relationship from ${box.name}`}
-          aria-label={`Draw a relationship from ${box.name}`}
         />
       )}
       {editable && connecting && (
@@ -243,7 +242,7 @@ function UmlNodeView({ data, selected }: NodeProps<UmlFlowNode>) {
               e.stopPropagation();
               data.onAdd(box.fqn);
             }}
-            className="nodrag absolute left-1 top-1 rounded px-1 text-slate-400 hover:bg-slate-200 hover:text-slate-700 dark:hover:bg-slate-700 dark:hover:text-slate-200"
+            className="nodrag absolute left-1 top-1 rounded px-1 text-slate-500 dark:text-slate-400 hover:bg-slate-200 hover:text-slate-700 dark:hover:bg-slate-700 dark:hover:text-slate-200"
           >
             +
           </button>
@@ -256,7 +255,7 @@ function UmlNodeView({ data, selected }: NodeProps<UmlFlowNode>) {
             e.stopPropagation();
             onToggleCollapsed(box.fqn);
           }}
-          className="nodrag absolute right-1 top-1 rounded px-1 text-slate-400 hover:bg-slate-200 hover:text-slate-700 dark:hover:bg-slate-700 dark:hover:text-slate-200"
+          className="nodrag absolute right-1 top-1 rounded px-1 text-slate-500 dark:text-slate-400 hover:bg-slate-200 hover:text-slate-700 dark:hover:bg-slate-700 dark:hover:text-slate-200"
         >
           {collapsed ? '▸' : '▾'}
         </button>

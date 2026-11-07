@@ -1,0 +1,459 @@
+{
+  "version": 1,
+  "source": "recorded",
+  "files": [
+    {
+      "path": "hashmapputreturns/Main.java",
+      "content": "package hashmapputreturns;\n\nimport java.util.HashMap;\nimport java.util.Map;\n\npublic class Main {\n    public static void main(String[] args) {\n        Map<String, String> m = new HashMap<>();\n        System.out.println(m.put(\"k\", \"v1\"));\n        System.out.println(m.put(\"k\", \"v2\"));\n        System.out.println(m.putIfAbsent(\"k\", \"v3\"));\n        System.out.println(m.get(\"k\"));\n    }\n}\n"
+    }
+  ],
+  "mainClass": "hashmapputreturns.Main",
+  "steps": [
+    {
+      "i": 0,
+      "threadId": 1,
+      "file": "hashmapputreturns/Main.java",
+      "line": 8,
+      "event": "thread-start",
+      "snapshot": true,
+      "stacks": [
+        {
+          "threadId": 1,
+          "frames": [
+            {
+              "method": "main",
+              "cls": "hashmapputreturns.Main",
+              "line": 8,
+              "locals": [
+                {
+                  "name": "args",
+                  "type": "String[]",
+                  "value": {
+                    "k": "ref",
+                    "id": "@1"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@1": {
+          "id": "@1",
+          "cls": "java.lang.String[]",
+          "kind": "array",
+          "elements": []
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 1,
+      "threadId": 1,
+      "file": "hashmapputreturns/Main.java",
+      "line": 9,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "hashmapputreturns.Main",
+          "line": 9,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "m",
+              "type": "Map<String, String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.HashMap",
+          "kind": "object",
+          "fields": {
+            "keySet": {
+              "k": "null"
+            },
+            "values": {
+              "k": "null"
+            },
+            "table": {
+              "k": "null"
+            },
+            "entrySet": {
+              "k": "null"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            },
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            },
+            "threshold": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            },
+            "loadFactor": {
+              "k": "prim",
+              "type": "float",
+              "v": 0.75
+            }
+          },
+          "renderHint": "java.util.HashMap"
+        }
+      }
+    },
+    {
+      "i": 2,
+      "threadId": 1,
+      "file": "hashmapputreturns/Main.java",
+      "line": 10,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "hashmapputreturns.Main",
+          "line": 10,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "m",
+              "type": "Map<String, String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.HashMap",
+          "kind": "object",
+          "fields": {
+            "keySet": {
+              "k": "null"
+            },
+            "values": {
+              "k": "null"
+            },
+            "table": {
+              "k": "ref",
+              "id": "@3"
+            },
+            "entrySet": {
+              "k": "null"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 1
+            },
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 1
+            },
+            "threshold": {
+              "k": "prim",
+              "type": "int",
+              "v": 12
+            },
+            "loadFactor": {
+              "k": "prim",
+              "type": "float",
+              "v": 0.75
+            }
+          },
+          "renderHint": "java.util.HashMap"
+        },
+        "@3": {
+          "id": "@3",
+          "cls": "java.util.HashMap$Node[]",
+          "kind": "array",
+          "elements": [
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "ref",
+              "id": "@4"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            }
+          ]
+        },
+        "@4": {
+          "id": "@4",
+          "cls": "java.util.HashMap$Node",
+          "kind": "object",
+          "fields": {
+            "hash": {
+              "k": "prim",
+              "type": "int",
+              "v": 107
+            },
+            "key": {
+              "k": "ref",
+              "id": "@5"
+            },
+            "value": {
+              "k": "ref",
+              "id": "@6"
+            },
+            "next": {
+              "k": "null"
+            }
+          }
+        },
+        "@5": {
+          "id": "@5",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "k",
+          "interned": true
+        },
+        "@6": {
+          "id": "@6",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "v1",
+          "interned": true
+        }
+      },
+      "stdoutAppend": "null\n"
+    },
+    {
+      "i": 3,
+      "threadId": 1,
+      "file": "hashmapputreturns/Main.java",
+      "line": 11,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "hashmapputreturns.Main",
+          "line": 11,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "m",
+              "type": "Map<String, String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@4": {
+          "id": "@4",
+          "cls": "java.util.HashMap$Node",
+          "kind": "object",
+          "fields": {
+            "hash": {
+              "k": "prim",
+              "type": "int",
+              "v": 107
+            },
+            "key": {
+              "k": "ref",
+              "id": "@5"
+            },
+            "value": {
+              "k": "ref",
+              "id": "@7"
+            },
+            "next": {
+              "k": "null"
+            }
+          }
+        },
+        "@7": {
+          "id": "@7",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "v2",
+          "interned": true
+        }
+      },
+      "stdoutAppend": "v1\n"
+    },
+    {
+      "i": 4,
+      "threadId": 1,
+      "file": "hashmapputreturns/Main.java",
+      "line": 12,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "hashmapputreturns.Main",
+          "line": 12,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "m",
+              "type": "Map<String, String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "v2\n"
+    },
+    {
+      "i": 5,
+      "threadId": 1,
+      "file": "hashmapputreturns/Main.java",
+      "line": 13,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "hashmapputreturns.Main",
+          "line": 13,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "m",
+              "type": "Map<String, String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "v2\n"
+    },
+    {
+      "i": 6,
+      "threadId": 1,
+      "file": "hashmapputreturns/Main.java",
+      "line": 13,
+      "event": "return"
+    },
+    {
+      "i": 7,
+      "threadId": 1,
+      "file": "hashmapputreturns/Main.java",
+      "line": 13,
+      "event": "thread-end",
+      "frames": [],
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "TERMINATED",
+          "holds": []
+        }
+      ]
+    }
+  ],
+  "stdout": "null\nv1\nv2\nv2\n",
+  "stderr": "",
+  "outcome": "ok"
+}

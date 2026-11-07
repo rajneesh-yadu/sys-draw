@@ -1,0 +1,417 @@
+{
+  "version": 1,
+  "source": "recorded",
+  "files": [
+    {
+      "path": "pqiterationnotsorted/Main.java",
+      "content": "package pqiterationnotsorted;\n\nimport java.util.List;\nimport java.util.PriorityQueue;\n\npublic class Main {\n    public static void main(String[] args) {\n        PriorityQueue<Integer> pq = new PriorityQueue<>(List.of(5, 1, 4, 2, 3));\n        StringBuilder polled = new StringBuilder();\n        while (!pq.isEmpty()) polled.append(pq.poll());\n        System.out.println(polled);\n    }\n}\n"
+    }
+  ],
+  "mainClass": "pqiterationnotsorted.Main",
+  "steps": [
+    {
+      "i": 0,
+      "threadId": 1,
+      "file": "pqiterationnotsorted/Main.java",
+      "line": 8,
+      "event": "thread-start",
+      "snapshot": true,
+      "stacks": [
+        {
+          "threadId": 1,
+          "frames": [
+            {
+              "method": "main",
+              "cls": "pqiterationnotsorted.Main",
+              "line": 8,
+              "locals": [
+                {
+                  "name": "args",
+                  "type": "String[]",
+                  "value": {
+                    "k": "ref",
+                    "id": "@1"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@1": {
+          "id": "@1",
+          "cls": "java.lang.String[]",
+          "kind": "array",
+          "elements": []
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 1,
+      "threadId": 1,
+      "file": "pqiterationnotsorted/Main.java",
+      "line": 9,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "pqiterationnotsorted.Main",
+          "line": 9,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "pq",
+              "type": "PriorityQueue<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.PriorityQueue",
+          "kind": "object",
+          "fields": {
+            "queue": {
+              "k": "ref",
+              "id": "@3"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 5
+            },
+            "comparator": {
+              "k": "null"
+            },
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            }
+          },
+          "renderHint": "java.util.PriorityQueue"
+        },
+        "@3": {
+          "id": "@3",
+          "cls": "java.lang.Object[]",
+          "kind": "array",
+          "elements": [
+            {
+              "k": "ref",
+              "id": "@4"
+            },
+            {
+              "k": "ref",
+              "id": "@5"
+            },
+            {
+              "k": "ref",
+              "id": "@6"
+            },
+            {
+              "k": "ref",
+              "id": "@7"
+            },
+            {
+              "k": "ref",
+              "id": "@8"
+            }
+          ]
+        },
+        "@4": {
+          "id": "@4",
+          "cls": "java.lang.Integer",
+          "kind": "boxed",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 1
+            }
+          }
+        },
+        "@5": {
+          "id": "@5",
+          "cls": "java.lang.Integer",
+          "kind": "boxed",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 2
+            }
+          }
+        },
+        "@6": {
+          "id": "@6",
+          "cls": "java.lang.Integer",
+          "kind": "boxed",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 4
+            }
+          }
+        },
+        "@7": {
+          "id": "@7",
+          "cls": "java.lang.Integer",
+          "kind": "boxed",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 5
+            }
+          }
+        },
+        "@8": {
+          "id": "@8",
+          "cls": "java.lang.Integer",
+          "kind": "boxed",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 2,
+      "threadId": 1,
+      "file": "pqiterationnotsorted/Main.java",
+      "line": 10,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "pqiterationnotsorted.Main",
+          "line": 10,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "pq",
+              "type": "PriorityQueue<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "polled",
+              "type": "StringBuilder",
+              "value": {
+                "k": "ref",
+                "id": "@9"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@9": {
+          "id": "@9",
+          "cls": "java.lang.StringBuilder",
+          "kind": "object",
+          "fields": {},
+          "text": ""
+        }
+      }
+    },
+    {
+      "i": 3,
+      "threadId": 1,
+      "file": "pqiterationnotsorted/Main.java",
+      "line": 11,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "pqiterationnotsorted.Main",
+          "line": 11,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "pq",
+              "type": "PriorityQueue<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "polled",
+              "type": "StringBuilder",
+              "value": {
+                "k": "ref",
+                "id": "@9"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.PriorityQueue",
+          "kind": "object",
+          "fields": {
+            "queue": {
+              "k": "ref",
+              "id": "@3"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            },
+            "comparator": {
+              "k": "null"
+            },
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 5
+            }
+          },
+          "renderHint": "java.util.PriorityQueue"
+        },
+        "@9": {
+          "id": "@9",
+          "cls": "java.lang.StringBuilder",
+          "kind": "object",
+          "fields": {},
+          "text": "12345"
+        },
+        "@3": {
+          "id": "@3",
+          "cls": "java.lang.Object[]",
+          "kind": "array",
+          "elements": [
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "i": 4,
+      "threadId": 1,
+      "file": "pqiterationnotsorted/Main.java",
+      "line": 12,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "pqiterationnotsorted.Main",
+          "line": 12,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "pq",
+              "type": "PriorityQueue<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "polled",
+              "type": "StringBuilder",
+              "value": {
+                "k": "ref",
+                "id": "@9"
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "12345\n"
+    },
+    {
+      "i": 5,
+      "threadId": 1,
+      "file": "pqiterationnotsorted/Main.java",
+      "line": 12,
+      "event": "return"
+    },
+    {
+      "i": 6,
+      "threadId": 1,
+      "file": "pqiterationnotsorted/Main.java",
+      "line": 12,
+      "event": "thread-end",
+      "frames": [],
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "TERMINATED",
+          "holds": []
+        }
+      ]
+    }
+  ],
+  "stdout": "12345\n",
+  "stderr": "",
+  "outcome": "ok"
+}

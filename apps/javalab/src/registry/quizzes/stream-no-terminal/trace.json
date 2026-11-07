@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "source": "recorded",
+  "files": [
+    {
+      "path": "streamnoterminal/Main.java",
+      "content": "package streamnoterminal;\n\nimport java.util.stream.Stream;\n\npublic class Main {\n    public static void main(String[] args) {\n        Stream<String> s = Stream.of(\"a\", \"b\").map(x -> {\n            System.out.println(\"mapping \" + x);\n            return x.toUpperCase();\n        });\n        System.out.println(\"built\");\n        System.out.println(s.count());\n    }\n}\n"
+    }
+  ],
+  "mainClass": "streamnoterminal.Main",
+  "steps": [
+    {
+      "i": 0,
+      "threadId": 1,
+      "file": "streamnoterminal/Main.java",
+      "line": 7,
+      "event": "thread-start",
+      "snapshot": true,
+      "stacks": [
+        {
+          "threadId": 1,
+          "frames": [
+            {
+              "method": "main",
+              "cls": "streamnoterminal.Main",
+              "line": 7,
+              "locals": [
+                {
+                  "name": "args",
+                  "type": "String[]",
+                  "value": {
+                    "k": "ref",
+                    "id": "@1"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@1": {
+          "id": "@1",
+          "cls": "java.lang.String[]",
+          "kind": "array",
+          "elements": []
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 1,
+      "threadId": 1,
+      "file": "streamnoterminal/Main.java",
+      "line": 11,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "streamnoterminal.Main",
+          "line": 11,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "s",
+              "type": "Stream<String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.stream.ReferencePipeline$3",
+          "kind": "object",
+          "fields": {}
+        }
+      }
+    },
+    {
+      "i": 2,
+      "threadId": 1,
+      "file": "streamnoterminal/Main.java",
+      "line": 12,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "streamnoterminal.Main",
+          "line": 12,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "s",
+              "type": "Stream<String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "built\n"
+    },
+    {
+      "i": 3,
+      "threadId": 1,
+      "file": "streamnoterminal/Main.java",
+      "line": 13,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "streamnoterminal.Main",
+          "line": 13,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "s",
+              "type": "Stream<String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "2\n"
+    },
+    {
+      "i": 4,
+      "threadId": 1,
+      "file": "streamnoterminal/Main.java",
+      "line": 13,
+      "event": "return"
+    },
+    {
+      "i": 5,
+      "threadId": 1,
+      "file": "streamnoterminal/Main.java",
+      "line": 13,
+      "event": "thread-end",
+      "frames": [],
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "TERMINATED",
+          "holds": []
+        }
+      ]
+    }
+  ],
+  "stdout": "built\n2\n",
+  "stderr": "",
+  "outcome": "ok"
+}

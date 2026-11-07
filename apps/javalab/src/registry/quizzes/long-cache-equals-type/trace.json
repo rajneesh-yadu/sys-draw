@@ -1,0 +1,230 @@
+{
+  "version": 1,
+  "source": "recorded",
+  "files": [
+    {
+      "path": "longcacheequalstype/Main.java",
+      "content": "package longcacheequalstype;\n\npublic class Main {\n    public static void main(String[] args) {\n        Long id = 42L;\n        System.out.println(id.equals(42));\n        System.out.println(id.equals(42L));\n        System.out.println(id == 42);\n    }\n}\n"
+    }
+  ],
+  "mainClass": "longcacheequalstype.Main",
+  "steps": [
+    {
+      "i": 0,
+      "threadId": 1,
+      "file": "longcacheequalstype/Main.java",
+      "line": 5,
+      "event": "thread-start",
+      "snapshot": true,
+      "stacks": [
+        {
+          "threadId": 1,
+          "frames": [
+            {
+              "method": "main",
+              "cls": "longcacheequalstype.Main",
+              "line": 5,
+              "locals": [
+                {
+                  "name": "args",
+                  "type": "String[]",
+                  "value": {
+                    "k": "ref",
+                    "id": "@1"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@1": {
+          "id": "@1",
+          "cls": "java.lang.String[]",
+          "kind": "array",
+          "elements": []
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 1,
+      "threadId": 1,
+      "file": "longcacheequalstype/Main.java",
+      "line": 6,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "longcacheequalstype.Main",
+          "line": 6,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "id",
+              "type": "Long",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.lang.Long",
+          "kind": "boxed",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "long",
+              "v": 42
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 2,
+      "threadId": 1,
+      "file": "longcacheequalstype/Main.java",
+      "line": 7,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "longcacheequalstype.Main",
+          "line": 7,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "id",
+              "type": "Long",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "false\n"
+    },
+    {
+      "i": 3,
+      "threadId": 1,
+      "file": "longcacheequalstype/Main.java",
+      "line": 8,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "longcacheequalstype.Main",
+          "line": 8,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "id",
+              "type": "Long",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "true\n"
+    },
+    {
+      "i": 4,
+      "threadId": 1,
+      "file": "longcacheequalstype/Main.java",
+      "line": 9,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "longcacheequalstype.Main",
+          "line": 9,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "id",
+              "type": "Long",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "true\n"
+    },
+    {
+      "i": 5,
+      "threadId": 1,
+      "file": "longcacheequalstype/Main.java",
+      "line": 9,
+      "event": "return"
+    },
+    {
+      "i": 6,
+      "threadId": 1,
+      "file": "longcacheequalstype/Main.java",
+      "line": 9,
+      "event": "thread-end",
+      "frames": [],
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "TERMINATED",
+          "holds": []
+        }
+      ]
+    }
+  ],
+  "stdout": "false\ntrue\ntrue\n",
+  "stderr": "",
+  "outcome": "ok"
+}

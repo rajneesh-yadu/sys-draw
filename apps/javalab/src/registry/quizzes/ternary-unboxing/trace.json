@@ -1,0 +1,335 @@
+{
+  "version": 1,
+  "source": "recorded",
+  "files": [
+    {
+      "path": "ternaryunboxing/Main.java",
+      "content": "package ternaryunboxing;\n\npublic class Main {\n    static Integer cached() { return null; }\n\n    public static void main(String[] args) {\n        boolean useCache = true;\n        try {\n            Integer value = useCache ? cached() : 0;\n            System.out.println(\"value \" + value);\n        } catch (NullPointerException e) {\n            System.out.println(\"NPE\");\n        }\n    }\n}\n"
+    }
+  ],
+  "mainClass": "ternaryunboxing.Main",
+  "steps": [
+    {
+      "i": 0,
+      "threadId": 1,
+      "file": "ternaryunboxing/Main.java",
+      "line": 7,
+      "event": "thread-start",
+      "snapshot": true,
+      "stacks": [
+        {
+          "threadId": 1,
+          "frames": [
+            {
+              "method": "main",
+              "cls": "ternaryunboxing.Main",
+              "line": 7,
+              "locals": [
+                {
+                  "name": "args",
+                  "type": "String[]",
+                  "value": {
+                    "k": "ref",
+                    "id": "@1"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@1": {
+          "id": "@1",
+          "cls": "java.lang.String[]",
+          "kind": "array",
+          "elements": []
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 1,
+      "threadId": 1,
+      "file": "ternaryunboxing/Main.java",
+      "line": 9,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "ternaryunboxing.Main",
+          "line": 9,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "useCache",
+              "type": "boolean",
+              "value": {
+                "k": "prim",
+                "type": "boolean",
+                "v": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 2,
+      "threadId": 1,
+      "file": "ternaryunboxing/Main.java",
+      "line": 4,
+      "event": "call",
+      "frames": [
+        {
+          "method": "cached",
+          "cls": "ternaryunboxing.Main",
+          "line": 4,
+          "locals": []
+        },
+        {
+          "method": "main",
+          "cls": "ternaryunboxing.Main",
+          "line": 9,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "useCache",
+              "type": "boolean",
+              "value": {
+                "k": "prim",
+                "type": "boolean",
+                "v": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 3,
+      "threadId": 1,
+      "file": "ternaryunboxing/Main.java",
+      "line": 4,
+      "event": "line"
+    },
+    {
+      "i": 4,
+      "threadId": 1,
+      "file": "ternaryunboxing/Main.java",
+      "line": 4,
+      "event": "return",
+      "returnValue": {
+        "k": "null"
+      }
+    },
+    {
+      "i": 5,
+      "threadId": 1,
+      "file": "ternaryunboxing/Main.java",
+      "line": 9,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "ternaryunboxing.Main",
+          "line": 9,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "useCache",
+              "type": "boolean",
+              "value": {
+                "k": "prim",
+                "type": "boolean",
+                "v": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 6,
+      "threadId": 1,
+      "file": "ternaryunboxing/Main.java",
+      "line": 9,
+      "event": "exception",
+      "note": "NullPointerException — caught in main (line 11)"
+    },
+    {
+      "i": 7,
+      "threadId": 1,
+      "file": "ternaryunboxing/Main.java",
+      "line": 11,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "ternaryunboxing.Main",
+          "line": 11,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "useCache",
+              "type": "boolean",
+              "value": {
+                "k": "prim",
+                "type": "boolean",
+                "v": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 8,
+      "threadId": 1,
+      "file": "ternaryunboxing/Main.java",
+      "line": 12,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "ternaryunboxing.Main",
+          "line": 12,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "useCache",
+              "type": "boolean",
+              "value": {
+                "k": "prim",
+                "type": "boolean",
+                "v": true
+              }
+            },
+            {
+              "name": "e",
+              "type": "NullPointerException",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.lang.NullPointerException",
+          "kind": "object",
+          "fields": {
+            "message": {
+              "k": "null"
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 9,
+      "threadId": 1,
+      "file": "ternaryunboxing/Main.java",
+      "line": 14,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "ternaryunboxing.Main",
+          "line": 14,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "useCache",
+              "type": "boolean",
+              "value": {
+                "k": "prim",
+                "type": "boolean",
+                "v": true
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "NPE\n"
+    },
+    {
+      "i": 10,
+      "threadId": 1,
+      "file": "ternaryunboxing/Main.java",
+      "line": 14,
+      "event": "return"
+    },
+    {
+      "i": 11,
+      "threadId": 1,
+      "file": "ternaryunboxing/Main.java",
+      "line": 14,
+      "event": "thread-end",
+      "frames": [],
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "TERMINATED",
+          "holds": []
+        }
+      ]
+    }
+  ],
+  "stdout": "NPE\n",
+  "stderr": "",
+  "outcome": "ok"
+}

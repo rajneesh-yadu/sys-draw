@@ -1,0 +1,1614 @@
+{
+  "version": 1,
+  "source": "recorded",
+  "files": [
+    {
+      "path": "comparablenatural/Main.java",
+      "content": "package comparablenatural;\n\nimport java.util.Collections;\nimport java.util.List;\nimport java.util.ArrayList;\n\nclass Version implements Comparable<Version> {\n    final int major, minor;\n    Version(int major, int minor) { this.major = major; this.minor = minor; }\n\n    @Override public int compareTo(Version o) {\n        return major != o.major ? Integer.compare(major, o.major) : Integer.compare(minor, o.minor);\n    }\n\n    @Override public String toString() { return major + \".\" + minor; }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        List<Version> vs = new ArrayList<>(List.of(new Version(1, 10), new Version(1, 2), new Version(0, 9)));\n        Collections.sort(vs);\n        System.out.println(vs + \" max \" + Collections.max(vs));\n    }\n}\n"
+    }
+  ],
+  "mainClass": "comparablenatural.Main",
+  "steps": [
+    {
+      "i": 0,
+      "threadId": 1,
+      "file": "comparablenatural/Main.java",
+      "line": 20,
+      "event": "thread-start",
+      "snapshot": true,
+      "stacks": [
+        {
+          "threadId": 1,
+          "frames": [
+            {
+              "method": "main",
+              "cls": "comparablenatural.Main",
+              "line": 20,
+              "locals": [
+                {
+                  "name": "args",
+                  "type": "String[]",
+                  "value": {
+                    "k": "ref",
+                    "id": "@1"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@1": {
+          "id": "@1",
+          "cls": "java.lang.String[]",
+          "kind": "array",
+          "elements": []
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 1,
+      "threadId": 1,
+      "file": "comparablenatural/Main.java",
+      "line": 9,
+      "event": "call",
+      "frames": [
+        {
+          "method": "<init>",
+          "cls": "comparablenatural.Version",
+          "line": 9,
+          "locals": [
+            {
+              "name": "major",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 1
+              }
+            },
+            {
+              "name": "minor",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 10
+              }
+            }
+          ],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "comparablenatural.Main",
+          "line": 20,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "comparablenatural.Version",
+          "kind": "object",
+          "fields": {
+            "major": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            },
+            "minor": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 2,
+      "threadId": 1,
+      "file": "comparablenatural/Main.java",
+      "line": 9,
+      "event": "line"
+    },
+    {
+      "i": 3,
+      "threadId": 1,
+      "file": "comparablenatural/Main.java",
+      "line": 9,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "comparablenatural.Version",
+          "kind": "object",
+          "fields": {
+            "major": {
+              "k": "prim",
+              "type": "int",
+              "v": 1
+            },
+            "minor": {
+              "k": "prim",
+              "type": "int",
+              "v": 10
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 4,
+      "threadId": 1,
+      "file": "comparablenatural/Main.java",
+      "line": 20,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "comparablenatural.Main",
+          "line": 20,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 5,
+      "threadId": 1,
+      "file": "comparablenatural/Main.java",
+      "line": 9,
+      "event": "call",
+      "frames": [
+        {
+          "method": "<init>",
+          "cls": "comparablenatural.Version",
+          "line": 9,
+          "locals": [
+            {
+              "name": "major",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 1
+              }
+            },
+            {
+              "name": "minor",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 2
+              }
+            }
+          ],
+          "thisRef": "@3"
+        },
+        {
+          "method": "main",
+          "cls": "comparablenatural.Main",
+          "line": 20,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@3": {
+          "id": "@3",
+          "cls": "comparablenatural.Version",
+          "kind": "object",
+          "fields": {
+            "major": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            },
+            "minor": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 6,
+      "threadId": 1,
+      "file": "comparablenatural/Main.java",
+      "line": 9,
+      "event": "line"
+    },
+    {
+      "i": 7,
+      "threadId": 1,
+      "file": "comparablenatural/Main.java",
+      "line": 9,
+      "event": "return",
+      "heapChanges": {
+        "@3": {
+          "id": "@3",
+          "cls": "comparablenatural.Version",
+          "kind": "object",
+          "fields": {
+            "major": {
+              "k": "prim",
+              "type": "int",
+              "v": 1
+            },
+            "minor": {
+              "k": "prim",
+              "type": "int",
+              "v": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 8,
+      "threadId": 1,
+      "file": "comparablenatural/Main.java",
+      "line": 20,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "comparablenatural.Main",
+          "line": 20,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 9,
+      "threadId": 1,
+      "file": "comparablenatural/Main.java",
+      "line": 9,
+      "event": "call",
+      "frames": [
+        {
+          "method": "<init>",
+          "cls": "comparablenatural.Version",
+          "line": 9,
+          "locals": [
+            {
+              "name": "major",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 0
+              }
+            },
+            {
+              "name": "minor",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 9
+              }
+            }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "main",
+          "cls": "comparablenatural.Main",
+          "line": 20,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@4": {
+          "id": "@4",
+          "cls": "comparablenatural.Version",
+          "kind": "object",
+          "fields": {
+            "major": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            },
+            "minor": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 10,
+      "threadId": 1,
+      "file": "comparablenatural/Main.java",
+      "line": 9,
+      "event": "line"
+    },
+    {
+      "i": 11,
+      "threadId": 1,
+      "file": "comparablenatural/Main.java",
+      "line": 9,
+      "event": "return",
+      "heapChanges": {
+        "@4": {
+          "id": "@4",
+          "cls": "comparablenatural.Version",
+          "kind": "object",
+          "fields": {
+            "major": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            },
+            "minor": {
+              "k": "prim",
+              "type": "int",
+              "v": 9
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 12,
+      "threadId": 1,
+      "file": "comparablenatural/Main.java",
+      "line": 20,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "comparablenatural.Main",
+          "line": 20,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 13,
+      "threadId": 1,
+      "file": "comparablenatural/Main.java",
+      "line": 21,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "comparablenatural.Main",
+          "line": 21,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "vs",
+              "type": "List<Version>",
+              "value": {
+                "k": "ref",
+                "id": "@5"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@5": {
+          "id": "@5",
+          "cls": "java.util.ArrayList",
+          "kind": "object",
+          "fields": {
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            },
+            "elementData": {
+              "k": "ref",
+              "id": "@6"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 3
+            }
+          },
+          "renderHint": "java.util.ArrayList"
+        },
+        "@6": {
+          "id": "@6",
+          "cls": "java.lang.Object[]",
+          "kind": "array",
+          "elements": [
+            {
+              "k": "ref",
+              "id": "@2"
+            },
+            {
+              "k": "ref",
+              "id": "@3"
+            },
+            {
+              "k": "ref",
+              "id": "@4"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "i": 14,
+      "threadId": 1,
+      "file": "comparablenatural/Main.java",
+      "line": 7,
+      "event": "line",
+      "frames": [
+        {
+          "method": "compareTo",
+          "cls": "comparablenatural.Version",
+          "line": 7,
+          "locals": [],
+          "thisRef": "@3"
+        },
+        {
+          "method": "main",
+          "cls": "comparablenatural.Main",
+          "line": 21,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "vs",
+              "type": "List<Version>",
+              "value": {
+                "k": "ref",
+                "id": "@5"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 15,
+      "threadId": 1,
+      "file": "comparablenatural/Main.java",
+      "line": 12,
+      "event": "call",
+      "frames": [
+        {
+          "method": "compareTo",
+          "cls": "comparablenatural.Version",
+          "line": 12,
+          "locals": [
+            {
+              "name": "o",
+              "type": "Version",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ],
+          "thisRef": "@3"
+        },
+        {
+          "method": "compareTo",
+          "cls": "comparablenatural.Version",
+          "line": 7,
+          "locals": [],
+          "thisRef": "@3"
+        },
+        {
+          "method": "main",
+          "cls": "comparablenatural.Main",
+          "line": 21,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "vs",
+              "type": "List<Version>",
+              "value": {
+                "k": "ref",
+                "id": "@5"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 16,
+      "threadId": 1,
+      "file": "comparablenatural/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 17,
+      "threadId": 1,
+      "file": "comparablenatural/Main.java",
+      "line": 12,
+      "event": "return",
+      "returnValue": {
+        "k": "prim",
+        "type": "int",
+        "v": -1
+      }
+    },
+    {
+      "i": 18,
+      "threadId": 1,
+      "file": "comparablenatural/Main.java",
+      "line": 7,
+      "event": "line",
+      "frames": [
+        {
+          "method": "compareTo",
+          "cls": "comparablenatural.Version",
+          "line": 7,
+          "locals": [],
+          "thisRef": "@3"
+        },
+        {
+          "method": "main",
+          "cls": "comparablenatural.Main",
+          "line": 21,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "vs",
+              "type": "List<Version>",
+              "value": {
+                "k": "ref",
+                "id": "@5"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 19,
+      "threadId": 1,
+      "file": "comparablenatural/Main.java",
+      "line": 7,
+      "event": "line",
+      "frames": [
+        {
+          "method": "compareTo",
+          "cls": "comparablenatural.Version",
+          "line": 7,
+          "locals": [],
+          "thisRef": "@4"
+        },
+        {
+          "method": "main",
+          "cls": "comparablenatural.Main",
+          "line": 21,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "vs",
+              "type": "List<Version>",
+              "value": {
+                "k": "ref",
+                "id": "@5"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 20,
+      "threadId": 1,
+      "file": "comparablenatural/Main.java",
+      "line": 12,
+      "event": "call",
+      "frames": [
+        {
+          "method": "compareTo",
+          "cls": "comparablenatural.Version",
+          "line": 12,
+          "locals": [
+            {
+              "name": "o",
+              "type": "Version",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "compareTo",
+          "cls": "comparablenatural.Version",
+          "line": 7,
+          "locals": [],
+          "thisRef": "@4"
+        },
+        {
+          "method": "main",
+          "cls": "comparablenatural.Main",
+          "line": 21,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "vs",
+              "type": "List<Version>",
+              "value": {
+                "k": "ref",
+                "id": "@5"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 21,
+      "threadId": 1,
+      "file": "comparablenatural/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 22,
+      "threadId": 1,
+      "file": "comparablenatural/Main.java",
+      "line": 12,
+      "event": "return",
+      "returnValue": {
+        "k": "prim",
+        "type": "int",
+        "v": -1
+      }
+    },
+    {
+      "i": 23,
+      "threadId": 1,
+      "file": "comparablenatural/Main.java",
+      "line": 7,
+      "event": "line",
+      "frames": [
+        {
+          "method": "compareTo",
+          "cls": "comparablenatural.Version",
+          "line": 7,
+          "locals": [],
+          "thisRef": "@4"
+        },
+        {
+          "method": "main",
+          "cls": "comparablenatural.Main",
+          "line": 21,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "vs",
+              "type": "List<Version>",
+              "value": {
+                "k": "ref",
+                "id": "@5"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 24,
+      "threadId": 1,
+      "file": "comparablenatural/Main.java",
+      "line": 22,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "comparablenatural.Main",
+          "line": 22,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "vs",
+              "type": "List<Version>",
+              "value": {
+                "k": "ref",
+                "id": "@5"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@5": {
+          "id": "@5",
+          "cls": "java.util.ArrayList",
+          "kind": "object",
+          "fields": {
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 1
+            },
+            "elementData": {
+              "k": "ref",
+              "id": "@6"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 3
+            }
+          },
+          "renderHint": "java.util.ArrayList"
+        },
+        "@6": {
+          "id": "@6",
+          "cls": "java.lang.Object[]",
+          "kind": "array",
+          "elements": [
+            {
+              "k": "ref",
+              "id": "@4"
+            },
+            {
+              "k": "ref",
+              "id": "@3"
+            },
+            {
+              "k": "ref",
+              "id": "@2"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "i": 25,
+      "threadId": 1,
+      "file": "comparablenatural/Main.java",
+      "line": 15,
+      "event": "call",
+      "frames": [
+        {
+          "method": "toString",
+          "cls": "comparablenatural.Version",
+          "line": 15,
+          "locals": [],
+          "thisRef": "@4"
+        },
+        {
+          "method": "main",
+          "cls": "comparablenatural.Main",
+          "line": 22,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "vs",
+              "type": "List<Version>",
+              "value": {
+                "k": "ref",
+                "id": "@5"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 26,
+      "threadId": 1,
+      "file": "comparablenatural/Main.java",
+      "line": 15,
+      "event": "line"
+    },
+    {
+      "i": 27,
+      "threadId": 1,
+      "file": "comparablenatural/Main.java",
+      "line": 15,
+      "event": "return",
+      "heapChanges": {
+        "@7": {
+          "id": "@7",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "0.9",
+          "interned": false
+        }
+      },
+      "returnValue": {
+        "k": "ref",
+        "id": "@7"
+      }
+    },
+    {
+      "i": 28,
+      "threadId": 1,
+      "file": "comparablenatural/Main.java",
+      "line": 15,
+      "event": "call",
+      "frames": [
+        {
+          "method": "toString",
+          "cls": "comparablenatural.Version",
+          "line": 15,
+          "locals": [],
+          "thisRef": "@3"
+        },
+        {
+          "method": "main",
+          "cls": "comparablenatural.Main",
+          "line": 22,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "vs",
+              "type": "List<Version>",
+              "value": {
+                "k": "ref",
+                "id": "@5"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 29,
+      "threadId": 1,
+      "file": "comparablenatural/Main.java",
+      "line": 15,
+      "event": "line"
+    },
+    {
+      "i": 30,
+      "threadId": 1,
+      "file": "comparablenatural/Main.java",
+      "line": 15,
+      "event": "return",
+      "heapChanges": {
+        "@8": {
+          "id": "@8",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "1.2",
+          "interned": false
+        }
+      },
+      "returnValue": {
+        "k": "ref",
+        "id": "@8"
+      }
+    },
+    {
+      "i": 31,
+      "threadId": 1,
+      "file": "comparablenatural/Main.java",
+      "line": 15,
+      "event": "call",
+      "frames": [
+        {
+          "method": "toString",
+          "cls": "comparablenatural.Version",
+          "line": 15,
+          "locals": [],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "comparablenatural.Main",
+          "line": 22,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "vs",
+              "type": "List<Version>",
+              "value": {
+                "k": "ref",
+                "id": "@5"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 32,
+      "threadId": 1,
+      "file": "comparablenatural/Main.java",
+      "line": 15,
+      "event": "line"
+    },
+    {
+      "i": 33,
+      "threadId": 1,
+      "file": "comparablenatural/Main.java",
+      "line": 15,
+      "event": "return",
+      "heapChanges": {
+        "@9": {
+          "id": "@9",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "1.10",
+          "interned": false
+        }
+      },
+      "returnValue": {
+        "k": "ref",
+        "id": "@9"
+      }
+    },
+    {
+      "i": 34,
+      "threadId": 1,
+      "file": "comparablenatural/Main.java",
+      "line": 22,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "comparablenatural.Main",
+          "line": 22,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "vs",
+              "type": "List<Version>",
+              "value": {
+                "k": "ref",
+                "id": "@5"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 35,
+      "threadId": 1,
+      "file": "comparablenatural/Main.java",
+      "line": 7,
+      "event": "line",
+      "frames": [
+        {
+          "method": "compareTo",
+          "cls": "comparablenatural.Version",
+          "line": 7,
+          "locals": [],
+          "thisRef": "@3"
+        },
+        {
+          "method": "main",
+          "cls": "comparablenatural.Main",
+          "line": 22,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "vs",
+              "type": "List<Version>",
+              "value": {
+                "k": "ref",
+                "id": "@5"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 36,
+      "threadId": 1,
+      "file": "comparablenatural/Main.java",
+      "line": 12,
+      "event": "call",
+      "frames": [
+        {
+          "method": "compareTo",
+          "cls": "comparablenatural.Version",
+          "line": 12,
+          "locals": [
+            {
+              "name": "o",
+              "type": "Version",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            }
+          ],
+          "thisRef": "@3"
+        },
+        {
+          "method": "compareTo",
+          "cls": "comparablenatural.Version",
+          "line": 7,
+          "locals": [],
+          "thisRef": "@3"
+        },
+        {
+          "method": "main",
+          "cls": "comparablenatural.Main",
+          "line": 22,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "vs",
+              "type": "List<Version>",
+              "value": {
+                "k": "ref",
+                "id": "@5"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 37,
+      "threadId": 1,
+      "file": "comparablenatural/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 38,
+      "threadId": 1,
+      "file": "comparablenatural/Main.java",
+      "line": 12,
+      "event": "return",
+      "returnValue": {
+        "k": "prim",
+        "type": "int",
+        "v": 1
+      }
+    },
+    {
+      "i": 39,
+      "threadId": 1,
+      "file": "comparablenatural/Main.java",
+      "line": 7,
+      "event": "line",
+      "frames": [
+        {
+          "method": "compareTo",
+          "cls": "comparablenatural.Version",
+          "line": 7,
+          "locals": [],
+          "thisRef": "@3"
+        },
+        {
+          "method": "main",
+          "cls": "comparablenatural.Main",
+          "line": 22,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "vs",
+              "type": "List<Version>",
+              "value": {
+                "k": "ref",
+                "id": "@5"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 40,
+      "threadId": 1,
+      "file": "comparablenatural/Main.java",
+      "line": 7,
+      "event": "line",
+      "frames": [
+        {
+          "method": "compareTo",
+          "cls": "comparablenatural.Version",
+          "line": 7,
+          "locals": [],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "comparablenatural.Main",
+          "line": 22,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "vs",
+              "type": "List<Version>",
+              "value": {
+                "k": "ref",
+                "id": "@5"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 41,
+      "threadId": 1,
+      "file": "comparablenatural/Main.java",
+      "line": 12,
+      "event": "call",
+      "frames": [
+        {
+          "method": "compareTo",
+          "cls": "comparablenatural.Version",
+          "line": 12,
+          "locals": [
+            {
+              "name": "o",
+              "type": "Version",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            }
+          ],
+          "thisRef": "@2"
+        },
+        {
+          "method": "compareTo",
+          "cls": "comparablenatural.Version",
+          "line": 7,
+          "locals": [],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "comparablenatural.Main",
+          "line": 22,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "vs",
+              "type": "List<Version>",
+              "value": {
+                "k": "ref",
+                "id": "@5"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 42,
+      "threadId": 1,
+      "file": "comparablenatural/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 43,
+      "threadId": 1,
+      "file": "comparablenatural/Main.java",
+      "line": 12,
+      "event": "return",
+      "returnValue": {
+        "k": "prim",
+        "type": "int",
+        "v": 1
+      }
+    },
+    {
+      "i": 44,
+      "threadId": 1,
+      "file": "comparablenatural/Main.java",
+      "line": 7,
+      "event": "line",
+      "frames": [
+        {
+          "method": "compareTo",
+          "cls": "comparablenatural.Version",
+          "line": 7,
+          "locals": [],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "comparablenatural.Main",
+          "line": 22,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "vs",
+              "type": "List<Version>",
+              "value": {
+                "k": "ref",
+                "id": "@5"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 45,
+      "threadId": 1,
+      "file": "comparablenatural/Main.java",
+      "line": 22,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "comparablenatural.Main",
+          "line": 22,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "vs",
+              "type": "List<Version>",
+              "value": {
+                "k": "ref",
+                "id": "@5"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 46,
+      "threadId": 1,
+      "file": "comparablenatural/Main.java",
+      "line": 15,
+      "event": "call",
+      "frames": [
+        {
+          "method": "toString",
+          "cls": "comparablenatural.Version",
+          "line": 15,
+          "locals": [],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "comparablenatural.Main",
+          "line": 22,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "vs",
+              "type": "List<Version>",
+              "value": {
+                "k": "ref",
+                "id": "@5"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 47,
+      "threadId": 1,
+      "file": "comparablenatural/Main.java",
+      "line": 15,
+      "event": "line"
+    },
+    {
+      "i": 48,
+      "threadId": 1,
+      "file": "comparablenatural/Main.java",
+      "line": 15,
+      "event": "return",
+      "heapChanges": {
+        "@10": {
+          "id": "@10",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "1.10",
+          "interned": false
+        }
+      },
+      "returnValue": {
+        "k": "ref",
+        "id": "@10"
+      }
+    },
+    {
+      "i": 49,
+      "threadId": 1,
+      "file": "comparablenatural/Main.java",
+      "line": 22,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "comparablenatural.Main",
+          "line": 22,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "vs",
+              "type": "List<Version>",
+              "value": {
+                "k": "ref",
+                "id": "@5"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 50,
+      "threadId": 1,
+      "file": "comparablenatural/Main.java",
+      "line": 23,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "comparablenatural.Main",
+          "line": 23,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "vs",
+              "type": "List<Version>",
+              "value": {
+                "k": "ref",
+                "id": "@5"
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "[0.9, 1.2, 1.10] max 1.10\n"
+    },
+    {
+      "i": 51,
+      "threadId": 1,
+      "file": "comparablenatural/Main.java",
+      "line": 23,
+      "event": "return"
+    },
+    {
+      "i": 52,
+      "threadId": 1,
+      "file": "comparablenatural/Main.java",
+      "line": 23,
+      "event": "thread-end",
+      "frames": [],
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "TERMINATED",
+          "holds": []
+        }
+      ]
+    }
+  ],
+  "stdout": "[0.9, 1.2, 1.10] max 1.10\n",
+  "stderr": "",
+  "outcome": "ok"
+}

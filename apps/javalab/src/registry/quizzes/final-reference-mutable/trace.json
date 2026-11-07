@@ -1,0 +1,477 @@
+{
+  "version": 1,
+  "source": "recorded",
+  "files": [
+    {
+      "path": "finalreferencemutable/Main.java",
+      "content": "package finalreferencemutable;\n\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class Main {\n    public static void main(String[] args) {\n        final List<String> names = new ArrayList<>();\n        names.add(\"ana\");\n        names.add(\"bo\");\n        names.remove(\"ana\");\n        System.out.println(names);\n    }\n}\n"
+    }
+  ],
+  "mainClass": "finalreferencemutable.Main",
+  "steps": [
+    {
+      "i": 0,
+      "threadId": 1,
+      "file": "finalreferencemutable/Main.java",
+      "line": 8,
+      "event": "thread-start",
+      "snapshot": true,
+      "stacks": [
+        {
+          "threadId": 1,
+          "frames": [
+            {
+              "method": "main",
+              "cls": "finalreferencemutable.Main",
+              "line": 8,
+              "locals": [
+                {
+                  "name": "args",
+                  "type": "String[]",
+                  "value": {
+                    "k": "ref",
+                    "id": "@1"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@1": {
+          "id": "@1",
+          "cls": "java.lang.String[]",
+          "kind": "array",
+          "elements": []
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 1,
+      "threadId": 1,
+      "file": "finalreferencemutable/Main.java",
+      "line": 9,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "finalreferencemutable.Main",
+          "line": 9,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "names",
+              "type": "List<String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.ArrayList",
+          "kind": "object",
+          "fields": {
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            },
+            "elementData": {
+              "k": "ref",
+              "id": "@3"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            }
+          },
+          "renderHint": "java.util.ArrayList"
+        },
+        "@3": {
+          "id": "@3",
+          "cls": "java.lang.Object[]",
+          "kind": "array",
+          "elements": []
+        }
+      }
+    },
+    {
+      "i": 2,
+      "threadId": 1,
+      "file": "finalreferencemutable/Main.java",
+      "line": 10,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "finalreferencemutable.Main",
+          "line": 10,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "names",
+              "type": "List<String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.ArrayList",
+          "kind": "object",
+          "fields": {
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 1
+            },
+            "elementData": {
+              "k": "ref",
+              "id": "@4"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 1
+            }
+          },
+          "renderHint": "java.util.ArrayList"
+        },
+        "@4": {
+          "id": "@4",
+          "cls": "java.lang.Object[]",
+          "kind": "array",
+          "elements": [
+            {
+              "k": "ref",
+              "id": "@5"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            }
+          ]
+        },
+        "@5": {
+          "id": "@5",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "ana",
+          "interned": true
+        }
+      }
+    },
+    {
+      "i": 3,
+      "threadId": 1,
+      "file": "finalreferencemutable/Main.java",
+      "line": 11,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "finalreferencemutable.Main",
+          "line": 11,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "names",
+              "type": "List<String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.ArrayList",
+          "kind": "object",
+          "fields": {
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 2
+            },
+            "elementData": {
+              "k": "ref",
+              "id": "@4"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 2
+            }
+          },
+          "renderHint": "java.util.ArrayList"
+        },
+        "@4": {
+          "id": "@4",
+          "cls": "java.lang.Object[]",
+          "kind": "array",
+          "elements": [
+            {
+              "k": "ref",
+              "id": "@5"
+            },
+            {
+              "k": "ref",
+              "id": "@6"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            }
+          ]
+        },
+        "@6": {
+          "id": "@6",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "bo",
+          "interned": true
+        }
+      }
+    },
+    {
+      "i": 4,
+      "threadId": 1,
+      "file": "finalreferencemutable/Main.java",
+      "line": 12,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "finalreferencemutable.Main",
+          "line": 12,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "names",
+              "type": "List<String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.ArrayList",
+          "kind": "object",
+          "fields": {
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 3
+            },
+            "elementData": {
+              "k": "ref",
+              "id": "@4"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 1
+            }
+          },
+          "renderHint": "java.util.ArrayList"
+        },
+        "@4": {
+          "id": "@4",
+          "cls": "java.lang.Object[]",
+          "kind": "array",
+          "elements": [
+            {
+              "k": "ref",
+              "id": "@6"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "i": 5,
+      "threadId": 1,
+      "file": "finalreferencemutable/Main.java",
+      "line": 13,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "finalreferencemutable.Main",
+          "line": 13,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "names",
+              "type": "List<String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "[bo]\n"
+    },
+    {
+      "i": 6,
+      "threadId": 1,
+      "file": "finalreferencemutable/Main.java",
+      "line": 13,
+      "event": "return"
+    },
+    {
+      "i": 7,
+      "threadId": 1,
+      "file": "finalreferencemutable/Main.java",
+      "line": 13,
+      "event": "thread-end",
+      "frames": [],
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "TERMINATED",
+          "holds": []
+        }
+      ]
+    }
+  ],
+  "stdout": "[bo]\n",
+  "stderr": "",
+  "outcome": "ok"
+}

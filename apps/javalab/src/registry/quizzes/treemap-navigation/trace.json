@@ -1,0 +1,716 @@
+{
+  "version": 1,
+  "source": "recorded",
+  "files": [
+    {
+      "path": "treemapnavigation/Main.java",
+      "content": "package treemapnavigation;\n\nimport java.util.TreeMap;\n\npublic class Main {\n    public static void main(String[] args) {\n        TreeMap<Integer, String> fees = new TreeMap<>();\n        fees.put(0, \"free\");\n        fees.put(60, \"1h\");\n        fees.put(180, \"3h\");\n        System.out.println(fees.floorEntry(90).getValue());\n        System.out.println(fees.ceilingKey(61));\n        System.out.println(fees.headMap(60));\n    }\n}\n"
+    }
+  ],
+  "mainClass": "treemapnavigation.Main",
+  "steps": [
+    {
+      "i": 0,
+      "threadId": 1,
+      "file": "treemapnavigation/Main.java",
+      "line": 7,
+      "event": "thread-start",
+      "snapshot": true,
+      "stacks": [
+        {
+          "threadId": 1,
+          "frames": [
+            {
+              "method": "main",
+              "cls": "treemapnavigation.Main",
+              "line": 7,
+              "locals": [
+                {
+                  "name": "args",
+                  "type": "String[]",
+                  "value": {
+                    "k": "ref",
+                    "id": "@1"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@1": {
+          "id": "@1",
+          "cls": "java.lang.String[]",
+          "kind": "array",
+          "elements": []
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 1,
+      "threadId": 1,
+      "file": "treemapnavigation/Main.java",
+      "line": 8,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "treemapnavigation.Main",
+          "line": 8,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "fees",
+              "type": "TreeMap<Integer, String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.TreeMap",
+          "kind": "object",
+          "fields": {
+            "keySet": {
+              "k": "null"
+            },
+            "values": {
+              "k": "null"
+            },
+            "comparator": {
+              "k": "null"
+            },
+            "root": {
+              "k": "null"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            },
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            },
+            "entrySet": {
+              "k": "null"
+            },
+            "navigableKeySet": {
+              "k": "null"
+            },
+            "descendingMap": {
+              "k": "null"
+            }
+          },
+          "renderHint": "java.util.TreeMap"
+        }
+      }
+    },
+    {
+      "i": 2,
+      "threadId": 1,
+      "file": "treemapnavigation/Main.java",
+      "line": 9,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "treemapnavigation.Main",
+          "line": 9,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "fees",
+              "type": "TreeMap<Integer, String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.TreeMap",
+          "kind": "object",
+          "fields": {
+            "keySet": {
+              "k": "null"
+            },
+            "values": {
+              "k": "null"
+            },
+            "comparator": {
+              "k": "null"
+            },
+            "root": {
+              "k": "ref",
+              "id": "@3"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 1
+            },
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 1
+            },
+            "entrySet": {
+              "k": "null"
+            },
+            "navigableKeySet": {
+              "k": "null"
+            },
+            "descendingMap": {
+              "k": "null"
+            }
+          },
+          "renderHint": "java.util.TreeMap"
+        },
+        "@3": {
+          "id": "@3",
+          "cls": "java.util.TreeMap$Entry",
+          "kind": "object",
+          "fields": {
+            "key": {
+              "k": "ref",
+              "id": "@4"
+            },
+            "value": {
+              "k": "ref",
+              "id": "@5"
+            },
+            "left": {
+              "k": "null"
+            },
+            "right": {
+              "k": "null"
+            },
+            "parent": {
+              "k": "null"
+            },
+            "color": {
+              "k": "prim",
+              "type": "boolean",
+              "v": true
+            }
+          }
+        },
+        "@4": {
+          "id": "@4",
+          "cls": "java.lang.Integer",
+          "kind": "boxed",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            }
+          }
+        },
+        "@5": {
+          "id": "@5",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "free",
+          "interned": true
+        }
+      }
+    },
+    {
+      "i": 3,
+      "threadId": 1,
+      "file": "treemapnavigation/Main.java",
+      "line": 10,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "treemapnavigation.Main",
+          "line": 10,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "fees",
+              "type": "TreeMap<Integer, String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.TreeMap",
+          "kind": "object",
+          "fields": {
+            "keySet": {
+              "k": "null"
+            },
+            "values": {
+              "k": "null"
+            },
+            "comparator": {
+              "k": "null"
+            },
+            "root": {
+              "k": "ref",
+              "id": "@3"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 2
+            },
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 2
+            },
+            "entrySet": {
+              "k": "null"
+            },
+            "navigableKeySet": {
+              "k": "null"
+            },
+            "descendingMap": {
+              "k": "null"
+            }
+          },
+          "renderHint": "java.util.TreeMap"
+        },
+        "@3": {
+          "id": "@3",
+          "cls": "java.util.TreeMap$Entry",
+          "kind": "object",
+          "fields": {
+            "key": {
+              "k": "ref",
+              "id": "@4"
+            },
+            "value": {
+              "k": "ref",
+              "id": "@5"
+            },
+            "left": {
+              "k": "null"
+            },
+            "right": {
+              "k": "ref",
+              "id": "@6"
+            },
+            "parent": {
+              "k": "null"
+            },
+            "color": {
+              "k": "prim",
+              "type": "boolean",
+              "v": true
+            }
+          }
+        },
+        "@6": {
+          "id": "@6",
+          "cls": "java.util.TreeMap$Entry",
+          "kind": "object",
+          "fields": {
+            "key": {
+              "k": "ref",
+              "id": "@7"
+            },
+            "value": {
+              "k": "ref",
+              "id": "@8"
+            },
+            "left": {
+              "k": "null"
+            },
+            "right": {
+              "k": "null"
+            },
+            "parent": {
+              "k": "ref",
+              "id": "@3"
+            },
+            "color": {
+              "k": "prim",
+              "type": "boolean",
+              "v": false
+            }
+          }
+        },
+        "@7": {
+          "id": "@7",
+          "cls": "java.lang.Integer",
+          "kind": "boxed",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 60
+            }
+          }
+        },
+        "@8": {
+          "id": "@8",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "1h",
+          "interned": true
+        }
+      }
+    },
+    {
+      "i": 4,
+      "threadId": 1,
+      "file": "treemapnavigation/Main.java",
+      "line": 11,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "treemapnavigation.Main",
+          "line": 11,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "fees",
+              "type": "TreeMap<Integer, String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.TreeMap",
+          "kind": "object",
+          "fields": {
+            "keySet": {
+              "k": "null"
+            },
+            "values": {
+              "k": "null"
+            },
+            "comparator": {
+              "k": "null"
+            },
+            "root": {
+              "k": "ref",
+              "id": "@6"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 3
+            },
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 3
+            },
+            "entrySet": {
+              "k": "null"
+            },
+            "navigableKeySet": {
+              "k": "null"
+            },
+            "descendingMap": {
+              "k": "null"
+            }
+          },
+          "renderHint": "java.util.TreeMap"
+        },
+        "@6": {
+          "id": "@6",
+          "cls": "java.util.TreeMap$Entry",
+          "kind": "object",
+          "fields": {
+            "key": {
+              "k": "ref",
+              "id": "@7"
+            },
+            "value": {
+              "k": "ref",
+              "id": "@8"
+            },
+            "left": {
+              "k": "ref",
+              "id": "@3"
+            },
+            "right": {
+              "k": "ref",
+              "id": "@9"
+            },
+            "parent": {
+              "k": "null"
+            },
+            "color": {
+              "k": "prim",
+              "type": "boolean",
+              "v": true
+            }
+          }
+        },
+        "@3": {
+          "id": "@3",
+          "cls": "java.util.TreeMap$Entry",
+          "kind": "object",
+          "fields": {
+            "key": {
+              "k": "ref",
+              "id": "@4"
+            },
+            "value": {
+              "k": "ref",
+              "id": "@5"
+            },
+            "left": {
+              "k": "null"
+            },
+            "right": {
+              "k": "null"
+            },
+            "parent": {
+              "k": "ref",
+              "id": "@6"
+            },
+            "color": {
+              "k": "prim",
+              "type": "boolean",
+              "v": false
+            }
+          }
+        },
+        "@9": {
+          "id": "@9",
+          "cls": "java.util.TreeMap$Entry",
+          "kind": "object",
+          "fields": {
+            "key": {
+              "k": "ref",
+              "id": "@10"
+            },
+            "value": {
+              "k": "ref",
+              "id": "@11"
+            },
+            "left": {
+              "k": "null"
+            },
+            "right": {
+              "k": "null"
+            },
+            "parent": {
+              "k": "ref",
+              "id": "@6"
+            },
+            "color": {
+              "k": "prim",
+              "type": "boolean",
+              "v": false
+            }
+          }
+        },
+        "@10": {
+          "id": "@10",
+          "cls": "java.lang.Integer",
+          "kind": "boxed",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 180
+            }
+          }
+        },
+        "@11": {
+          "id": "@11",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "3h",
+          "interned": true
+        }
+      }
+    },
+    {
+      "i": 5,
+      "threadId": 1,
+      "file": "treemapnavigation/Main.java",
+      "line": 12,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "treemapnavigation.Main",
+          "line": 12,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "fees",
+              "type": "TreeMap<Integer, String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "1h\n"
+    },
+    {
+      "i": 6,
+      "threadId": 1,
+      "file": "treemapnavigation/Main.java",
+      "line": 13,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "treemapnavigation.Main",
+          "line": 13,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "fees",
+              "type": "TreeMap<Integer, String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "180\n"
+    },
+    {
+      "i": 7,
+      "threadId": 1,
+      "file": "treemapnavigation/Main.java",
+      "line": 14,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "treemapnavigation.Main",
+          "line": 14,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "fees",
+              "type": "TreeMap<Integer, String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "{0=free}\n"
+    },
+    {
+      "i": 8,
+      "threadId": 1,
+      "file": "treemapnavigation/Main.java",
+      "line": 14,
+      "event": "return"
+    },
+    {
+      "i": 9,
+      "threadId": 1,
+      "file": "treemapnavigation/Main.java",
+      "line": 14,
+      "event": "thread-end",
+      "frames": [],
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "TERMINATED",
+          "holds": []
+        }
+      ]
+    }
+  ],
+  "stdout": "1h\n180\n{0=free}\n",
+  "stderr": "",
+  "outcome": "ok"
+}

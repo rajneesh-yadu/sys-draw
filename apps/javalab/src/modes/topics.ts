@@ -6,7 +6,7 @@
 import type { Attempt, SubjectKind } from '@repo/platform';
 import { LESSON_TRACKS, TOPIC_IDS, type ModeId, type TopicId } from '@/core';
 import { LESSON_TRACK_LABELS, type JavaLabRegistry } from '@/registry';
-import { predictItems } from './practice';
+import { predictItems, predictTopic } from './practice';
 
 export const TOPIC_LABELS: Record<TopicId, string> = {
   ...LESSON_TRACK_LABELS,
@@ -26,7 +26,10 @@ export function topicOf(
     case 'quiz': {
       const lesson = registry.lessons().find((l) => l.predict?.some((q) => q.id === id));
       if (lesson) return lesson.track;
-      return registry.quizzes().some((q) => q.id === id) ? 'core' : undefined;
+      const quiz = registry.quizzes().find((q) => q.id === id);
+      if (!quiz) return undefined;
+      const linked = quiz.lesson && registry.lessons().find((l) => l.id === quiz.lesson);
+      return linked ? linked.track : (quiz.topic ?? 'core');
     }
     case 'pattern':
       return registry.patterns().some((p) => p.id === id) ? 'patterns' : undefined;
@@ -69,7 +72,7 @@ export function topicItems(registry: JavaLabRegistry, topic: TopicId): Suggestio
       .sort((a, b) => a.level - b.level || a.title.localeCompare(b.title))) {
       out.push({ mode: 'learn', kind: 'lesson', id: l.id, title: l.title });
     }
-    for (const p of predictItems(registry).filter((p) => p.lesson?.track === topic)) {
+    for (const p of predictItems(registry).filter((p) => predictTopic(p) === topic)) {
       out.push({ mode: 'predict', kind: 'quiz', id: p.quiz.id, title: p.quiz.prompt });
     }
   }

@@ -2,11 +2,13 @@
  * Predict: read a snippet, choose the output (or the answer), then watch the recorded trace.
  * One board walks through the questions: "Next question" loads the next one not yet answered
  * right first time. Success: an answer; a first-try right answer scores 100 and extends the
- * streak (counted over the recorded Predict attempts).
+ * streak (counted over the recorded Predict attempts). In a random practice set (J21) "Next"
+ * walks the set instead, and the panel shows the set's score when every question is answered.
  */
 import { defineMode } from '@repo/platform';
 import { completeOnce, subjectOf, targetOf, uniqueEffects } from '../controller-kit';
 import { nextPredictItem, predictItems, predictStreak, type PredictItem } from '../practice';
+import { nextInSet, setProgress, type SetProgress } from '../practice-set';
 import { attemptIdOf, type ModeContext, type ModeEffect, type ModeStateBase } from '../types';
 
 export interface PredictState extends ModeStateBase {
@@ -22,6 +24,10 @@ export interface PredictState extends ModeStateBase {
   total: number;
   mastered: number;
   hasTrace: boolean;
+  /** The practice set this question belongs to, if any (J21). */
+  set?: SetProgress | undefined;
+  /** Set questions answered wrong first time, with the lesson that explains each (J21). */
+  missed: { quizId: string; prompt: string; lesson?: { id: string; title: string } | undefined }[];
 }
 
 function derive(ctx: ModeContext, effects: ModeEffect[] = []): PredictState {
@@ -41,6 +47,9 @@ function derive(ctx: ModeContext, effects: ModeEffect[] = []): PredictState {
       : '';
   const { current, best } = predictStreak(ctx.attempts.filter((a) => a.id !== own));
   const all = predictItems(ctx.registry);
+  const set = ctx.board.practice?.set
+    ? setProgress(ctx.board.practice.set, ctx.board.practice.id)
+    : undefined;
   const mastered = new Set(
     ctx.attempts
       .filter((a) => a.mode === 'predict' && a.completed && a.score === 100)
@@ -57,6 +66,19 @@ function derive(ctx: ModeContext, effects: ModeEffect[] = []): PredictState {
     total: all.length,
     mastered: all.filter((p) => mastered.has(p.quiz.id)).length,
     hasTrace: t?.item.trace !== undefined,
+    set,
+    missed: (set?.missed ?? []).flatMap((id) => {
+      const p = all.find((x) => x.quiz.id === id);
+      return p
+        ? [
+            {
+              quizId: id,
+              prompt: p.quiz.prompt,
+              lesson: p.lesson && { id: p.lesson.id, title: p.lesson.title },
+            },
+          ]
+        : [];
+    }),
   };
 }
 
@@ -83,6 +105,22 @@ export default defineMode<PredictState, ModeContext, 'predict'>({
     }
     if (action.type === 'open-trace' && s.hasTrace) {
       return derive(ctx, [...s.effects, { type: 'open-trace' }]);
+    }
+    if (action.type === 'next' && ctx.board.practice?.set) {
+      const id = nextInSet(ctx.board.practice.set, s.item?.quiz.id);
+      return id ? derive(ctx, [...s.effects, { type: 'load-quiz', quizId: id }]) : s;
+    }
+    if (action.type === 'new-set') {
+      const set = ctx.board.practice?.set;
+      const topic = typeof action.topic === 'string' ? action.topic : (set?.topic ?? 'all');
+      const size = typeof action.size === 'number' ? action.size : (set?.ids.length ?? 10);
+      return derive(ctx, [
+        ...s.effects,
+        { type: 'start-set', topic: topic as SetProgress['topic'], size },
+      ]);
+    }
+    if (action.type === 'open-lesson' && typeof action.lessonId === 'string') {
+      return derive(ctx, [...s.effects, { type: 'open-lesson', lessonId: action.lessonId }]);
     }
     if (action.type === 'next') {
       const next = nextPredictItem(predictItems(ctx.registry), ctx.attempts, s.item?.quiz.id);

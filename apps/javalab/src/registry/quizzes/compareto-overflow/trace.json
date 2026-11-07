@@ -1,0 +1,513 @@
+{
+  "version": 1,
+  "source": "recorded",
+  "files": [
+    {
+      "path": "comparetooverflow/Main.java",
+      "content": "package comparetooverflow;\n\nimport java.util.ArrayList;\nimport java.util.Comparator;\nimport java.util.List;\n\npublic class Main {\n    public static void main(String[] args) {\n        Comparator<Integer> byValue = (a, b) -> a - b;\n        List<Integer> values = new ArrayList<>(List.of(Integer.MAX_VALUE, -10, 0));\n        values.sort(byValue);\n        System.out.println(values);\n    }\n}\n"
+    }
+  ],
+  "mainClass": "comparetooverflow.Main",
+  "steps": [
+    {
+      "i": 0,
+      "threadId": 1,
+      "file": "comparetooverflow/Main.java",
+      "line": 9,
+      "event": "thread-start",
+      "snapshot": true,
+      "stacks": [
+        {
+          "threadId": 1,
+          "frames": [
+            {
+              "method": "main",
+              "cls": "comparetooverflow.Main",
+              "line": 9,
+              "locals": [
+                {
+                  "name": "args",
+                  "type": "String[]",
+                  "value": {
+                    "k": "ref",
+                    "id": "@1"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@1": {
+          "id": "@1",
+          "cls": "java.lang.String[]",
+          "kind": "array",
+          "elements": []
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 1,
+      "threadId": 1,
+      "file": "comparetooverflow/Main.java",
+      "line": 10,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "comparetooverflow.Main",
+          "line": 10,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "byValue",
+              "type": "Comparator<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "comparetooverflow.Main$$Lambda",
+          "kind": "lambda",
+          "fields": {}
+        }
+      }
+    },
+    {
+      "i": 2,
+      "threadId": 1,
+      "file": "comparetooverflow/Main.java",
+      "line": 11,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "comparetooverflow.Main",
+          "line": 11,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "byValue",
+              "type": "Comparator<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "values",
+              "type": "List<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@3": {
+          "id": "@3",
+          "cls": "java.util.ArrayList",
+          "kind": "object",
+          "fields": {
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            },
+            "elementData": {
+              "k": "ref",
+              "id": "@4"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 3
+            }
+          },
+          "renderHint": "java.util.ArrayList"
+        },
+        "@4": {
+          "id": "@4",
+          "cls": "java.lang.Object[]",
+          "kind": "array",
+          "elements": [
+            {
+              "k": "ref",
+              "id": "@5"
+            },
+            {
+              "k": "ref",
+              "id": "@6"
+            },
+            {
+              "k": "ref",
+              "id": "@7"
+            }
+          ]
+        },
+        "@5": {
+          "id": "@5",
+          "cls": "java.lang.Integer",
+          "kind": "boxed",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 2147483647
+            }
+          }
+        },
+        "@6": {
+          "id": "@6",
+          "cls": "java.lang.Integer",
+          "kind": "boxed",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": -10
+            }
+          }
+        },
+        "@7": {
+          "id": "@7",
+          "cls": "java.lang.Integer",
+          "kind": "boxed",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 3,
+      "threadId": 1,
+      "file": "comparetooverflow/Main.java",
+      "line": 9,
+      "event": "call",
+      "frames": [
+        {
+          "method": "lambda$main$0",
+          "cls": "comparetooverflow.Main",
+          "line": 9,
+          "locals": [
+            {
+              "name": "a",
+              "type": "Integer",
+              "value": {
+                "k": "ref",
+                "id": "@6"
+              }
+            },
+            {
+              "name": "b",
+              "type": "Integer",
+              "value": {
+                "k": "ref",
+                "id": "@5"
+              }
+            }
+          ]
+        },
+        {
+          "method": "main",
+          "cls": "comparetooverflow.Main",
+          "line": 11,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "byValue",
+              "type": "Comparator<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "values",
+              "type": "List<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 4,
+      "threadId": 1,
+      "file": "comparetooverflow/Main.java",
+      "line": 9,
+      "event": "line"
+    },
+    {
+      "i": 5,
+      "threadId": 1,
+      "file": "comparetooverflow/Main.java",
+      "line": 9,
+      "event": "return",
+      "returnValue": {
+        "k": "prim",
+        "type": "int",
+        "v": 2147483639
+      }
+    },
+    {
+      "i": 6,
+      "threadId": 1,
+      "file": "comparetooverflow/Main.java",
+      "line": 9,
+      "event": "call",
+      "frames": [
+        {
+          "method": "lambda$main$0",
+          "cls": "comparetooverflow.Main",
+          "line": 9,
+          "locals": [
+            {
+              "name": "a",
+              "type": "Integer",
+              "value": {
+                "k": "ref",
+                "id": "@7"
+              }
+            },
+            {
+              "name": "b",
+              "type": "Integer",
+              "value": {
+                "k": "ref",
+                "id": "@6"
+              }
+            }
+          ]
+        },
+        {
+          "method": "main",
+          "cls": "comparetooverflow.Main",
+          "line": 11,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "byValue",
+              "type": "Comparator<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "values",
+              "type": "List<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 7,
+      "threadId": 1,
+      "file": "comparetooverflow/Main.java",
+      "line": 9,
+      "event": "line"
+    },
+    {
+      "i": 8,
+      "threadId": 1,
+      "file": "comparetooverflow/Main.java",
+      "line": 9,
+      "event": "return",
+      "returnValue": {
+        "k": "prim",
+        "type": "int",
+        "v": 10
+      }
+    },
+    {
+      "i": 9,
+      "threadId": 1,
+      "file": "comparetooverflow/Main.java",
+      "line": 12,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "comparetooverflow.Main",
+          "line": 12,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "byValue",
+              "type": "Comparator<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "values",
+              "type": "List<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@3": {
+          "id": "@3",
+          "cls": "java.util.ArrayList",
+          "kind": "object",
+          "fields": {
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 1
+            },
+            "elementData": {
+              "k": "ref",
+              "id": "@4"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 3
+            }
+          },
+          "renderHint": "java.util.ArrayList"
+        }
+      }
+    },
+    {
+      "i": 10,
+      "threadId": 1,
+      "file": "comparetooverflow/Main.java",
+      "line": 13,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "comparetooverflow.Main",
+          "line": 13,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "byValue",
+              "type": "Comparator<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "values",
+              "type": "List<Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "[2147483647, -10, 0]\n"
+    },
+    {
+      "i": 11,
+      "threadId": 1,
+      "file": "comparetooverflow/Main.java",
+      "line": 13,
+      "event": "return"
+    },
+    {
+      "i": 12,
+      "threadId": 1,
+      "file": "comparetooverflow/Main.java",
+      "line": 13,
+      "event": "thread-end",
+      "frames": [],
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "TERMINATED",
+          "holds": []
+        }
+      ]
+    }
+  ],
+  "stdout": "[2147483647, -10, 0]\n",
+  "stderr": "",
+  "outcome": "ok"
+}

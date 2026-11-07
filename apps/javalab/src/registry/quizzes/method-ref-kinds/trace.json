@@ -1,0 +1,407 @@
+{
+  "version": 1,
+  "source": "recorded",
+  "files": [
+    {
+      "path": "methodrefkinds/Main.java",
+      "content": "package methodrefkinds;\n\nimport java.util.List;\nimport java.util.function.BiFunction;\nimport java.util.function.Function;\nimport java.util.function.Supplier;\nimport java.util.ArrayList;\n\npublic class Main {\n    public static void main(String[] args) {\n        Function<String, Integer> parse = Integer::parseInt;\n        Function<String, String> upper = String::toUpperCase;\n        BiFunction<String, String, Boolean> starts = String::startsWith;\n        Supplier<List<String>> fresh = ArrayList::new;\n        System.out.println(parse.apply(\"41\") + 1);\n        System.out.println(upper.apply(\"ok\") + \" \" + starts.apply(\"java\", \"ja\") + \" \" + fresh.get().size());\n    }\n}\n"
+    }
+  ],
+  "mainClass": "methodrefkinds.Main",
+  "steps": [
+    {
+      "i": 0,
+      "threadId": 1,
+      "file": "methodrefkinds/Main.java",
+      "line": 11,
+      "event": "thread-start",
+      "snapshot": true,
+      "stacks": [
+        {
+          "threadId": 1,
+          "frames": [
+            {
+              "method": "main",
+              "cls": "methodrefkinds.Main",
+              "line": 11,
+              "locals": [
+                {
+                  "name": "args",
+                  "type": "String[]",
+                  "value": {
+                    "k": "ref",
+                    "id": "@1"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@1": {
+          "id": "@1",
+          "cls": "java.lang.String[]",
+          "kind": "array",
+          "elements": []
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 1,
+      "threadId": 1,
+      "file": "methodrefkinds/Main.java",
+      "line": 12,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "methodrefkinds.Main",
+          "line": 12,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "parse",
+              "type": "Function<String, Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "methodrefkinds.Main$$Lambda",
+          "kind": "lambda",
+          "fields": {}
+        }
+      }
+    },
+    {
+      "i": 2,
+      "threadId": 1,
+      "file": "methodrefkinds/Main.java",
+      "line": 13,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "methodrefkinds.Main",
+          "line": 13,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "parse",
+              "type": "Function<String, Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "upper",
+              "type": "Function<String, String>",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@3": {
+          "id": "@3",
+          "cls": "methodrefkinds.Main$$Lambda",
+          "kind": "lambda",
+          "fields": {}
+        }
+      }
+    },
+    {
+      "i": 3,
+      "threadId": 1,
+      "file": "methodrefkinds/Main.java",
+      "line": 14,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "methodrefkinds.Main",
+          "line": 14,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "parse",
+              "type": "Function<String, Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "upper",
+              "type": "Function<String, String>",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            },
+            {
+              "name": "starts",
+              "type": "BiFunction<String, String, Boolean>",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@4": {
+          "id": "@4",
+          "cls": "methodrefkinds.Main$$Lambda",
+          "kind": "lambda",
+          "fields": {}
+        }
+      }
+    },
+    {
+      "i": 4,
+      "threadId": 1,
+      "file": "methodrefkinds/Main.java",
+      "line": 15,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "methodrefkinds.Main",
+          "line": 15,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "parse",
+              "type": "Function<String, Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "upper",
+              "type": "Function<String, String>",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            },
+            {
+              "name": "starts",
+              "type": "BiFunction<String, String, Boolean>",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            },
+            {
+              "name": "fresh",
+              "type": "Supplier<List<String>>",
+              "value": {
+                "k": "ref",
+                "id": "@5"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@5": {
+          "id": "@5",
+          "cls": "methodrefkinds.Main$$Lambda",
+          "kind": "lambda",
+          "fields": {}
+        }
+      }
+    },
+    {
+      "i": 5,
+      "threadId": 1,
+      "file": "methodrefkinds/Main.java",
+      "line": 16,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "methodrefkinds.Main",
+          "line": 16,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "parse",
+              "type": "Function<String, Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "upper",
+              "type": "Function<String, String>",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            },
+            {
+              "name": "starts",
+              "type": "BiFunction<String, String, Boolean>",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            },
+            {
+              "name": "fresh",
+              "type": "Supplier<List<String>>",
+              "value": {
+                "k": "ref",
+                "id": "@5"
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "42\n"
+    },
+    {
+      "i": 6,
+      "threadId": 1,
+      "file": "methodrefkinds/Main.java",
+      "line": 17,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "methodrefkinds.Main",
+          "line": 17,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "parse",
+              "type": "Function<String, Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "upper",
+              "type": "Function<String, String>",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            },
+            {
+              "name": "starts",
+              "type": "BiFunction<String, String, Boolean>",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            },
+            {
+              "name": "fresh",
+              "type": "Supplier<List<String>>",
+              "value": {
+                "k": "ref",
+                "id": "@5"
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "OK true 0\n"
+    },
+    {
+      "i": 7,
+      "threadId": 1,
+      "file": "methodrefkinds/Main.java",
+      "line": 17,
+      "event": "return"
+    },
+    {
+      "i": 8,
+      "threadId": 1,
+      "file": "methodrefkinds/Main.java",
+      "line": 17,
+      "event": "thread-end",
+      "frames": [],
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "TERMINATED",
+          "holds": []
+        }
+      ]
+    }
+  ],
+  "stdout": "42\nOK true 0\n",
+  "stderr": "",
+  "outcome": "ok"
+}

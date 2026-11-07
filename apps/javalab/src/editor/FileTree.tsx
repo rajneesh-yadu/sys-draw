@@ -2,7 +2,7 @@
  * The board's files as a package tree: add a file (in the root or a package), rename and delete
  * files. Names are typed inline; Enter commits, Escape cancels.
  */
-import { useRef, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import type { DispatchResult } from '@repo/platform';
 import { uiClasses } from '@repo/platform/ui';
 import { buildFileTree, folderOf, normalizeNewPath, type TreeFolder } from './paths';
@@ -23,6 +23,7 @@ type Editing = { kind: 'add'; folder: string } | { kind: 'rename'; path: string 
 export function FileTree(props: FileTreeProps) {
   const { paths, activePath, errorCounts, onOpen } = props;
   const [editing, setEditing] = useState<Editing>(null);
+  const idBase = useId();
   const tree = buildFileTree(paths.map((path) => ({ path })));
 
   const commit = (text: string) => {
@@ -52,14 +53,23 @@ export function FileTree(props: FileTreeProps) {
           key={f.path}
           role="treeitem"
           aria-expanded
-          aria-label={`package ${f.path.replace(/\//g, '.')}`}
+          aria-labelledby={`pkgk-${idBase}-${f.path} pkg-${idBase}-${f.path}`}
         >
           <div
             className="group flex items-center gap-1 text-slate-500"
             style={{ paddingLeft: depth * 10 }}
           >
             <span aria-hidden>▾</span>
-            <span className="truncate">{f.name}</span>
+            <span id={`pkgk-${idBase}-${f.path}`} className="sr-only">
+              package
+            </span>
+            <span
+              id={`pkg-${idBase}-${f.path}`}
+              className="truncate"
+              title={`package ${f.path.replace(/\//g, '.')}`}
+            >
+              {f.name}
+            </span>
             <button
               type="button"
               className="ml-auto hidden rounded px-1 hover:bg-slate-200 group-hover:inline dark:hover:bg-slate-800"
@@ -100,7 +110,7 @@ export function FileTree(props: FileTreeProps) {
           >
             <button
               type="button"
-              className="min-w-0 flex-1 truncate text-left font-mono"
+              className="min-h-6 min-w-0 flex-1 truncate text-left font-mono"
               onClick={() => onOpen(file.path)}
               onDoubleClick={() => setEditing({ kind: 'rename', path: file.path })}
               title={file.path}

@@ -33,17 +33,20 @@ export function QuizOptions({
   chosen,
   locked,
   onAnswer,
+  numbered = false,
 }: {
   quiz: Quiz;
   chosen: readonly string[];
   /** No more answers (answered right, or Predict's one answer). */
   locked: boolean;
   onAnswer(option: string): void;
+  /** Show 1, 2, 3… before the options (the number keys answer, J21). */
+  numbered?: boolean;
 }) {
   const answered = chosen.length > 0;
   return (
     <div role="group" aria-label={quiz.prompt} className="flex flex-col gap-1">
-      {(quiz.options ?? []).map((o) => {
+      {(quiz.options ?? []).map((o, i) => {
         const picked = chosen.includes(o);
         const right = o === quiz.answer;
         const show = answered && (locked || picked);
@@ -62,9 +65,15 @@ export function QuizOptions({
             aria-pressed={picked}
             data-correct={show ? String(right) : undefined}
             onClick={() => onAnswer(o)}
-            className={`rounded border px-2 py-1 text-left font-mono text-[11px] whitespace-pre-wrap ${tone}`}
+            aria-keyshortcuts={numbered && i < 9 ? String(i + 1) : undefined}
+            className={`flex gap-2 rounded border px-2 py-1 text-left font-mono text-[11px] whitespace-pre-wrap ${tone}`}
           >
-            {o}
+            {numbered && i < 9 && (
+              <span aria-hidden="true" className="shrink-0 font-sans text-slate-500">
+                {i + 1}
+              </span>
+            )}
+            <span>{o}</span>
           </button>
         );
       })}

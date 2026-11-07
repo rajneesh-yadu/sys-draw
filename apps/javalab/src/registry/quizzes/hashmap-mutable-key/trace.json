@@ -1,0 +1,619 @@
+{
+  "version": 1,
+  "source": "recorded",
+  "files": [
+    {
+      "path": "hashmapmutablekey/Main.java",
+      "content": "package hashmapmutablekey;\n\nimport java.util.ArrayList;\nimport java.util.HashMap;\nimport java.util.List;\nimport java.util.Map;\n\npublic class Main {\n    public static void main(String[] args) {\n        List<String> key = new ArrayList<>(List.of(\"a\"));\n        Map<List<String>, String> m = new HashMap<>();\n        m.put(key, \"found\");\n        key.add(\"b\");\n        System.out.println(m.get(key));\n        System.out.println(m.get(List.of(\"a\")));\n        System.out.println(m.size());\n    }\n}\n"
+    }
+  ],
+  "mainClass": "hashmapmutablekey.Main",
+  "steps": [
+    {
+      "i": 0,
+      "threadId": 1,
+      "file": "hashmapmutablekey/Main.java",
+      "line": 10,
+      "event": "thread-start",
+      "snapshot": true,
+      "stacks": [
+        {
+          "threadId": 1,
+          "frames": [
+            {
+              "method": "main",
+              "cls": "hashmapmutablekey.Main",
+              "line": 10,
+              "locals": [
+                {
+                  "name": "args",
+                  "type": "String[]",
+                  "value": {
+                    "k": "ref",
+                    "id": "@1"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@1": {
+          "id": "@1",
+          "cls": "java.lang.String[]",
+          "kind": "array",
+          "elements": []
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 1,
+      "threadId": 1,
+      "file": "hashmapmutablekey/Main.java",
+      "line": 11,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "hashmapmutablekey.Main",
+          "line": 11,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "key",
+              "type": "List<String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.ArrayList",
+          "kind": "object",
+          "fields": {
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            },
+            "elementData": {
+              "k": "ref",
+              "id": "@3"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 1
+            }
+          },
+          "renderHint": "java.util.ArrayList"
+        },
+        "@3": {
+          "id": "@3",
+          "cls": "java.lang.Object[]",
+          "kind": "array",
+          "elements": [
+            {
+              "k": "ref",
+              "id": "@4"
+            }
+          ]
+        },
+        "@4": {
+          "id": "@4",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "a",
+          "interned": true
+        }
+      }
+    },
+    {
+      "i": 2,
+      "threadId": 1,
+      "file": "hashmapmutablekey/Main.java",
+      "line": 12,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "hashmapmutablekey.Main",
+          "line": 12,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "key",
+              "type": "List<String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "m",
+              "type": "Map<List<String>, String>",
+              "value": {
+                "k": "ref",
+                "id": "@5"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@5": {
+          "id": "@5",
+          "cls": "java.util.HashMap",
+          "kind": "object",
+          "fields": {
+            "keySet": {
+              "k": "null"
+            },
+            "values": {
+              "k": "null"
+            },
+            "table": {
+              "k": "null"
+            },
+            "entrySet": {
+              "k": "null"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            },
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            },
+            "threshold": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            },
+            "loadFactor": {
+              "k": "prim",
+              "type": "float",
+              "v": 0.75
+            }
+          },
+          "renderHint": "java.util.HashMap"
+        }
+      }
+    },
+    {
+      "i": 3,
+      "threadId": 1,
+      "file": "hashmapmutablekey/Main.java",
+      "line": 13,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "hashmapmutablekey.Main",
+          "line": 13,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "key",
+              "type": "List<String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "m",
+              "type": "Map<List<String>, String>",
+              "value": {
+                "k": "ref",
+                "id": "@5"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@5": {
+          "id": "@5",
+          "cls": "java.util.HashMap",
+          "kind": "object",
+          "fields": {
+            "keySet": {
+              "k": "null"
+            },
+            "values": {
+              "k": "null"
+            },
+            "table": {
+              "k": "ref",
+              "id": "@6"
+            },
+            "entrySet": {
+              "k": "null"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 1
+            },
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 1
+            },
+            "threshold": {
+              "k": "prim",
+              "type": "int",
+              "v": 12
+            },
+            "loadFactor": {
+              "k": "prim",
+              "type": "float",
+              "v": 0.75
+            }
+          },
+          "renderHint": "java.util.HashMap"
+        },
+        "@6": {
+          "id": "@6",
+          "cls": "java.util.HashMap$Node[]",
+          "kind": "array",
+          "elements": [
+            {
+              "k": "ref",
+              "id": "@7"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            }
+          ]
+        },
+        "@7": {
+          "id": "@7",
+          "cls": "java.util.HashMap$Node",
+          "kind": "object",
+          "fields": {
+            "hash": {
+              "k": "prim",
+              "type": "int",
+              "v": 128
+            },
+            "key": {
+              "k": "ref",
+              "id": "@2"
+            },
+            "value": {
+              "k": "ref",
+              "id": "@8"
+            },
+            "next": {
+              "k": "null"
+            }
+          }
+        },
+        "@8": {
+          "id": "@8",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "found",
+          "interned": true
+        }
+      }
+    },
+    {
+      "i": 4,
+      "threadId": 1,
+      "file": "hashmapmutablekey/Main.java",
+      "line": 14,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "hashmapmutablekey.Main",
+          "line": 14,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "key",
+              "type": "List<String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "m",
+              "type": "Map<List<String>, String>",
+              "value": {
+                "k": "ref",
+                "id": "@5"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.ArrayList",
+          "kind": "object",
+          "fields": {
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 1
+            },
+            "elementData": {
+              "k": "ref",
+              "id": "@9"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 2
+            }
+          },
+          "renderHint": "java.util.ArrayList"
+        },
+        "@9": {
+          "id": "@9",
+          "cls": "java.lang.Object[]",
+          "kind": "array",
+          "elements": [
+            {
+              "k": "ref",
+              "id": "@4"
+            },
+            {
+              "k": "ref",
+              "id": "@10"
+            }
+          ]
+        },
+        "@10": {
+          "id": "@10",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "b",
+          "interned": true
+        }
+      }
+    },
+    {
+      "i": 5,
+      "threadId": 1,
+      "file": "hashmapmutablekey/Main.java",
+      "line": 15,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "hashmapmutablekey.Main",
+          "line": 15,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "key",
+              "type": "List<String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "m",
+              "type": "Map<List<String>, String>",
+              "value": {
+                "k": "ref",
+                "id": "@5"
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "null\n"
+    },
+    {
+      "i": 6,
+      "threadId": 1,
+      "file": "hashmapmutablekey/Main.java",
+      "line": 16,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "hashmapmutablekey.Main",
+          "line": 16,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "key",
+              "type": "List<String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "m",
+              "type": "Map<List<String>, String>",
+              "value": {
+                "k": "ref",
+                "id": "@5"
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "null\n"
+    },
+    {
+      "i": 7,
+      "threadId": 1,
+      "file": "hashmapmutablekey/Main.java",
+      "line": 17,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "hashmapmutablekey.Main",
+          "line": 17,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "key",
+              "type": "List<String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "m",
+              "type": "Map<List<String>, String>",
+              "value": {
+                "k": "ref",
+                "id": "@5"
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "1\n"
+    },
+    {
+      "i": 8,
+      "threadId": 1,
+      "file": "hashmapmutablekey/Main.java",
+      "line": 17,
+      "event": "return"
+    },
+    {
+      "i": 9,
+      "threadId": 1,
+      "file": "hashmapmutablekey/Main.java",
+      "line": 17,
+      "event": "thread-end",
+      "frames": [],
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "TERMINATED",
+          "holds": []
+        }
+      ]
+    }
+  ],
+  "stdout": "null\nnull\n1\n",
+  "stderr": "",
+  "outcome": "ok"
+}

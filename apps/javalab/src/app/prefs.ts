@@ -1,16 +1,8 @@
 /** Per-device UI preferences (theme, bottom drawer), kept in localStorage under 'javalab.ui'. */
 import type { ThemePref } from '@repo/platform/ui';
+import { DRAWER_TABS, type DrawerTab } from '@/core';
 
-export const DRAWER_TABS = [
-  'memory',
-  'sequence',
-  'collections',
-  'threads',
-  'console',
-  'tests',
-  'findings',
-] as const;
-export type DrawerTab = (typeof DRAWER_TABS)[number];
+export { DRAWER_TABS, type DrawerTab } from '@/core';
 
 export const PALETTE_SECTIONS = ['lessons', 'patterns', 'lld', 'sandbox'] as const;
 export type PaletteSection = (typeof PALETTE_SECTIONS)[number];

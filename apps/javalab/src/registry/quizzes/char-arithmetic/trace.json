@@ -1,0 +1,220 @@
+{
+  "version": 1,
+  "source": "recorded",
+  "files": [
+    {
+      "path": "chararithmetic/Main.java",
+      "content": "package chararithmetic;\n\npublic class Main {\n    public static void main(String[] args) {\n        char c = 'A';\n        System.out.println(c + 1);\n        System.out.println((char) (c + 1));\n        System.out.println(\"\" + c + 1);\n    }\n}\n"
+    }
+  ],
+  "mainClass": "chararithmetic.Main",
+  "steps": [
+    {
+      "i": 0,
+      "threadId": 1,
+      "file": "chararithmetic/Main.java",
+      "line": 5,
+      "event": "thread-start",
+      "snapshot": true,
+      "stacks": [
+        {
+          "threadId": 1,
+          "frames": [
+            {
+              "method": "main",
+              "cls": "chararithmetic.Main",
+              "line": 5,
+              "locals": [
+                {
+                  "name": "args",
+                  "type": "String[]",
+                  "value": {
+                    "k": "ref",
+                    "id": "@1"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@1": {
+          "id": "@1",
+          "cls": "java.lang.String[]",
+          "kind": "array",
+          "elements": []
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 1,
+      "threadId": 1,
+      "file": "chararithmetic/Main.java",
+      "line": 6,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "chararithmetic.Main",
+          "line": 6,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "c",
+              "type": "char",
+              "value": {
+                "k": "prim",
+                "type": "char",
+                "v": "A"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 2,
+      "threadId": 1,
+      "file": "chararithmetic/Main.java",
+      "line": 7,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "chararithmetic.Main",
+          "line": 7,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "c",
+              "type": "char",
+              "value": {
+                "k": "prim",
+                "type": "char",
+                "v": "A"
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "66\n"
+    },
+    {
+      "i": 3,
+      "threadId": 1,
+      "file": "chararithmetic/Main.java",
+      "line": 8,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "chararithmetic.Main",
+          "line": 8,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "c",
+              "type": "char",
+              "value": {
+                "k": "prim",
+                "type": "char",
+                "v": "A"
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "B\n"
+    },
+    {
+      "i": 4,
+      "threadId": 1,
+      "file": "chararithmetic/Main.java",
+      "line": 9,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "chararithmetic.Main",
+          "line": 9,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "c",
+              "type": "char",
+              "value": {
+                "k": "prim",
+                "type": "char",
+                "v": "A"
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "A1\n"
+    },
+    {
+      "i": 5,
+      "threadId": 1,
+      "file": "chararithmetic/Main.java",
+      "line": 9,
+      "event": "return"
+    },
+    {
+      "i": 6,
+      "threadId": 1,
+      "file": "chararithmetic/Main.java",
+      "line": 9,
+      "event": "thread-end",
+      "frames": [],
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "TERMINATED",
+          "holds": []
+        }
+      ]
+    }
+  ],
+  "stdout": "66\nB\nA1\n",
+  "stderr": "",
+  "outcome": "ok"
+}

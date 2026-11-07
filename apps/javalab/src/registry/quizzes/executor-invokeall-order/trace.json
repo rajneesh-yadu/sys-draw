@@ -1,0 +1,840 @@
+{
+  "version": 1,
+  "source": "recorded",
+  "files": [
+    {
+      "path": "executorinvokeallorder/Main.java",
+      "content": "package executorinvokeallorder;\n\nimport java.util.List;\nimport java.util.concurrent.Callable;\nimport java.util.concurrent.ExecutorService;\nimport java.util.concurrent.Executors;\nimport java.util.concurrent.Future;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        try (ExecutorService pool = Executors.newFixedThreadPool(3)) {\n            List<Callable<String>> tasks = List.of(\n                    () -> { Thread.sleep(30); return \"slow\"; },\n                    () -> \"fast\",\n                    () -> { Thread.sleep(10); return \"mid\"; });\n            StringBuilder sb = new StringBuilder();\n            for (Future<String> f : pool.invokeAll(tasks)) sb.append(f.get()).append(' ');\n            System.out.println(sb.toString().trim());\n        }\n    }\n}\n"
+    }
+  ],
+  "mainClass": "executorinvokeallorder.Main",
+  "steps": [
+    {
+      "i": 0,
+      "threadId": 1,
+      "file": "executorinvokeallorder/Main.java",
+      "line": 11,
+      "event": "thread-start",
+      "snapshot": true,
+      "stacks": [
+        {
+          "threadId": 1,
+          "frames": [
+            {
+              "method": "main",
+              "cls": "executorinvokeallorder.Main",
+              "line": 11,
+              "locals": [
+                {
+                  "name": "args",
+                  "type": "String[]",
+                  "value": {
+                    "k": "ref",
+                    "id": "@1"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@1": {
+          "id": "@1",
+          "cls": "java.lang.String[]",
+          "kind": "array",
+          "elements": []
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 1,
+      "threadId": 1,
+      "file": "executorinvokeallorder/Main.java",
+      "line": 12,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "executorinvokeallorder.Main",
+          "line": 12,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "pool",
+              "type": "ExecutorService",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.ThreadPoolExecutor",
+          "kind": "object",
+          "fields": {}
+        }
+      }
+    },
+    {
+      "i": 2,
+      "threadId": 1,
+      "file": "executorinvokeallorder/Main.java",
+      "line": 16,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "executorinvokeallorder.Main",
+          "line": 16,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "pool",
+              "type": "ExecutorService",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "tasks",
+              "type": "List<Callable<String>>",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@3": {
+          "id": "@3",
+          "cls": "java.util.ImmutableCollections$ListN",
+          "kind": "object",
+          "fields": {
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 3
+            }
+          },
+          "elements": [
+            {
+              "k": "ref",
+              "id": "@4"
+            },
+            {
+              "k": "ref",
+              "id": "@5"
+            },
+            {
+              "k": "ref",
+              "id": "@6"
+            }
+          ],
+          "renderHint": "java.util.ImmutableCollections$ListN"
+        },
+        "@4": {
+          "id": "@4",
+          "cls": "executorinvokeallorder.Main$$Lambda",
+          "kind": "lambda",
+          "fields": {}
+        },
+        "@5": {
+          "id": "@5",
+          "cls": "executorinvokeallorder.Main$$Lambda",
+          "kind": "lambda",
+          "fields": {}
+        },
+        "@6": {
+          "id": "@6",
+          "cls": "executorinvokeallorder.Main$$Lambda",
+          "kind": "lambda",
+          "fields": {}
+        }
+      }
+    },
+    {
+      "i": 3,
+      "threadId": 1,
+      "file": "executorinvokeallorder/Main.java",
+      "line": 17,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "executorinvokeallorder.Main",
+          "line": 17,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "pool",
+              "type": "ExecutorService",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "tasks",
+              "type": "List<Callable<String>>",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            },
+            {
+              "name": "sb",
+              "type": "StringBuilder",
+              "value": {
+                "k": "ref",
+                "id": "@7"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@7": {
+          "id": "@7",
+          "cls": "java.lang.StringBuilder",
+          "kind": "object",
+          "fields": {},
+          "text": ""
+        }
+      }
+    },
+    {
+      "i": 4,
+      "threadId": 2,
+      "file": "executorinvokeallorder/Main.java",
+      "line": 17,
+      "event": "thread-start",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 5,
+      "threadId": 3,
+      "file": "executorinvokeallorder/Main.java",
+      "line": 17,
+      "event": "thread-start",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 6,
+      "threadId": 4,
+      "file": "executorinvokeallorder/Main.java",
+      "line": 17,
+      "event": "thread-start",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 7,
+      "threadId": 2,
+      "file": "executorinvokeallorder/Main.java",
+      "line": 13,
+      "event": "call",
+      "frames": [
+        {
+          "method": "lambda$main$0",
+          "cls": "executorinvokeallorder.Main",
+          "line": 13,
+          "locals": []
+        }
+      ]
+    },
+    {
+      "i": 8,
+      "threadId": 2,
+      "file": "executorinvokeallorder/Main.java",
+      "line": 13,
+      "event": "line"
+    },
+    {
+      "i": 9,
+      "threadId": 4,
+      "file": "executorinvokeallorder/Main.java",
+      "line": 15,
+      "event": "call",
+      "frames": [
+        {
+          "method": "lambda$main$2",
+          "cls": "executorinvokeallorder.Main",
+          "line": 15,
+          "locals": []
+        }
+      ]
+    },
+    {
+      "i": 10,
+      "threadId": 4,
+      "file": "executorinvokeallorder/Main.java",
+      "line": 15,
+      "event": "line"
+    },
+    {
+      "i": 11,
+      "threadId": 3,
+      "file": "executorinvokeallorder/Main.java",
+      "line": 14,
+      "event": "call",
+      "frames": [
+        {
+          "method": "lambda$main$1",
+          "cls": "executorinvokeallorder.Main",
+          "line": 14,
+          "locals": []
+        }
+      ],
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "TIMED_WAITING",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "TIMED_WAITING",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 12,
+      "threadId": 3,
+      "file": "executorinvokeallorder/Main.java",
+      "line": 14,
+      "event": "line"
+    },
+    {
+      "i": 13,
+      "threadId": 3,
+      "file": "executorinvokeallorder/Main.java",
+      "line": 14,
+      "event": "return",
+      "heapChanges": {
+        "@8": {
+          "id": "@8",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "fast",
+          "interned": true
+        }
+      },
+      "returnValue": {
+        "k": "ref",
+        "id": "@8"
+      }
+    },
+    {
+      "i": 14,
+      "threadId": 4,
+      "file": "executorinvokeallorder/Main.java",
+      "line": 15,
+      "event": "return",
+      "heapChanges": {
+        "@9": {
+          "id": "@9",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "mid",
+          "interned": true
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "TIMED_WAITING",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ],
+      "returnValue": {
+        "k": "ref",
+        "id": "@9"
+      }
+    },
+    {
+      "i": 15,
+      "threadId": 2,
+      "file": "executorinvokeallorder/Main.java",
+      "line": 13,
+      "event": "return",
+      "heapChanges": {
+        "@10": {
+          "id": "@10",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "slow",
+          "interned": true
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "WAITING",
+          "holds": []
+        }
+      ],
+      "returnValue": {
+        "k": "ref",
+        "id": "@10"
+      }
+    },
+    {
+      "i": 16,
+      "threadId": 1,
+      "file": "executorinvokeallorder/Main.java",
+      "line": 18,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "executorinvokeallorder.Main",
+          "line": 18,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "pool",
+              "type": "ExecutorService",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "tasks",
+              "type": "List<Callable<String>>",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            },
+            {
+              "name": "sb",
+              "type": "StringBuilder",
+              "value": {
+                "k": "ref",
+                "id": "@7"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@7": {
+          "id": "@7",
+          "cls": "java.lang.StringBuilder",
+          "kind": "object",
+          "fields": {},
+          "text": "slow fast mid "
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "WAITING",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 17,
+      "threadId": 1,
+      "file": "executorinvokeallorder/Main.java",
+      "line": 19,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "executorinvokeallorder.Main",
+          "line": 19,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "pool",
+              "type": "ExecutorService",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "slow fast mid\n"
+    },
+    {
+      "i": 18,
+      "threadId": 4,
+      "file": "executorinvokeallorder/Main.java",
+      "line": 15,
+      "event": "thread-end",
+      "frames": [],
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "TERMINATED",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 19,
+      "threadId": 3,
+      "file": "executorinvokeallorder/Main.java",
+      "line": 14,
+      "event": "thread-end",
+      "frames": [],
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "TERMINATED",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "TERMINATED",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 20,
+      "threadId": 1,
+      "file": "executorinvokeallorder/Main.java",
+      "line": 20,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "executorinvokeallorder.Main",
+          "line": 20,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ],
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "TERMINATED",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "TERMINATED",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 21,
+      "threadId": 2,
+      "file": "executorinvokeallorder/Main.java",
+      "line": 13,
+      "event": "thread-end",
+      "frames": [],
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "TERMINATED",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "TERMINATED",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "TERMINATED",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 22,
+      "threadId": 1,
+      "file": "executorinvokeallorder/Main.java",
+      "line": 20,
+      "event": "return"
+    },
+    {
+      "i": 23,
+      "threadId": 1,
+      "file": "executorinvokeallorder/Main.java",
+      "line": 20,
+      "event": "thread-end",
+      "frames": [],
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "TERMINATED",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "TERMINATED",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "TERMINATED",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "TERMINATED",
+          "holds": []
+        }
+      ]
+    }
+  ],
+  "stdout": "slow fast mid\n",
+  "stderr": "",
+  "outcome": "ok"
+}

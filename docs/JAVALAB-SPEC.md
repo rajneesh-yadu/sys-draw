@@ -111,6 +111,7 @@ Twelve features, each with the module that owns it and a check that proves it wo
 | J-F10 | Learning content: core Java and OOP lessons, 23 GoF patterns, Java-side microservice patterns, Java interview questions (predict the output) | `registry/*` | Every pattern entry has structure diagram, sequence, code, trace and "when not to use" |
 | J-F11 | LLD problems with guided steps, starter code, visible and hidden JUnit tests, extension follow-ups and a rubric | `problems`, `runner` | "Design a parking lot" can be completed from blank to passing all hidden tests |
 | J-F12 | Link with SysDraw: open a service's class design from SysDraw, with generated skeleton and a way back | `platform/links`, bridge | Double-click "Orders API" in SysDraw: JavaLab opens a board with `OrderController`, `OrderService`, `OrderRepository`, `PaymentsClient` |
+| J-F13 | Adjustable workspace: left and right side tabs collapse toward their dock edge; Coding and Workflow panes resize; Memory and Sequence tabs can be reordered by dragging; all layout actions have keyboard shortcuts | `app/shell` | Collapse either dock, resize and restore Coding/Workflow, reorder Memory/Sequence, and perform the same actions from the keyboard; layout is retained when reopening the board |
 
 **Non-functional**
 
@@ -798,6 +799,33 @@ Build: 150 quiz items (predict output, spot the bug, MCQ) linked to lessons; ran
 practice set by topic; keyboard shortcuts; performance pass (50k-step trace,
 2,000-line project); empty and error states.
 Done when: Lighthouse accessibility >= 90; perf fixtures pass.
+```
+
+**J22 · Adjustable workspace layout**
+
+```markdown
+TASK J22 — Adjustable workspace layout and layout shortcuts.
+Read: apps/javalab/docs/ARCHITECTURE.md (shell layout), apps/javalab/docs/MODES-RULES.md
+(keyboard shortcut conventions), app/shell/README.md, and the current shell implementation.
+Build:
+- Make left and right side docks independently collapsible. A dock's collapse control sits
+  at its inner edge and collapses that dock toward its own outer edge; show a compact reopen
+  affordance on that edge. Preserve each dock's open/closed state and width per board.
+- Make the Coding and Workflow sections independently resizable with a draggable divider.
+  Enforce usable minimum sizes, allow restoring the default split, and persist the split per
+  board so users can give the main work area more visibility.
+- Make Memory and Sequence drawer tabs draggable to reorder. Preserve the selected tab and
+  tab order per board; dragging must not accidentally activate a tab or start text selection.
+- Add and document shortcuts: Ctrl/⌘+\ to toggle both side docks, Ctrl/⌘+Alt+Left and
+  Ctrl/⌘+Alt+Right to toggle the left and right dock respectively, Ctrl/⌘+Alt+Up/Down to
+  adjust the Coding/Workflow split, Ctrl/⌘+Alt+0 to restore the default split, and
+  Ctrl/⌘+Shift+Left/Right to move the focused Memory/Sequence tab earlier or later in the
+  drawer. Keep existing Ctrl/⌘+J and Alt+1…7 shortcuts;
+  ignore layout shortcuts in text fields and modal dialogs, and expose them in the Shortcuts
+  help alongside the existing key bindings.
+Done when: side docks collapse to their own edges and reopen; the Coding/Workflow divider
+resizes and resets; Memory and Sequence reorder by mouse and keyboard; reopening a board
+restores its layout; all new shortcuts appear in help and do not interfere with editing.
 ```
 
 ### SysDraw microservices pack (any time after M01)

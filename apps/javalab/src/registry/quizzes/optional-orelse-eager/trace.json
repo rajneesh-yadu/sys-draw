@@ -1,0 +1,339 @@
+{
+  "version": 1,
+  "source": "recorded",
+  "files": [
+    {
+      "path": "optionalorelseeager/Main.java",
+      "content": "package optionalorelseeager;\n\nimport java.util.Optional;\n\npublic class Main {\n    static String load() {\n        System.out.println(\"loading default\");\n        return \"default\";\n    }\n\n    public static void main(String[] args) {\n        Optional<String> name = Optional.of(\"ana\");\n        System.out.println(name.orElse(load()));\n        System.out.println(name.orElseGet(Main::load));\n    }\n}\n"
+    }
+  ],
+  "mainClass": "optionalorelseeager.Main",
+  "steps": [
+    {
+      "i": 0,
+      "threadId": 1,
+      "file": "optionalorelseeager/Main.java",
+      "line": 12,
+      "event": "thread-start",
+      "snapshot": true,
+      "stacks": [
+        {
+          "threadId": 1,
+          "frames": [
+            {
+              "method": "main",
+              "cls": "optionalorelseeager.Main",
+              "line": 12,
+              "locals": [
+                {
+                  "name": "args",
+                  "type": "String[]",
+                  "value": {
+                    "k": "ref",
+                    "id": "@1"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@1": {
+          "id": "@1",
+          "cls": "java.lang.String[]",
+          "kind": "array",
+          "elements": []
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 1,
+      "threadId": 1,
+      "file": "optionalorelseeager/Main.java",
+      "line": 13,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "optionalorelseeager.Main",
+          "line": 13,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "name",
+              "type": "Optional<String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.Optional",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "ref",
+              "id": "@3"
+            }
+          }
+        },
+        "@3": {
+          "id": "@3",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "ana",
+          "interned": true
+        }
+      }
+    },
+    {
+      "i": 2,
+      "threadId": 1,
+      "file": "optionalorelseeager/Main.java",
+      "line": 7,
+      "event": "call",
+      "frames": [
+        {
+          "method": "load",
+          "cls": "optionalorelseeager.Main",
+          "line": 7,
+          "locals": []
+        },
+        {
+          "method": "main",
+          "cls": "optionalorelseeager.Main",
+          "line": 13,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "name",
+              "type": "Optional<String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 3,
+      "threadId": 1,
+      "file": "optionalorelseeager/Main.java",
+      "line": 7,
+      "event": "line"
+    },
+    {
+      "i": 4,
+      "threadId": 1,
+      "file": "optionalorelseeager/Main.java",
+      "line": 8,
+      "event": "line",
+      "frames": [
+        {
+          "method": "load",
+          "cls": "optionalorelseeager.Main",
+          "line": 8,
+          "locals": []
+        },
+        {
+          "method": "main",
+          "cls": "optionalorelseeager.Main",
+          "line": 13,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "name",
+              "type": "Optional<String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "loading default\n"
+    },
+    {
+      "i": 5,
+      "threadId": 1,
+      "file": "optionalorelseeager/Main.java",
+      "line": 8,
+      "event": "return",
+      "heapChanges": {
+        "@4": {
+          "id": "@4",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "default",
+          "interned": true
+        }
+      },
+      "returnValue": {
+        "k": "ref",
+        "id": "@4"
+      }
+    },
+    {
+      "i": 6,
+      "threadId": 1,
+      "file": "optionalorelseeager/Main.java",
+      "line": 13,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "optionalorelseeager.Main",
+          "line": 13,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "name",
+              "type": "Optional<String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 7,
+      "threadId": 1,
+      "file": "optionalorelseeager/Main.java",
+      "line": 14,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "optionalorelseeager.Main",
+          "line": 14,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "name",
+              "type": "Optional<String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "ana\n"
+    },
+    {
+      "i": 8,
+      "threadId": 1,
+      "file": "optionalorelseeager/Main.java",
+      "line": 15,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "optionalorelseeager.Main",
+          "line": 15,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "name",
+              "type": "Optional<String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "ana\n"
+    },
+    {
+      "i": 9,
+      "threadId": 1,
+      "file": "optionalorelseeager/Main.java",
+      "line": 15,
+      "event": "return"
+    },
+    {
+      "i": 10,
+      "threadId": 1,
+      "file": "optionalorelseeager/Main.java",
+      "line": 15,
+      "event": "thread-end",
+      "frames": [],
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "TERMINATED",
+          "holds": []
+        }
+      ]
+    }
+  ],
+  "stdout": "loading default\nana\nana\n",
+  "stderr": "",
+  "outcome": "ok"
+}

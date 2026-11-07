@@ -4,7 +4,16 @@
  * exceptions in red with their stack. The message at the current step is marked; later ones are
  * faded. Clicking an arrow jumps the player to its step.
  */
-import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type Ref } from 'react';
+import {
+  memo,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type Ref,
+} from 'react';
 import type { Trace } from '@/core';
 import {
   buildSequence,
@@ -25,6 +34,11 @@ const LOOP_W = 28;
 const ACT_W = 10;
 /** Rows drawn at once; long traces show a window around the current message. */
 export const SEQUENCE_WINDOW = 300;
+/**
+ * The window moves in blocks of this many rows (J21 perf pass): stepping within a block leaves
+ * every row where it was, so only the rows whose current / future flag changed re-render.
+ */
+export const SEQUENCE_WINDOW_STEP = 50;
 
 const THREAD_COLORS = ['#334155', '#7c3aed', '#0e7490', '#b45309', '#be185d', '#15803d'];
 const RED = '#dc2626';
@@ -41,6 +55,16 @@ export function SequenceView({ trace, index, onSeek }: SequenceViewProps) {
   const model = useMemo(() => buildSequence(trace, { collapseJdk }), [trace, collapseJdk]);
   const current = messageAt(model, index);
   const currentRef = useRef<SVGGElement>(null);
+  const seekRef = useRef(onSeek);
+  useEffect(() => {
+    seekRef.current = onSeek;
+  });
+  const stableSeek = useCallback((step: number) => seekRef.current?.(step), []);
+  const seek = onSeek ? stableSeek : undefined;
+  const labels = useMemo(
+    () => new Map(model.lifelines.map((l) => [l.id, lifelineLabel(l)])),
+    [model],
+  );
 
   useEffect(() => {
     const el = currentRef.current as (SVGGElement & { scrollIntoView?: unknown }) | null;
@@ -72,7 +96,12 @@ export function SequenceView({ trace, index, onSeek }: SequenceViewProps) {
       ? 0
       : Math.max(
           0,
-          Math.min(total - SEQUENCE_WINDOW, Math.max(current, 0) - Math.floor(SEQUENCE_WINDOW / 2)),
+          Math.min(
+            total - SEQUENCE_WINDOW,
+            Math.floor(
+              (Math.max(current, 0) - Math.floor(SEQUENCE_WINDOW / 2)) / SEQUENCE_WINDOW_STEP,
+            ) * SEQUENCE_WINDOW_STEP,
+          ),
         );
   const end = Math.min(total, start + SEQUENCE_WINDOW);
   const rows = model.messages.slice(start, end);
@@ -101,7 +130,7 @@ export function SequenceView({ trace, index, onSeek }: SequenceViewProps) {
         showToggle={jdkInTrace}
       />
       {(start > 0 || end < total) && (
-        <p className="mb-1 text-slate-400" data-testid="sequence-window">
+        <p className="mb-1 text-slate-500 dark:text-slate-400" data-testid="sequence-window">
           Showing messages {start + 1}–{end} of {total} (around the current step).
         </p>
       )}
@@ -195,9 +224,9 @@ export function SequenceView({ trace, index, onSeek }: SequenceViewProps) {
             color={color(m)}
             current={m.row === current}
             future={m.row > current}
-            fromLabel={label(model, m.from)}
-            toLabel={label(model, m.to)}
-            onSeek={onSeek}
+            fromLabel={labels.get(m.from) ?? ''}
+            toLabel={labels.get(m.to) ?? ''}
+            onSeek={seek}
             gRef={m.row === current ? currentRef : undefined}
           />
         ))}
@@ -288,7 +317,7 @@ function Head({ l, cx }: { l: Lifeline; cx: number }) {
   );
 }
 
-function Message({
+const Message = memo(function Message({
   m,
   y,
   from,
@@ -416,7 +445,7 @@ function Message({
       </text>
     </g>
   );
-}
+});
 
 function Details({ m, model }: { m: SeqMessage; model: SequenceModel }) {
   return (
@@ -440,8 +469,6 @@ function Details({ m, model }: { m: SeqMessage; model: SequenceModel }) {
   );
 }
 
-function label(model: SequenceModel, id: string): string {
-  const l = model.lifelines.find((v) => v.id === id);
-  if (!l) return '';
+function lifelineLabel(l: Lifeline): string {
   return l.kind === 'object' ? `:${l.cls} ${l.ref ?? ''}`.trim() : l.cls;
 }

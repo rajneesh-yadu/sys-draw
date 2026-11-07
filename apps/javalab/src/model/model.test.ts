@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import {
   CodeModelSchema,
   type CodeModel,
@@ -185,43 +185,29 @@ describe('model client', () => {
     const fqns = (await Promise.all([p1, p2, p3])).map((m) => m.types[0]!.fqn);
     expect(fqns).toEqual(['C', 'C', 'C']);
   });
-});
 
-describe('performance', () => {
-  it('parses 2,000 lines in under 300 ms', () => {
-    const files = Array.from({ length: 20 }, (_, i) => ({
-      path: `perf/C${i}.java`,
-      content: perfClass(i),
-    }));
-    const lines = files.reduce((n, f) => n + f.content.split('\n').length, 0);
-    expect(lines).toBeGreaterThanOrEqual(2000);
-    parseProject([{ path: 'W.java', content: 'class W { void f() { int a = 1; } }' }]); // warm the JIT
-    // Best of three cold parses (fresh session, no cache): other test files share the CPU.
-    let ms = Infinity;
-    let m = parseProject([]);
-    for (let run = 0; run < 3; run++) {
-      const t0 = performance.now();
-      m = parseProject(files);
-      ms = Math.min(ms, performance.now() - t0);
-    }
-    console.info(`[perf] ${lines} lines parsed in ${ms.toFixed(0)} ms`);
-    expect(m.types).toHaveLength(20);
-    expect(m.diagnostics).toEqual([]);
-    expect(ms).toBeLessThan(300);
+  it('falls back to parsing in-thread when the worker fails (J21)', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    let terminated = false;
+    const fake = {
+      onmessage: null as ((e: MessageEvent) => void) | null,
+      onerror: null as ((e: ErrorEvent) => void) | null,
+      onmessageerror: null as (() => void) | null,
+      postMessage() {},
+      terminate() {
+        terminated = true;
+      },
+    };
+    const c = createModelClient({ createWorker: () => fake as unknown as Worker });
+    const waiting = c.parse([{ path: 'A.java', content: 'class A {}' }]);
+    fake.onerror!({ message: 'Failed to load worker script' } as ErrorEvent);
+    expect((await waiting).types.map((t) => t.fqn)).toEqual(['A']);
+    expect(terminated).toBe(true);
+    const next = await c.parse([{ path: 'B.java', content: 'class B { A a; }' }]);
+    expect(next.types.map((t) => t.fqn)).toEqual(['B']);
+    expect(warn).toHaveBeenCalledWith(expect.stringMatching(/parsing on the main thread/));
+    warn.mockRestore();
   });
 });
 
-function perfClass(i: number): string {
-  const next = `C${(i + 1) % 20}`;
-  let s = `package perf;\n\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C${i} {\n`;
-  s += `    private final List<${next}> peers = new ArrayList<>();\n    private int count;\n\n`;
-  for (let m = 0; m < 10; m++) {
-    s += `    public int step${m}(int a, ${next} other) {\n`;
-    s += `        int x = a + ${m};\n`;
-    s += `        for (int k = 0; k < a; k++) {\n`;
-    s += `            if (k % 2 == 0) {\n                x += other.step${m}(k, null);\n`;
-    s += `            } else {\n                peers.add(other);\n            }\n        }\n`;
-    s += `        count++;\n        return x * 2;\n    }\n\n`;
-  }
-  return `${s}}\n`;
-}
+// Performance (2,000 lines in under 300 ms, one-file edits): src/app/perf.test.tsx (J21).

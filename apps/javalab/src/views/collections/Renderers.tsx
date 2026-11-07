@@ -109,11 +109,15 @@ function BucketRow({
   return (
     <div data-testid={`bucket-${b.index}`} data-kind={b.kind} className="flex flex-col gap-0.5">
       <div className="flex items-start gap-2">
-        <span className="w-8 shrink-0 text-right text-slate-400">[{b.index}]</span>
+        <span className="w-8 shrink-0 text-right text-slate-500 dark:text-slate-400">
+          [{b.index}]
+        </span>
         {b.kind === 'moved' ? (
           <span className="text-violet-600">moved → new table</span>
         ) : b.kind === 'reserved' ? (
-          <span className="text-slate-400">reserved (computeIfAbsent in progress)</span>
+          <span className="text-slate-500 dark:text-slate-400">
+            reserved (computeIfAbsent in progress)
+          </span>
         ) : b.kind === 'tree' && b.tree ? (
           <div className="overflow-x-auto">
             <TreeDiagram
@@ -129,7 +133,7 @@ function BucketRow({
               const was = change.movedFrom.get(e.node);
               return (
                 <span key={e.node} className="flex items-center">
-                  {i > 0 && <span className="px-1 text-slate-400">→</span>}
+                  {i > 0 && <span className="px-1 text-slate-500 dark:text-slate-400">→</span>}
                   <span
                     data-node={e.node}
                     className="flex items-center gap-1 rounded border border-slate-300 px-1 dark:border-slate-600"
@@ -138,7 +142,7 @@ function BucketRow({
                     <ValueChip slot={e.key} changed={change.changed.has(e.key.key)} />
                     {!set && e.value && (
                       <>
-                        <span className="text-slate-400">=</span>
+                        <span className="text-slate-500 dark:text-slate-400">=</span>
                         <ValueChip slot={e.value} changed={change.changed.has(e.value.key)} />
                       </>
                     )}
@@ -191,17 +195,17 @@ export function LinkedListRenderer({ model: m, change }: RendererProps<LinkedLis
         <Stat label="size" value={m.size} />
       </div>
       <div role="list" aria-label="Nodes" className="flex flex-wrap items-center gap-y-1">
-        <span className="pr-1 italic text-slate-400">null</span>
+        <span className="pr-1 italic text-slate-500 dark:text-slate-400">null</span>
         {m.nodes.map((n) => (
           <span key={n.id} role="listitem" className="flex items-center">
-            <span className="px-1 text-slate-400" title="prev / next">
+            <span className="px-1 text-slate-500 dark:text-slate-400" title="prev / next">
               ⇄
             </span>
             <span
               data-node={n.id}
               className="flex flex-col items-center rounded border border-slate-300 px-1.5 dark:border-slate-600"
             >
-              <span className="font-sans text-[9px] text-slate-400">
+              <span className="font-sans text-[9px] text-slate-500 dark:text-slate-400">
                 {n.id === m.firstId ? 'first' : ''}
                 {n.id === m.firstId && n.id === m.lastId ? ' · ' : ''}
                 {n.id === m.lastId ? 'last' : ''}
@@ -210,8 +214,8 @@ export function LinkedListRenderer({ model: m, change }: RendererProps<LinkedLis
             </span>
           </span>
         ))}
-        <span className="px-1 text-slate-400">⇄</span>
-        <span className="italic text-slate-400">null</span>
+        <span className="px-1 text-slate-500 dark:text-slate-400">⇄</span>
+        <span className="italic text-slate-500 dark:text-slate-400">null</span>
       </div>
       {m.cut && <Note>Only the first {m.nodes.length} nodes were sent by the runner.</Note>}
     </div>
@@ -288,7 +292,7 @@ function Ring({
               top: size / 2 + r * Math.sin(a) - slot / 2,
             }}
           >
-            <span className="text-[8px] text-slate-400">{s.index}</span>
+            <span className="text-[8px] text-slate-500 dark:text-slate-400">{s.index}</span>
             {s.used ? (
               <ValueChip slot={s.slot} changed={change.changed.has(s.slot.key)} />
             ) : (

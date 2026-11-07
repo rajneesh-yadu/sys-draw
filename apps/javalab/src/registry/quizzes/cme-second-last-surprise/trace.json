@@ -1,0 +1,528 @@
+{
+  "version": 1,
+  "source": "recorded",
+  "files": [
+    {
+      "path": "cmesecondlastsurprise/Main.java",
+      "content": "package cmesecondlastsurprise;\n\nimport java.util.ArrayList;\nimport java.util.ConcurrentModificationException;\nimport java.util.List;\n\npublic class Main {\n    public static void main(String[] args) {\n        List<String> names = new ArrayList<>(List.of(\"ana\", \"bob\", \"cy\"));\n        try {\n            for (String n : names) {\n                if (n.equals(\"bob\")) names.remove(n);\n            }\n            System.out.println(names);\n        } catch (ConcurrentModificationException e) {\n            System.out.println(\"CME\");\n        }\n    }\n}\n"
+    }
+  ],
+  "mainClass": "cmesecondlastsurprise.Main",
+  "steps": [
+    {
+      "i": 0,
+      "threadId": 1,
+      "file": "cmesecondlastsurprise/Main.java",
+      "line": 9,
+      "event": "thread-start",
+      "snapshot": true,
+      "stacks": [
+        {
+          "threadId": 1,
+          "frames": [
+            {
+              "method": "main",
+              "cls": "cmesecondlastsurprise.Main",
+              "line": 9,
+              "locals": [
+                {
+                  "name": "args",
+                  "type": "String[]",
+                  "value": {
+                    "k": "ref",
+                    "id": "@1"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@1": {
+          "id": "@1",
+          "cls": "java.lang.String[]",
+          "kind": "array",
+          "elements": []
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 1,
+      "threadId": 1,
+      "file": "cmesecondlastsurprise/Main.java",
+      "line": 11,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "cmesecondlastsurprise.Main",
+          "line": 11,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "names",
+              "type": "List<String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.ArrayList",
+          "kind": "object",
+          "fields": {
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            },
+            "elementData": {
+              "k": "ref",
+              "id": "@3"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 3
+            }
+          },
+          "renderHint": "java.util.ArrayList"
+        },
+        "@3": {
+          "id": "@3",
+          "cls": "java.lang.Object[]",
+          "kind": "array",
+          "elements": [
+            {
+              "k": "ref",
+              "id": "@4"
+            },
+            {
+              "k": "ref",
+              "id": "@5"
+            },
+            {
+              "k": "ref",
+              "id": "@6"
+            }
+          ]
+        },
+        "@4": {
+          "id": "@4",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "ana",
+          "interned": true
+        },
+        "@5": {
+          "id": "@5",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "bob",
+          "interned": true
+        },
+        "@6": {
+          "id": "@6",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "cy",
+          "interned": true
+        }
+      }
+    },
+    {
+      "i": 2,
+      "threadId": 1,
+      "file": "cmesecondlastsurprise/Main.java",
+      "line": 12,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "cmesecondlastsurprise.Main",
+          "line": 12,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "names",
+              "type": "List<String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "n",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 3,
+      "threadId": 1,
+      "file": "cmesecondlastsurprise/Main.java",
+      "line": 13,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "cmesecondlastsurprise.Main",
+          "line": 13,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "names",
+              "type": "List<String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 4,
+      "threadId": 1,
+      "file": "cmesecondlastsurprise/Main.java",
+      "line": 11,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "cmesecondlastsurprise.Main",
+          "line": 11,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "names",
+              "type": "List<String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 5,
+      "threadId": 1,
+      "file": "cmesecondlastsurprise/Main.java",
+      "line": 12,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "cmesecondlastsurprise.Main",
+          "line": 12,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "names",
+              "type": "List<String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "n",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@5"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 6,
+      "threadId": 1,
+      "file": "cmesecondlastsurprise/Main.java",
+      "line": 13,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "cmesecondlastsurprise.Main",
+          "line": 13,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "names",
+              "type": "List<String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.ArrayList",
+          "kind": "object",
+          "fields": {
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 1
+            },
+            "elementData": {
+              "k": "ref",
+              "id": "@3"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 2
+            }
+          },
+          "renderHint": "java.util.ArrayList"
+        },
+        "@3": {
+          "id": "@3",
+          "cls": "java.lang.Object[]",
+          "kind": "array",
+          "elements": [
+            {
+              "k": "ref",
+              "id": "@4"
+            },
+            {
+              "k": "ref",
+              "id": "@6"
+            },
+            {
+              "k": "null"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "i": 7,
+      "threadId": 1,
+      "file": "cmesecondlastsurprise/Main.java",
+      "line": 11,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "cmesecondlastsurprise.Main",
+          "line": 11,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "names",
+              "type": "List<String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 8,
+      "threadId": 1,
+      "file": "cmesecondlastsurprise/Main.java",
+      "line": 14,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "cmesecondlastsurprise.Main",
+          "line": 14,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "names",
+              "type": "List<String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 9,
+      "threadId": 1,
+      "file": "cmesecondlastsurprise/Main.java",
+      "line": 17,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "cmesecondlastsurprise.Main",
+          "line": 17,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "names",
+              "type": "List<String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "[ana, cy]\n"
+    },
+    {
+      "i": 10,
+      "threadId": 1,
+      "file": "cmesecondlastsurprise/Main.java",
+      "line": 18,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "cmesecondlastsurprise.Main",
+          "line": 18,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "names",
+              "type": "List<String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 11,
+      "threadId": 1,
+      "file": "cmesecondlastsurprise/Main.java",
+      "line": 18,
+      "event": "return"
+    },
+    {
+      "i": 12,
+      "threadId": 1,
+      "file": "cmesecondlastsurprise/Main.java",
+      "line": 18,
+      "event": "thread-end",
+      "frames": [],
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "TERMINATED",
+          "holds": []
+        }
+      ]
+    }
+  ],
+  "stdout": "[ana, cy]\n",
+  "stderr": "",
+  "outcome": "ok"
+}

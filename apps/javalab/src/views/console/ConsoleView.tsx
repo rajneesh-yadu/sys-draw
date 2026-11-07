@@ -14,7 +14,9 @@ export function ConsoleView({ trace, exec }: { trace: Trace; exec: ExecState }) 
   const finished = exec.index === trace.steps.length - 1;
   return (
     <div data-testid="console-view" className="font-mono text-[11px]">
-      {exec.stdout === '' && !finished && <p className="text-slate-400">No output yet.</p>}
+      {exec.stdout === '' && !finished && (
+        <p className="text-slate-500 dark:text-slate-400">No output yet.</p>
+      )}
       <pre
         data-testid="console-stdout"
         className="whitespace-pre-wrap text-slate-800 dark:text-slate-100"
@@ -32,7 +34,7 @@ export function ConsoleView({ trace, exec }: { trace: Trace; exec: ExecState }) 
       {finished && (
         <p
           data-testid="console-outcome"
-          className={`mt-1 font-sans ${trace.outcome === 'ok' ? 'text-slate-400' : 'text-red-700 dark:text-red-400'}`}
+          className={`mt-1 font-sans ${trace.outcome === 'ok' ? 'text-slate-500' : 'text-red-700 dark:text-red-400'}`}
         >
           {OUTCOME[trace.outcome]}
           {trace.error &&

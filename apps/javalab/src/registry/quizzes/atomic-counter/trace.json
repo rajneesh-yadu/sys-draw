@@ -1,0 +1,7971 @@
+{
+  "version": 1,
+  "source": "recorded",
+  "files": [
+    {
+      "path": "atomiccounter/Main.java",
+      "content": "package atomiccounter;\n\nimport java.util.concurrent.ExecutorService;\nimport java.util.concurrent.Executors;\nimport java.util.concurrent.TimeUnit;\nimport java.util.concurrent.atomic.AtomicInteger;\n\npublic class Main {\n    public static void main(String[] args) throws InterruptedException {\n        AtomicInteger hits = new AtomicInteger();\n        ExecutorService pool = Executors.newFixedThreadPool(4);\n        for (int i = 0; i < 100; i++) pool.submit(() -> { hits.incrementAndGet(); });\n        pool.shutdown();\n        pool.awaitTermination(5, TimeUnit.SECONDS);\n        System.out.println(hits.get());\n    }\n}\n"
+    }
+  ],
+  "mainClass": "atomiccounter.Main",
+  "steps": [
+    {
+      "i": 0,
+      "threadId": 1,
+      "file": "atomiccounter/Main.java",
+      "line": 10,
+      "event": "thread-start",
+      "snapshot": true,
+      "stacks": [
+        {
+          "threadId": 1,
+          "frames": [
+            {
+              "method": "main",
+              "cls": "atomiccounter.Main",
+              "line": 10,
+              "locals": [
+                {
+                  "name": "args",
+                  "type": "String[]",
+                  "value": {
+                    "k": "ref",
+                    "id": "@1"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@1": {
+          "id": "@1",
+          "cls": "java.lang.String[]",
+          "kind": "array",
+          "elements": []
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 1,
+      "threadId": 1,
+      "file": "atomiccounter/Main.java",
+      "line": 11,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "atomiccounter.Main",
+          "line": 11,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "hits",
+              "type": "AtomicInteger",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 2,
+      "threadId": 1,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "atomiccounter.Main",
+          "line": 12,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "hits",
+              "type": "AtomicInteger",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "pool",
+              "type": "ExecutorService",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@3": {
+          "id": "@3",
+          "cls": "java.util.concurrent.ThreadPoolExecutor",
+          "kind": "object",
+          "fields": {}
+        }
+      }
+    },
+    {
+      "i": 3,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "thread-start",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 4,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call",
+      "frames": [
+        {
+          "method": "lambda$main$0",
+          "cls": "atomiccounter.Main",
+          "line": 12,
+          "locals": [
+            {
+              "name": "hits",
+              "type": "AtomicInteger",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 5,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 6,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 7,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "thread-start",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 8,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call",
+      "frames": [
+        {
+          "method": "lambda$main$0",
+          "cls": "atomiccounter.Main",
+          "line": 12,
+          "locals": [
+            {
+              "name": "hits",
+              "type": "AtomicInteger",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 9,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 10,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 11,
+      "threadId": 1,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "lock-acquire",
+      "heapChanges": {
+        "@4": {
+          "id": "@4",
+          "cls": "java.lang.Thread",
+          "kind": "object",
+          "fields": {},
+          "text": "pool-1-thread-3"
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": ["@4"]
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ],
+      "lock": "@4"
+    },
+    {
+      "i": 12,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "thread-start"
+    },
+    {
+      "i": 13,
+      "threadId": 1,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "lock-release",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ],
+      "lock": "@4"
+    },
+    {
+      "i": 14,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call",
+      "frames": [
+        {
+          "method": "lambda$main$0",
+          "cls": "atomiccounter.Main",
+          "line": 12,
+          "locals": [
+            {
+              "name": "hits",
+              "type": "AtomicInteger",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 15,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 16,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 17,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "thread-start",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 18,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call",
+      "frames": [
+        {
+          "method": "lambda$main$0",
+          "cls": "atomiccounter.Main",
+          "line": 12,
+          "locals": [
+            {
+              "name": "hits",
+              "type": "AtomicInteger",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 19,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 20,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 4
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 21,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 22,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 23,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 5
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 24,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 25,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 26,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 6
+            }
+          }
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 27,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 28,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 29,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 7
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 30,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 31,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 32,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 8
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 33,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "WAITING",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 34,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 35,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 9
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 36,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 37,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 38,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 10
+            }
+          }
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 39,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call"
+    },
+    {
+      "i": 40,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 41,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 11
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 42,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call"
+    },
+    {
+      "i": 43,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 44,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 12
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 45,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 46,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 47,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 13
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 48,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 49,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 50,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 14
+            }
+          }
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 51,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 52,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 53,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call"
+    },
+    {
+      "i": 54,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 55,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 16
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 56,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return"
+    },
+    {
+      "i": 57,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call"
+    },
+    {
+      "i": 58,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 59,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 17
+            }
+          }
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 60,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 61,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 62,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 63,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 64,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 19
+            }
+          }
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 65,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 66,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call"
+    },
+    {
+      "i": 67,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 68,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 20
+            }
+          }
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 69,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call"
+    },
+    {
+      "i": 70,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 71,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 21
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 72,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 73,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 74,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 22
+            }
+          }
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "WAITING",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 75,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "WAITING",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 76,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 77,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 23
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 78,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 79,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 80,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 24
+            }
+          }
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "WAITING",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 81,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call"
+    },
+    {
+      "i": 82,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 83,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 25
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 84,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "WAITING",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 85,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 86,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 26
+            }
+          }
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 87,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 88,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 89,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 27
+            }
+          }
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 90,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call"
+    },
+    {
+      "i": 91,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 92,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 28
+            }
+          }
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 93,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call"
+    },
+    {
+      "i": 94,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 95,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 29
+            }
+          }
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "WAITING",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 96,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call"
+    },
+    {
+      "i": 97,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 98,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 30
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 99,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 100,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 101,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 31
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 102,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 103,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 104,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 32
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 105,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 106,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 107,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 33
+            }
+          }
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "WAITING",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 108,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call"
+    },
+    {
+      "i": 109,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 110,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 34
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 111,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call"
+    },
+    {
+      "i": 112,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 113,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call"
+    },
+    {
+      "i": 114,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 115,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 35
+            }
+          }
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "WAITING",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 116,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 36
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 117,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call"
+    },
+    {
+      "i": 118,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 119,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 37
+            }
+          }
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 120,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 121,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 122,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 38
+            }
+          }
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 123,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 124,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 125,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 39
+            }
+          }
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 126,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "WAITING",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 127,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 128,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 40
+            }
+          }
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "WAITING",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 129,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "WAITING",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 130,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 131,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 41
+            }
+          }
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 132,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 133,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 134,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 42
+            }
+          }
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 135,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 136,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 137,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 43
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 138,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call"
+    },
+    {
+      "i": 139,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 140,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 44
+            }
+          }
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 141,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call"
+    },
+    {
+      "i": 142,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 143,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 45
+            }
+          }
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "WAITING",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 144,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call"
+    },
+    {
+      "i": 145,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 146,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 46
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 147,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "WAITING",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 148,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 149,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 47
+            }
+          }
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 150,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call"
+    },
+    {
+      "i": 151,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 152,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 48
+            }
+          }
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 153,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 154,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 155,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 49
+            }
+          }
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "WAITING",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 156,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call"
+    },
+    {
+      "i": 157,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 158,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 50
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 159,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 160,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 161,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 51
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 162,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 163,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 52
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 164,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 165,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 166,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 53
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 167,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call"
+    },
+    {
+      "i": 168,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 169,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 54
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 170,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return"
+    },
+    {
+      "i": 171,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call"
+    },
+    {
+      "i": 172,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 173,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 55
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 174,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 175,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 176,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 56
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 177,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "WAITING",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 178,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 179,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 57
+            }
+          }
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "WAITING",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 180,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "WAITING",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 181,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 182,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 58
+            }
+          }
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 183,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 184,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return"
+    },
+    {
+      "i": 185,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 59
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 186,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 187,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 60
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 188,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return"
+    },
+    {
+      "i": 189,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 190,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 191,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 61
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 192,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call"
+    },
+    {
+      "i": 193,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 194,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 62
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 195,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 196,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 197,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 63
+            }
+          }
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 198,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 199,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return"
+    },
+    {
+      "i": 200,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 64
+            }
+          }
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 201,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 202,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 65
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 203,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return"
+    },
+    {
+      "i": 204,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 205,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 206,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 66
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 207,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "WAITING",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 208,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 209,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 67
+            }
+          }
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "WAITING",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 210,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 211,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 68
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 212,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return"
+    },
+    {
+      "i": 213,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 214,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 215,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 69
+            }
+          }
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 216,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call"
+    },
+    {
+      "i": 217,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 218,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 70
+            }
+          }
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 219,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "WAITING",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 220,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 221,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 71
+            }
+          }
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "WAITING",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 222,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "WAITING",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 223,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 224,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 72
+            }
+          }
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 225,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 226,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 227,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 73
+            }
+          }
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 228,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 229,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 230,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 74
+            }
+          }
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "WAITING",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 231,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call"
+    },
+    {
+      "i": 232,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 233,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 75
+            }
+          }
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "WAITING",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 234,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "WAITING",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 235,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 236,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 76
+            }
+          }
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 237,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call"
+    },
+    {
+      "i": 238,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 239,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 77
+            }
+          }
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 240,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 241,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 242,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 78
+            }
+          }
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 243,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "WAITING",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 244,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 245,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 79
+            }
+          }
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "WAITING",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 246,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "WAITING",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 247,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 248,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 80
+            }
+          }
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 249,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 250,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 251,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 81
+            }
+          }
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 252,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call"
+    },
+    {
+      "i": 253,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 254,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 82
+            }
+          }
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "WAITING",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 255,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call"
+    },
+    {
+      "i": 256,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 257,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 83
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 258,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "WAITING",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 259,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 260,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 84
+            }
+          }
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 261,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 262,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 85
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 263,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return"
+    },
+    {
+      "i": 264,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 265,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 266,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 86
+            }
+          }
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 267,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 268,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 269,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 87
+            }
+          }
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 270,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 271,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 272,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 88
+            }
+          }
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 273,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 274,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 275,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 89
+            }
+          }
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 276,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 277,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 90
+            }
+          }
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 278,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return"
+    },
+    {
+      "i": 279,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call"
+    },
+    {
+      "i": 280,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 281,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 91
+            }
+          }
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "WAITING",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 282,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call"
+    },
+    {
+      "i": 283,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 284,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 92
+            }
+          }
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 285,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 286,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 287,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 93
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 288,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 289,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 290,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 94
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 291,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 292,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 95
+            }
+          }
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "WAITING",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 293,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "WAITING",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 294,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call"
+    },
+    {
+      "i": 295,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 296,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 96
+            }
+          }
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "WAITING",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 297,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 298,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 299,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 97
+            }
+          }
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 300,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call"
+    },
+    {
+      "i": 301,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 302,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 98
+            }
+          }
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 303,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "WAITING",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 304,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 305,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 99
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 306,
+      "threadId": 1,
+      "file": "atomiccounter/Main.java",
+      "line": 13,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "atomiccounter.Main",
+          "line": 13,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "hits",
+              "type": "AtomicInteger",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "pool",
+              "type": "ExecutorService",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 307,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "call",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "WAITING",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 308,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 309,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.concurrent.atomic.AtomicInteger",
+          "kind": "object",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 100
+            }
+          }
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 310,
+      "threadId": 1,
+      "file": "atomiccounter/Main.java",
+      "line": 14,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "atomiccounter.Main",
+          "line": 14,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "hits",
+              "type": "AtomicInteger",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "pool",
+              "type": "ExecutorService",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 311,
+      "threadId": 1,
+      "file": "atomiccounter/Main.java",
+      "line": 14,
+      "event": "lock-acquire",
+      "heapChanges": {
+        "@5": {
+          "id": "@5",
+          "cls": "java.lang.Object",
+          "kind": "object",
+          "fields": {}
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": ["@5"]
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "TERMINATED",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ],
+      "lock": "@5"
+    },
+    {
+      "i": 312,
+      "threadId": 3,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "thread-end",
+      "frames": []
+    },
+    {
+      "i": 313,
+      "threadId": 2,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "thread-end",
+      "frames": [],
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": ["@5"]
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "TERMINATED",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "TERMINATED",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 314,
+      "threadId": 1,
+      "file": "atomiccounter/Main.java",
+      "line": 14,
+      "event": "lock-release",
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "WAITING",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "TERMINATED",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "TERMINATED",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "TERMINATED",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ],
+      "lock": "@5"
+    },
+    {
+      "i": 315,
+      "threadId": 4,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "thread-end",
+      "frames": []
+    },
+    {
+      "i": 316,
+      "threadId": 1,
+      "file": "atomiccounter/Main.java",
+      "line": 15,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "atomiccounter.Main",
+          "line": 15,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "hits",
+              "type": "AtomicInteger",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "pool",
+              "type": "ExecutorService",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            }
+          ]
+        }
+      ],
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "TERMINATED",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "TERMINATED",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "TERMINATED",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 317,
+      "threadId": 5,
+      "file": "atomiccounter/Main.java",
+      "line": 12,
+      "event": "thread-end",
+      "frames": [],
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "TERMINATED",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "TERMINATED",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "TERMINATED",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "TERMINATED",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 318,
+      "threadId": 1,
+      "file": "atomiccounter/Main.java",
+      "line": 16,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "atomiccounter.Main",
+          "line": 16,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "hits",
+              "type": "AtomicInteger",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "pool",
+              "type": "ExecutorService",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "100\n"
+    },
+    {
+      "i": 319,
+      "threadId": 1,
+      "file": "atomiccounter/Main.java",
+      "line": 16,
+      "event": "return"
+    },
+    {
+      "i": 320,
+      "threadId": 1,
+      "file": "atomiccounter/Main.java",
+      "line": 16,
+      "event": "thread-end",
+      "frames": [],
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "TERMINATED",
+          "holds": []
+        },
+        {
+          "id": 2,
+          "name": "pool-1-thread-1",
+          "state": "TERMINATED",
+          "holds": []
+        },
+        {
+          "id": 3,
+          "name": "pool-1-thread-2",
+          "state": "TERMINATED",
+          "holds": []
+        },
+        {
+          "id": 4,
+          "name": "pool-1-thread-3",
+          "state": "TERMINATED",
+          "holds": []
+        },
+        {
+          "id": 5,
+          "name": "pool-1-thread-4",
+          "state": "TERMINATED",
+          "holds": []
+        }
+      ]
+    }
+  ],
+  "stdout": "100\n",
+  "stderr": "",
+  "outcome": "ok"
+}

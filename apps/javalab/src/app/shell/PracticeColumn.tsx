@@ -14,6 +14,7 @@ import {
 } from '@/modes';
 import type { CodeBoard } from '@/core';
 import { isBusy, useBoardPlayer, useBoardRun, useModeAct, useModeSession } from '../workspace';
+import { useShortcuts } from './shortcuts';
 
 export function PracticeColumn({ board }: { board: CodeBoard }) {
   const session = useModeSession();
@@ -21,6 +22,26 @@ export function PracticeColumn({ board }: { board: CodeBoard }) {
   const run = useBoardRun(board.id);
   const player = useBoardPlayer(board.id);
   const ready = session?.boardId === board.id && session.modeId === board.mode;
+  // Predict keys (J21): 1–9 answer, N moves on (or starts a new set once the set is done).
+  const predict = ready && board.mode === 'predict' ? (session.state as PredictState) : null;
+  useShortcuts({
+    ...Object.fromEntries(
+      [1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => [
+        `predict.option.${n}`,
+        () => {
+          const option = predict?.item?.quiz.options?.[n - 1];
+          if (!predict || predict.answered || option === undefined) return false;
+          act({ type: 'answer', option });
+          return true;
+        },
+      ]),
+    ),
+    'predict.next': () => {
+      if (!predict) return false;
+      act({ type: predict.set?.done ? 'new-set' : 'next' });
+      return true;
+    },
+  });
   return (
     <aside
       aria-label="Practice"

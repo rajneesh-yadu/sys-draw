@@ -1,0 +1,820 @@
+{
+  "version": 1,
+  "source": "recorded",
+  "files": [
+    {
+      "path": "linkedhashmapinsertionorder/Main.java",
+      "content": "package linkedhashmapinsertionorder;\n\nimport java.util.LinkedHashMap;\nimport java.util.Map;\n\npublic class Main {\n    public static void main(String[] args) {\n        Map<String, Integer> m = new LinkedHashMap<>();\n        m.put(\"z\", 1);\n        m.put(\"a\", 2);\n        m.put(\"z\", 3);\n        m.get(\"a\");\n        System.out.println(m);\n    }\n}\n"
+    }
+  ],
+  "mainClass": "linkedhashmapinsertionorder.Main",
+  "steps": [
+    {
+      "i": 0,
+      "threadId": 1,
+      "file": "linkedhashmapinsertionorder/Main.java",
+      "line": 8,
+      "event": "thread-start",
+      "snapshot": true,
+      "stacks": [
+        {
+          "threadId": 1,
+          "frames": [
+            {
+              "method": "main",
+              "cls": "linkedhashmapinsertionorder.Main",
+              "line": 8,
+              "locals": [
+                {
+                  "name": "args",
+                  "type": "String[]",
+                  "value": {
+                    "k": "ref",
+                    "id": "@1"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@1": {
+          "id": "@1",
+          "cls": "java.lang.String[]",
+          "kind": "array",
+          "elements": []
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 1,
+      "threadId": 1,
+      "file": "linkedhashmapinsertionorder/Main.java",
+      "line": 9,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "linkedhashmapinsertionorder.Main",
+          "line": 9,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "m",
+              "type": "Map<String, Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.LinkedHashMap",
+          "kind": "object",
+          "fields": {
+            "keySet": {
+              "k": "null"
+            },
+            "values": {
+              "k": "null"
+            },
+            "table": {
+              "k": "null"
+            },
+            "entrySet": {
+              "k": "null"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            },
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            },
+            "threshold": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            },
+            "loadFactor": {
+              "k": "prim",
+              "type": "float",
+              "v": 0.75
+            },
+            "head": {
+              "k": "null"
+            },
+            "tail": {
+              "k": "null"
+            },
+            "accessOrder": {
+              "k": "prim",
+              "type": "boolean",
+              "v": false
+            },
+            "putMode": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            }
+          },
+          "renderHint": "java.util.HashMap"
+        }
+      }
+    },
+    {
+      "i": 2,
+      "threadId": 1,
+      "file": "linkedhashmapinsertionorder/Main.java",
+      "line": 10,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "linkedhashmapinsertionorder.Main",
+          "line": 10,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "m",
+              "type": "Map<String, Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.LinkedHashMap",
+          "kind": "object",
+          "fields": {
+            "keySet": {
+              "k": "null"
+            },
+            "values": {
+              "k": "null"
+            },
+            "table": {
+              "k": "ref",
+              "id": "@3"
+            },
+            "entrySet": {
+              "k": "null"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 1
+            },
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 1
+            },
+            "threshold": {
+              "k": "prim",
+              "type": "int",
+              "v": 12
+            },
+            "loadFactor": {
+              "k": "prim",
+              "type": "float",
+              "v": 0.75
+            },
+            "head": {
+              "k": "ref",
+              "id": "@4"
+            },
+            "tail": {
+              "k": "ref",
+              "id": "@4"
+            },
+            "accessOrder": {
+              "k": "prim",
+              "type": "boolean",
+              "v": false
+            },
+            "putMode": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            }
+          },
+          "renderHint": "java.util.HashMap"
+        },
+        "@3": {
+          "id": "@3",
+          "cls": "java.util.HashMap$Node[]",
+          "kind": "array",
+          "elements": [
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "ref",
+              "id": "@4"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            }
+          ]
+        },
+        "@4": {
+          "id": "@4",
+          "cls": "java.util.LinkedHashMap$Entry",
+          "kind": "object",
+          "fields": {
+            "hash": {
+              "k": "prim",
+              "type": "int",
+              "v": 122
+            },
+            "key": {
+              "k": "ref",
+              "id": "@5"
+            },
+            "value": {
+              "k": "ref",
+              "id": "@6"
+            },
+            "next": {
+              "k": "null"
+            },
+            "before": {
+              "k": "null"
+            },
+            "after": {
+              "k": "null"
+            }
+          }
+        },
+        "@5": {
+          "id": "@5",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "z",
+          "interned": true
+        },
+        "@6": {
+          "id": "@6",
+          "cls": "java.lang.Integer",
+          "kind": "boxed",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 3,
+      "threadId": 1,
+      "file": "linkedhashmapinsertionorder/Main.java",
+      "line": 11,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "linkedhashmapinsertionorder.Main",
+          "line": 11,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "m",
+              "type": "Map<String, Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.LinkedHashMap",
+          "kind": "object",
+          "fields": {
+            "keySet": {
+              "k": "null"
+            },
+            "values": {
+              "k": "null"
+            },
+            "table": {
+              "k": "ref",
+              "id": "@3"
+            },
+            "entrySet": {
+              "k": "null"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 2
+            },
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 2
+            },
+            "threshold": {
+              "k": "prim",
+              "type": "int",
+              "v": 12
+            },
+            "loadFactor": {
+              "k": "prim",
+              "type": "float",
+              "v": 0.75
+            },
+            "head": {
+              "k": "ref",
+              "id": "@4"
+            },
+            "tail": {
+              "k": "ref",
+              "id": "@7"
+            },
+            "accessOrder": {
+              "k": "prim",
+              "type": "boolean",
+              "v": false
+            },
+            "putMode": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            }
+          },
+          "renderHint": "java.util.HashMap"
+        },
+        "@3": {
+          "id": "@3",
+          "cls": "java.util.HashMap$Node[]",
+          "kind": "array",
+          "elements": [
+            {
+              "k": "null"
+            },
+            {
+              "k": "ref",
+              "id": "@7"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "ref",
+              "id": "@4"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            }
+          ]
+        },
+        "@4": {
+          "id": "@4",
+          "cls": "java.util.LinkedHashMap$Entry",
+          "kind": "object",
+          "fields": {
+            "hash": {
+              "k": "prim",
+              "type": "int",
+              "v": 122
+            },
+            "key": {
+              "k": "ref",
+              "id": "@5"
+            },
+            "value": {
+              "k": "ref",
+              "id": "@6"
+            },
+            "next": {
+              "k": "null"
+            },
+            "before": {
+              "k": "null"
+            },
+            "after": {
+              "k": "ref",
+              "id": "@7"
+            }
+          }
+        },
+        "@7": {
+          "id": "@7",
+          "cls": "java.util.LinkedHashMap$Entry",
+          "kind": "object",
+          "fields": {
+            "hash": {
+              "k": "prim",
+              "type": "int",
+              "v": 97
+            },
+            "key": {
+              "k": "ref",
+              "id": "@8"
+            },
+            "value": {
+              "k": "ref",
+              "id": "@9"
+            },
+            "next": {
+              "k": "null"
+            },
+            "before": {
+              "k": "ref",
+              "id": "@4"
+            },
+            "after": {
+              "k": "null"
+            }
+          }
+        },
+        "@8": {
+          "id": "@8",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "a",
+          "interned": true
+        },
+        "@9": {
+          "id": "@9",
+          "cls": "java.lang.Integer",
+          "kind": "boxed",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 4,
+      "threadId": 1,
+      "file": "linkedhashmapinsertionorder/Main.java",
+      "line": 12,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "linkedhashmapinsertionorder.Main",
+          "line": 12,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "m",
+              "type": "Map<String, Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@4": {
+          "id": "@4",
+          "cls": "java.util.LinkedHashMap$Entry",
+          "kind": "object",
+          "fields": {
+            "hash": {
+              "k": "prim",
+              "type": "int",
+              "v": 122
+            },
+            "key": {
+              "k": "ref",
+              "id": "@5"
+            },
+            "value": {
+              "k": "ref",
+              "id": "@10"
+            },
+            "next": {
+              "k": "null"
+            },
+            "before": {
+              "k": "null"
+            },
+            "after": {
+              "k": "ref",
+              "id": "@7"
+            }
+          }
+        },
+        "@10": {
+          "id": "@10",
+          "cls": "java.lang.Integer",
+          "kind": "boxed",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 5,
+      "threadId": 1,
+      "file": "linkedhashmapinsertionorder/Main.java",
+      "line": 13,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "linkedhashmapinsertionorder.Main",
+          "line": 13,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "m",
+              "type": "Map<String, Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 6,
+      "threadId": 1,
+      "file": "linkedhashmapinsertionorder/Main.java",
+      "line": 14,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "linkedhashmapinsertionorder.Main",
+          "line": 14,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "m",
+              "type": "Map<String, Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.LinkedHashMap",
+          "kind": "object",
+          "fields": {
+            "keySet": {
+              "k": "null"
+            },
+            "values": {
+              "k": "null"
+            },
+            "table": {
+              "k": "ref",
+              "id": "@3"
+            },
+            "entrySet": {
+              "k": "ref",
+              "id": "@11"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 2
+            },
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 2
+            },
+            "threshold": {
+              "k": "prim",
+              "type": "int",
+              "v": 12
+            },
+            "loadFactor": {
+              "k": "prim",
+              "type": "float",
+              "v": 0.75
+            },
+            "head": {
+              "k": "ref",
+              "id": "@4"
+            },
+            "tail": {
+              "k": "ref",
+              "id": "@7"
+            },
+            "accessOrder": {
+              "k": "prim",
+              "type": "boolean",
+              "v": false
+            },
+            "putMode": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            }
+          },
+          "renderHint": "java.util.HashMap"
+        },
+        "@11": {
+          "id": "@11",
+          "cls": "java.util.LinkedHashMap$LinkedEntrySet",
+          "kind": "object",
+          "fields": {
+            "reversed": {
+              "k": "prim",
+              "type": "boolean",
+              "v": false
+            },
+            "this$0": {
+              "k": "ref",
+              "id": "@2"
+            }
+          }
+        }
+      },
+      "stdoutAppend": "{z=3, a=2}\n"
+    },
+    {
+      "i": 7,
+      "threadId": 1,
+      "file": "linkedhashmapinsertionorder/Main.java",
+      "line": 14,
+      "event": "return"
+    },
+    {
+      "i": 8,
+      "threadId": 1,
+      "file": "linkedhashmapinsertionorder/Main.java",
+      "line": 14,
+      "event": "thread-end",
+      "frames": [],
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "TERMINATED",
+          "holds": []
+        }
+      ]
+    }
+  ],
+  "stdout": "{z=3, a=2}\n",
+  "stderr": "",
+  "outcome": "ok"
+}

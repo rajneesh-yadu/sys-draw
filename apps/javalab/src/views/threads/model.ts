@@ -358,3 +358,34 @@ export function describeDeadlock(
   });
   return `${parts.join('; ')}. None of them can go on.`;
 }
+
+/**
+ * Merge step runs closer together than `gap` steps (less than a pixel apart at this width): a
+ * 50,000-step trace in 2,400 px would otherwise draw tens of thousands of sub-pixel rects.
+ */
+export function thinRuns<T extends { from: number; to: number }>(
+  runs: readonly T[],
+  gap: number,
+): T[] {
+  if (gap <= 1 || runs.length < 2) return [...runs];
+  const out: T[] = [];
+  for (const r of runs) {
+    const last = out[out.length - 1];
+    if (last && r.from - last.to <= gap)
+      out[out.length - 1] = { ...last, to: Math.max(last.to, r.to) };
+    else out.push(r);
+  }
+  return out;
+}
+
+/** At most one marker of each kind per `gap` steps, the first kept. */
+export function thinMarkers(markers: readonly LockMarker[], gap: number): LockMarker[] {
+  if (gap <= 1) return [...markers];
+  const seen = new Set<string>();
+  return markers.filter((m) => {
+    const key = `${m.kind}:${Math.floor(m.step / gap)}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}

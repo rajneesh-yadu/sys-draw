@@ -72,6 +72,11 @@ export function findAll(
   skip: ReadonlySet<string> = NO_SKIP,
 ): CstNode[] {
   if (!node) return out;
+  if (skip === NO_SKIP) {
+    const found = descendantsByName(node).get(name);
+    if (found) for (const n of found) out.push(n);
+    return out;
+  }
   for (const list of Object.values(node.children)) {
     if (!list) continue;
     for (const e of list) {
@@ -83,6 +88,35 @@ export function findAll(
   return out;
 }
 const NO_SKIP: ReadonlySet<string> = new Set();
+
+/**
+ * Every node below `node` grouped by name, in the order findAll visits them, built in one walk
+ * and kept while the CST lives (J21 perf pass). The project pass asks the same method body for a
+ * dozen node kinds on every keystroke; CSTs of unchanged files are reused, so after the first
+ * pass those lookups cost nothing. CSTs are never mutated after parsing.
+ */
+const INDEX = new WeakMap<CstNode, Map<string, CstNode[]>>();
+function descendantsByName(node: CstNode): Map<string, CstNode[]> {
+  let index = INDEX.get(node);
+  if (index) return index;
+  const built = new Map<string, CstNode[]>();
+  const walk = (n: CstNode) => {
+    for (const list of Object.values(n.children)) {
+      if (!list) continue;
+      for (const e of list) {
+        if (isToken(e)) continue;
+        const bucket = built.get(e.name);
+        if (bucket) bucket.push(e);
+        else built.set(e.name, [e]);
+        walk(e);
+      }
+    }
+  };
+  walk(node);
+  index = built;
+  INDEX.set(node, index);
+  return index;
+}
 
 /** Several names at once, in tree order. */
 export function findAllOf(

@@ -80,8 +80,23 @@ export const QuizSchema = z
     answer: nonEmpty('answer'),
     explanation: nonEmpty('explanation'),
     trace: TracePathSchema.optional(),
+    /**
+     * Question bank (J21): the lesson that explains the answer. Stand-alone quizzes link one
+     * whenever the lesson exists; lesson predict quizzes leave it out (their lesson owns them).
+     */
+    lesson: LessonIdSchema.optional(),
+    /** Question bank (J21): the track, for quizzes whose lesson is not written yet. */
+    topic: LessonTrackSchema.optional(),
   })
   .superRefine((q, ctx) => {
+    const track = q.lesson?.split('.')[1];
+    if (track && q.topic && LessonIdSchema.safeParse(q.lesson).success && track !== q.topic) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['topic'],
+        message: `Topic is "${q.topic}" but the linked lesson is in track "${track}"`,
+      });
+    }
     if (q.kind === 'mcq' && (q.options?.length ?? 0) < 2) {
       ctx.addIssue({
         code: 'custom',

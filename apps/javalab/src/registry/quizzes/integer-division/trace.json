@@ -1,0 +1,256 @@
+{
+  "version": 1,
+  "source": "recorded",
+  "files": [
+    {
+      "path": "integerdivision/Main.java",
+      "content": "package integerdivision;\n\npublic class Main {\n    public static void main(String[] args) {\n        int done = 3, total = 4;\n        System.out.println(done / total * 100);\n        System.out.println(done * 100 / total);\n        System.out.println(-7 / 2 + \" \" + -7 % 2);\n    }\n}\n"
+    }
+  ],
+  "mainClass": "integerdivision.Main",
+  "steps": [
+    {
+      "i": 0,
+      "threadId": 1,
+      "file": "integerdivision/Main.java",
+      "line": 5,
+      "event": "thread-start",
+      "snapshot": true,
+      "stacks": [
+        {
+          "threadId": 1,
+          "frames": [
+            {
+              "method": "main",
+              "cls": "integerdivision.Main",
+              "line": 5,
+              "locals": [
+                {
+                  "name": "args",
+                  "type": "String[]",
+                  "value": {
+                    "k": "ref",
+                    "id": "@1"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@1": {
+          "id": "@1",
+          "cls": "java.lang.String[]",
+          "kind": "array",
+          "elements": []
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 1,
+      "threadId": 1,
+      "file": "integerdivision/Main.java",
+      "line": 6,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "integerdivision.Main",
+          "line": 6,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "done",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 3
+              }
+            },
+            {
+              "name": "total",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 4
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 2,
+      "threadId": 1,
+      "file": "integerdivision/Main.java",
+      "line": 7,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "integerdivision.Main",
+          "line": 7,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "done",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 3
+              }
+            },
+            {
+              "name": "total",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 4
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "0\n"
+    },
+    {
+      "i": 3,
+      "threadId": 1,
+      "file": "integerdivision/Main.java",
+      "line": 8,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "integerdivision.Main",
+          "line": 8,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "done",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 3
+              }
+            },
+            {
+              "name": "total",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 4
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "75\n"
+    },
+    {
+      "i": 4,
+      "threadId": 1,
+      "file": "integerdivision/Main.java",
+      "line": 9,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "integerdivision.Main",
+          "line": 9,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "done",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 3
+              }
+            },
+            {
+              "name": "total",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 4
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "-3 -1\n"
+    },
+    {
+      "i": 5,
+      "threadId": 1,
+      "file": "integerdivision/Main.java",
+      "line": 9,
+      "event": "return"
+    },
+    {
+      "i": 6,
+      "threadId": 1,
+      "file": "integerdivision/Main.java",
+      "line": 9,
+      "event": "thread-end",
+      "frames": [],
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "TERMINATED",
+          "holds": []
+        }
+      ]
+    }
+  ],
+  "stdout": "0\n75\n-3 -1\n",
+  "stderr": "",
+  "outcome": "ok"
+}

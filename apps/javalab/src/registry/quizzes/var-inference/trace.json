@@ -1,0 +1,281 @@
+{
+  "version": 1,
+  "source": "recorded",
+  "files": [
+    {
+      "path": "varinference/Main.java",
+      "content": "package varinference;\n\nimport java.util.ArrayList;\n\npublic class Main {\n    public static void main(String[] args) {\n        var list = new ArrayList<String>();\n        list.add(\"a\");\n        System.out.println(list.size());\n    }\n}\n"
+    }
+  ],
+  "mainClass": "varinference.Main",
+  "steps": [
+    {
+      "i": 0,
+      "threadId": 1,
+      "file": "varinference/Main.java",
+      "line": 7,
+      "event": "thread-start",
+      "snapshot": true,
+      "stacks": [
+        {
+          "threadId": 1,
+          "frames": [
+            {
+              "method": "main",
+              "cls": "varinference.Main",
+              "line": 7,
+              "locals": [
+                {
+                  "name": "args",
+                  "type": "String[]",
+                  "value": {
+                    "k": "ref",
+                    "id": "@1"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@1": {
+          "id": "@1",
+          "cls": "java.lang.String[]",
+          "kind": "array",
+          "elements": []
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 1,
+      "threadId": 1,
+      "file": "varinference/Main.java",
+      "line": 8,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "varinference.Main",
+          "line": 8,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "list",
+              "type": "ArrayList<String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.ArrayList",
+          "kind": "object",
+          "fields": {
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            },
+            "elementData": {
+              "k": "ref",
+              "id": "@3"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            }
+          },
+          "renderHint": "java.util.ArrayList"
+        },
+        "@3": {
+          "id": "@3",
+          "cls": "java.lang.Object[]",
+          "kind": "array",
+          "elements": []
+        }
+      }
+    },
+    {
+      "i": 2,
+      "threadId": 1,
+      "file": "varinference/Main.java",
+      "line": 9,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "varinference.Main",
+          "line": 9,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "list",
+              "type": "ArrayList<String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.ArrayList",
+          "kind": "object",
+          "fields": {
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 1
+            },
+            "elementData": {
+              "k": "ref",
+              "id": "@4"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 1
+            }
+          },
+          "renderHint": "java.util.ArrayList"
+        },
+        "@4": {
+          "id": "@4",
+          "cls": "java.lang.Object[]",
+          "kind": "array",
+          "elements": [
+            {
+              "k": "ref",
+              "id": "@5"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            }
+          ]
+        },
+        "@5": {
+          "id": "@5",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "a",
+          "interned": true
+        }
+      }
+    },
+    {
+      "i": 3,
+      "threadId": 1,
+      "file": "varinference/Main.java",
+      "line": 10,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "varinference.Main",
+          "line": 10,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "list",
+              "type": "ArrayList<String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "1\n"
+    },
+    {
+      "i": 4,
+      "threadId": 1,
+      "file": "varinference/Main.java",
+      "line": 10,
+      "event": "return"
+    },
+    {
+      "i": 5,
+      "threadId": 1,
+      "file": "varinference/Main.java",
+      "line": 10,
+      "event": "thread-end",
+      "frames": [],
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "TERMINATED",
+          "holds": []
+        }
+      ]
+    }
+  ],
+  "stdout": "1\n",
+  "stderr": "",
+  "outcome": "ok"
+}

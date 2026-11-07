@@ -1,0 +1,567 @@
+{
+  "version": 1,
+  "source": "recorded",
+  "files": [
+    {
+      "path": "treemapcomparatordedupe/Main.java",
+      "content": "package treemapcomparatordedupe;\n\nimport java.util.Comparator;\nimport java.util.TreeSet;\n\npublic class Main {\n    public static void main(String[] args) {\n        TreeSet<String> byLength = new TreeSet<>(Comparator.comparingInt(String::length));\n        byLength.add(\"pear\");\n        byLength.add(\"plum\");\n        byLength.add(\"fig\");\n        System.out.println(byLength);\n    }\n}\n"
+    }
+  ],
+  "mainClass": "treemapcomparatordedupe.Main",
+  "steps": [
+    {
+      "i": 0,
+      "threadId": 1,
+      "file": "treemapcomparatordedupe/Main.java",
+      "line": 8,
+      "event": "thread-start",
+      "snapshot": true,
+      "stacks": [
+        {
+          "threadId": 1,
+          "frames": [
+            {
+              "method": "main",
+              "cls": "treemapcomparatordedupe.Main",
+              "line": 8,
+              "locals": [
+                {
+                  "name": "args",
+                  "type": "String[]",
+                  "value": {
+                    "k": "ref",
+                    "id": "@1"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@1": {
+          "id": "@1",
+          "cls": "java.lang.String[]",
+          "kind": "array",
+          "elements": []
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 1,
+      "threadId": 1,
+      "file": "treemapcomparatordedupe/Main.java",
+      "line": 9,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "treemapcomparatordedupe.Main",
+          "line": 9,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "byLength",
+              "type": "TreeSet<String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.TreeSet",
+          "kind": "object",
+          "fields": {
+            "m": {
+              "k": "ref",
+              "id": "@3"
+            }
+          },
+          "renderHint": "java.util.TreeSet"
+        },
+        "@3": {
+          "id": "@3",
+          "cls": "java.util.TreeMap",
+          "kind": "object",
+          "fields": {
+            "keySet": {
+              "k": "null"
+            },
+            "values": {
+              "k": "null"
+            },
+            "comparator": {
+              "k": "ref",
+              "id": "@4"
+            },
+            "root": {
+              "k": "null"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            },
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            },
+            "entrySet": {
+              "k": "null"
+            },
+            "navigableKeySet": {
+              "k": "null"
+            },
+            "descendingMap": {
+              "k": "null"
+            }
+          },
+          "renderHint": "java.util.TreeMap"
+        },
+        "@4": {
+          "id": "@4",
+          "cls": "java.util.Comparator$$Lambda",
+          "kind": "lambda",
+          "fields": {
+            "arg$1": {
+              "k": "ref",
+              "id": "@5"
+            }
+          }
+        },
+        "@5": {
+          "id": "@5",
+          "cls": "treemapcomparatordedupe.Main$$Lambda",
+          "kind": "lambda",
+          "fields": {}
+        }
+      }
+    },
+    {
+      "i": 2,
+      "threadId": 1,
+      "file": "treemapcomparatordedupe/Main.java",
+      "line": 10,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "treemapcomparatordedupe.Main",
+          "line": 10,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "byLength",
+              "type": "TreeSet<String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@3": {
+          "id": "@3",
+          "cls": "java.util.TreeMap",
+          "kind": "object",
+          "fields": {
+            "keySet": {
+              "k": "null"
+            },
+            "values": {
+              "k": "null"
+            },
+            "comparator": {
+              "k": "ref",
+              "id": "@4"
+            },
+            "root": {
+              "k": "ref",
+              "id": "@6"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 1
+            },
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 1
+            },
+            "entrySet": {
+              "k": "null"
+            },
+            "navigableKeySet": {
+              "k": "null"
+            },
+            "descendingMap": {
+              "k": "null"
+            }
+          },
+          "renderHint": "java.util.TreeMap"
+        },
+        "@6": {
+          "id": "@6",
+          "cls": "java.util.TreeMap$Entry",
+          "kind": "object",
+          "fields": {
+            "key": {
+              "k": "ref",
+              "id": "@7"
+            },
+            "value": {
+              "k": "ref",
+              "id": "@8"
+            },
+            "left": {
+              "k": "null"
+            },
+            "right": {
+              "k": "null"
+            },
+            "parent": {
+              "k": "null"
+            },
+            "color": {
+              "k": "prim",
+              "type": "boolean",
+              "v": true
+            }
+          }
+        },
+        "@7": {
+          "id": "@7",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "pear",
+          "interned": true
+        },
+        "@8": {
+          "id": "@8",
+          "cls": "java.lang.Object",
+          "kind": "object",
+          "fields": {}
+        }
+      }
+    },
+    {
+      "i": 3,
+      "threadId": 1,
+      "file": "treemapcomparatordedupe/Main.java",
+      "line": 11,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "treemapcomparatordedupe.Main",
+          "line": 11,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "byLength",
+              "type": "TreeSet<String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 4,
+      "threadId": 1,
+      "file": "treemapcomparatordedupe/Main.java",
+      "line": 12,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "treemapcomparatordedupe.Main",
+          "line": 12,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "byLength",
+              "type": "TreeSet<String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@3": {
+          "id": "@3",
+          "cls": "java.util.TreeMap",
+          "kind": "object",
+          "fields": {
+            "keySet": {
+              "k": "null"
+            },
+            "values": {
+              "k": "null"
+            },
+            "comparator": {
+              "k": "ref",
+              "id": "@4"
+            },
+            "root": {
+              "k": "ref",
+              "id": "@6"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 2
+            },
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 2
+            },
+            "entrySet": {
+              "k": "null"
+            },
+            "navigableKeySet": {
+              "k": "null"
+            },
+            "descendingMap": {
+              "k": "null"
+            }
+          },
+          "renderHint": "java.util.TreeMap"
+        },
+        "@6": {
+          "id": "@6",
+          "cls": "java.util.TreeMap$Entry",
+          "kind": "object",
+          "fields": {
+            "key": {
+              "k": "ref",
+              "id": "@7"
+            },
+            "value": {
+              "k": "ref",
+              "id": "@8"
+            },
+            "left": {
+              "k": "ref",
+              "id": "@9"
+            },
+            "right": {
+              "k": "null"
+            },
+            "parent": {
+              "k": "null"
+            },
+            "color": {
+              "k": "prim",
+              "type": "boolean",
+              "v": true
+            }
+          }
+        },
+        "@9": {
+          "id": "@9",
+          "cls": "java.util.TreeMap$Entry",
+          "kind": "object",
+          "fields": {
+            "key": {
+              "k": "ref",
+              "id": "@10"
+            },
+            "value": {
+              "k": "ref",
+              "id": "@8"
+            },
+            "left": {
+              "k": "null"
+            },
+            "right": {
+              "k": "null"
+            },
+            "parent": {
+              "k": "ref",
+              "id": "@6"
+            },
+            "color": {
+              "k": "prim",
+              "type": "boolean",
+              "v": false
+            }
+          }
+        },
+        "@10": {
+          "id": "@10",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "fig",
+          "interned": true
+        }
+      }
+    },
+    {
+      "i": 5,
+      "threadId": 1,
+      "file": "treemapcomparatordedupe/Main.java",
+      "line": 13,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "treemapcomparatordedupe.Main",
+          "line": 13,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "byLength",
+              "type": "TreeSet<String>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@3": {
+          "id": "@3",
+          "cls": "java.util.TreeMap",
+          "kind": "object",
+          "fields": {
+            "keySet": {
+              "k": "null"
+            },
+            "values": {
+              "k": "null"
+            },
+            "comparator": {
+              "k": "ref",
+              "id": "@4"
+            },
+            "root": {
+              "k": "ref",
+              "id": "@6"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 2
+            },
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 2
+            },
+            "entrySet": {
+              "k": "null"
+            },
+            "navigableKeySet": {
+              "k": "ref",
+              "id": "@11"
+            },
+            "descendingMap": {
+              "k": "null"
+            }
+          },
+          "renderHint": "java.util.TreeMap"
+        },
+        "@11": {
+          "id": "@11",
+          "cls": "java.util.TreeMap$KeySet",
+          "kind": "object",
+          "fields": {
+            "m": {
+              "k": "ref",
+              "id": "@3"
+            }
+          }
+        }
+      },
+      "stdoutAppend": "[fig, pear]\n"
+    },
+    {
+      "i": 6,
+      "threadId": 1,
+      "file": "treemapcomparatordedupe/Main.java",
+      "line": 13,
+      "event": "return"
+    },
+    {
+      "i": 7,
+      "threadId": 1,
+      "file": "treemapcomparatordedupe/Main.java",
+      "line": 13,
+      "event": "thread-end",
+      "frames": [],
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "TERMINATED",
+          "holds": []
+        }
+      ]
+    }
+  ],
+  "stdout": "[fig, pear]\n",
+  "stderr": "",
+  "outcome": "ok"
+}

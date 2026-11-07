@@ -1,0 +1,549 @@
+{
+  "version": 1,
+  "source": "recorded",
+  "files": [
+    {
+      "path": "switcharrownofallthrough/Main.java",
+      "content": "package switcharrownofallthrough;\n\npublic class Main {\n    public static void main(String[] args) {\n        int day = 6;\n        String old = \"\";\n        switch (day) {\n            case 6: old += \"sat \";\n            case 7: old += \"sun \";\n            default: old += \"any\";\n        }\n        String modern = switch (day) {\n            case 6, 7 -> \"weekend\";\n            default -> \"weekday\";\n        };\n        System.out.println(old + \" | \" + modern);\n    }\n}\n"
+    }
+  ],
+  "mainClass": "switcharrownofallthrough.Main",
+  "steps": [
+    {
+      "i": 0,
+      "threadId": 1,
+      "file": "switcharrownofallthrough/Main.java",
+      "line": 5,
+      "event": "thread-start",
+      "snapshot": true,
+      "stacks": [
+        {
+          "threadId": 1,
+          "frames": [
+            {
+              "method": "main",
+              "cls": "switcharrownofallthrough.Main",
+              "line": 5,
+              "locals": [
+                {
+                  "name": "args",
+                  "type": "String[]",
+                  "value": {
+                    "k": "ref",
+                    "id": "@1"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@1": {
+          "id": "@1",
+          "cls": "java.lang.String[]",
+          "kind": "array",
+          "elements": []
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 1,
+      "threadId": 1,
+      "file": "switcharrownofallthrough/Main.java",
+      "line": 6,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "switcharrownofallthrough.Main",
+          "line": 6,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "day",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 6
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 2,
+      "threadId": 1,
+      "file": "switcharrownofallthrough/Main.java",
+      "line": 7,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "switcharrownofallthrough.Main",
+          "line": 7,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "day",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 6
+              }
+            },
+            {
+              "name": "old",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "",
+          "interned": true
+        }
+      }
+    },
+    {
+      "i": 3,
+      "threadId": 1,
+      "file": "switcharrownofallthrough/Main.java",
+      "line": 8,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "switcharrownofallthrough.Main",
+          "line": 8,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "day",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 6
+              }
+            },
+            {
+              "name": "old",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 4,
+      "threadId": 1,
+      "file": "switcharrownofallthrough/Main.java",
+      "line": 9,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "switcharrownofallthrough.Main",
+          "line": 9,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "day",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 6
+              }
+            },
+            {
+              "name": "old",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@3": {
+          "id": "@3",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "sat ",
+          "interned": false
+        }
+      }
+    },
+    {
+      "i": 5,
+      "threadId": 1,
+      "file": "switcharrownofallthrough/Main.java",
+      "line": 10,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "switcharrownofallthrough.Main",
+          "line": 10,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "day",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 6
+              }
+            },
+            {
+              "name": "old",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@4": {
+          "id": "@4",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "sat sun ",
+          "interned": false
+        }
+      }
+    },
+    {
+      "i": 6,
+      "threadId": 1,
+      "file": "switcharrownofallthrough/Main.java",
+      "line": 12,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "switcharrownofallthrough.Main",
+          "line": 12,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "day",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 6
+              }
+            },
+            {
+              "name": "old",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@5"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@5": {
+          "id": "@5",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "sat sun any",
+          "interned": false
+        }
+      }
+    },
+    {
+      "i": 7,
+      "threadId": 1,
+      "file": "switcharrownofallthrough/Main.java",
+      "line": 13,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "switcharrownofallthrough.Main",
+          "line": 13,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "day",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 6
+              }
+            },
+            {
+              "name": "old",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@5"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 8,
+      "threadId": 1,
+      "file": "switcharrownofallthrough/Main.java",
+      "line": 14,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "switcharrownofallthrough.Main",
+          "line": 14,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "day",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 6
+              }
+            },
+            {
+              "name": "old",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@5"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 9,
+      "threadId": 1,
+      "file": "switcharrownofallthrough/Main.java",
+      "line": 16,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "switcharrownofallthrough.Main",
+          "line": 16,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "day",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 6
+              }
+            },
+            {
+              "name": "old",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@5"
+              }
+            },
+            {
+              "name": "modern",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@6"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@6": {
+          "id": "@6",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "weekend",
+          "interned": true
+        }
+      }
+    },
+    {
+      "i": 10,
+      "threadId": 1,
+      "file": "switcharrownofallthrough/Main.java",
+      "line": 17,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "switcharrownofallthrough.Main",
+          "line": 17,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "day",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 6
+              }
+            },
+            {
+              "name": "old",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@5"
+              }
+            },
+            {
+              "name": "modern",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@6"
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "sat sun any | weekend\n"
+    },
+    {
+      "i": 11,
+      "threadId": 1,
+      "file": "switcharrownofallthrough/Main.java",
+      "line": 17,
+      "event": "return"
+    },
+    {
+      "i": 12,
+      "threadId": 1,
+      "file": "switcharrownofallthrough/Main.java",
+      "line": 17,
+      "event": "thread-end",
+      "frames": [],
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "TERMINATED",
+          "holds": []
+        }
+      ]
+    }
+  ],
+  "stdout": "sat sun any | weekend\n",
+  "stderr": "",
+  "outcome": "ok"
+}

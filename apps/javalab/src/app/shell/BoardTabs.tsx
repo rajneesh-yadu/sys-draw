@@ -35,7 +35,7 @@ export function BoardTabs({ onError }: { onError: (message: string) => void }) {
             onKeyDown={(e) => {
               if (e.key === 'Enter' && e.target === e.currentTarget) selectBoard(b.id);
             }}
-            className={`flex cursor-pointer items-center gap-1 rounded px-2 py-0.5 text-xs ${
+            className={`flex min-h-6 cursor-pointer items-center gap-1 rounded px-2 py-0.5 text-xs ${
               b.id === activeBoardId
                 ? 'bg-slate-200 font-medium dark:bg-slate-800'
                 : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-900'
@@ -51,7 +51,7 @@ export function BoardTabs({ onError }: { onError: (message: string) => void }) {
               <button
                 type="button"
                 aria-label={`Delete ${b.name}`}
-                className="rounded text-slate-400 hover:text-red-600"
+                className="flex min-h-6 min-w-6 items-center justify-center rounded text-slate-500 hover:text-red-600 dark:text-slate-400"
                 onClick={(e) => {
                   e.stopPropagation();
                   report(deleteBoard(b.id));

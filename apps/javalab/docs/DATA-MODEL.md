@@ -398,3 +398,15 @@ interface DebugItem {
 - `RegistryIdSchema` accepts `debug.*` ids.
 - Progress attempts (platform, not the workspace file): `subjectKind` is now
   `problem | lesson | pattern | quiz | debug` (`SUBJECT_KINDS`); old progress files still parse.
+
+## Question bank and practice sets (J21, still schema v4)
+
+- `Quiz.lesson?: LessonId`: the lesson that explains the answer. Stand-alone (bank) quizzes link
+  one whenever that lesson exists; lesson predict quizzes leave it out (their lesson owns them).
+- `Quiz.topic?: LessonTrack`: the track, for bank quizzes whose lesson is not written yet. When
+  both are set they must agree (schema error otherwise).
+- `Practice.set?: PracticeSet` (`{ topic: LessonTrack | 'all', ids, results }`): a random
+  practice set walked by Predict; `results` maps each answered quiz id to "right first time".
+  Optional, so v4 boards parse unchanged and no migration was needed.
+- Note: `nonEmpty` trims, so a quiz `answer` must not end in a space (options are not trimmed);
+  bank outputs never do.

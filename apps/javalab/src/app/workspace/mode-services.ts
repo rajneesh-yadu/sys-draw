@@ -21,7 +21,10 @@ import {
 import type { ModeId } from '@/core';
 import {
   createModeHost,
+  drawPracticeSet,
   findPredictItem,
+  predictItems,
+  recordSetAnswer,
   modeRegistry,
   practiceBoardFiles,
   practiceTarget,
@@ -50,6 +53,8 @@ export interface ModeServices {
   registry: JavaLabRegistry;
   /** Clock (tests pass a fake). */
   now(): number;
+  /** Random source for practice sets, in [0, 1) (tests pass a fixed one). */
+  random(): number;
 }
 
 export function createModeServices(
@@ -58,6 +63,7 @@ export function createModeServices(
     otherApps?: () => { app: string; attempts: Attempt[] }[];
     registry?: JavaLabRegistry;
     now?: () => number;
+    random?: () => number;
   } = {},
 ): ModeServices {
   return {
@@ -74,7 +80,33 @@ export function createModeServices(
       ]),
     registry: options.registry ?? defaultRegistry,
     now: options.now ?? (() => Date.now()),
+    random: options.random ?? Math.random,
   };
+}
+
+/** Open the Learn board of a lesson (the existing one if there is one), e.g. from a Predict answer. */
+export function openLesson(
+  workspace: WorkspaceStore,
+  registry: JavaLabRegistry,
+  lessonId: string,
+): { ok: boolean; reason?: string } {
+  const target = practiceTarget(registry, { kind: 'lesson', id: lessonId });
+  if (!target) return { ok: false, reason: `No lesson called "${lessonId}"` };
+  const s = workspace.getState();
+  const board = Object.values(s.data.boards).find(
+    (b) => b.mode === 'learn' && b.practice?.kind === 'lesson' && b.practice.id === lessonId,
+  );
+  if (board) {
+    s.selectBoard(board.id);
+    return { ok: true };
+  }
+  return s.startPractice({
+    name: `Learn: ${targetTitle(target)}`,
+    mode: 'learn',
+    kind: 'lesson',
+    id: lessonId,
+    files: practiceBoardFiles(target),
+  });
 }
 
 export const ModeServicesContext = createContext<ModeServices | null>(null);
@@ -185,7 +217,8 @@ export class ModeDriver {
     const id = c.board.id;
     const nowIso = () => new Date(services.now()).toISOString();
     switch (effect.type) {
-      case 'answer':
+      case 'answer': {
+        const quiz = findPredictItem(registry, effect.quizId)?.quiz;
         return this.report(
           ws.updatePractice(id, (p) => ({
             ...p,
@@ -193,8 +226,34 @@ export class ModeDriver {
               ...p.answers,
               [effect.quizId]: [...(p.answers[effect.quizId] ?? []), effect.option],
             },
+            ...(p.set && quiz
+              ? { set: recordSetAnswer(p.set, effect.quizId, effect.option === quiz.answer) }
+              : {}),
           })),
         );
+      }
+      case 'start-set': {
+        const set = drawPracticeSet(
+          predictItems(registry),
+          effect.topic,
+          effect.size,
+          services.random,
+        );
+        const item = set && findPredictItem(registry, set.ids[0]!);
+        if (!set || !item) return this.onError('No questions on this topic yet');
+        sessions.getState().close(id);
+        return this.report(
+          ws.loadPractice(id, {
+            name: `Predict: ${targetTitle({ kind: 'quiz', item })}`,
+            kind: 'quiz',
+            id: item.quiz.id,
+            files: practiceBoardFiles({ kind: 'quiz', item }),
+            set,
+          }),
+        );
+      }
+      case 'open-lesson':
+        return this.report(openLesson(workspace, registry, effect.lessonId));
       case 'reached':
         return this.report(
           ws.updatePractice(id, (p) =>

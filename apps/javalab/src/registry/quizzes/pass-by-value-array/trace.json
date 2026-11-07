@@ -1,0 +1,480 @@
+{
+  "version": 1,
+  "source": "recorded",
+  "files": [
+    {
+      "path": "passbyvaluearray/Main.java",
+      "content": "package passbyvaluearray;\n\nimport java.util.Arrays;\n\npublic class Main {\n    static void fill(int[] nums) {\n        nums[0] = 9;\n        nums = new int[] {7, 7, 7};\n        nums[1] = 8;\n    }\n\n    public static void main(String[] args) {\n        int[] nums = {1, 2, 3};\n        fill(nums);\n        System.out.println(Arrays.toString(nums));\n    }\n}\n"
+    }
+  ],
+  "mainClass": "passbyvaluearray.Main",
+  "steps": [
+    {
+      "i": 0,
+      "threadId": 1,
+      "file": "passbyvaluearray/Main.java",
+      "line": 13,
+      "event": "thread-start",
+      "snapshot": true,
+      "stacks": [
+        {
+          "threadId": 1,
+          "frames": [
+            {
+              "method": "main",
+              "cls": "passbyvaluearray.Main",
+              "line": 13,
+              "locals": [
+                {
+                  "name": "args",
+                  "type": "String[]",
+                  "value": {
+                    "k": "ref",
+                    "id": "@1"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@1": {
+          "id": "@1",
+          "cls": "java.lang.String[]",
+          "kind": "array",
+          "elements": []
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 1,
+      "threadId": 1,
+      "file": "passbyvaluearray/Main.java",
+      "line": 14,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "passbyvaluearray.Main",
+          "line": 14,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "nums",
+              "type": "int[]",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "int[]",
+          "kind": "array",
+          "elements": [
+            {
+              "k": "prim",
+              "type": "int",
+              "v": 1
+            },
+            {
+              "k": "prim",
+              "type": "int",
+              "v": 2
+            },
+            {
+              "k": "prim",
+              "type": "int",
+              "v": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "i": 2,
+      "threadId": 1,
+      "file": "passbyvaluearray/Main.java",
+      "line": 7,
+      "event": "call",
+      "frames": [
+        {
+          "method": "fill",
+          "cls": "passbyvaluearray.Main",
+          "line": 7,
+          "locals": [
+            {
+              "name": "nums",
+              "type": "int[]",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        },
+        {
+          "method": "main",
+          "cls": "passbyvaluearray.Main",
+          "line": 14,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "nums",
+              "type": "int[]",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 3,
+      "threadId": 1,
+      "file": "passbyvaluearray/Main.java",
+      "line": 7,
+      "event": "line"
+    },
+    {
+      "i": 4,
+      "threadId": 1,
+      "file": "passbyvaluearray/Main.java",
+      "line": 8,
+      "event": "line",
+      "frames": [
+        {
+          "method": "fill",
+          "cls": "passbyvaluearray.Main",
+          "line": 8,
+          "locals": [
+            {
+              "name": "nums",
+              "type": "int[]",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        },
+        {
+          "method": "main",
+          "cls": "passbyvaluearray.Main",
+          "line": 14,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "nums",
+              "type": "int[]",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "int[]",
+          "kind": "array",
+          "elements": [
+            {
+              "k": "prim",
+              "type": "int",
+              "v": 9
+            },
+            {
+              "k": "prim",
+              "type": "int",
+              "v": 2
+            },
+            {
+              "k": "prim",
+              "type": "int",
+              "v": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "i": 5,
+      "threadId": 1,
+      "file": "passbyvaluearray/Main.java",
+      "line": 9,
+      "event": "line",
+      "frames": [
+        {
+          "method": "fill",
+          "cls": "passbyvaluearray.Main",
+          "line": 9,
+          "locals": [
+            {
+              "name": "nums",
+              "type": "int[]",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            }
+          ]
+        },
+        {
+          "method": "main",
+          "cls": "passbyvaluearray.Main",
+          "line": 14,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "nums",
+              "type": "int[]",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@3": {
+          "id": "@3",
+          "cls": "int[]",
+          "kind": "array",
+          "elements": [
+            {
+              "k": "prim",
+              "type": "int",
+              "v": 7
+            },
+            {
+              "k": "prim",
+              "type": "int",
+              "v": 7
+            },
+            {
+              "k": "prim",
+              "type": "int",
+              "v": 7
+            }
+          ]
+        }
+      }
+    },
+    {
+      "i": 6,
+      "threadId": 1,
+      "file": "passbyvaluearray/Main.java",
+      "line": 10,
+      "event": "line",
+      "frames": [
+        {
+          "method": "fill",
+          "cls": "passbyvaluearray.Main",
+          "line": 10,
+          "locals": [
+            {
+              "name": "nums",
+              "type": "int[]",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            }
+          ]
+        },
+        {
+          "method": "main",
+          "cls": "passbyvaluearray.Main",
+          "line": 14,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "nums",
+              "type": "int[]",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@3": {
+          "id": "@3",
+          "cls": "int[]",
+          "kind": "array",
+          "elements": [
+            {
+              "k": "prim",
+              "type": "int",
+              "v": 7
+            },
+            {
+              "k": "prim",
+              "type": "int",
+              "v": 8
+            },
+            {
+              "k": "prim",
+              "type": "int",
+              "v": 7
+            }
+          ]
+        }
+      }
+    },
+    {
+      "i": 7,
+      "threadId": 1,
+      "file": "passbyvaluearray/Main.java",
+      "line": 10,
+      "event": "return"
+    },
+    {
+      "i": 8,
+      "threadId": 1,
+      "file": "passbyvaluearray/Main.java",
+      "line": 15,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "passbyvaluearray.Main",
+          "line": 15,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "nums",
+              "type": "int[]",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 9,
+      "threadId": 1,
+      "file": "passbyvaluearray/Main.java",
+      "line": 16,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "passbyvaluearray.Main",
+          "line": 16,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "nums",
+              "type": "int[]",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "[9, 2, 3]\n"
+    },
+    {
+      "i": 10,
+      "threadId": 1,
+      "file": "passbyvaluearray/Main.java",
+      "line": 16,
+      "event": "return"
+    },
+    {
+      "i": 11,
+      "threadId": 1,
+      "file": "passbyvaluearray/Main.java",
+      "line": 16,
+      "event": "thread-end",
+      "frames": [],
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "TERMINATED",
+          "holds": []
+        }
+      ]
+    }
+  ],
+  "stdout": "[9, 2, 3]\n",
+  "stderr": "",
+  "outcome": "ok"
+}

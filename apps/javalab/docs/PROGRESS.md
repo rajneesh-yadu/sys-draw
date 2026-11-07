@@ -1228,3 +1228,131 @@ Known gaps / follow-ups:
 - Weak-topic suggestions skip LLD problems in Interview mode (Guided first) and patterns in Learn
   (Refactor first).
 - Next suggested session: J21 (or the open content sessions J16b, J17b/c, J18b/c, J19b–d)
+
+## J21 — Question bank + polish — 2026-11-07
+
+Status: done (the onboarding tour from the spec's J21 was left out of this session's task)
+Changed:
+
+- core: `schemas/registry.ts` (`Quiz.lesson`, `Quiz.topic`), `schemas/board.ts`
+  (`PracticeSetSchema`, `Practice.set`).
+- registry: `quizzes/` (150 folders + README), README.
+- modes: `practice-set.ts` (new), `practice.ts` (`predictItems` includes bank quizzes, also
+  code-less ones via their lesson; `predictTopic`), `topics.ts`, `types.ts` (effects
+  `start-set`, `open-lesson`), `controllers/predict.ts` (sets, missed lessons),
+  `ui/PredictPanel.tsx`, `ui/PracticeSetPicker.tsx` (new), `ui/common.tsx` (numbered options),
+  `ui/ModePicker.tsx` (no-match state), `index.ts`.
+- app: `shell/shortcuts.ts`, `shell/ShortcutsUi.tsx`, `shell/GlobalShortcuts.tsx` (new),
+  `shell/AppShell.tsx` (shortcuts provider, help dialog + header button, practice set picker),
+  `shell/PracticeColumn.tsx` (Predict keys), `shell/mode-actions.ts` (`startPracticeSet`),
+  `workspace/mode-services.ts` (`openLesson`, set effects, `random`), `workspace/store.ts`
+  (`startPractice`/`loadPractice` take a set), `testing/perf-fixtures.ts` (new).
+- perf: `views/threads/ThreadsView.tsx` + `model.ts` (memoised lanes, `thinRuns`,
+  `thinMarkers`), `views/sequence/SequenceView.tsx` (window moves in blocks of 50, memoised
+  rows), `model/cst.ts` (per-node descendant index for `findAll`).
+- errors / a11y: `model/client.ts` (worker failure → in-thread parsing), `model/java-lang.ts`
+  (more java.lang types), `editor/CodeEditor.tsx` (× outside the tablist, Delete closes a tab),
+  `editor/FileTree.tsx`, `editor/monaco/MonacoView.tsx`, `diagram/UmlNode.tsx`,
+  `shell/BoardTabs.tsx`, `shell/BottomDrawer.tsx`, `shell/RunBar.tsx`, `text-slate-400` →
+  `text-slate-500 dark:text-slate-400` in 48 places (contrast).
+- tests: `app/quizzes.catalog.test.ts`, `app/quizzes.runner.test.ts`, `app/perf.test.tsx`,
+  `app/shell/shortcuts.test.ts`, `app/shell/Shortcuts.test.tsx`, `modes/practice-set.test.ts`,
+  `modes/ui/empty-states.test.tsx` (new); `app/shell/Modes.test.tsx` (practice set),
+  `modes/modes.test.ts`, `app/record/cli.test.ts` (bank traces), `model/model.test.ts` (worker
+  fallback; its perf test moved to `app/perf.test.tsx`).
+- docs: DATA-MODEL.md, MODES-RULES.md, CURRICULUM.md, PROGRESS.md.
+
+Public APIs added/changed:
+
+- core: `QuizSchema` fields `lesson?`, `topic?`; `PracticeSetSchema`/`PracticeSet`,
+  `Practice.set?` (no schema-version bump: optional).
+- modes: `predictTopic`, `SET_SIZES`, `DEFAULT_SET_SIZE`, `setTopics`, `setTopicLabel`,
+  `itemsOfTopic`, `drawPracticeSet(items, topic, size, random?)`, `recordSetAnswer`,
+  `nextInSet`, `setProgress`, `SetProgress`, `SetTopic`, `PracticeSetPicker`; `PredictState.set`,
+  `.missed`; actions `new-set`, `open-lesson`; `ModeEffect` `start-set`, `open-lesson`.
+- app: `createModeServices({ random })`, `openLesson(ws, registry, lessonId)`,
+  `startPracticeSet(store, registry, topic, size, random)`; store `startPractice({…, set})`,
+  `loadPractice(id, {…, set})`; shortcuts `SHORTCUTS`, `createShortcutRegistry`, `useShortcut`,
+  `useShortcuts`, `parseKeys`, `matchesCombo`, `formatKeys`, `ShortcutsProvider`, `ShortcutsHelp`.
+- views: `thinRuns`, `thinMarkers`, `SEQUENCE_WINDOW_STEP`.
+
+Registry entries added: 150 `quiz.*` (106 predict-output, 14 spot-the-bug, 30 mcq; core 54,
+collections 45 linked to all 22 lessons; oop 18, concurrency 12, modern 14, jvm 7 by topic).
+148 have recorded traces (4.9 MB, lazy-loaded chunks).
+Tests: +~330 (mostly per-quiz cases). javalab 1379 passing with a runner (1093 + 286 skipped
+without one), sysdraw 1380, platform 19, host 2; lint, typecheck, prettier, builds green.
+Every predict-output answer was checked three ways: by a plain `java` run while writing, against
+its recorded trace's stdout (offline test), and by a fresh JUnit run on the runner.
+Done-when:
+
+- **Lighthouse accessibility ≥ 90:** `/javalab` on the built host scores 100 (mobile and
+  desktop presets; it was 89 before the fixes). A Lighthouse user flow over 11 states scores
+  93–100: start 100, shortcuts dialog 100, trace Memory/Sequence/Threads/Collections/Console 97,
+  Predict picker 97, Predict question/answered 93, Progress 94. Left: tree items whose name
+  (from the package label) doesn't include nested file names (`label-content-name-mismatch`),
+  and UML member rows under 24 px (`target-size`; the canvas zooms).
+- **Perf fixtures pass** (`app/perf.test.tsx`, this machine, jsdom): 2,080-line project cold
+  parse 132 ms (< 300), re-parse after typing in one file 28 ms (was ~200 ms on the 3,200-line
+  probe before the CST index), review 2 ms, elk layout 37 ms; 50,000-step trace validates in
+  685 ms, prepare + 500 seeks 53 ms, opens in the shell in 175 ms; per step: Memory 19 ms,
+  Sequence 17 ms (was ~28–48), Collections 5, Threads 8 ms (was ~400 ms: every lane redrawn
+  every step), Console 3 ms.
+
+Known gaps / follow-ups:
+
+- OOP / concurrency / modern / JVM bank quizzes have `topic` but no `lesson` yet: when J16b /
+  J17b/c write those lessons, add `lesson:` to the matching quizzes (catalog test then requires
+  each new lesson to have a linked quiz).
+- Validating a 50,000-step trace (Zod) takes ~0.7–1.3 s on the main thread when it arrives from
+  the runner; moving runner calls into a worker would remove the pause.
+- No onboarding tour (not in this session's task).
+- Shortcuts are not configurable; Alt+digit on some keyboard layouts may type characters
+  (matched by physical key, so it still works).
+- Next suggested session: J16b (OOP lessons, then link the OOP bank quizzes) or J19b.
+
+## J22 — Adjustable workspace layout and layout shortcuts — 2026-11-07
+
+Status: partial (implemented and type-checked; the Vitest suite and ESLint could not be run in the
+authoring sandbox, whose `node_modules` has macOS-only binaries — run `pnpm -r test` and
+`pnpm -r build` on the Mac before relying on it)
+Changed:
+
+- core: `schemas/board.ts` (`DRAWER_TABS`, `DrawerTabSchema`, `SPLIT_MIN/MAX`, `DEFAULT_SPLIT`,
+  `ShellLayoutSchema`, optional `CodeBoard.shell`; lenient per field, no schema-version bump).
+- app: `prefs.ts` (`DrawerTab`/`DRAWER_TABS` now re-exported from core), `workspace/store.ts`
+  (`setShellLayout`, `ShellLayoutPatch`), `shell/layout.ts` (new), `shell/Dock.tsx` (new),
+  `shell/SplitPane.tsx` (new), `shell/AppShell.tsx` (docks, split, per-board drawer tab/order),
+  `shell/BottomDrawer.tsx` (`order`/`onReorder`, `useTabDrag`), `shell/GlobalShortcuts.tsx`
+  (`layout` prop, 8 handlers), `shell/shortcuts.ts` (8 definitions, arrow key labels),
+  `shell/ShortcutsUi.tsx` (footer wording).
+- tests: `shell/layout.test.ts`, `shell/Layout.test.tsx` (new); `shell/shortcuts.test.ts` (key
+  regex, J22 case).
+- docs: VIEWS.md ("Workspace layout controls"), MODES-RULES.md (shortcuts), `src/app/README.md`,
+  PROGRESS.md.
+
+Public APIs added/changed:
+
+- core: `ShellLayoutSchema`/`ShellLayout`, `DrawerTabSchema`, `DRAWER_TABS`, `DrawerTab`,
+  `SPLIT_MIN`, `SPLIT_MAX`, `DEFAULT_SPLIT`; `CodeBoard.shell?`.
+- app: store `setShellLayout(boardId, patch)` (`undefined` resets a field); `useShellLayout()`,
+  `resolveLayout`, `normalizeOrder`, `moveTab`, `clampSplit`, `roundSplit`, `MIN_PANE_PX`,
+  `SPLIT_STEP`; `Dock`, `SplitPane`; `BottomDrawer` props `order`, `onReorder`;
+  `GlobalShortcuts` prop `layout`.
+- shortcuts: `layout.docks` Mod+\, `layout.dock.left/right` Mod+Alt+←/→,
+  `layout.split.coding/workflow` Mod+Alt+↑/↓ (±5%), `layout.split.reset` Mod+Alt+0,
+  `layout.tab.earlier/later` Mod+Shift+←/→ (all `whileTyping: false`).
+
+Registry entries added: none.
+Tests: +~20 cases in 3 files (written, not yet run). Typecheck (`tsc -b`) and Prettier clean.
+Known gaps / follow-ups:
+
+- Not run: Vitest, ESLint, `pnpm -r build` (see Status). Pointer-drag tests use mocked geometry.
+- Dock open/closed state and the split/order are per board; "width" is the dock's fixed width
+  (docks are not resizable in this session).
+- The drawer tab shown is per board (fallback: device pref); drawer open/closed stays per device.
+- Alt+1…7 select tabs by name, so after a reorder the digit no longer matches the tab position.
+- Browsers reserve some of these combos (Chrome on macOS uses ⌘+⌥+←/→ to switch browser tabs,
+  Windows/Linux window managers may take Ctrl+Alt+arrows); they may never reach the page there.
+- Ctrl/⌘+Alt+↑/↓: ↑ gives Coding more room, ↓ gives Workflow more.
+- Touch/mobile layout and layout presets are out of scope.
+Next suggested session: J16b (OOP lessons) or J19b.

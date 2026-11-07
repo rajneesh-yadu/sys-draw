@@ -1,0 +1,303 @@
+{
+  "version": 1,
+  "source": "recorded",
+  "files": [
+    {
+      "path": "finallyreturnvaluecopied/Main.java",
+      "content": "package finallyreturnvaluecopied;\n\npublic class Main {\n    static int count() {\n        int x = 1;\n        try {\n            return x;\n        } finally {\n            x = 99;\n        }\n    }\n\n    public static void main(String[] args) {\n        System.out.println(count());\n    }\n}\n"
+    }
+  ],
+  "mainClass": "finallyreturnvaluecopied.Main",
+  "steps": [
+    {
+      "i": 0,
+      "threadId": 1,
+      "file": "finallyreturnvaluecopied/Main.java",
+      "line": 14,
+      "event": "thread-start",
+      "snapshot": true,
+      "stacks": [
+        {
+          "threadId": 1,
+          "frames": [
+            {
+              "method": "main",
+              "cls": "finallyreturnvaluecopied.Main",
+              "line": 14,
+              "locals": [
+                {
+                  "name": "args",
+                  "type": "String[]",
+                  "value": {
+                    "k": "ref",
+                    "id": "@1"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@1": {
+          "id": "@1",
+          "cls": "java.lang.String[]",
+          "kind": "array",
+          "elements": []
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 1,
+      "threadId": 1,
+      "file": "finallyreturnvaluecopied/Main.java",
+      "line": 5,
+      "event": "call",
+      "frames": [
+        {
+          "method": "count",
+          "cls": "finallyreturnvaluecopied.Main",
+          "line": 5,
+          "locals": []
+        },
+        {
+          "method": "main",
+          "cls": "finallyreturnvaluecopied.Main",
+          "line": 14,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 2,
+      "threadId": 1,
+      "file": "finallyreturnvaluecopied/Main.java",
+      "line": 5,
+      "event": "line"
+    },
+    {
+      "i": 3,
+      "threadId": 1,
+      "file": "finallyreturnvaluecopied/Main.java",
+      "line": 7,
+      "event": "line",
+      "frames": [
+        {
+          "method": "count",
+          "cls": "finallyreturnvaluecopied.Main",
+          "line": 7,
+          "locals": [
+            {
+              "name": "x",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 1
+              }
+            }
+          ]
+        },
+        {
+          "method": "main",
+          "cls": "finallyreturnvaluecopied.Main",
+          "line": 14,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 4,
+      "threadId": 1,
+      "file": "finallyreturnvaluecopied/Main.java",
+      "line": 9,
+      "event": "line",
+      "frames": [
+        {
+          "method": "count",
+          "cls": "finallyreturnvaluecopied.Main",
+          "line": 9,
+          "locals": [
+            {
+              "name": "x",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 1
+              }
+            }
+          ]
+        },
+        {
+          "method": "main",
+          "cls": "finallyreturnvaluecopied.Main",
+          "line": 14,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 5,
+      "threadId": 1,
+      "file": "finallyreturnvaluecopied/Main.java",
+      "line": 7,
+      "event": "line",
+      "frames": [
+        {
+          "method": "count",
+          "cls": "finallyreturnvaluecopied.Main",
+          "line": 7,
+          "locals": [
+            {
+              "name": "x",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 99
+              }
+            }
+          ]
+        },
+        {
+          "method": "main",
+          "cls": "finallyreturnvaluecopied.Main",
+          "line": 14,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 6,
+      "threadId": 1,
+      "file": "finallyreturnvaluecopied/Main.java",
+      "line": 7,
+      "event": "return",
+      "returnValue": {
+        "k": "prim",
+        "type": "int",
+        "v": 1
+      }
+    },
+    {
+      "i": 7,
+      "threadId": 1,
+      "file": "finallyreturnvaluecopied/Main.java",
+      "line": 14,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "finallyreturnvaluecopied.Main",
+          "line": 14,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 8,
+      "threadId": 1,
+      "file": "finallyreturnvaluecopied/Main.java",
+      "line": 15,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "finallyreturnvaluecopied.Main",
+          "line": 15,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "1\n"
+    },
+    {
+      "i": 9,
+      "threadId": 1,
+      "file": "finallyreturnvaluecopied/Main.java",
+      "line": 15,
+      "event": "return"
+    },
+    {
+      "i": 10,
+      "threadId": 1,
+      "file": "finallyreturnvaluecopied/Main.java",
+      "line": 15,
+      "event": "thread-end",
+      "frames": [],
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "TERMINATED",
+          "holds": []
+        }
+      ]
+    }
+  ],
+  "stdout": "1\n",
+  "stderr": "",
+  "outcome": "ok"
+}

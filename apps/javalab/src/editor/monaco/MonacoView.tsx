@@ -145,6 +145,8 @@ export default function MonacoView(props: MonacoViewProps) {
         automaticLayout: true,
         readOnly: props.readOnly ?? false,
         renderLineHighlight: 'line',
+        // the dimmed number of the line after the final newline fails contrast checks (J21)
+        renderFinalNewline: 'off',
       }}
       loading={<p className="p-3 text-xs text-slate-500">Loading editor…</p>}
     />

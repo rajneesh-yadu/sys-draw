@@ -5,7 +5,7 @@
  * latest JUnit results (J10). Findings shows the design review of the board's code (J14).
  */
 import { SAMPLE_BOARD_NAME, SAMPLE_TRACE } from './sample-trace';
-import { useMemo } from 'react';
+import { useEffect, useMemo, useRef, useState, type PointerEvent } from 'react';
 import {
   CollectionsView,
   ConsoleView,
@@ -20,7 +20,8 @@ import {
   type ThreadExampleId,
 } from '@/views';
 import { stateAt, type TracePlayer } from '@/trace';
-import { DRAWER_TABS, type DrawerTab } from '../prefs';
+import type { DrawerTab } from '../prefs';
+import { moveTab } from './layout';
 import { FindingsPanel } from './FindingsPanel';
 import {
   activeBoard,
@@ -60,12 +61,17 @@ const TABS: Record<DrawerTab, { label: string; empty: string }> = {
 export function BottomDrawer({
   open,
   tab,
+  order,
+  onReorder,
   onOpen,
   onTab,
   onError,
 }: {
   open: boolean;
   tab: DrawerTab;
+  /** Tab order (every tab once); dragging a tab or Mod+Shift+Left/Right changes it. */
+  order: readonly DrawerTab[];
+  onReorder: (order: DrawerTab[]) => void;
   onOpen: (open: boolean) => void;
   onTab: (tab: DrawerTab) => void;
   onError?: (message: string) => void;
@@ -88,6 +94,8 @@ export function BottomDrawer({
   const setOverlay = useCodeLinks((l) => l.setOverlay);
   const overlayKey = useCodeLinks((l) => (l.overlay?.boardId === board.id ? l.overlay.key : null));
   const worst = review.findings[0]?.severity;
+
+  const tabs = useTabDrag(order, onReorder);
 
   const traceTab =
     tab === 'memory' ||
@@ -133,18 +141,35 @@ export function BottomDrawer({
       className="flex shrink-0 flex-col border-t border-slate-200 dark:border-slate-800"
     >
       <div className="flex items-center gap-1 px-2 py-1">
-        <div role="tablist" aria-label="Views" className="flex gap-1">
-          {DRAWER_TABS.map((t) => (
+        <div
+          role="tablist"
+          aria-label="Views"
+          data-testid="drawer-tabs"
+          ref={tabs.listRef}
+          className="flex select-none gap-1"
+        >
+          {tabs.shown.map((t) => (
             <button
               key={t}
               type="button"
               role="tab"
+              data-drawer-tab={t}
+              ref={tabs.register(t)}
+              onFocus={tabs.onFocus(t)}
+              onPointerDown={tabs.onPointerDown(t)}
+              onPointerMove={tabs.onPointerMove}
+              onPointerUp={tabs.onPointerUp}
+              onPointerCancel={tabs.onPointerCancel}
+              onClickCapture={tabs.onClickCapture}
+              onDragStart={(e) => e.preventDefault()}
               aria-selected={open && t === tab}
               onClick={() => {
                 onTab(t);
                 onOpen(true);
               }}
-              className={`rounded px-2 py-0.5 text-xs ${
+              className={`min-h-6 touch-none rounded px-2 py-0.5 text-xs ${
+                tabs.dragging === t ? 'cursor-grabbing opacity-70 ring-1 ring-indigo-400' : ''
+              } ${
                 open && t === tab
                   ? 'bg-slate-200 font-medium dark:bg-slate-800'
                   : 'text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-900'
@@ -229,7 +254,7 @@ export function BottomDrawer({
                         >
                           {ex.title}
                         </button>{' '}
-                        <span className="text-slate-400">{ex.summary}</span>
+                        <span className="text-slate-500 dark:text-slate-400">{ex.summary}</span>
                       </li>
                     ))}
                   </ul>
@@ -265,4 +290,96 @@ function TraceTab({
     return <SequenceView trace={player.trace} index={snap.index} onSeek={(i) => player.seek(i)} />;
   }
   return <ConsoleView trace={player.trace} exec={snap.exec} />;
+}
+
+/** Pixels the pointer must travel before a press on a tab becomes a drag (below it: a click). */
+const DRAG_THRESHOLD = 5;
+
+/**
+ * Drag-to-reorder for the tab strip (J22). A press that moves less than DRAG_THRESHOLD is an
+ * ordinary click; past it, the tab follows the pointer (the strip reorders live), the click that
+ * ends the drag is swallowed (the tab is not activated) and text selection is suppressed.
+ * The new order is saved on release.
+ */
+function useTabDrag(order: readonly DrawerTab[], onReorder: (order: DrawerTab[]) => void) {
+  const listRef = useRef<HTMLDivElement>(null);
+  const nodes = useRef(new Map<DrawerTab, HTMLButtonElement>());
+  const press = useRef<{ tab: DrawerTab; x: number; active: boolean } | null>(null);
+  const swallowClick = useRef(false);
+  const [preview, setPreview] = useState<DrawerTab[] | null>(null);
+  const [dragging, setDragging] = useState<DrawerTab | null>(null);
+  const shown = preview ?? order;
+
+  // Keep keyboard focus on a tab whose position changed (moving DOM nodes can drop it).
+  const focused = useRef<DrawerTab | null>(null);
+  useEffect(() => {
+    const el = focused.current ? nodes.current.get(focused.current) : undefined;
+    const active = document.activeElement;
+    if (el && (active === null || active === document.body)) el.focus();
+  }, [order]);
+
+  /** Index the dragged tab should take for a pointer at `x`, from the other tabs' midpoints. */
+  const indexAt = (tab: DrawerTab, x: number) => {
+    let index = 0;
+    for (const t of shown) {
+      if (t === tab) continue;
+      const r = nodes.current.get(t)?.getBoundingClientRect();
+      if (r && x > r.left + r.width / 2) index++;
+    }
+    return index;
+  };
+
+  const finish = (commit: boolean) => {
+    const p = press.current;
+    press.current = null;
+    if (p?.active) {
+      swallowClick.current = true;
+      // a click event, if the browser sends one, follows the pointerup at once; clear otherwise
+      setTimeout(() => (swallowClick.current = false), 0);
+      if (commit && preview && preview.join() !== order.join()) onReorder(preview);
+    }
+    setPreview(null);
+    setDragging(null);
+  };
+
+  return {
+    listRef,
+    shown,
+    dragging,
+    register: (t: DrawerTab) => (el: HTMLButtonElement | null) => {
+      if (el) nodes.current.set(t, el);
+      else nodes.current.delete(t);
+    },
+    onFocus: (t: DrawerTab) => () => {
+      focused.current = t;
+    },
+    onPointerDown: (t: DrawerTab) => (e: PointerEvent<HTMLButtonElement>) => {
+      if (e.button !== 0) return;
+      press.current = { tab: t, x: e.clientX, active: false };
+    },
+    onPointerMove: (e: PointerEvent<HTMLButtonElement>) => {
+      const p = press.current;
+      if (!p) return;
+      if (!p.active) {
+        if (Math.abs(e.clientX - p.x) < DRAG_THRESHOLD) return;
+        p.active = true;
+        e.currentTarget.setPointerCapture?.(e.pointerId);
+        setDragging(p.tab);
+        window.getSelection?.()?.removeAllRanges();
+      }
+      const next = moveTab(order, p.tab, indexAt(p.tab, e.clientX));
+      setPreview((cur) => (cur && cur.join() === next.join() ? cur : next));
+    },
+    onPointerUp: (e: PointerEvent<HTMLButtonElement>) => {
+      e.currentTarget.releasePointerCapture?.(e.pointerId);
+      finish(true);
+    },
+    onPointerCancel: () => finish(false),
+    onClickCapture: (e: { preventDefault(): void; stopPropagation(): void }) => {
+      if (!swallowClick.current) return;
+      swallowClick.current = false;
+      e.preventDefault();
+      e.stopPropagation();
+    },
+  };
 }

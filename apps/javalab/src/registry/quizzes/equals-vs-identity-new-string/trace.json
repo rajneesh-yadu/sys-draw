@@ -1,0 +1,298 @@
+{
+  "version": 1,
+  "source": "recorded",
+  "files": [
+    {
+      "path": "equalsvsidentitynewstring/Main.java",
+      "content": "package equalsvsidentitynewstring;\n\npublic class Main {\n    public static void main(String[] args) {\n        String a = new String(\"id-7\");\n        String b = new String(\"id-7\");\n        System.out.println(a == b);\n        System.out.println(a.equals(b));\n        System.out.println(a.hashCode() == b.hashCode());\n    }\n}\n"
+    }
+  ],
+  "mainClass": "equalsvsidentitynewstring.Main",
+  "steps": [
+    {
+      "i": 0,
+      "threadId": 1,
+      "file": "equalsvsidentitynewstring/Main.java",
+      "line": 5,
+      "event": "thread-start",
+      "snapshot": true,
+      "stacks": [
+        {
+          "threadId": 1,
+          "frames": [
+            {
+              "method": "main",
+              "cls": "equalsvsidentitynewstring.Main",
+              "line": 5,
+              "locals": [
+                {
+                  "name": "args",
+                  "type": "String[]",
+                  "value": {
+                    "k": "ref",
+                    "id": "@1"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@1": {
+          "id": "@1",
+          "cls": "java.lang.String[]",
+          "kind": "array",
+          "elements": []
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 1,
+      "threadId": 1,
+      "file": "equalsvsidentitynewstring/Main.java",
+      "line": 6,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "equalsvsidentitynewstring.Main",
+          "line": 6,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "a",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "id-7",
+          "interned": false
+        }
+      }
+    },
+    {
+      "i": 2,
+      "threadId": 1,
+      "file": "equalsvsidentitynewstring/Main.java",
+      "line": 7,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "equalsvsidentitynewstring.Main",
+          "line": 7,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "a",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "b",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@3": {
+          "id": "@3",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "id-7",
+          "interned": false
+        }
+      }
+    },
+    {
+      "i": 3,
+      "threadId": 1,
+      "file": "equalsvsidentitynewstring/Main.java",
+      "line": 8,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "equalsvsidentitynewstring.Main",
+          "line": 8,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "a",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "b",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "false\n"
+    },
+    {
+      "i": 4,
+      "threadId": 1,
+      "file": "equalsvsidentitynewstring/Main.java",
+      "line": 9,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "equalsvsidentitynewstring.Main",
+          "line": 9,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "a",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "b",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "true\n"
+    },
+    {
+      "i": 5,
+      "threadId": 1,
+      "file": "equalsvsidentitynewstring/Main.java",
+      "line": 10,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "equalsvsidentitynewstring.Main",
+          "line": 10,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "a",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "b",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "true\n"
+    },
+    {
+      "i": 6,
+      "threadId": 1,
+      "file": "equalsvsidentitynewstring/Main.java",
+      "line": 10,
+      "event": "return"
+    },
+    {
+      "i": 7,
+      "threadId": 1,
+      "file": "equalsvsidentitynewstring/Main.java",
+      "line": 10,
+      "event": "thread-end",
+      "frames": [],
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "TERMINATED",
+          "holds": []
+        }
+      ]
+    }
+  ],
+  "stdout": "false\ntrue\ntrue\n",
+  "stderr": "",
+  "outcome": "ok"
+}

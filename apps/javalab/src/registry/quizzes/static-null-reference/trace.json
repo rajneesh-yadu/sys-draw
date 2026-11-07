@@ -1,0 +1,243 @@
+{
+  "version": 1,
+  "source": "recorded",
+  "files": [
+    {
+      "path": "staticnullreference/Main.java",
+      "content": "package staticnullreference;\n\nclass Config {\n    static String env() { return \"prod\"; }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Config config = null;\n        System.out.println(config.env());\n    }\n}\n"
+    }
+  ],
+  "mainClass": "staticnullreference.Main",
+  "steps": [
+    {
+      "i": 0,
+      "threadId": 1,
+      "file": "staticnullreference/Main.java",
+      "line": 9,
+      "event": "thread-start",
+      "snapshot": true,
+      "stacks": [
+        {
+          "threadId": 1,
+          "frames": [
+            {
+              "method": "main",
+              "cls": "staticnullreference.Main",
+              "line": 9,
+              "locals": [
+                {
+                  "name": "args",
+                  "type": "String[]",
+                  "value": {
+                    "k": "ref",
+                    "id": "@1"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@1": {
+          "id": "@1",
+          "cls": "java.lang.String[]",
+          "kind": "array",
+          "elements": []
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 1,
+      "threadId": 1,
+      "file": "staticnullreference/Main.java",
+      "line": 10,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "staticnullreference.Main",
+          "line": 10,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "config",
+              "type": "Config",
+              "value": {
+                "k": "null"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 2,
+      "threadId": 1,
+      "file": "staticnullreference/Main.java",
+      "line": 4,
+      "event": "call",
+      "frames": [
+        {
+          "method": "env",
+          "cls": "staticnullreference.Config",
+          "line": 4,
+          "locals": []
+        },
+        {
+          "method": "main",
+          "cls": "staticnullreference.Main",
+          "line": 10,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "config",
+              "type": "Config",
+              "value": {
+                "k": "null"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 3,
+      "threadId": 1,
+      "file": "staticnullreference/Main.java",
+      "line": 4,
+      "event": "line"
+    },
+    {
+      "i": 4,
+      "threadId": 1,
+      "file": "staticnullreference/Main.java",
+      "line": 4,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "prod",
+          "interned": true
+        }
+      },
+      "returnValue": {
+        "k": "ref",
+        "id": "@2"
+      }
+    },
+    {
+      "i": 5,
+      "threadId": 1,
+      "file": "staticnullreference/Main.java",
+      "line": 10,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "staticnullreference.Main",
+          "line": 10,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "config",
+              "type": "Config",
+              "value": {
+                "k": "null"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 6,
+      "threadId": 1,
+      "file": "staticnullreference/Main.java",
+      "line": 11,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "staticnullreference.Main",
+          "line": 11,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "config",
+              "type": "Config",
+              "value": {
+                "k": "null"
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "prod\n"
+    },
+    {
+      "i": 7,
+      "threadId": 1,
+      "file": "staticnullreference/Main.java",
+      "line": 11,
+      "event": "return"
+    },
+    {
+      "i": 8,
+      "threadId": 1,
+      "file": "staticnullreference/Main.java",
+      "line": 11,
+      "event": "thread-end",
+      "frames": [],
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "TERMINATED",
+          "holds": []
+        }
+      ]
+    }
+  ],
+  "stdout": "prod\n",
+  "stderr": "",
+  "outcome": "ok"
+}

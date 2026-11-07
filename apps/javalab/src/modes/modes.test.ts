@@ -178,12 +178,13 @@ describe('Predict', () => {
   const items = predictItems(registry);
   const item = items[0]!;
 
-  it('lists every lesson quiz with options; lesson quizzes use the lesson trace', () => {
+  it('lists every lesson quiz and bank quiz with options; lesson quizzes use the lesson trace', () => {
     const count = registry
       .lessons()
       .flatMap((l) => l.predict ?? [])
       .filter((q) => q.options).length;
-    expect(items).toHaveLength(count);
+    // the J21 bank: every stand-alone quiz is playable (quizzes.catalog.test.ts checks each)
+    expect(items).toHaveLength(count + registry.quizzes().length);
     expect(item.trace).toEqual({ ownerId: item.lesson!.id });
   });
 

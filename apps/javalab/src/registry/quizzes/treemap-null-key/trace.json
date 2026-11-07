@@ -1,0 +1,406 @@
+{
+  "version": 1,
+  "source": "recorded",
+  "files": [
+    {
+      "path": "treemapnullkey/Main.java",
+      "content": "package treemapnullkey;\n\nimport java.util.TreeMap;\n\npublic class Main {\n    public static void main(String[] args) {\n        TreeMap<String, Integer> m = new TreeMap<>();\n        m.put(\"b\", 2);\n        try {\n            m.put(null, 0);\n        } catch (NullPointerException e) {\n            System.out.println(\"no null keys\");\n        }\n        System.out.println(m.firstKey());\n    }\n}\n"
+    }
+  ],
+  "mainClass": "treemapnullkey.Main",
+  "steps": [
+    {
+      "i": 0,
+      "threadId": 1,
+      "file": "treemapnullkey/Main.java",
+      "line": 7,
+      "event": "thread-start",
+      "snapshot": true,
+      "stacks": [
+        {
+          "threadId": 1,
+          "frames": [
+            {
+              "method": "main",
+              "cls": "treemapnullkey.Main",
+              "line": 7,
+              "locals": [
+                {
+                  "name": "args",
+                  "type": "String[]",
+                  "value": {
+                    "k": "ref",
+                    "id": "@1"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@1": {
+          "id": "@1",
+          "cls": "java.lang.String[]",
+          "kind": "array",
+          "elements": []
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 1,
+      "threadId": 1,
+      "file": "treemapnullkey/Main.java",
+      "line": 8,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "treemapnullkey.Main",
+          "line": 8,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "m",
+              "type": "TreeMap<String, Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.TreeMap",
+          "kind": "object",
+          "fields": {
+            "keySet": {
+              "k": "null"
+            },
+            "values": {
+              "k": "null"
+            },
+            "comparator": {
+              "k": "null"
+            },
+            "root": {
+              "k": "null"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            },
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            },
+            "entrySet": {
+              "k": "null"
+            },
+            "navigableKeySet": {
+              "k": "null"
+            },
+            "descendingMap": {
+              "k": "null"
+            }
+          },
+          "renderHint": "java.util.TreeMap"
+        }
+      }
+    },
+    {
+      "i": 2,
+      "threadId": 1,
+      "file": "treemapnullkey/Main.java",
+      "line": 10,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "treemapnullkey.Main",
+          "line": 10,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "m",
+              "type": "TreeMap<String, Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.TreeMap",
+          "kind": "object",
+          "fields": {
+            "keySet": {
+              "k": "null"
+            },
+            "values": {
+              "k": "null"
+            },
+            "comparator": {
+              "k": "null"
+            },
+            "root": {
+              "k": "ref",
+              "id": "@3"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 1
+            },
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 1
+            },
+            "entrySet": {
+              "k": "null"
+            },
+            "navigableKeySet": {
+              "k": "null"
+            },
+            "descendingMap": {
+              "k": "null"
+            }
+          },
+          "renderHint": "java.util.TreeMap"
+        },
+        "@3": {
+          "id": "@3",
+          "cls": "java.util.TreeMap$Entry",
+          "kind": "object",
+          "fields": {
+            "key": {
+              "k": "ref",
+              "id": "@4"
+            },
+            "value": {
+              "k": "ref",
+              "id": "@5"
+            },
+            "left": {
+              "k": "null"
+            },
+            "right": {
+              "k": "null"
+            },
+            "parent": {
+              "k": "null"
+            },
+            "color": {
+              "k": "prim",
+              "type": "boolean",
+              "v": true
+            }
+          }
+        },
+        "@4": {
+          "id": "@4",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "b",
+          "interned": true
+        },
+        "@5": {
+          "id": "@5",
+          "cls": "java.lang.Integer",
+          "kind": "boxed",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 3,
+      "threadId": 1,
+      "file": "treemapnullkey/Main.java",
+      "line": 10,
+      "event": "exception",
+      "note": "NullPointerException — caught in main (line 11)"
+    },
+    {
+      "i": 4,
+      "threadId": 1,
+      "file": "treemapnullkey/Main.java",
+      "line": 12,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "treemapnullkey.Main",
+          "line": 12,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "m",
+              "type": "TreeMap<String, Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "e",
+              "type": "NullPointerException",
+              "value": {
+                "k": "ref",
+                "id": "@6"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@6": {
+          "id": "@6",
+          "cls": "java.lang.NullPointerException",
+          "kind": "object",
+          "fields": {
+            "message": {
+              "k": "null"
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 5,
+      "threadId": 1,
+      "file": "treemapnullkey/Main.java",
+      "line": 14,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "treemapnullkey.Main",
+          "line": 14,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "m",
+              "type": "TreeMap<String, Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "no null keys\n"
+    },
+    {
+      "i": 6,
+      "threadId": 1,
+      "file": "treemapnullkey/Main.java",
+      "line": 15,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "treemapnullkey.Main",
+          "line": 15,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "m",
+              "type": "TreeMap<String, Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "b\n"
+    },
+    {
+      "i": 7,
+      "threadId": 1,
+      "file": "treemapnullkey/Main.java",
+      "line": 15,
+      "event": "return"
+    },
+    {
+      "i": 8,
+      "threadId": 1,
+      "file": "treemapnullkey/Main.java",
+      "line": 15,
+      "event": "thread-end",
+      "frames": [],
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "TERMINATED",
+          "holds": []
+        }
+      ]
+    }
+  ],
+  "stdout": "no null keys\nb\n",
+  "stderr": "",
+  "outcome": "ok"
+}

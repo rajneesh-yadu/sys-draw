@@ -6,7 +6,11 @@
 import type { DispatchResult } from '@repo/platform';
 import type { ModeId, Practice } from '@/core';
 import {
+  drawPracticeSet,
+  findPredictItem,
   modeRegistry,
+  predictItems,
+  type SetTopic,
   PRACTICE_KIND_OF_MODE,
   practiceBoardFiles,
   practiceTarget,
@@ -83,3 +87,38 @@ export function startPracticeItem(
 /** Practice kind of a picker item or suggestion: Refactor works on a pattern's exercise. */
 export const practiceKindFor = (mode: ModeId, kind: string): Practice['kind'] =>
   mode === 'refactor' ? 'refactor' : (kind as Practice['kind']);
+
+/**
+ * Start a random practice set (J21): draw `size` questions on `topic` and put the first on the
+ * Predict board (the existing one, else a new board).
+ */
+export function startPracticeSet(
+  store: WorkspaceStore,
+  registry: JavaLabRegistry,
+  topic: SetTopic,
+  size: number,
+  random: () => number,
+): DispatchResult {
+  const set = drawPracticeSet(predictItems(registry), topic, size, random);
+  const item = set && findPredictItem(registry, set.ids[0]!);
+  if (!set || !item) return { ok: false, reason: 'No questions on this topic yet' };
+  const target = { kind: 'quiz' as const, item };
+  const input = {
+    name: `${modeLabel('predict')}: ${targetTitle(target)}`,
+    kind: 'quiz' as const,
+    id: item.quiz.id,
+    files: practiceBoardFiles(target),
+    set,
+  };
+  const s = store.getState();
+  const board = Object.values(s.data.boards).find(
+    (b) => b.mode === 'predict' && b.practice?.kind === 'quiz',
+  );
+  if (board) {
+    const r = s.loadPractice(board.id, input);
+    if (!r.ok) return r;
+    s.selectBoard(board.id);
+    return { ok: true };
+  }
+  return s.startPractice({ ...input, mode: 'predict' });
+}

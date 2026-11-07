@@ -46,7 +46,7 @@ export function Inspector({ onError }: { onError: (message: string) => void }) {
           </select>
         </dd>
       </dl>
-      <p className="text-slate-400">
+      <p className="text-slate-500 dark:text-slate-400">
         Selecting a class or object will show its details here (J06).
       </p>
     </aside>

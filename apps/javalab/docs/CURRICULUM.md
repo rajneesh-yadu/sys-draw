@@ -60,6 +60,8 @@ Folder layout and the completeness tests: `src/registry/lld/README.md`.
 
 **Java interview question bank:** around 150 short items to start (predict the output, spot the bug, explain the trace), each linked to the lesson that explains it.
 
+> Status (J21): 150 items in `src/registry/quizzes/` (106 predict-output, 14 spot-the-bug, 30 mcq): core 54 and collections 45 linked to all 22 written lessons; OOP 18, concurrency 12, modern 14 and JVM 7 carry `topic` until their lessons exist (J16b, J17b/c should then add `lesson:` links).
+
 ## Templates
 
 After the build sessions, all growth is content. Each template below is a complete session prompt once the blanks are filled.

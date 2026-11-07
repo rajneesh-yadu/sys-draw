@@ -1,0 +1,6422 @@
+{
+  "version": 1,
+  "source": "recorded",
+  "files": [
+    {
+      "path": "listenerleak/Main.java",
+      "content": "package listenerleak;\n\nimport java.util.ArrayList;\nimport java.util.List;\n\nclass EventBus {\n    static final List<Runnable> listeners = new ArrayList<>();\n    static void subscribe(Runnable r) { listeners.add(r); }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        for (int i = 0; i < 3; i++) {\n            byte[] screenState = new byte[1024];\n            EventBus.subscribe(() -> System.out.println(screenState.length));\n        }\n        System.out.println(EventBus.listeners.size());\n    }\n}\n"
+    }
+  ],
+  "mainClass": "listenerleak.Main",
+  "steps": [
+    {
+      "i": 0,
+      "threadId": 1,
+      "file": "listenerleak/Main.java",
+      "line": 13,
+      "event": "thread-start",
+      "snapshot": true,
+      "stacks": [
+        {
+          "threadId": 1,
+          "frames": [
+            {
+              "method": "main",
+              "cls": "listenerleak.Main",
+              "line": 13,
+              "locals": [
+                {
+                  "name": "args",
+                  "type": "String[]",
+                  "value": {
+                    "k": "ref",
+                    "id": "@1"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@1": {
+          "id": "@1",
+          "cls": "java.lang.String[]",
+          "kind": "array",
+          "elements": []
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 1,
+      "threadId": 1,
+      "file": "listenerleak/Main.java",
+      "line": 14,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "listenerleak.Main",
+          "line": 14,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "i",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 2,
+      "threadId": 1,
+      "file": "listenerleak/Main.java",
+      "line": 15,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "listenerleak.Main",
+          "line": 15,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "i",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 0
+              }
+            },
+            {
+              "name": "screenState",
+              "type": "byte[]",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "byte[]",
+          "kind": "array",
+          "fields": {
+            "length": {
+              "k": "prim",
+              "type": "int",
+              "v": 1024
+            }
+          },
+          "elements": [
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "i": 3,
+      "threadId": 1,
+      "file": "listenerleak/Main.java",
+      "line": 7,
+      "event": "call",
+      "frames": [
+        {
+          "method": "<clinit>",
+          "cls": "listenerleak.EventBus",
+          "line": 7,
+          "locals": []
+        },
+        {
+          "method": "main",
+          "cls": "listenerleak.Main",
+          "line": 15,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "i",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 0
+              }
+            },
+            {
+              "name": "screenState",
+              "type": "byte[]",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 4,
+      "threadId": 1,
+      "file": "listenerleak/Main.java",
+      "line": 7,
+      "event": "return"
+    },
+    {
+      "i": 5,
+      "threadId": 1,
+      "file": "listenerleak/Main.java",
+      "line": 8,
+      "event": "call",
+      "frames": [
+        {
+          "method": "subscribe",
+          "cls": "listenerleak.EventBus",
+          "line": 8,
+          "locals": [
+            {
+              "name": "r",
+              "type": "Runnable",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            }
+          ]
+        },
+        {
+          "method": "main",
+          "cls": "listenerleak.Main",
+          "line": 15,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "i",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 0
+              }
+            },
+            {
+              "name": "screenState",
+              "type": "byte[]",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@3": {
+          "id": "@3",
+          "cls": "listenerleak.Main$$Lambda",
+          "kind": "lambda",
+          "fields": {
+            "arg$1": {
+              "k": "ref",
+              "id": "@2"
+            }
+          }
+        },
+        "@4": {
+          "id": "@4",
+          "cls": "java.util.ArrayList",
+          "kind": "object",
+          "fields": {
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            },
+            "elementData": {
+              "k": "ref",
+              "id": "@5"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            }
+          },
+          "renderHint": "java.util.ArrayList"
+        },
+        "@5": {
+          "id": "@5",
+          "cls": "java.lang.Object[]",
+          "kind": "array",
+          "elements": []
+        },
+        "@static:listenerleak.EventBus": {
+          "id": "@static:listenerleak.EventBus",
+          "cls": "listenerleak.EventBus",
+          "kind": "class-static",
+          "fields": {
+            "listeners": {
+              "k": "ref",
+              "id": "@4"
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 6,
+      "threadId": 1,
+      "file": "listenerleak/Main.java",
+      "line": 8,
+      "event": "line"
+    },
+    {
+      "i": 7,
+      "threadId": 1,
+      "file": "listenerleak/Main.java",
+      "line": 8,
+      "event": "return",
+      "heapChanges": {
+        "@4": {
+          "id": "@4",
+          "cls": "java.util.ArrayList",
+          "kind": "object",
+          "fields": {
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 1
+            },
+            "elementData": {
+              "k": "ref",
+              "id": "@6"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 1
+            }
+          },
+          "renderHint": "java.util.ArrayList"
+        },
+        "@6": {
+          "id": "@6",
+          "cls": "java.lang.Object[]",
+          "kind": "array",
+          "elements": [
+            {
+              "k": "ref",
+              "id": "@3"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "i": 8,
+      "threadId": 1,
+      "file": "listenerleak/Main.java",
+      "line": 13,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "listenerleak.Main",
+          "line": 13,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "i",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 0
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "byte[]",
+          "kind": "array",
+          "fields": {
+            "length": {
+              "k": "prim",
+              "type": "int",
+              "v": 1024
+            }
+          },
+          "elements": [
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "i": 9,
+      "threadId": 1,
+      "file": "listenerleak/Main.java",
+      "line": 14,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "listenerleak.Main",
+          "line": 14,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "i",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 10,
+      "threadId": 1,
+      "file": "listenerleak/Main.java",
+      "line": 15,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "listenerleak.Main",
+          "line": 15,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "i",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 1
+              }
+            },
+            {
+              "name": "screenState",
+              "type": "byte[]",
+              "value": {
+                "k": "ref",
+                "id": "@7"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@7": {
+          "id": "@7",
+          "cls": "byte[]",
+          "kind": "array",
+          "fields": {
+            "length": {
+              "k": "prim",
+              "type": "int",
+              "v": 1024
+            }
+          },
+          "elements": [
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "i": 11,
+      "threadId": 1,
+      "file": "listenerleak/Main.java",
+      "line": 8,
+      "event": "call",
+      "frames": [
+        {
+          "method": "subscribe",
+          "cls": "listenerleak.EventBus",
+          "line": 8,
+          "locals": [
+            {
+              "name": "r",
+              "type": "Runnable",
+              "value": {
+                "k": "ref",
+                "id": "@8"
+              }
+            }
+          ]
+        },
+        {
+          "method": "main",
+          "cls": "listenerleak.Main",
+          "line": 15,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "i",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 1
+              }
+            },
+            {
+              "name": "screenState",
+              "type": "byte[]",
+              "value": {
+                "k": "ref",
+                "id": "@7"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@8": {
+          "id": "@8",
+          "cls": "listenerleak.Main$$Lambda",
+          "kind": "lambda",
+          "fields": {
+            "arg$1": {
+              "k": "ref",
+              "id": "@7"
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 12,
+      "threadId": 1,
+      "file": "listenerleak/Main.java",
+      "line": 8,
+      "event": "line"
+    },
+    {
+      "i": 13,
+      "threadId": 1,
+      "file": "listenerleak/Main.java",
+      "line": 8,
+      "event": "return",
+      "heapChanges": {
+        "@4": {
+          "id": "@4",
+          "cls": "java.util.ArrayList",
+          "kind": "object",
+          "fields": {
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 2
+            },
+            "elementData": {
+              "k": "ref",
+              "id": "@6"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 2
+            }
+          },
+          "renderHint": "java.util.ArrayList"
+        },
+        "@6": {
+          "id": "@6",
+          "cls": "java.lang.Object[]",
+          "kind": "array",
+          "elements": [
+            {
+              "k": "ref",
+              "id": "@3"
+            },
+            {
+              "k": "ref",
+              "id": "@8"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "i": 14,
+      "threadId": 1,
+      "file": "listenerleak/Main.java",
+      "line": 13,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "listenerleak.Main",
+          "line": 13,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "i",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 1
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@7": {
+          "id": "@7",
+          "cls": "byte[]",
+          "kind": "array",
+          "fields": {
+            "length": {
+              "k": "prim",
+              "type": "int",
+              "v": 1024
+            }
+          },
+          "elements": [
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "i": 15,
+      "threadId": 1,
+      "file": "listenerleak/Main.java",
+      "line": 14,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "listenerleak.Main",
+          "line": 14,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "i",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 2
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 16,
+      "threadId": 1,
+      "file": "listenerleak/Main.java",
+      "line": 15,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "listenerleak.Main",
+          "line": 15,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "i",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 2
+              }
+            },
+            {
+              "name": "screenState",
+              "type": "byte[]",
+              "value": {
+                "k": "ref",
+                "id": "@9"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@9": {
+          "id": "@9",
+          "cls": "byte[]",
+          "kind": "array",
+          "fields": {
+            "length": {
+              "k": "prim",
+              "type": "int",
+              "v": 1024
+            }
+          },
+          "elements": [
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "i": 17,
+      "threadId": 1,
+      "file": "listenerleak/Main.java",
+      "line": 8,
+      "event": "call",
+      "frames": [
+        {
+          "method": "subscribe",
+          "cls": "listenerleak.EventBus",
+          "line": 8,
+          "locals": [
+            {
+              "name": "r",
+              "type": "Runnable",
+              "value": {
+                "k": "ref",
+                "id": "@10"
+              }
+            }
+          ]
+        },
+        {
+          "method": "main",
+          "cls": "listenerleak.Main",
+          "line": 15,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "i",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 2
+              }
+            },
+            {
+              "name": "screenState",
+              "type": "byte[]",
+              "value": {
+                "k": "ref",
+                "id": "@9"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@10": {
+          "id": "@10",
+          "cls": "listenerleak.Main$$Lambda",
+          "kind": "lambda",
+          "fields": {
+            "arg$1": {
+              "k": "ref",
+              "id": "@9"
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 18,
+      "threadId": 1,
+      "file": "listenerleak/Main.java",
+      "line": 8,
+      "event": "line"
+    },
+    {
+      "i": 19,
+      "threadId": 1,
+      "file": "listenerleak/Main.java",
+      "line": 8,
+      "event": "return",
+      "heapChanges": {
+        "@4": {
+          "id": "@4",
+          "cls": "java.util.ArrayList",
+          "kind": "object",
+          "fields": {
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 3
+            },
+            "elementData": {
+              "k": "ref",
+              "id": "@6"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 3
+            }
+          },
+          "renderHint": "java.util.ArrayList"
+        },
+        "@6": {
+          "id": "@6",
+          "cls": "java.lang.Object[]",
+          "kind": "array",
+          "elements": [
+            {
+              "k": "ref",
+              "id": "@3"
+            },
+            {
+              "k": "ref",
+              "id": "@8"
+            },
+            {
+              "k": "ref",
+              "id": "@10"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "i": 20,
+      "threadId": 1,
+      "file": "listenerleak/Main.java",
+      "line": 13,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "listenerleak.Main",
+          "line": 13,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "i",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 2
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@9": {
+          "id": "@9",
+          "cls": "byte[]",
+          "kind": "array",
+          "fields": {
+            "length": {
+              "k": "prim",
+              "type": "int",
+              "v": 1024
+            }
+          },
+          "elements": [
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            },
+            {
+              "k": "prim",
+              "type": "byte",
+              "v": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "i": 21,
+      "threadId": 1,
+      "file": "listenerleak/Main.java",
+      "line": 17,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "listenerleak.Main",
+          "line": 17,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 22,
+      "threadId": 1,
+      "file": "listenerleak/Main.java",
+      "line": 18,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "listenerleak.Main",
+          "line": 18,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "3\n"
+    },
+    {
+      "i": 23,
+      "threadId": 1,
+      "file": "listenerleak/Main.java",
+      "line": 18,
+      "event": "return"
+    },
+    {
+      "i": 24,
+      "threadId": 1,
+      "file": "listenerleak/Main.java",
+      "line": 18,
+      "event": "thread-end",
+      "frames": [],
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "TERMINATED",
+          "holds": []
+        }
+      ]
+    }
+  ],
+  "stdout": "3\n",
+  "stderr": "",
+  "outcome": "ok"
+}

@@ -1,0 +1,567 @@
+{
+  "version": 1,
+  "source": "recorded",
+  "files": [
+    {
+      "path": "mapentrysetmodify/Main.java",
+      "content": "package mapentrysetmodify;\n\nimport java.util.HashMap;\nimport java.util.Map;\n\npublic class Main {\n    public static void main(String[] args) {\n        Map<String, Integer> stock = new HashMap<>(Map.of(\"pen\", 0, \"ink\", 4, \"pad\", 0));\n        for (String item : stock.keySet()) {\n            if (stock.get(item) == 0) {\n                stock.remove(item);\n            }\n        }\n        System.out.println(stock);\n    }\n}\n"
+    }
+  ],
+  "mainClass": "mapentrysetmodify.Main",
+  "steps": [
+    {
+      "i": 0,
+      "threadId": 1,
+      "file": "mapentrysetmodify/Main.java",
+      "line": 8,
+      "event": "thread-start",
+      "snapshot": true,
+      "stacks": [
+        {
+          "threadId": 1,
+          "frames": [
+            {
+              "method": "main",
+              "cls": "mapentrysetmodify.Main",
+              "line": 8,
+              "locals": [
+                {
+                  "name": "args",
+                  "type": "String[]",
+                  "value": {
+                    "k": "ref",
+                    "id": "@1"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@1": {
+          "id": "@1",
+          "cls": "java.lang.String[]",
+          "kind": "array",
+          "elements": []
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 1,
+      "threadId": 1,
+      "file": "mapentrysetmodify/Main.java",
+      "line": 9,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "mapentrysetmodify.Main",
+          "line": 9,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "stock",
+              "type": "Map<String, Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.HashMap",
+          "kind": "object",
+          "fields": {
+            "keySet": {
+              "k": "null"
+            },
+            "values": {
+              "k": "null"
+            },
+            "table": {
+              "k": "ref",
+              "id": "@3"
+            },
+            "entrySet": {
+              "k": "null"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 3
+            },
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 3
+            },
+            "threshold": {
+              "k": "prim",
+              "type": "int",
+              "v": 3
+            },
+            "loadFactor": {
+              "k": "prim",
+              "type": "float",
+              "v": 0.75
+            }
+          },
+          "renderHint": "java.util.HashMap"
+        },
+        "@3": {
+          "id": "@3",
+          "cls": "java.util.HashMap$Node[]",
+          "kind": "array",
+          "elements": [
+            {
+              "k": "ref",
+              "id": "@4"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "ref",
+              "id": "@5"
+            },
+            {
+              "k": "ref",
+              "id": "@6"
+            }
+          ]
+        },
+        "@4": {
+          "id": "@4",
+          "cls": "java.util.HashMap$Node",
+          "kind": "object",
+          "fields": {
+            "hash": {
+              "k": "prim",
+              "type": "int",
+              "v": 110872
+            },
+            "key": {
+              "k": "ref",
+              "id": "@7"
+            },
+            "value": {
+              "k": "ref",
+              "id": "@8"
+            },
+            "next": {
+              "k": "null"
+            }
+          }
+        },
+        "@5": {
+          "id": "@5",
+          "cls": "java.util.HashMap$Node",
+          "kind": "object",
+          "fields": {
+            "hash": {
+              "k": "prim",
+              "type": "int",
+              "v": 110738
+            },
+            "key": {
+              "k": "ref",
+              "id": "@9"
+            },
+            "value": {
+              "k": "ref",
+              "id": "@8"
+            },
+            "next": {
+              "k": "null"
+            }
+          }
+        },
+        "@6": {
+          "id": "@6",
+          "cls": "java.util.HashMap$Node",
+          "kind": "object",
+          "fields": {
+            "hash": {
+              "k": "prim",
+              "type": "int",
+              "v": 104423
+            },
+            "key": {
+              "k": "ref",
+              "id": "@10"
+            },
+            "value": {
+              "k": "ref",
+              "id": "@11"
+            },
+            "next": {
+              "k": "null"
+            }
+          }
+        },
+        "@7": {
+          "id": "@7",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "pen",
+          "interned": true
+        },
+        "@8": {
+          "id": "@8",
+          "cls": "java.lang.Integer",
+          "kind": "boxed",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            }
+          }
+        },
+        "@9": {
+          "id": "@9",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "pad",
+          "interned": true
+        },
+        "@10": {
+          "id": "@10",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "ink",
+          "interned": true
+        },
+        "@11": {
+          "id": "@11",
+          "cls": "java.lang.Integer",
+          "kind": "boxed",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 4
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 2,
+      "threadId": 1,
+      "file": "mapentrysetmodify/Main.java",
+      "line": 10,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "mapentrysetmodify.Main",
+          "line": 10,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "stock",
+              "type": "Map<String, Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "item",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@7"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.HashMap",
+          "kind": "object",
+          "fields": {
+            "keySet": {
+              "k": "ref",
+              "id": "@12"
+            },
+            "values": {
+              "k": "null"
+            },
+            "table": {
+              "k": "ref",
+              "id": "@3"
+            },
+            "entrySet": {
+              "k": "null"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 3
+            },
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 3
+            },
+            "threshold": {
+              "k": "prim",
+              "type": "int",
+              "v": 3
+            },
+            "loadFactor": {
+              "k": "prim",
+              "type": "float",
+              "v": 0.75
+            }
+          },
+          "renderHint": "java.util.HashMap"
+        },
+        "@12": {
+          "id": "@12",
+          "cls": "java.util.HashMap$KeySet",
+          "kind": "object",
+          "fields": {
+            "this$0": {
+              "k": "ref",
+              "id": "@2"
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 3,
+      "threadId": 1,
+      "file": "mapentrysetmodify/Main.java",
+      "line": 11,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "mapentrysetmodify.Main",
+          "line": 11,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "stock",
+              "type": "Map<String, Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "item",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@7"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 4,
+      "threadId": 1,
+      "file": "mapentrysetmodify/Main.java",
+      "line": 13,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "mapentrysetmodify.Main",
+          "line": 13,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "stock",
+              "type": "Map<String, Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.util.HashMap",
+          "kind": "object",
+          "fields": {
+            "keySet": {
+              "k": "ref",
+              "id": "@12"
+            },
+            "values": {
+              "k": "null"
+            },
+            "table": {
+              "k": "ref",
+              "id": "@3"
+            },
+            "entrySet": {
+              "k": "null"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 2
+            },
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 4
+            },
+            "threshold": {
+              "k": "prim",
+              "type": "int",
+              "v": 3
+            },
+            "loadFactor": {
+              "k": "prim",
+              "type": "float",
+              "v": 0.75
+            }
+          },
+          "renderHint": "java.util.HashMap"
+        },
+        "@3": {
+          "id": "@3",
+          "cls": "java.util.HashMap$Node[]",
+          "kind": "array",
+          "elements": [
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "ref",
+              "id": "@5"
+            },
+            {
+              "k": "ref",
+              "id": "@6"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "i": 5,
+      "threadId": 1,
+      "file": "mapentrysetmodify/Main.java",
+      "line": 9,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "mapentrysetmodify.Main",
+          "line": 9,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "stock",
+              "type": "Map<String, Integer>",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 6,
+      "threadId": 1,
+      "file": "mapentrysetmodify/Main.java",
+      "line": 9,
+      "event": "exception",
+      "note": "ConcurrentModificationException — not caught"
+    },
+    {
+      "i": 7,
+      "threadId": 1,
+      "file": "mapentrysetmodify/Main.java",
+      "line": 9,
+      "event": "thread-end",
+      "frames": [],
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "TERMINATED",
+          "holds": []
+        }
+      ]
+    }
+  ],
+  "stdout": "",
+  "stderr": "Exception in thread \"main\" java.util.ConcurrentModificationException\n\tat java.base/java.util.HashMap$HashIterator.nextNode(HashMap.java:1605)\n\tat java.base/java.util.HashMap$KeyIterator.next(HashMap.java:1628)\n\tat mapentrysetmodify.Main.main(Main.java:9)\n",
+  "outcome": "exception",
+  "error": {
+    "type": "java.util.ConcurrentModificationException",
+    "message": "",
+    "file": "mapentrysetmodify/Main.java",
+    "line": 9
+  }
+}

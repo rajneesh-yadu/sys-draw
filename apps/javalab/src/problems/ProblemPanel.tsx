@@ -44,7 +44,7 @@ const STATUS_COLOR = {
   pass: 'text-emerald-600 dark:text-emerald-400',
   partial: 'text-amber-600 dark:text-amber-400',
   fail: 'text-red-600 dark:text-red-400',
-  pending: 'text-slate-400',
+  pending: 'text-slate-500 dark:text-slate-400',
 } as const;
 
 export function ProblemPanel(props: ProblemPanelProps) {
@@ -291,7 +291,7 @@ export function ListEditor({
             <button
               type="button"
               aria-label={`Remove ${x}`}
-              className="text-slate-400 hover:text-red-600"
+              className="text-slate-500 dark:text-slate-400 hover:text-red-600"
               onClick={() => onChange(items.filter((i) => i !== x))}
             >
               ×

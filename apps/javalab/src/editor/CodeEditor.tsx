@@ -156,6 +156,13 @@ export function CodeEditor(props: CodeEditorProps) {
             role="tablist"
             aria-label="Open files"
             className="flex min-w-0 flex-1 gap-px overflow-x-auto"
+            onKeyDown={(e) => {
+              const path = (e.target as HTMLElement).dataset.path;
+              if (e.key === 'Delete' && path) {
+                e.preventDefault();
+                closeTab(path);
+              }
+            }}
           >
             {open.map((p) => (
               <div
@@ -170,7 +177,9 @@ export function CodeEditor(props: CodeEditorProps) {
                   type="button"
                   role="tab"
                   aria-selected={p === active}
-                  title={p}
+                  title={`${p} (Delete closes the tab)`}
+                  aria-keyshortcuts="Delete"
+                  data-path={p}
                   onClick={() => openTab(p)}
                   className={
                     (counts[p] ?? 0) > 0 ? 'underline decoration-red-500 decoration-wavy' : ''
@@ -178,14 +187,17 @@ export function CodeEditor(props: CodeEditorProps) {
                 >
                   {p.slice(p.lastIndexOf('/') + 1)}
                 </button>
-                <button
-                  type="button"
-                  aria-label={`Close ${p}`}
-                  className="text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+                {/* A tablist may only hold tabs: the × is for the mouse; on the keyboard, Delete
+                    on the tab closes it (J21 accessibility pass). */}
+                <span
+                  aria-hidden="true"
+                  title={`Close ${p}`}
+                  data-testid={`close-tab-${p}`}
+                  className="cursor-pointer text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200"
                   onClick={() => closeTab(p)}
                 >
                   ×
-                </button>
+                </span>
               </div>
             ))}
           </div>

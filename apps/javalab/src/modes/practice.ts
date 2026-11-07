@@ -9,6 +9,7 @@ import type {
   DebugItem,
   JavaVersion,
   Lesson,
+  LessonTrack,
   Pattern,
   Practice,
   PracticeRun,
@@ -65,16 +66,25 @@ export function predictItems(registry: JavaLabRegistry): PredictItem[] {
       out.push({ quiz, lesson, files: quiz.files ?? lesson.files, trace });
     }
   }
-  for (const quiz of registry.quizzes()) {
-    if (!quiz.options?.length || !quiz.files) continue;
+  const byId = new Map(lessons.map((l) => [l.id, l]));
+  for (const quiz of [...registry.quizzes()].sort((a, b) => (a.id < b.id ? -1 : 1))) {
+    if (!quiz.options?.length) continue;
+    const lesson = quiz.lesson ? byId.get(quiz.lesson) : undefined;
+    // A bank quiz without code of its own is about its lesson's code (and trace).
+    if (!quiz.files && !lesson) continue;
     out.push({
       quiz,
-      files: quiz.files,
-      trace: quiz.trace ? { ownerId: quiz.id } : undefined,
+      lesson,
+      files: quiz.files ?? lesson!.files,
+      trace: quiz.files ? (quiz.trace ? { ownerId: quiz.id } : undefined) : { ownerId: lesson!.id },
     });
   }
   return out;
 }
+
+/** The track a Predict item belongs to: its lesson's, else the quiz's own topic. */
+export const predictTopic = (item: PredictItem): LessonTrack | undefined =>
+  item.lesson?.track ?? item.quiz.topic;
 
 export const findPredictItem = (registry: JavaLabRegistry, quizId: string) =>
   predictItems(registry).find((p) => p.quiz.id === quizId);

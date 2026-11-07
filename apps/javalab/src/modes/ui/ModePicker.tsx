@@ -49,6 +49,13 @@ export function ModePicker({
       />
       {items.length === 0 ? (
         <p className="text-slate-500">Nothing to start in this mode yet.</p>
+      ) : shown.length === 0 ? (
+        <p role="status" className="text-slate-500">
+          Nothing matches “{query.trim()}”.{' '}
+          <button type="button" className="underline" onClick={() => setQuery('')}>
+            Clear the search
+          </button>
+        </p>
       ) : (
         <ul aria-label="Items" className="flex max-h-96 flex-col gap-0.5 overflow-auto">
           {shown.map((i) => (

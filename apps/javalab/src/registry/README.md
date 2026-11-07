@@ -30,6 +30,7 @@ files/<pkg>/X.java  Java sources (package folders, lower case); patterns use fil
                     files/example/, files/variants/<name>/ and files/refactor/{starter,
                     keep-green,goal,solution}/
 trace.json          recorded trace (lessons, patterns, quizzes with a trace); path named by `trace`
+                    (the J21 question bank: quizzes/README.md)
 tests/              JUnit tests (LLD problems, J15)
 files/{buggy,tests,solution}/   debug items (J20): the bug, its fixing JUnit tests, the fix
 ```

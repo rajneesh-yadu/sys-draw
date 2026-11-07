@@ -4,13 +4,15 @@
  * the current step a "who holds what" table and the wait-for graph. Click a lane or a marker to
  * jump the player there. Step numbers count from 0, like the player bar.
  */
-import { useMemo, type MouseEvent } from 'react';
+import { memo, useCallback, useEffect, useMemo, useRef, type MouseEvent } from 'react';
 import type { Trace } from '@/core';
 import { prepareTrace, stateAt, type ExecState } from '@/trace';
 import {
   deadlockAt,
   describeDeadlock,
   lockLabel,
+  thinMarkers,
+  thinRuns,
   threadsAt,
   threadsTimeline,
   type LockMarker,
@@ -62,6 +64,15 @@ export function ThreadsView({ trace, exec, onSeek }: ThreadsViewProps) {
   );
   const label = (lock: string) =>
     lockLabel(exec.heap.has(lock) || !endHeap ? exec.heap : endHeap, lock);
+  // The lanes do not change from step to step: they are drawn once per trace (J21 perf pass),
+  // with lock names from the last step's heap and a stable seek callback.
+  const seekRef = useRef(onSeek);
+  useEffect(() => {
+    seekRef.current = onSeek;
+  });
+  const hasSeek = onSeek !== undefined;
+  const stableSeek = useCallback((i: number) => seekRef.current?.(i), []);
+  const laneLabel = useCallback((lock: string) => lockLabel(endHeap ?? new Map(), lock), [endHeap]);
   const dl = deadlockAt(timeline, index);
   const upcoming = dl ? undefined : timeline.deadlocks.find((d) => d.from > index);
 
@@ -77,8 +88,6 @@ export function ThreadsView({ trace, exec, onSeek }: ThreadsViewProps) {
   const width = Math.max(MIN_W, Math.min(MAX_W, n * STEP_W));
   const x = (i: number) => (i * width) / n;
   const height = AXIS_H + timeline.lanes.length * LANE_H + 4;
-  const laneY = (k: number) => AXIS_H + k * LANE_H;
-  const inDeadlock = (id: number) => timeline.deadlocks.filter((d) => d.threads.includes(id));
 
   const seekAtX = (e: MouseEvent<SVGSVGElement>) => {
     if (!onSeek) return;
@@ -141,7 +150,9 @@ export function ThreadsView({ trace, exec, onSeek }: ThreadsViewProps) {
               >
                 {exec.step.threadId === l.id && <span aria-label="runs this step">▶</span>}
                 <span className="truncate">{l.name}</span>
-                {state && <span className="text-[10px] text-slate-400">{state}</span>}
+                {state && (
+                  <span className="text-[10px] text-slate-500 dark:text-slate-400">{state}</span>
+                )}
               </div>
             );
           })}
@@ -164,18 +175,12 @@ export function ThreadsView({ trace, exec, onSeek }: ThreadsViewProps) {
                 </text>
               </g>
             ))}
-            {timeline.lanes.map((l, k) => (
-              <Lane
-                key={l.id}
-                lane={l}
-                y={laneY(k)}
-                x={x}
-                deadlocks={inDeadlock(l.id)}
-                markers={timeline.markers.filter((m) => m.threadId === l.id)}
-                label={label}
-                onSeek={onSeek}
-              />
-            ))}
+            <Lanes
+              timeline={timeline}
+              width={width}
+              label={laneLabel}
+              onSeek={hasSeek ? stableSeek : undefined}
+            />
             <line
               data-testid="threads-current"
               x1={x(index) + x(1) / 2}
@@ -198,6 +203,47 @@ export function ThreadsView({ trace, exec, onSeek }: ThreadsViewProps) {
     </div>
   );
 }
+
+const laneY = (k: number) => AXIS_H + k * LANE_H;
+
+/** A marker is 8 px wide: keep at most one of each kind per this many pixels. */
+const MARKER_PX = 6;
+
+/** Every lane: memoised, so a step only redraws the current-step line and the tables. */
+const Lanes = memo(function Lanes({
+  timeline,
+  width,
+  label,
+  onSeek,
+}: {
+  timeline: ReturnType<typeof threadsTimeline>;
+  width: number;
+  label: (lock: string) => string;
+  onSeek?: ((step: number) => void) | undefined;
+}) {
+  const n = Math.max(1, timeline.steps);
+  const x = (i: number) => (i * width) / n;
+  const gap = n / width;
+  return (
+    <>
+      {timeline.lanes.map((l, k) => (
+        <Lane
+          key={l.id}
+          lane={{ ...l, ran: thinRuns(l.ran, gap) }}
+          y={laneY(k)}
+          x={x}
+          deadlocks={timeline.deadlocks.filter((d) => d.threads.includes(l.id))}
+          markers={thinMarkers(
+            timeline.markers.filter((m) => m.threadId === l.id),
+            gap * MARKER_PX,
+          )}
+          label={label}
+          onSeek={onSeek}
+        />
+      ))}
+    </>
+  );
+});
 
 function Legend() {
   const states: ThreadStateName[] = ['RUNNABLE', 'BLOCKED', 'WAITING', 'TIMED_WAITING'];
@@ -442,7 +488,7 @@ function LockTable({ now, names }: { now: ThreadsAt; names: ReadonlyMap<number, 
       <tbody>
         {now.locks.length === 0 && (
           <tr>
-            <td className={`${td} text-slate-400`} colSpan={4}>
+            <td className={`${td} text-slate-500 dark:text-slate-400`} colSpan={4}>
               No monitor is held or waited for at this step.
             </td>
           </tr>

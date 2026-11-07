@@ -43,7 +43,9 @@ export function TestsView({
                     hidden
                   </span>
                 )}
-                <span className="ml-2 text-slate-400">{r.durationMs.toFixed(0)} ms</span>
+                <span className="ml-2 text-slate-500 dark:text-slate-400">
+                  {r.durationMs.toFixed(0)} ms
+                </span>
                 {r.message && (
                   <pre className="mt-0.5 whitespace-pre-wrap text-red-700 dark:text-red-400">
                     {r.message}

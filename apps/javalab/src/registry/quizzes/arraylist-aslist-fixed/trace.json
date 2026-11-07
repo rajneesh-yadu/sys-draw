@@ -1,0 +1,473 @@
+{
+  "version": 1,
+  "source": "recorded",
+  "files": [
+    {
+      "path": "arraylistaslistfixed/Main.java",
+      "content": "package arraylistaslistfixed;\n\nimport java.util.Arrays;\nimport java.util.List;\n\npublic class Main {\n    public static void main(String[] args) {\n        String[] arr = {\"a\", \"b\", \"c\"};\n        List<String> view = Arrays.asList(arr);\n        view.set(0, \"z\");\n        System.out.println(arr[0]);\n        try {\n            view.add(\"d\");\n        } catch (UnsupportedOperationException e) {\n            System.out.println(\"fixed size\");\n        }\n    }\n}\n"
+    }
+  ],
+  "mainClass": "arraylistaslistfixed.Main",
+  "steps": [
+    {
+      "i": 0,
+      "threadId": 1,
+      "file": "arraylistaslistfixed/Main.java",
+      "line": 8,
+      "event": "thread-start",
+      "snapshot": true,
+      "stacks": [
+        {
+          "threadId": 1,
+          "frames": [
+            {
+              "method": "main",
+              "cls": "arraylistaslistfixed.Main",
+              "line": 8,
+              "locals": [
+                {
+                  "name": "args",
+                  "type": "String[]",
+                  "value": {
+                    "k": "ref",
+                    "id": "@1"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@1": {
+          "id": "@1",
+          "cls": "java.lang.String[]",
+          "kind": "array",
+          "elements": []
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 1,
+      "threadId": 1,
+      "file": "arraylistaslistfixed/Main.java",
+      "line": 9,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "arraylistaslistfixed.Main",
+          "line": 9,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "arr",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.lang.String[]",
+          "kind": "array",
+          "elements": [
+            {
+              "k": "ref",
+              "id": "@3"
+            },
+            {
+              "k": "ref",
+              "id": "@4"
+            },
+            {
+              "k": "ref",
+              "id": "@5"
+            }
+          ]
+        },
+        "@3": {
+          "id": "@3",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "a",
+          "interned": true
+        },
+        "@4": {
+          "id": "@4",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "b",
+          "interned": true
+        },
+        "@5": {
+          "id": "@5",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "c",
+          "interned": true
+        }
+      }
+    },
+    {
+      "i": 2,
+      "threadId": 1,
+      "file": "arraylistaslistfixed/Main.java",
+      "line": 10,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "arraylistaslistfixed.Main",
+          "line": 10,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "arr",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "view",
+              "type": "List<String>",
+              "value": {
+                "k": "ref",
+                "id": "@6"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@6": {
+          "id": "@6",
+          "cls": "java.util.Arrays$ArrayList",
+          "kind": "object",
+          "fields": {
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 3
+            }
+          },
+          "elements": [
+            {
+              "k": "ref",
+              "id": "@3"
+            },
+            {
+              "k": "ref",
+              "id": "@4"
+            },
+            {
+              "k": "ref",
+              "id": "@5"
+            }
+          ],
+          "renderHint": "java.util.Arrays$ArrayList"
+        }
+      }
+    },
+    {
+      "i": 3,
+      "threadId": 1,
+      "file": "arraylistaslistfixed/Main.java",
+      "line": 11,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "arraylistaslistfixed.Main",
+          "line": 11,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "arr",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "view",
+              "type": "List<String>",
+              "value": {
+                "k": "ref",
+                "id": "@6"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "java.lang.String[]",
+          "kind": "array",
+          "elements": [
+            {
+              "k": "ref",
+              "id": "@7"
+            },
+            {
+              "k": "ref",
+              "id": "@4"
+            },
+            {
+              "k": "ref",
+              "id": "@5"
+            }
+          ]
+        },
+        "@6": {
+          "id": "@6",
+          "cls": "java.util.Arrays$ArrayList",
+          "kind": "object",
+          "fields": {
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 3
+            }
+          },
+          "elements": [
+            {
+              "k": "ref",
+              "id": "@7"
+            },
+            {
+              "k": "ref",
+              "id": "@4"
+            },
+            {
+              "k": "ref",
+              "id": "@5"
+            }
+          ],
+          "renderHint": "java.util.Arrays$ArrayList"
+        },
+        "@7": {
+          "id": "@7",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "z",
+          "interned": true
+        }
+      }
+    },
+    {
+      "i": 4,
+      "threadId": 1,
+      "file": "arraylistaslistfixed/Main.java",
+      "line": 13,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "arraylistaslistfixed.Main",
+          "line": 13,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "arr",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "view",
+              "type": "List<String>",
+              "value": {
+                "k": "ref",
+                "id": "@6"
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "z\n"
+    },
+    {
+      "i": 5,
+      "threadId": 1,
+      "file": "arraylistaslistfixed/Main.java",
+      "line": 13,
+      "event": "exception",
+      "note": "UnsupportedOperationException — caught in main (line 14)"
+    },
+    {
+      "i": 6,
+      "threadId": 1,
+      "file": "arraylistaslistfixed/Main.java",
+      "line": 15,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "arraylistaslistfixed.Main",
+          "line": 15,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "arr",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "view",
+              "type": "List<String>",
+              "value": {
+                "k": "ref",
+                "id": "@6"
+              }
+            },
+            {
+              "name": "e",
+              "type": "UnsupportedOperationException",
+              "value": {
+                "k": "ref",
+                "id": "@8"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@8": {
+          "id": "@8",
+          "cls": "java.lang.UnsupportedOperationException",
+          "kind": "object",
+          "fields": {
+            "message": {
+              "k": "null"
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 7,
+      "threadId": 1,
+      "file": "arraylistaslistfixed/Main.java",
+      "line": 17,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "arraylistaslistfixed.Main",
+          "line": 17,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "arr",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "view",
+              "type": "List<String>",
+              "value": {
+                "k": "ref",
+                "id": "@6"
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "fixed size\n"
+    },
+    {
+      "i": 8,
+      "threadId": 1,
+      "file": "arraylistaslistfixed/Main.java",
+      "line": 17,
+      "event": "return"
+    },
+    {
+      "i": 9,
+      "threadId": 1,
+      "file": "arraylistaslistfixed/Main.java",
+      "line": 17,
+      "event": "thread-end",
+      "frames": [],
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "TERMINATED",
+          "holds": []
+        }
+      ]
+    }
+  ],
+  "stdout": "z\nfixed size\n",
+  "stderr": "",
+  "outcome": "ok"
+}

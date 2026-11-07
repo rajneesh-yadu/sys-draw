@@ -54,7 +54,7 @@ export function RunBar({ onResult }: { onResult: (tab: DrawerTab) => void }) {
         disabled={busy}
         onClick={() => start(board.id, 'run')}
         title="Run main and show the output (Console)"
-        className={`${BUTTON} border-emerald-600 bg-emerald-600 text-white hover:bg-emerald-700`}
+        className={`${BUTTON} border-emerald-700 bg-emerald-700 text-white hover:bg-emerald-800`}
       >
         ▶ Run
       </button>

@@ -1,0 +1,1253 @@
+{
+  "version": 1,
+  "source": "recorded",
+  "files": [
+    {
+      "path": "liskovsquare/Main.java",
+      "content": "package liskovsquare;\n\nclass Rectangle {\n    protected int w, h;\n    void setWidth(int w) { this.w = w; }\n    void setHeight(int h) { this.h = h; }\n    int area() { return w * h; }\n}\n\nclass Square extends Rectangle {\n    @Override void setWidth(int w) { this.w = w; this.h = w; }\n    @Override void setHeight(int h) { this.w = h; this.h = h; }\n}\n\npublic class Main {\n    static int stretch(Rectangle r) {\n        r.setWidth(5);\n        r.setHeight(4);\n        return r.area();\n    }\n\n    public static void main(String[] args) {\n        System.out.println(stretch(new Rectangle()) + \" \" + stretch(new Square()));\n    }\n}\n"
+    }
+  ],
+  "mainClass": "liskovsquare.Main",
+  "steps": [
+    {
+      "i": 0,
+      "threadId": 1,
+      "file": "liskovsquare/Main.java",
+      "line": 23,
+      "event": "thread-start",
+      "snapshot": true,
+      "stacks": [
+        {
+          "threadId": 1,
+          "frames": [
+            {
+              "method": "main",
+              "cls": "liskovsquare.Main",
+              "line": 23,
+              "locals": [
+                {
+                  "name": "args",
+                  "type": "String[]",
+                  "value": {
+                    "k": "ref",
+                    "id": "@1"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@1": {
+          "id": "@1",
+          "cls": "java.lang.String[]",
+          "kind": "array",
+          "elements": []
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 1,
+      "threadId": 1,
+      "file": "liskovsquare/Main.java",
+      "line": 3,
+      "event": "call",
+      "frames": [
+        {
+          "method": "<init>",
+          "cls": "liskovsquare.Rectangle",
+          "line": 3,
+          "locals": [],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "liskovsquare.Main",
+          "line": 23,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "liskovsquare.Rectangle",
+          "kind": "object",
+          "fields": {
+            "w": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            },
+            "h": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 2,
+      "threadId": 1,
+      "file": "liskovsquare/Main.java",
+      "line": 3,
+      "event": "line"
+    },
+    {
+      "i": 3,
+      "threadId": 1,
+      "file": "liskovsquare/Main.java",
+      "line": 3,
+      "event": "return"
+    },
+    {
+      "i": 4,
+      "threadId": 1,
+      "file": "liskovsquare/Main.java",
+      "line": 23,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "liskovsquare.Main",
+          "line": 23,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 5,
+      "threadId": 1,
+      "file": "liskovsquare/Main.java",
+      "line": 17,
+      "event": "call",
+      "frames": [
+        {
+          "method": "stretch",
+          "cls": "liskovsquare.Main",
+          "line": 17,
+          "locals": [
+            {
+              "name": "r",
+              "type": "Rectangle",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        },
+        {
+          "method": "main",
+          "cls": "liskovsquare.Main",
+          "line": 23,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 6,
+      "threadId": 1,
+      "file": "liskovsquare/Main.java",
+      "line": 17,
+      "event": "line"
+    },
+    {
+      "i": 7,
+      "threadId": 1,
+      "file": "liskovsquare/Main.java",
+      "line": 5,
+      "event": "call",
+      "frames": [
+        {
+          "method": "setWidth",
+          "cls": "liskovsquare.Rectangle",
+          "line": 5,
+          "locals": [
+            {
+              "name": "w",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 5
+              }
+            }
+          ],
+          "thisRef": "@2"
+        },
+        {
+          "method": "stretch",
+          "cls": "liskovsquare.Main",
+          "line": 17,
+          "locals": [
+            {
+              "name": "r",
+              "type": "Rectangle",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        },
+        {
+          "method": "main",
+          "cls": "liskovsquare.Main",
+          "line": 23,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 8,
+      "threadId": 1,
+      "file": "liskovsquare/Main.java",
+      "line": 5,
+      "event": "line"
+    },
+    {
+      "i": 9,
+      "threadId": 1,
+      "file": "liskovsquare/Main.java",
+      "line": 5,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "liskovsquare.Rectangle",
+          "kind": "object",
+          "fields": {
+            "w": {
+              "k": "prim",
+              "type": "int",
+              "v": 5
+            },
+            "h": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 10,
+      "threadId": 1,
+      "file": "liskovsquare/Main.java",
+      "line": 18,
+      "event": "line",
+      "frames": [
+        {
+          "method": "stretch",
+          "cls": "liskovsquare.Main",
+          "line": 18,
+          "locals": [
+            {
+              "name": "r",
+              "type": "Rectangle",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        },
+        {
+          "method": "main",
+          "cls": "liskovsquare.Main",
+          "line": 23,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 11,
+      "threadId": 1,
+      "file": "liskovsquare/Main.java",
+      "line": 6,
+      "event": "call",
+      "frames": [
+        {
+          "method": "setHeight",
+          "cls": "liskovsquare.Rectangle",
+          "line": 6,
+          "locals": [
+            {
+              "name": "h",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 4
+              }
+            }
+          ],
+          "thisRef": "@2"
+        },
+        {
+          "method": "stretch",
+          "cls": "liskovsquare.Main",
+          "line": 18,
+          "locals": [
+            {
+              "name": "r",
+              "type": "Rectangle",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        },
+        {
+          "method": "main",
+          "cls": "liskovsquare.Main",
+          "line": 23,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 12,
+      "threadId": 1,
+      "file": "liskovsquare/Main.java",
+      "line": 6,
+      "event": "line"
+    },
+    {
+      "i": 13,
+      "threadId": 1,
+      "file": "liskovsquare/Main.java",
+      "line": 6,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "liskovsquare.Rectangle",
+          "kind": "object",
+          "fields": {
+            "w": {
+              "k": "prim",
+              "type": "int",
+              "v": 5
+            },
+            "h": {
+              "k": "prim",
+              "type": "int",
+              "v": 4
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 14,
+      "threadId": 1,
+      "file": "liskovsquare/Main.java",
+      "line": 19,
+      "event": "line",
+      "frames": [
+        {
+          "method": "stretch",
+          "cls": "liskovsquare.Main",
+          "line": 19,
+          "locals": [
+            {
+              "name": "r",
+              "type": "Rectangle",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        },
+        {
+          "method": "main",
+          "cls": "liskovsquare.Main",
+          "line": 23,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 15,
+      "threadId": 1,
+      "file": "liskovsquare/Main.java",
+      "line": 7,
+      "event": "call",
+      "frames": [
+        {
+          "method": "area",
+          "cls": "liskovsquare.Rectangle",
+          "line": 7,
+          "locals": [],
+          "thisRef": "@2"
+        },
+        {
+          "method": "stretch",
+          "cls": "liskovsquare.Main",
+          "line": 19,
+          "locals": [
+            {
+              "name": "r",
+              "type": "Rectangle",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        },
+        {
+          "method": "main",
+          "cls": "liskovsquare.Main",
+          "line": 23,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 16,
+      "threadId": 1,
+      "file": "liskovsquare/Main.java",
+      "line": 7,
+      "event": "line"
+    },
+    {
+      "i": 17,
+      "threadId": 1,
+      "file": "liskovsquare/Main.java",
+      "line": 7,
+      "event": "return",
+      "returnValue": {
+        "k": "prim",
+        "type": "int",
+        "v": 20
+      }
+    },
+    {
+      "i": 18,
+      "threadId": 1,
+      "file": "liskovsquare/Main.java",
+      "line": 19,
+      "event": "line",
+      "frames": [
+        {
+          "method": "stretch",
+          "cls": "liskovsquare.Main",
+          "line": 19,
+          "locals": [
+            {
+              "name": "r",
+              "type": "Rectangle",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        },
+        {
+          "method": "main",
+          "cls": "liskovsquare.Main",
+          "line": 23,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 19,
+      "threadId": 1,
+      "file": "liskovsquare/Main.java",
+      "line": 19,
+      "event": "return",
+      "returnValue": {
+        "k": "prim",
+        "type": "int",
+        "v": 20
+      }
+    },
+    {
+      "i": 20,
+      "threadId": 1,
+      "file": "liskovsquare/Main.java",
+      "line": 23,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "liskovsquare.Main",
+          "line": 23,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 21,
+      "threadId": 1,
+      "file": "liskovsquare/Main.java",
+      "line": 10,
+      "event": "call",
+      "frames": [
+        {
+          "method": "<init>",
+          "cls": "liskovsquare.Square",
+          "line": 10,
+          "locals": [],
+          "thisRef": "@3"
+        },
+        {
+          "method": "main",
+          "cls": "liskovsquare.Main",
+          "line": 23,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@3": {
+          "id": "@3",
+          "cls": "liskovsquare.Square",
+          "kind": "object",
+          "fields": {
+            "w": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            },
+            "h": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 22,
+      "threadId": 1,
+      "file": "liskovsquare/Main.java",
+      "line": 10,
+      "event": "line"
+    },
+    {
+      "i": 23,
+      "threadId": 1,
+      "file": "liskovsquare/Main.java",
+      "line": 3,
+      "event": "call",
+      "frames": [
+        {
+          "method": "<init>",
+          "cls": "liskovsquare.Rectangle",
+          "line": 3,
+          "locals": [],
+          "thisRef": "@3"
+        },
+        {
+          "method": "<init>",
+          "cls": "liskovsquare.Square",
+          "line": 10,
+          "locals": [],
+          "thisRef": "@3"
+        },
+        {
+          "method": "main",
+          "cls": "liskovsquare.Main",
+          "line": 23,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 24,
+      "threadId": 1,
+      "file": "liskovsquare/Main.java",
+      "line": 3,
+      "event": "line"
+    },
+    {
+      "i": 25,
+      "threadId": 1,
+      "file": "liskovsquare/Main.java",
+      "line": 3,
+      "event": "return"
+    },
+    {
+      "i": 26,
+      "threadId": 1,
+      "file": "liskovsquare/Main.java",
+      "line": 10,
+      "event": "line",
+      "frames": [
+        {
+          "method": "<init>",
+          "cls": "liskovsquare.Square",
+          "line": 10,
+          "locals": [],
+          "thisRef": "@3"
+        },
+        {
+          "method": "main",
+          "cls": "liskovsquare.Main",
+          "line": 23,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 27,
+      "threadId": 1,
+      "file": "liskovsquare/Main.java",
+      "line": 10,
+      "event": "return"
+    },
+    {
+      "i": 28,
+      "threadId": 1,
+      "file": "liskovsquare/Main.java",
+      "line": 23,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "liskovsquare.Main",
+          "line": 23,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 29,
+      "threadId": 1,
+      "file": "liskovsquare/Main.java",
+      "line": 17,
+      "event": "call",
+      "frames": [
+        {
+          "method": "stretch",
+          "cls": "liskovsquare.Main",
+          "line": 17,
+          "locals": [
+            {
+              "name": "r",
+              "type": "Rectangle",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            }
+          ]
+        },
+        {
+          "method": "main",
+          "cls": "liskovsquare.Main",
+          "line": 23,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 30,
+      "threadId": 1,
+      "file": "liskovsquare/Main.java",
+      "line": 17,
+      "event": "line"
+    },
+    {
+      "i": 31,
+      "threadId": 1,
+      "file": "liskovsquare/Main.java",
+      "line": 11,
+      "event": "call",
+      "frames": [
+        {
+          "method": "setWidth",
+          "cls": "liskovsquare.Square",
+          "line": 11,
+          "locals": [
+            {
+              "name": "w",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 5
+              }
+            }
+          ],
+          "thisRef": "@3"
+        },
+        {
+          "method": "stretch",
+          "cls": "liskovsquare.Main",
+          "line": 17,
+          "locals": [
+            {
+              "name": "r",
+              "type": "Rectangle",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            }
+          ]
+        },
+        {
+          "method": "main",
+          "cls": "liskovsquare.Main",
+          "line": 23,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 32,
+      "threadId": 1,
+      "file": "liskovsquare/Main.java",
+      "line": 11,
+      "event": "line"
+    },
+    {
+      "i": 33,
+      "threadId": 1,
+      "file": "liskovsquare/Main.java",
+      "line": 11,
+      "event": "return",
+      "heapChanges": {
+        "@3": {
+          "id": "@3",
+          "cls": "liskovsquare.Square",
+          "kind": "object",
+          "fields": {
+            "w": {
+              "k": "prim",
+              "type": "int",
+              "v": 5
+            },
+            "h": {
+              "k": "prim",
+              "type": "int",
+              "v": 5
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 34,
+      "threadId": 1,
+      "file": "liskovsquare/Main.java",
+      "line": 18,
+      "event": "line",
+      "frames": [
+        {
+          "method": "stretch",
+          "cls": "liskovsquare.Main",
+          "line": 18,
+          "locals": [
+            {
+              "name": "r",
+              "type": "Rectangle",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            }
+          ]
+        },
+        {
+          "method": "main",
+          "cls": "liskovsquare.Main",
+          "line": 23,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 35,
+      "threadId": 1,
+      "file": "liskovsquare/Main.java",
+      "line": 12,
+      "event": "call",
+      "frames": [
+        {
+          "method": "setHeight",
+          "cls": "liskovsquare.Square",
+          "line": 12,
+          "locals": [
+            {
+              "name": "h",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 4
+              }
+            }
+          ],
+          "thisRef": "@3"
+        },
+        {
+          "method": "stretch",
+          "cls": "liskovsquare.Main",
+          "line": 18,
+          "locals": [
+            {
+              "name": "r",
+              "type": "Rectangle",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            }
+          ]
+        },
+        {
+          "method": "main",
+          "cls": "liskovsquare.Main",
+          "line": 23,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 36,
+      "threadId": 1,
+      "file": "liskovsquare/Main.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 37,
+      "threadId": 1,
+      "file": "liskovsquare/Main.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@3": {
+          "id": "@3",
+          "cls": "liskovsquare.Square",
+          "kind": "object",
+          "fields": {
+            "w": {
+              "k": "prim",
+              "type": "int",
+              "v": 4
+            },
+            "h": {
+              "k": "prim",
+              "type": "int",
+              "v": 4
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 38,
+      "threadId": 1,
+      "file": "liskovsquare/Main.java",
+      "line": 19,
+      "event": "line",
+      "frames": [
+        {
+          "method": "stretch",
+          "cls": "liskovsquare.Main",
+          "line": 19,
+          "locals": [
+            {
+              "name": "r",
+              "type": "Rectangle",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            }
+          ]
+        },
+        {
+          "method": "main",
+          "cls": "liskovsquare.Main",
+          "line": 23,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 39,
+      "threadId": 1,
+      "file": "liskovsquare/Main.java",
+      "line": 7,
+      "event": "call",
+      "frames": [
+        {
+          "method": "area",
+          "cls": "liskovsquare.Rectangle",
+          "line": 7,
+          "locals": [],
+          "thisRef": "@3"
+        },
+        {
+          "method": "stretch",
+          "cls": "liskovsquare.Main",
+          "line": 19,
+          "locals": [
+            {
+              "name": "r",
+              "type": "Rectangle",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            }
+          ]
+        },
+        {
+          "method": "main",
+          "cls": "liskovsquare.Main",
+          "line": 23,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 40,
+      "threadId": 1,
+      "file": "liskovsquare/Main.java",
+      "line": 7,
+      "event": "line"
+    },
+    {
+      "i": 41,
+      "threadId": 1,
+      "file": "liskovsquare/Main.java",
+      "line": 7,
+      "event": "return",
+      "returnValue": {
+        "k": "prim",
+        "type": "int",
+        "v": 16
+      }
+    },
+    {
+      "i": 42,
+      "threadId": 1,
+      "file": "liskovsquare/Main.java",
+      "line": 19,
+      "event": "line",
+      "frames": [
+        {
+          "method": "stretch",
+          "cls": "liskovsquare.Main",
+          "line": 19,
+          "locals": [
+            {
+              "name": "r",
+              "type": "Rectangle",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            }
+          ]
+        },
+        {
+          "method": "main",
+          "cls": "liskovsquare.Main",
+          "line": 23,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 43,
+      "threadId": 1,
+      "file": "liskovsquare/Main.java",
+      "line": 19,
+      "event": "return",
+      "returnValue": {
+        "k": "prim",
+        "type": "int",
+        "v": 16
+      }
+    },
+    {
+      "i": 44,
+      "threadId": 1,
+      "file": "liskovsquare/Main.java",
+      "line": 23,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "liskovsquare.Main",
+          "line": 23,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 45,
+      "threadId": 1,
+      "file": "liskovsquare/Main.java",
+      "line": 24,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "liskovsquare.Main",
+          "line": 24,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "20 16\n"
+    },
+    {
+      "i": 46,
+      "threadId": 1,
+      "file": "liskovsquare/Main.java",
+      "line": 24,
+      "event": "return"
+    },
+    {
+      "i": 47,
+      "threadId": 1,
+      "file": "liskovsquare/Main.java",
+      "line": 24,
+      "event": "thread-end",
+      "frames": [],
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "TERMINATED",
+          "holds": []
+        }
+      ]
+    }
+  ],
+  "stdout": "20 16\n",
+  "stderr": "",
+  "outcome": "ok"
+}

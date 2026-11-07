@@ -47,12 +47,41 @@ export function createModelClient(options: ModelClientOptions = {}): ModelClient
   let nextId = 1;
   let inFlight: number | undefined;
   let pending: SourceFile[] | undefined;
+  let latest: SourceFile[] = [];
   let waiters: { resolve: (m: CodeModel) => void; reject: (e: Error) => void }[] = [];
+  /**
+   * Set when the worker failed to start or crashed (J21 error states): from then on the client
+   * parses in-thread, slower for big boards but the diagram, findings and editor keep working.
+   */
+  let fallback: ModelSession | undefined;
 
   const send = (files: SourceFile[]) => {
     inFlight = nextId++;
     worker.postMessage({ id: inFlight, files } satisfies ParseRequest);
   };
+
+  const fallBack = (why: string) => {
+    if (fallback) return;
+    console.warn(`JavaLab parser worker failed (${why}); parsing on the main thread instead.`);
+    fallback = new ModelSession();
+    worker.terminate();
+    inFlight = undefined;
+    pending = undefined;
+    const done = waiters;
+    waiters = [];
+    if (done.length === 0) return;
+    try {
+      const model = fallback.update(latest);
+      for (const w of done) w.resolve(model);
+    } catch (e) {
+      for (const w of done) w.reject(e instanceof Error ? e : new Error(String(e)));
+    }
+  };
+  worker.onerror = (e: ErrorEvent) => {
+    e.preventDefault?.();
+    fallBack(e.message || 'worker error');
+  };
+  worker.onmessageerror = () => fallBack('unreadable message');
 
   worker.onmessage = (e: MessageEvent<ParseResponse>) => {
     if (e.data.id !== inFlight) return;
@@ -76,6 +105,14 @@ export function createModelClient(options: ModelClientOptions = {}): ModelClient
       throw new Error('parseSync is only available when client.sync is true');
     },
     parse(files) {
+      latest = [...files];
+      if (fallback) {
+        try {
+          return Promise.resolve(fallback.update(files));
+        } catch (e) {
+          return Promise.reject(e instanceof Error ? e : new Error(String(e)));
+        }
+      }
       return new Promise<CodeModel>((resolve, reject) => {
         waiters.push({ resolve, reject });
         if (inFlight === undefined) send([...files]);

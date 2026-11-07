@@ -12,6 +12,11 @@ export const JAVA_LANG = new Set(
     'ClassNotFoundException NegativeArraySizeException ArrayStoreException SecurityException ' +
     'IllegalMonitorStateException StackOverflowError OutOfMemoryError ExceptionInInitializerError ' +
     'Override Deprecated FunctionalInterface SuppressWarnings SafeVarargs MatchException ' +
-    'ScopedValue StackWalker'
+    'ScopedValue StackWalker IllegalThreadStateException IllegalCallerException ' +
+    'WrongThreadException NoSuchFieldException NoSuchMethodException InstantiationException ' +
+    'IllegalAccessException EnumConstantNotPresentException TypeNotPresentException LinkageError ' +
+    'NoClassDefFoundError UnsatisfiedLinkError VirtualMachineError InternalError ' +
+    'BootstrapMethodError Appendable Readable StackTraceElement ThreadGroup ProcessHandle ' +
+    'Module ModuleLayer Package'
   ).split(' '),
 );

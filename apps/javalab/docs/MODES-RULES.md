@@ -85,3 +85,29 @@ Progress (attempts, scores, time, weak topics) is stored locally and shown on a 
 - **Progress** is stored per attempt in localStorage `javalab.progress` with the platform progress
   store (subject kinds widened to `pattern`, `quiz`, `debug`); the Progress page also shows
   SysDraw's attempts from `sysdraw.progress`.
+
+## Question bank, practice sets and shortcuts (J21)
+
+- **Bank:** 150 stand-alone quizzes in `registry/quizzes/` (see its README). Predict lists them
+  after the lesson quizzes; a bank quiz without code shows its lesson's code and trace.
+- **Random practice set by topic:** the Predict picker has a "Random practice set" box (topic or
+  All topics, 5/10/20 questions). The set is drawn with Fisher–Yates (`drawPracticeSet`, random
+  source injectable via `createModeServices({ random })`), stored on the board as
+  `practice.set`, and walked by "Next". The panel shows "question 3 of 10 · 2 right so far";
+  when every question is answered it shows the score, the questions missed with links to their
+  lessons (open in Learn), and "New set on <topic>". Every answer is still a normal Predict
+  attempt (streaks, Progress page). Picking a single question that is not in the set leaves it.
+- **Lesson links:** after an answer, "Explained in the lesson: …" opens the lesson in Learn
+  (effect `open-lesson`).
+- **Keyboard shortcuts** (`app/shell/shortcuts.ts`, data in `SHORTCUTS`; `?` or the header's
+  "Shortcuts" button lists them): Ctrl/⌘+Enter run, +Shift trace, +Alt test; F8 / F7 / Shift+F8
+  step over / into / out, Shift+F7 step back, F9 / Shift+F9 to the next / previous breakpoint,
+  Alt+P play (IntelliJ's debugger keys; F11 belongs to the browser); Ctrl/⌘+J drawer, Alt+1…7
+  drawer tabs, `/` palette search; Predict: 1–9 answer, N next / new set. Run, player and layout
+  keys work inside the editor (the window listener runs in the capture phase); the others only
+  outside text fields; nothing fires while focus is in a modal dialog. A handler that does not
+  apply returns false and the key goes on (F8 stays Monaco's "next problem" with no trace open).
+  **Layout keys (J22):** Ctrl/⌘+\ both side docks, Ctrl/⌘+Alt+←/→ left / right dock,
+  Ctrl/⌘+Alt+↑/↓ adjust the Coding | Workflow split, Ctrl/⌘+Alt+0 restore it, Ctrl/⌘+Shift+←/→
+  move the focused drawer tab. These are `whileTyping: false`, so unlike Ctrl/⌘+J and Alt+1…7
+  they never fire in the editor or another text field. See VIEWS.md "Workspace layout controls".
