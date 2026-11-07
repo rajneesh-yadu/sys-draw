@@ -1,0 +1,4250 @@
+{
+  "version": 1,
+  "source": "recorded",
+  "files": [
+    {
+      "path": "shop/Inventory.java",
+      "content": "package shop;\n\nimport java.util.HashMap;\nimport java.util.Map;\n\npublic class Inventory {\n    private final Map<String, Integer> stock = new HashMap<>();\n\n    public Inventory() {\n        stock.put(\"sku-lamp\", 1);\n        stock.put(\"sku-desk\", 5);\n    }\n\n    public boolean reserve(String sku) {\n        int left = stock.getOrDefault(sku, 0);\n        if (left == 0) return false;\n        stock.put(sku, left - 1);\n        return true;\n    }\n}\n"
+    },
+    {
+      "path": "shop/Main.java",
+      "content": "package shop;\n\npublic class Main {\n    public static void main(String[] args) {\n        Notifications notifications = new Notifications();\n        OrderFacade orders = new OrderFacade(new Inventory(), new Payments(), new Shipping(), notifications);\n        System.out.println(orders.placeOrder(\"asha\", \"sku-lamp\", 149900, \"Pune\"));\n        System.out.println(orders.placeOrder(\"ravi\", \"sku-lamp\", 149900, \"Delhi\"));\n        System.out.println(notifications.sent());\n    }\n}\n"
+    },
+    {
+      "path": "shop/Notifications.java",
+      "content": "package shop;\n\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class Notifications {\n    private final List<String> sent = new ArrayList<>();\n\n    public void send(String customer, String text) {\n        sent.add(customer + \": \" + text);\n    }\n\n    public List<String> sent() {\n        return sent;\n    }\n}\n"
+    },
+    {
+      "path": "shop/OrderFacade.java",
+      "content": "package shop;\n\n/** One call for the whole checkout; the subsystems stay simple and unaware of each other. */\npublic class OrderFacade {\n    private final Inventory inventory;\n    private final Payments payments;\n    private final Shipping shipping;\n    private final Notifications notifications;\n\n    public OrderFacade(Inventory inventory, Payments payments, Shipping shipping, Notifications notifications) {\n        this.inventory = inventory;\n        this.payments = payments;\n        this.shipping = shipping;\n        this.notifications = notifications;\n    }\n\n    public String placeOrder(String customer, String sku, long paise, String address) {\n        if (!inventory.reserve(sku)) return \"out of stock: \" + sku;\n        String txn = payments.charge(customer, paise);\n        String shipment = shipping.schedule(sku, address);\n        notifications.send(customer, \"order confirmed \" + txn);\n        return txn + \" / \" + shipment;\n    }\n}\n"
+    },
+    {
+      "path": "shop/Payments.java",
+      "content": "package shop;\n\npublic class Payments {\n    public String charge(String customer, long paise) {\n        return \"txn-\" + customer + \"-\" + paise;\n    }\n}\n"
+    },
+    {
+      "path": "shop/Shipping.java",
+      "content": "package shop;\n\npublic class Shipping {\n    public String schedule(String sku, String address) {\n        return \"ship \" + sku + \" to \" + address;\n    }\n}\n"
+    }
+  ],
+  "mainClass": "shop.Main",
+  "steps": [
+    {
+      "i": 0,
+      "threadId": 1,
+      "file": "shop/Main.java",
+      "line": 5,
+      "event": "thread-start",
+      "snapshot": true,
+      "stacks": [
+        {
+          "threadId": 1,
+          "frames": [
+            {
+              "method": "main",
+              "cls": "shop.Main",
+              "line": 5,
+              "locals": [
+                {
+                  "name": "args",
+                  "type": "String[]",
+                  "value": {
+                    "k": "ref",
+                    "id": "@1"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@1": {
+          "id": "@1",
+          "cls": "java.lang.String[]",
+          "kind": "array",
+          "elements": []
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 1,
+      "threadId": 1,
+      "file": "shop/Notifications.java",
+      "line": 6,
+      "event": "call",
+      "frames": [
+        {
+          "method": "<init>",
+          "cls": "shop.Notifications",
+          "line": 6,
+          "locals": [],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "shop.Main",
+          "line": 5,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "shop.Notifications",
+          "kind": "object",
+          "fields": {
+            "sent": {
+              "k": "null"
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 2,
+      "threadId": 1,
+      "file": "shop/Notifications.java",
+      "line": 6,
+      "event": "line"
+    },
+    {
+      "i": 3,
+      "threadId": 1,
+      "file": "shop/Notifications.java",
+      "line": 7,
+      "event": "line",
+      "frames": [
+        {
+          "method": "<init>",
+          "cls": "shop.Notifications",
+          "line": 7,
+          "locals": [],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "shop.Main",
+          "line": 5,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 4,
+      "threadId": 1,
+      "file": "shop/Notifications.java",
+      "line": 7,
+      "event": "return",
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "shop.Notifications",
+          "kind": "object",
+          "fields": {
+            "sent": {
+              "k": "ref",
+              "id": "@3"
+            }
+          }
+        },
+        "@3": {
+          "id": "@3",
+          "cls": "java.util.ArrayList",
+          "kind": "object",
+          "fields": {
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            },
+            "elementData": {
+              "k": "ref",
+              "id": "@4"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            }
+          },
+          "renderHint": "java.util.ArrayList"
+        },
+        "@4": {
+          "id": "@4",
+          "cls": "java.lang.Object[]",
+          "kind": "array",
+          "elements": []
+        }
+      }
+    },
+    {
+      "i": 5,
+      "threadId": 1,
+      "file": "shop/Main.java",
+      "line": 5,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "shop.Main",
+          "line": 5,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 6,
+      "threadId": 1,
+      "file": "shop/Main.java",
+      "line": 6,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "shop.Main",
+          "line": 6,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "notifications",
+              "type": "Notifications",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 7,
+      "threadId": 1,
+      "file": "shop/Inventory.java",
+      "line": 9,
+      "event": "call",
+      "frames": [
+        {
+          "method": "<init>",
+          "cls": "shop.Inventory",
+          "line": 9,
+          "locals": [],
+          "thisRef": "@5"
+        },
+        {
+          "method": "main",
+          "cls": "shop.Main",
+          "line": 6,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "notifications",
+              "type": "Notifications",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@5": {
+          "id": "@5",
+          "cls": "shop.Inventory",
+          "kind": "object",
+          "fields": {
+            "stock": {
+              "k": "null"
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 8,
+      "threadId": 1,
+      "file": "shop/Inventory.java",
+      "line": 9,
+      "event": "line"
+    },
+    {
+      "i": 9,
+      "threadId": 1,
+      "file": "shop/Inventory.java",
+      "line": 7,
+      "event": "line",
+      "frames": [
+        {
+          "method": "<init>",
+          "cls": "shop.Inventory",
+          "line": 7,
+          "locals": [],
+          "thisRef": "@5"
+        },
+        {
+          "method": "main",
+          "cls": "shop.Main",
+          "line": 6,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "notifications",
+              "type": "Notifications",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 10,
+      "threadId": 1,
+      "file": "shop/Inventory.java",
+      "line": 10,
+      "event": "line",
+      "frames": [
+        {
+          "method": "<init>",
+          "cls": "shop.Inventory",
+          "line": 10,
+          "locals": [],
+          "thisRef": "@5"
+        },
+        {
+          "method": "main",
+          "cls": "shop.Main",
+          "line": 6,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "notifications",
+              "type": "Notifications",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@5": {
+          "id": "@5",
+          "cls": "shop.Inventory",
+          "kind": "object",
+          "fields": {
+            "stock": {
+              "k": "ref",
+              "id": "@6"
+            }
+          }
+        },
+        "@6": {
+          "id": "@6",
+          "cls": "java.util.HashMap",
+          "kind": "object",
+          "fields": {
+            "keySet": {
+              "k": "null"
+            },
+            "values": {
+              "k": "null"
+            },
+            "table": {
+              "k": "null"
+            },
+            "entrySet": {
+              "k": "null"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            },
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            },
+            "threshold": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            },
+            "loadFactor": {
+              "k": "prim",
+              "type": "float",
+              "v": 0.75
+            }
+          },
+          "renderHint": "java.util.HashMap"
+        }
+      }
+    },
+    {
+      "i": 11,
+      "threadId": 1,
+      "file": "shop/Inventory.java",
+      "line": 11,
+      "event": "line",
+      "frames": [
+        {
+          "method": "<init>",
+          "cls": "shop.Inventory",
+          "line": 11,
+          "locals": [],
+          "thisRef": "@5"
+        },
+        {
+          "method": "main",
+          "cls": "shop.Main",
+          "line": 6,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "notifications",
+              "type": "Notifications",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@6": {
+          "id": "@6",
+          "cls": "java.util.HashMap",
+          "kind": "object",
+          "fields": {
+            "keySet": {
+              "k": "null"
+            },
+            "values": {
+              "k": "null"
+            },
+            "table": {
+              "k": "ref",
+              "id": "@7"
+            },
+            "entrySet": {
+              "k": "null"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 1
+            },
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 1
+            },
+            "threshold": {
+              "k": "prim",
+              "type": "int",
+              "v": 12
+            },
+            "loadFactor": {
+              "k": "prim",
+              "type": "float",
+              "v": 0.75
+            }
+          },
+          "renderHint": "java.util.HashMap"
+        },
+        "@7": {
+          "id": "@7",
+          "cls": "java.util.HashMap$Node[]",
+          "kind": "array",
+          "elements": [
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "ref",
+              "id": "@8"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            }
+          ]
+        },
+        "@8": {
+          "id": "@8",
+          "cls": "java.util.HashMap$Node",
+          "kind": "object",
+          "fields": {
+            "hash": {
+              "k": "prim",
+              "type": "int",
+              "v": -1867173827
+            },
+            "key": {
+              "k": "ref",
+              "id": "@9"
+            },
+            "value": {
+              "k": "ref",
+              "id": "@10"
+            },
+            "next": {
+              "k": "null"
+            }
+          }
+        },
+        "@9": {
+          "id": "@9",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "sku-lamp",
+          "interned": true
+        },
+        "@10": {
+          "id": "@10",
+          "cls": "java.lang.Integer",
+          "kind": "boxed",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 12,
+      "threadId": 1,
+      "file": "shop/Inventory.java",
+      "line": 12,
+      "event": "line",
+      "frames": [
+        {
+          "method": "<init>",
+          "cls": "shop.Inventory",
+          "line": 12,
+          "locals": [],
+          "thisRef": "@5"
+        },
+        {
+          "method": "main",
+          "cls": "shop.Main",
+          "line": 6,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "notifications",
+              "type": "Notifications",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@6": {
+          "id": "@6",
+          "cls": "java.util.HashMap",
+          "kind": "object",
+          "fields": {
+            "keySet": {
+              "k": "null"
+            },
+            "values": {
+              "k": "null"
+            },
+            "table": {
+              "k": "ref",
+              "id": "@7"
+            },
+            "entrySet": {
+              "k": "null"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 2
+            },
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 2
+            },
+            "threshold": {
+              "k": "prim",
+              "type": "int",
+              "v": 12
+            },
+            "loadFactor": {
+              "k": "prim",
+              "type": "float",
+              "v": 0.75
+            }
+          },
+          "renderHint": "java.util.HashMap"
+        },
+        "@7": {
+          "id": "@7",
+          "cls": "java.util.HashMap$Node[]",
+          "kind": "array",
+          "elements": [
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "ref",
+              "id": "@11"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "ref",
+              "id": "@8"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            }
+          ]
+        },
+        "@11": {
+          "id": "@11",
+          "cls": "java.util.HashMap$Node",
+          "kind": "object",
+          "fields": {
+            "hash": {
+              "k": "prim",
+              "type": "int",
+              "v": -1867342341
+            },
+            "key": {
+              "k": "ref",
+              "id": "@12"
+            },
+            "value": {
+              "k": "ref",
+              "id": "@13"
+            },
+            "next": {
+              "k": "null"
+            }
+          }
+        },
+        "@12": {
+          "id": "@12",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "sku-desk",
+          "interned": true
+        },
+        "@13": {
+          "id": "@13",
+          "cls": "java.lang.Integer",
+          "kind": "boxed",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 5
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 13,
+      "threadId": 1,
+      "file": "shop/Inventory.java",
+      "line": 12,
+      "event": "return"
+    },
+    {
+      "i": 14,
+      "threadId": 1,
+      "file": "shop/Main.java",
+      "line": 6,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "shop.Main",
+          "line": 6,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "notifications",
+              "type": "Notifications",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 15,
+      "threadId": 1,
+      "file": "shop/Payments.java",
+      "line": 3,
+      "event": "call",
+      "frames": [
+        {
+          "method": "<init>",
+          "cls": "shop.Payments",
+          "line": 3,
+          "locals": [],
+          "thisRef": "@14"
+        },
+        {
+          "method": "main",
+          "cls": "shop.Main",
+          "line": 6,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "notifications",
+              "type": "Notifications",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@14": {
+          "id": "@14",
+          "cls": "shop.Payments",
+          "kind": "object",
+          "fields": {}
+        }
+      }
+    },
+    {
+      "i": 16,
+      "threadId": 1,
+      "file": "shop/Payments.java",
+      "line": 3,
+      "event": "line"
+    },
+    {
+      "i": 17,
+      "threadId": 1,
+      "file": "shop/Payments.java",
+      "line": 3,
+      "event": "return"
+    },
+    {
+      "i": 18,
+      "threadId": 1,
+      "file": "shop/Main.java",
+      "line": 6,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "shop.Main",
+          "line": 6,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "notifications",
+              "type": "Notifications",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 19,
+      "threadId": 1,
+      "file": "shop/Shipping.java",
+      "line": 3,
+      "event": "call",
+      "frames": [
+        {
+          "method": "<init>",
+          "cls": "shop.Shipping",
+          "line": 3,
+          "locals": [],
+          "thisRef": "@15"
+        },
+        {
+          "method": "main",
+          "cls": "shop.Main",
+          "line": 6,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "notifications",
+              "type": "Notifications",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@15": {
+          "id": "@15",
+          "cls": "shop.Shipping",
+          "kind": "object",
+          "fields": {}
+        }
+      }
+    },
+    {
+      "i": 20,
+      "threadId": 1,
+      "file": "shop/Shipping.java",
+      "line": 3,
+      "event": "line"
+    },
+    {
+      "i": 21,
+      "threadId": 1,
+      "file": "shop/Shipping.java",
+      "line": 3,
+      "event": "return"
+    },
+    {
+      "i": 22,
+      "threadId": 1,
+      "file": "shop/Main.java",
+      "line": 6,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "shop.Main",
+          "line": 6,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "notifications",
+              "type": "Notifications",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 23,
+      "threadId": 1,
+      "file": "shop/OrderFacade.java",
+      "line": 10,
+      "event": "call",
+      "frames": [
+        {
+          "method": "<init>",
+          "cls": "shop.OrderFacade",
+          "line": 10,
+          "locals": [
+            {
+              "name": "inventory",
+              "type": "Inventory",
+              "value": {
+                "k": "ref",
+                "id": "@5"
+              }
+            },
+            {
+              "name": "payments",
+              "type": "Payments",
+              "value": {
+                "k": "ref",
+                "id": "@14"
+              }
+            },
+            {
+              "name": "shipping",
+              "type": "Shipping",
+              "value": {
+                "k": "ref",
+                "id": "@15"
+              }
+            },
+            {
+              "name": "notifications",
+              "type": "Notifications",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ],
+          "thisRef": "@16"
+        },
+        {
+          "method": "main",
+          "cls": "shop.Main",
+          "line": 6,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "notifications",
+              "type": "Notifications",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@16": {
+          "id": "@16",
+          "cls": "shop.OrderFacade",
+          "kind": "object",
+          "fields": {
+            "inventory": {
+              "k": "null"
+            },
+            "payments": {
+              "k": "null"
+            },
+            "shipping": {
+              "k": "null"
+            },
+            "notifications": {
+              "k": "null"
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 24,
+      "threadId": 1,
+      "file": "shop/OrderFacade.java",
+      "line": 10,
+      "event": "line"
+    },
+    {
+      "i": 25,
+      "threadId": 1,
+      "file": "shop/OrderFacade.java",
+      "line": 11,
+      "event": "line",
+      "frames": [
+        {
+          "method": "<init>",
+          "cls": "shop.OrderFacade",
+          "line": 11,
+          "locals": [
+            {
+              "name": "inventory",
+              "type": "Inventory",
+              "value": {
+                "k": "ref",
+                "id": "@5"
+              }
+            },
+            {
+              "name": "payments",
+              "type": "Payments",
+              "value": {
+                "k": "ref",
+                "id": "@14"
+              }
+            },
+            {
+              "name": "shipping",
+              "type": "Shipping",
+              "value": {
+                "k": "ref",
+                "id": "@15"
+              }
+            },
+            {
+              "name": "notifications",
+              "type": "Notifications",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ],
+          "thisRef": "@16"
+        },
+        {
+          "method": "main",
+          "cls": "shop.Main",
+          "line": 6,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "notifications",
+              "type": "Notifications",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 26,
+      "threadId": 1,
+      "file": "shop/OrderFacade.java",
+      "line": 12,
+      "event": "line",
+      "frames": [
+        {
+          "method": "<init>",
+          "cls": "shop.OrderFacade",
+          "line": 12,
+          "locals": [
+            {
+              "name": "inventory",
+              "type": "Inventory",
+              "value": {
+                "k": "ref",
+                "id": "@5"
+              }
+            },
+            {
+              "name": "payments",
+              "type": "Payments",
+              "value": {
+                "k": "ref",
+                "id": "@14"
+              }
+            },
+            {
+              "name": "shipping",
+              "type": "Shipping",
+              "value": {
+                "k": "ref",
+                "id": "@15"
+              }
+            },
+            {
+              "name": "notifications",
+              "type": "Notifications",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ],
+          "thisRef": "@16"
+        },
+        {
+          "method": "main",
+          "cls": "shop.Main",
+          "line": 6,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "notifications",
+              "type": "Notifications",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@16": {
+          "id": "@16",
+          "cls": "shop.OrderFacade",
+          "kind": "object",
+          "fields": {
+            "inventory": {
+              "k": "ref",
+              "id": "@5"
+            },
+            "payments": {
+              "k": "null"
+            },
+            "shipping": {
+              "k": "null"
+            },
+            "notifications": {
+              "k": "null"
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 27,
+      "threadId": 1,
+      "file": "shop/OrderFacade.java",
+      "line": 13,
+      "event": "line",
+      "frames": [
+        {
+          "method": "<init>",
+          "cls": "shop.OrderFacade",
+          "line": 13,
+          "locals": [
+            {
+              "name": "inventory",
+              "type": "Inventory",
+              "value": {
+                "k": "ref",
+                "id": "@5"
+              }
+            },
+            {
+              "name": "payments",
+              "type": "Payments",
+              "value": {
+                "k": "ref",
+                "id": "@14"
+              }
+            },
+            {
+              "name": "shipping",
+              "type": "Shipping",
+              "value": {
+                "k": "ref",
+                "id": "@15"
+              }
+            },
+            {
+              "name": "notifications",
+              "type": "Notifications",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ],
+          "thisRef": "@16"
+        },
+        {
+          "method": "main",
+          "cls": "shop.Main",
+          "line": 6,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "notifications",
+              "type": "Notifications",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@16": {
+          "id": "@16",
+          "cls": "shop.OrderFacade",
+          "kind": "object",
+          "fields": {
+            "inventory": {
+              "k": "ref",
+              "id": "@5"
+            },
+            "payments": {
+              "k": "ref",
+              "id": "@14"
+            },
+            "shipping": {
+              "k": "null"
+            },
+            "notifications": {
+              "k": "null"
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 28,
+      "threadId": 1,
+      "file": "shop/OrderFacade.java",
+      "line": 14,
+      "event": "line",
+      "frames": [
+        {
+          "method": "<init>",
+          "cls": "shop.OrderFacade",
+          "line": 14,
+          "locals": [
+            {
+              "name": "inventory",
+              "type": "Inventory",
+              "value": {
+                "k": "ref",
+                "id": "@5"
+              }
+            },
+            {
+              "name": "payments",
+              "type": "Payments",
+              "value": {
+                "k": "ref",
+                "id": "@14"
+              }
+            },
+            {
+              "name": "shipping",
+              "type": "Shipping",
+              "value": {
+                "k": "ref",
+                "id": "@15"
+              }
+            },
+            {
+              "name": "notifications",
+              "type": "Notifications",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ],
+          "thisRef": "@16"
+        },
+        {
+          "method": "main",
+          "cls": "shop.Main",
+          "line": 6,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "notifications",
+              "type": "Notifications",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@16": {
+          "id": "@16",
+          "cls": "shop.OrderFacade",
+          "kind": "object",
+          "fields": {
+            "inventory": {
+              "k": "ref",
+              "id": "@5"
+            },
+            "payments": {
+              "k": "ref",
+              "id": "@14"
+            },
+            "shipping": {
+              "k": "ref",
+              "id": "@15"
+            },
+            "notifications": {
+              "k": "null"
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 29,
+      "threadId": 1,
+      "file": "shop/OrderFacade.java",
+      "line": 15,
+      "event": "line",
+      "frames": [
+        {
+          "method": "<init>",
+          "cls": "shop.OrderFacade",
+          "line": 15,
+          "locals": [
+            {
+              "name": "inventory",
+              "type": "Inventory",
+              "value": {
+                "k": "ref",
+                "id": "@5"
+              }
+            },
+            {
+              "name": "payments",
+              "type": "Payments",
+              "value": {
+                "k": "ref",
+                "id": "@14"
+              }
+            },
+            {
+              "name": "shipping",
+              "type": "Shipping",
+              "value": {
+                "k": "ref",
+                "id": "@15"
+              }
+            },
+            {
+              "name": "notifications",
+              "type": "Notifications",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ],
+          "thisRef": "@16"
+        },
+        {
+          "method": "main",
+          "cls": "shop.Main",
+          "line": 6,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "notifications",
+              "type": "Notifications",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@16": {
+          "id": "@16",
+          "cls": "shop.OrderFacade",
+          "kind": "object",
+          "fields": {
+            "inventory": {
+              "k": "ref",
+              "id": "@5"
+            },
+            "payments": {
+              "k": "ref",
+              "id": "@14"
+            },
+            "shipping": {
+              "k": "ref",
+              "id": "@15"
+            },
+            "notifications": {
+              "k": "ref",
+              "id": "@2"
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 30,
+      "threadId": 1,
+      "file": "shop/OrderFacade.java",
+      "line": 15,
+      "event": "return"
+    },
+    {
+      "i": 31,
+      "threadId": 1,
+      "file": "shop/Main.java",
+      "line": 6,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "shop.Main",
+          "line": 6,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "notifications",
+              "type": "Notifications",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 32,
+      "threadId": 1,
+      "file": "shop/Main.java",
+      "line": 7,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "shop.Main",
+          "line": 7,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "notifications",
+              "type": "Notifications",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "orders",
+              "type": "OrderFacade",
+              "value": {
+                "k": "ref",
+                "id": "@16"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 33,
+      "threadId": 1,
+      "file": "shop/OrderFacade.java",
+      "line": 18,
+      "event": "call",
+      "frames": [
+        {
+          "method": "placeOrder",
+          "cls": "shop.OrderFacade",
+          "line": 18,
+          "locals": [
+            {
+              "name": "customer",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@17"
+              }
+            },
+            {
+              "name": "sku",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@9"
+              }
+            },
+            {
+              "name": "paise",
+              "type": "long",
+              "value": {
+                "k": "prim",
+                "type": "long",
+                "v": 149900
+              }
+            },
+            {
+              "name": "address",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@18"
+              }
+            }
+          ],
+          "thisRef": "@16"
+        },
+        {
+          "method": "main",
+          "cls": "shop.Main",
+          "line": 7,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "notifications",
+              "type": "Notifications",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "orders",
+              "type": "OrderFacade",
+              "value": {
+                "k": "ref",
+                "id": "@16"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@17": {
+          "id": "@17",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "asha",
+          "interned": true
+        },
+        "@18": {
+          "id": "@18",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "Pune",
+          "interned": true
+        }
+      }
+    },
+    {
+      "i": 34,
+      "threadId": 1,
+      "file": "shop/OrderFacade.java",
+      "line": 18,
+      "event": "line"
+    },
+    {
+      "i": 35,
+      "threadId": 1,
+      "file": "shop/Inventory.java",
+      "line": 15,
+      "event": "call",
+      "frames": [
+        {
+          "method": "reserve",
+          "cls": "shop.Inventory",
+          "line": 15,
+          "locals": [
+            {
+              "name": "sku",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@9"
+              }
+            }
+          ],
+          "thisRef": "@5"
+        },
+        {
+          "method": "placeOrder",
+          "cls": "shop.OrderFacade",
+          "line": 18,
+          "locals": [
+            {
+              "name": "customer",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@17"
+              }
+            },
+            {
+              "name": "sku",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@9"
+              }
+            },
+            {
+              "name": "paise",
+              "type": "long",
+              "value": {
+                "k": "prim",
+                "type": "long",
+                "v": 149900
+              }
+            },
+            {
+              "name": "address",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@18"
+              }
+            }
+          ],
+          "thisRef": "@16"
+        },
+        {
+          "method": "main",
+          "cls": "shop.Main",
+          "line": 7,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "notifications",
+              "type": "Notifications",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "orders",
+              "type": "OrderFacade",
+              "value": {
+                "k": "ref",
+                "id": "@16"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 36,
+      "threadId": 1,
+      "file": "shop/Inventory.java",
+      "line": 15,
+      "event": "line"
+    },
+    {
+      "i": 37,
+      "threadId": 1,
+      "file": "shop/Inventory.java",
+      "line": 16,
+      "event": "line",
+      "frames": [
+        {
+          "method": "reserve",
+          "cls": "shop.Inventory",
+          "line": 16,
+          "locals": [
+            {
+              "name": "sku",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@9"
+              }
+            },
+            {
+              "name": "left",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 1
+              }
+            }
+          ],
+          "thisRef": "@5"
+        },
+        {
+          "method": "placeOrder",
+          "cls": "shop.OrderFacade",
+          "line": 18,
+          "locals": [
+            {
+              "name": "customer",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@17"
+              }
+            },
+            {
+              "name": "sku",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@9"
+              }
+            },
+            {
+              "name": "paise",
+              "type": "long",
+              "value": {
+                "k": "prim",
+                "type": "long",
+                "v": 149900
+              }
+            },
+            {
+              "name": "address",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@18"
+              }
+            }
+          ],
+          "thisRef": "@16"
+        },
+        {
+          "method": "main",
+          "cls": "shop.Main",
+          "line": 7,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "notifications",
+              "type": "Notifications",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "orders",
+              "type": "OrderFacade",
+              "value": {
+                "k": "ref",
+                "id": "@16"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 38,
+      "threadId": 1,
+      "file": "shop/Inventory.java",
+      "line": 17,
+      "event": "line",
+      "frames": [
+        {
+          "method": "reserve",
+          "cls": "shop.Inventory",
+          "line": 17,
+          "locals": [
+            {
+              "name": "sku",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@9"
+              }
+            },
+            {
+              "name": "left",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 1
+              }
+            }
+          ],
+          "thisRef": "@5"
+        },
+        {
+          "method": "placeOrder",
+          "cls": "shop.OrderFacade",
+          "line": 18,
+          "locals": [
+            {
+              "name": "customer",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@17"
+              }
+            },
+            {
+              "name": "sku",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@9"
+              }
+            },
+            {
+              "name": "paise",
+              "type": "long",
+              "value": {
+                "k": "prim",
+                "type": "long",
+                "v": 149900
+              }
+            },
+            {
+              "name": "address",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@18"
+              }
+            }
+          ],
+          "thisRef": "@16"
+        },
+        {
+          "method": "main",
+          "cls": "shop.Main",
+          "line": 7,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "notifications",
+              "type": "Notifications",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "orders",
+              "type": "OrderFacade",
+              "value": {
+                "k": "ref",
+                "id": "@16"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 39,
+      "threadId": 1,
+      "file": "shop/Inventory.java",
+      "line": 18,
+      "event": "line",
+      "frames": [
+        {
+          "method": "reserve",
+          "cls": "shop.Inventory",
+          "line": 18,
+          "locals": [
+            {
+              "name": "sku",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@9"
+              }
+            },
+            {
+              "name": "left",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 1
+              }
+            }
+          ],
+          "thisRef": "@5"
+        },
+        {
+          "method": "placeOrder",
+          "cls": "shop.OrderFacade",
+          "line": 18,
+          "locals": [
+            {
+              "name": "customer",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@17"
+              }
+            },
+            {
+              "name": "sku",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@9"
+              }
+            },
+            {
+              "name": "paise",
+              "type": "long",
+              "value": {
+                "k": "prim",
+                "type": "long",
+                "v": 149900
+              }
+            },
+            {
+              "name": "address",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@18"
+              }
+            }
+          ],
+          "thisRef": "@16"
+        },
+        {
+          "method": "main",
+          "cls": "shop.Main",
+          "line": 7,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "notifications",
+              "type": "Notifications",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "orders",
+              "type": "OrderFacade",
+              "value": {
+                "k": "ref",
+                "id": "@16"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@8": {
+          "id": "@8",
+          "cls": "java.util.HashMap$Node",
+          "kind": "object",
+          "fields": {
+            "hash": {
+              "k": "prim",
+              "type": "int",
+              "v": -1867173827
+            },
+            "key": {
+              "k": "ref",
+              "id": "@9"
+            },
+            "value": {
+              "k": "ref",
+              "id": "@19"
+            },
+            "next": {
+              "k": "null"
+            }
+          }
+        },
+        "@19": {
+          "id": "@19",
+          "cls": "java.lang.Integer",
+          "kind": "boxed",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 40,
+      "threadId": 1,
+      "file": "shop/Inventory.java",
+      "line": 18,
+      "event": "return",
+      "returnValue": {
+        "k": "prim",
+        "type": "boolean",
+        "v": true
+      }
+    },
+    {
+      "i": 41,
+      "threadId": 1,
+      "file": "shop/OrderFacade.java",
+      "line": 18,
+      "event": "line",
+      "frames": [
+        {
+          "method": "placeOrder",
+          "cls": "shop.OrderFacade",
+          "line": 18,
+          "locals": [
+            {
+              "name": "customer",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@17"
+              }
+            },
+            {
+              "name": "sku",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@9"
+              }
+            },
+            {
+              "name": "paise",
+              "type": "long",
+              "value": {
+                "k": "prim",
+                "type": "long",
+                "v": 149900
+              }
+            },
+            {
+              "name": "address",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@18"
+              }
+            }
+          ],
+          "thisRef": "@16"
+        },
+        {
+          "method": "main",
+          "cls": "shop.Main",
+          "line": 7,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "notifications",
+              "type": "Notifications",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "orders",
+              "type": "OrderFacade",
+              "value": {
+                "k": "ref",
+                "id": "@16"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 42,
+      "threadId": 1,
+      "file": "shop/OrderFacade.java",
+      "line": 19,
+      "event": "line",
+      "frames": [
+        {
+          "method": "placeOrder",
+          "cls": "shop.OrderFacade",
+          "line": 19,
+          "locals": [
+            {
+              "name": "customer",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@17"
+              }
+            },
+            {
+              "name": "sku",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@9"
+              }
+            },
+            {
+              "name": "paise",
+              "type": "long",
+              "value": {
+                "k": "prim",
+                "type": "long",
+                "v": 149900
+              }
+            },
+            {
+              "name": "address",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@18"
+              }
+            }
+          ],
+          "thisRef": "@16"
+        },
+        {
+          "method": "main",
+          "cls": "shop.Main",
+          "line": 7,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "notifications",
+              "type": "Notifications",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "orders",
+              "type": "OrderFacade",
+              "value": {
+                "k": "ref",
+                "id": "@16"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 43,
+      "threadId": 1,
+      "file": "shop/Payments.java",
+      "line": 5,
+      "event": "call",
+      "frames": [
+        {
+          "method": "charge",
+          "cls": "shop.Payments",
+          "line": 5,
+          "locals": [
+            {
+              "name": "customer",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@17"
+              }
+            },
+            {
+              "name": "paise",
+              "type": "long",
+              "value": {
+                "k": "prim",
+                "type": "long",
+                "v": 149900
+              }
+            }
+          ],
+          "thisRef": "@14"
+        },
+        {
+          "method": "placeOrder",
+          "cls": "shop.OrderFacade",
+          "line": 19,
+          "locals": [
+            {
+              "name": "customer",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@17"
+              }
+            },
+            {
+              "name": "sku",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@9"
+              }
+            },
+            {
+              "name": "paise",
+              "type": "long",
+              "value": {
+                "k": "prim",
+                "type": "long",
+                "v": 149900
+              }
+            },
+            {
+              "name": "address",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@18"
+              }
+            }
+          ],
+          "thisRef": "@16"
+        },
+        {
+          "method": "main",
+          "cls": "shop.Main",
+          "line": 7,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "notifications",
+              "type": "Notifications",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "orders",
+              "type": "OrderFacade",
+              "value": {
+                "k": "ref",
+                "id": "@16"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 44,
+      "threadId": 1,
+      "file": "shop/Payments.java",
+      "line": 5,
+      "event": "line"
+    },
+    {
+      "i": 45,
+      "threadId": 1,
+      "file": "shop/Payments.java",
+      "line": 5,
+      "event": "return",
+      "heapChanges": {
+        "@20": {
+          "id": "@20",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "txn-asha-149900",
+          "interned": false
+        }
+      },
+      "returnValue": {
+        "k": "ref",
+        "id": "@20"
+      }
+    },
+    {
+      "i": 46,
+      "threadId": 1,
+      "file": "shop/OrderFacade.java",
+      "line": 19,
+      "event": "line",
+      "frames": [
+        {
+          "method": "placeOrder",
+          "cls": "shop.OrderFacade",
+          "line": 19,
+          "locals": [
+            {
+              "name": "customer",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@17"
+              }
+            },
+            {
+              "name": "sku",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@9"
+              }
+            },
+            {
+              "name": "paise",
+              "type": "long",
+              "value": {
+                "k": "prim",
+                "type": "long",
+                "v": 149900
+              }
+            },
+            {
+              "name": "address",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@18"
+              }
+            }
+          ],
+          "thisRef": "@16"
+        },
+        {
+          "method": "main",
+          "cls": "shop.Main",
+          "line": 7,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "notifications",
+              "type": "Notifications",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "orders",
+              "type": "OrderFacade",
+              "value": {
+                "k": "ref",
+                "id": "@16"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 47,
+      "threadId": 1,
+      "file": "shop/OrderFacade.java",
+      "line": 20,
+      "event": "line",
+      "frames": [
+        {
+          "method": "placeOrder",
+          "cls": "shop.OrderFacade",
+          "line": 20,
+          "locals": [
+            {
+              "name": "customer",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@17"
+              }
+            },
+            {
+              "name": "sku",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@9"
+              }
+            },
+            {
+              "name": "paise",
+              "type": "long",
+              "value": {
+                "k": "prim",
+                "type": "long",
+                "v": 149900
+              }
+            },
+            {
+              "name": "address",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@18"
+              }
+            },
+            {
+              "name": "txn",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@20"
+              }
+            }
+          ],
+          "thisRef": "@16"
+        },
+        {
+          "method": "main",
+          "cls": "shop.Main",
+          "line": 7,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "notifications",
+              "type": "Notifications",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "orders",
+              "type": "OrderFacade",
+              "value": {
+                "k": "ref",
+                "id": "@16"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 48,
+      "threadId": 1,
+      "file": "shop/Shipping.java",
+      "line": 5,
+      "event": "call",
+      "frames": [
+        {
+          "method": "schedule",
+          "cls": "shop.Shipping",
+          "line": 5,
+          "locals": [
+            {
+              "name": "sku",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@9"
+              }
+            },
+            {
+              "name": "address",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@18"
+              }
+            }
+          ],
+          "thisRef": "@15"
+        },
+        {
+          "method": "placeOrder",
+          "cls": "shop.OrderFacade",
+          "line": 20,
+          "locals": [
+            {
+              "name": "customer",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@17"
+              }
+            },
+            {
+              "name": "sku",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@9"
+              }
+            },
+            {
+              "name": "paise",
+              "type": "long",
+              "value": {
+                "k": "prim",
+                "type": "long",
+                "v": 149900
+              }
+            },
+            {
+              "name": "address",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@18"
+              }
+            },
+            {
+              "name": "txn",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@20"
+              }
+            }
+          ],
+          "thisRef": "@16"
+        },
+        {
+          "method": "main",
+          "cls": "shop.Main",
+          "line": 7,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "notifications",
+              "type": "Notifications",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "orders",
+              "type": "OrderFacade",
+              "value": {
+                "k": "ref",
+                "id": "@16"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 49,
+      "threadId": 1,
+      "file": "shop/Shipping.java",
+      "line": 5,
+      "event": "line"
+    },
+    {
+      "i": 50,
+      "threadId": 1,
+      "file": "shop/Shipping.java",
+      "line": 5,
+      "event": "return",
+      "heapChanges": {
+        "@21": {
+          "id": "@21",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "ship sku-lamp to Pune",
+          "interned": false
+        }
+      },
+      "returnValue": {
+        "k": "ref",
+        "id": "@21"
+      }
+    },
+    {
+      "i": 51,
+      "threadId": 1,
+      "file": "shop/OrderFacade.java",
+      "line": 20,
+      "event": "line",
+      "frames": [
+        {
+          "method": "placeOrder",
+          "cls": "shop.OrderFacade",
+          "line": 20,
+          "locals": [
+            {
+              "name": "customer",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@17"
+              }
+            },
+            {
+              "name": "sku",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@9"
+              }
+            },
+            {
+              "name": "paise",
+              "type": "long",
+              "value": {
+                "k": "prim",
+                "type": "long",
+                "v": 149900
+              }
+            },
+            {
+              "name": "address",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@18"
+              }
+            },
+            {
+              "name": "txn",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@20"
+              }
+            }
+          ],
+          "thisRef": "@16"
+        },
+        {
+          "method": "main",
+          "cls": "shop.Main",
+          "line": 7,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "notifications",
+              "type": "Notifications",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "orders",
+              "type": "OrderFacade",
+              "value": {
+                "k": "ref",
+                "id": "@16"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 52,
+      "threadId": 1,
+      "file": "shop/OrderFacade.java",
+      "line": 21,
+      "event": "line",
+      "frames": [
+        {
+          "method": "placeOrder",
+          "cls": "shop.OrderFacade",
+          "line": 21,
+          "locals": [
+            {
+              "name": "customer",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@17"
+              }
+            },
+            {
+              "name": "sku",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@9"
+              }
+            },
+            {
+              "name": "paise",
+              "type": "long",
+              "value": {
+                "k": "prim",
+                "type": "long",
+                "v": 149900
+              }
+            },
+            {
+              "name": "address",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@18"
+              }
+            },
+            {
+              "name": "txn",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@20"
+              }
+            },
+            {
+              "name": "shipment",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@21"
+              }
+            }
+          ],
+          "thisRef": "@16"
+        },
+        {
+          "method": "main",
+          "cls": "shop.Main",
+          "line": 7,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "notifications",
+              "type": "Notifications",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "orders",
+              "type": "OrderFacade",
+              "value": {
+                "k": "ref",
+                "id": "@16"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 53,
+      "threadId": 1,
+      "file": "shop/Notifications.java",
+      "line": 10,
+      "event": "call",
+      "frames": [
+        {
+          "method": "send",
+          "cls": "shop.Notifications",
+          "line": 10,
+          "locals": [
+            {
+              "name": "customer",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@17"
+              }
+            },
+            {
+              "name": "text",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@22"
+              }
+            }
+          ],
+          "thisRef": "@2"
+        },
+        {
+          "method": "placeOrder",
+          "cls": "shop.OrderFacade",
+          "line": 21,
+          "locals": [
+            {
+              "name": "customer",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@17"
+              }
+            },
+            {
+              "name": "sku",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@9"
+              }
+            },
+            {
+              "name": "paise",
+              "type": "long",
+              "value": {
+                "k": "prim",
+                "type": "long",
+                "v": 149900
+              }
+            },
+            {
+              "name": "address",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@18"
+              }
+            },
+            {
+              "name": "txn",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@20"
+              }
+            },
+            {
+              "name": "shipment",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@21"
+              }
+            }
+          ],
+          "thisRef": "@16"
+        },
+        {
+          "method": "main",
+          "cls": "shop.Main",
+          "line": 7,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "notifications",
+              "type": "Notifications",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "orders",
+              "type": "OrderFacade",
+              "value": {
+                "k": "ref",
+                "id": "@16"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@22": {
+          "id": "@22",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "order confirmed txn-asha-149900",
+          "interned": false
+        }
+      }
+    },
+    {
+      "i": 54,
+      "threadId": 1,
+      "file": "shop/Notifications.java",
+      "line": 10,
+      "event": "line"
+    },
+    {
+      "i": 55,
+      "threadId": 1,
+      "file": "shop/Notifications.java",
+      "line": 11,
+      "event": "line",
+      "frames": [
+        {
+          "method": "send",
+          "cls": "shop.Notifications",
+          "line": 11,
+          "locals": [
+            {
+              "name": "customer",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@17"
+              }
+            },
+            {
+              "name": "text",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@22"
+              }
+            }
+          ],
+          "thisRef": "@2"
+        },
+        {
+          "method": "placeOrder",
+          "cls": "shop.OrderFacade",
+          "line": 21,
+          "locals": [
+            {
+              "name": "customer",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@17"
+              }
+            },
+            {
+              "name": "sku",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@9"
+              }
+            },
+            {
+              "name": "paise",
+              "type": "long",
+              "value": {
+                "k": "prim",
+                "type": "long",
+                "v": 149900
+              }
+            },
+            {
+              "name": "address",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@18"
+              }
+            },
+            {
+              "name": "txn",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@20"
+              }
+            },
+            {
+              "name": "shipment",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@21"
+              }
+            }
+          ],
+          "thisRef": "@16"
+        },
+        {
+          "method": "main",
+          "cls": "shop.Main",
+          "line": 7,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "notifications",
+              "type": "Notifications",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "orders",
+              "type": "OrderFacade",
+              "value": {
+                "k": "ref",
+                "id": "@16"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@3": {
+          "id": "@3",
+          "cls": "java.util.ArrayList",
+          "kind": "object",
+          "fields": {
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 1
+            },
+            "elementData": {
+              "k": "ref",
+              "id": "@23"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 1
+            }
+          },
+          "renderHint": "java.util.ArrayList"
+        },
+        "@23": {
+          "id": "@23",
+          "cls": "java.lang.Object[]",
+          "kind": "array",
+          "elements": [
+            {
+              "k": "ref",
+              "id": "@24"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            }
+          ]
+        },
+        "@24": {
+          "id": "@24",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "asha: order confirmed txn-asha-149900",
+          "interned": false
+        }
+      }
+    },
+    {
+      "i": 56,
+      "threadId": 1,
+      "file": "shop/Notifications.java",
+      "line": 11,
+      "event": "return"
+    },
+    {
+      "i": 57,
+      "threadId": 1,
+      "file": "shop/OrderFacade.java",
+      "line": 22,
+      "event": "line",
+      "frames": [
+        {
+          "method": "placeOrder",
+          "cls": "shop.OrderFacade",
+          "line": 22,
+          "locals": [
+            {
+              "name": "customer",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@17"
+              }
+            },
+            {
+              "name": "sku",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@9"
+              }
+            },
+            {
+              "name": "paise",
+              "type": "long",
+              "value": {
+                "k": "prim",
+                "type": "long",
+                "v": 149900
+              }
+            },
+            {
+              "name": "address",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@18"
+              }
+            },
+            {
+              "name": "txn",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@20"
+              }
+            },
+            {
+              "name": "shipment",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@21"
+              }
+            }
+          ],
+          "thisRef": "@16"
+        },
+        {
+          "method": "main",
+          "cls": "shop.Main",
+          "line": 7,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "notifications",
+              "type": "Notifications",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "orders",
+              "type": "OrderFacade",
+              "value": {
+                "k": "ref",
+                "id": "@16"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 58,
+      "threadId": 1,
+      "file": "shop/OrderFacade.java",
+      "line": 22,
+      "event": "return",
+      "heapChanges": {
+        "@25": {
+          "id": "@25",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "txn-asha-149900 / ship sku-lamp to Pune",
+          "interned": false
+        }
+      },
+      "returnValue": {
+        "k": "ref",
+        "id": "@25"
+      }
+    },
+    {
+      "i": 59,
+      "threadId": 1,
+      "file": "shop/Main.java",
+      "line": 7,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "shop.Main",
+          "line": 7,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "notifications",
+              "type": "Notifications",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "orders",
+              "type": "OrderFacade",
+              "value": {
+                "k": "ref",
+                "id": "@16"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 60,
+      "threadId": 1,
+      "file": "shop/Main.java",
+      "line": 8,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "shop.Main",
+          "line": 8,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "notifications",
+              "type": "Notifications",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "orders",
+              "type": "OrderFacade",
+              "value": {
+                "k": "ref",
+                "id": "@16"
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "txn-asha-149900 / ship sku-lamp to Pune\n"
+    },
+    {
+      "i": 61,
+      "threadId": 1,
+      "file": "shop/OrderFacade.java",
+      "line": 18,
+      "event": "call",
+      "frames": [
+        {
+          "method": "placeOrder",
+          "cls": "shop.OrderFacade",
+          "line": 18,
+          "locals": [
+            {
+              "name": "customer",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@26"
+              }
+            },
+            {
+              "name": "sku",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@9"
+              }
+            },
+            {
+              "name": "paise",
+              "type": "long",
+              "value": {
+                "k": "prim",
+                "type": "long",
+                "v": 149900
+              }
+            },
+            {
+              "name": "address",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@27"
+              }
+            }
+          ],
+          "thisRef": "@16"
+        },
+        {
+          "method": "main",
+          "cls": "shop.Main",
+          "line": 8,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "notifications",
+              "type": "Notifications",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "orders",
+              "type": "OrderFacade",
+              "value": {
+                "k": "ref",
+                "id": "@16"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@26": {
+          "id": "@26",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "ravi",
+          "interned": true
+        },
+        "@27": {
+          "id": "@27",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "Delhi",
+          "interned": true
+        }
+      }
+    },
+    {
+      "i": 62,
+      "threadId": 1,
+      "file": "shop/OrderFacade.java",
+      "line": 18,
+      "event": "line"
+    },
+    {
+      "i": 63,
+      "threadId": 1,
+      "file": "shop/Inventory.java",
+      "line": 15,
+      "event": "call",
+      "frames": [
+        {
+          "method": "reserve",
+          "cls": "shop.Inventory",
+          "line": 15,
+          "locals": [
+            {
+              "name": "sku",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@9"
+              }
+            }
+          ],
+          "thisRef": "@5"
+        },
+        {
+          "method": "placeOrder",
+          "cls": "shop.OrderFacade",
+          "line": 18,
+          "locals": [
+            {
+              "name": "customer",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@26"
+              }
+            },
+            {
+              "name": "sku",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@9"
+              }
+            },
+            {
+              "name": "paise",
+              "type": "long",
+              "value": {
+                "k": "prim",
+                "type": "long",
+                "v": 149900
+              }
+            },
+            {
+              "name": "address",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@27"
+              }
+            }
+          ],
+          "thisRef": "@16"
+        },
+        {
+          "method": "main",
+          "cls": "shop.Main",
+          "line": 8,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "notifications",
+              "type": "Notifications",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "orders",
+              "type": "OrderFacade",
+              "value": {
+                "k": "ref",
+                "id": "@16"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 64,
+      "threadId": 1,
+      "file": "shop/Inventory.java",
+      "line": 15,
+      "event": "line"
+    },
+    {
+      "i": 65,
+      "threadId": 1,
+      "file": "shop/Inventory.java",
+      "line": 16,
+      "event": "line",
+      "frames": [
+        {
+          "method": "reserve",
+          "cls": "shop.Inventory",
+          "line": 16,
+          "locals": [
+            {
+              "name": "sku",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@9"
+              }
+            },
+            {
+              "name": "left",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 0
+              }
+            }
+          ],
+          "thisRef": "@5"
+        },
+        {
+          "method": "placeOrder",
+          "cls": "shop.OrderFacade",
+          "line": 18,
+          "locals": [
+            {
+              "name": "customer",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@26"
+              }
+            },
+            {
+              "name": "sku",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@9"
+              }
+            },
+            {
+              "name": "paise",
+              "type": "long",
+              "value": {
+                "k": "prim",
+                "type": "long",
+                "v": 149900
+              }
+            },
+            {
+              "name": "address",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@27"
+              }
+            }
+          ],
+          "thisRef": "@16"
+        },
+        {
+          "method": "main",
+          "cls": "shop.Main",
+          "line": 8,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "notifications",
+              "type": "Notifications",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "orders",
+              "type": "OrderFacade",
+              "value": {
+                "k": "ref",
+                "id": "@16"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 66,
+      "threadId": 1,
+      "file": "shop/Inventory.java",
+      "line": 16,
+      "event": "return",
+      "returnValue": {
+        "k": "prim",
+        "type": "boolean",
+        "v": false
+      }
+    },
+    {
+      "i": 67,
+      "threadId": 1,
+      "file": "shop/OrderFacade.java",
+      "line": 18,
+      "event": "line",
+      "frames": [
+        {
+          "method": "placeOrder",
+          "cls": "shop.OrderFacade",
+          "line": 18,
+          "locals": [
+            {
+              "name": "customer",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@26"
+              }
+            },
+            {
+              "name": "sku",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@9"
+              }
+            },
+            {
+              "name": "paise",
+              "type": "long",
+              "value": {
+                "k": "prim",
+                "type": "long",
+                "v": 149900
+              }
+            },
+            {
+              "name": "address",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@27"
+              }
+            }
+          ],
+          "thisRef": "@16"
+        },
+        {
+          "method": "main",
+          "cls": "shop.Main",
+          "line": 8,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "notifications",
+              "type": "Notifications",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "orders",
+              "type": "OrderFacade",
+              "value": {
+                "k": "ref",
+                "id": "@16"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 68,
+      "threadId": 1,
+      "file": "shop/OrderFacade.java",
+      "line": 18,
+      "event": "return",
+      "heapChanges": {
+        "@28": {
+          "id": "@28",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "out of stock: sku-lamp",
+          "interned": false
+        }
+      },
+      "returnValue": {
+        "k": "ref",
+        "id": "@28"
+      }
+    },
+    {
+      "i": 69,
+      "threadId": 1,
+      "file": "shop/Main.java",
+      "line": 8,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "shop.Main",
+          "line": 8,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "notifications",
+              "type": "Notifications",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "orders",
+              "type": "OrderFacade",
+              "value": {
+                "k": "ref",
+                "id": "@16"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 70,
+      "threadId": 1,
+      "file": "shop/Main.java",
+      "line": 9,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "shop.Main",
+          "line": 9,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "notifications",
+              "type": "Notifications",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "orders",
+              "type": "OrderFacade",
+              "value": {
+                "k": "ref",
+                "id": "@16"
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "out of stock: sku-lamp\n"
+    },
+    {
+      "i": 71,
+      "threadId": 1,
+      "file": "shop/Notifications.java",
+      "line": 14,
+      "event": "call",
+      "frames": [
+        {
+          "method": "sent",
+          "cls": "shop.Notifications",
+          "line": 14,
+          "locals": [],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "shop.Main",
+          "line": 9,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "notifications",
+              "type": "Notifications",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "orders",
+              "type": "OrderFacade",
+              "value": {
+                "k": "ref",
+                "id": "@16"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 72,
+      "threadId": 1,
+      "file": "shop/Notifications.java",
+      "line": 14,
+      "event": "line"
+    },
+    {
+      "i": 73,
+      "threadId": 1,
+      "file": "shop/Notifications.java",
+      "line": 14,
+      "event": "return",
+      "returnValue": {
+        "k": "ref",
+        "id": "@3"
+      }
+    },
+    {
+      "i": 74,
+      "threadId": 1,
+      "file": "shop/Main.java",
+      "line": 9,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "shop.Main",
+          "line": 9,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "notifications",
+              "type": "Notifications",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "orders",
+              "type": "OrderFacade",
+              "value": {
+                "k": "ref",
+                "id": "@16"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 75,
+      "threadId": 1,
+      "file": "shop/Main.java",
+      "line": 10,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "shop.Main",
+          "line": 10,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "notifications",
+              "type": "Notifications",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            },
+            {
+              "name": "orders",
+              "type": "OrderFacade",
+              "value": {
+                "k": "ref",
+                "id": "@16"
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "[asha: order confirmed txn-asha-149900]\n"
+    },
+    {
+      "i": 76,
+      "threadId": 1,
+      "file": "shop/Main.java",
+      "line": 10,
+      "event": "return"
+    },
+    {
+      "i": 77,
+      "threadId": 1,
+      "file": "shop/Main.java",
+      "line": 10,
+      "event": "thread-end",
+      "frames": [],
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "TERMINATED",
+          "holds": []
+        }
+      ]
+    }
+  ],
+  "stdout": "txn-asha-149900 / ship sku-lamp to Pune\nout of stock: sku-lamp\n[asha: order confirmed txn-asha-149900]\n",
+  "stderr": "",
+  "outcome": "ok"
+}

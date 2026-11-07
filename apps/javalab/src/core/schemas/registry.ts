@@ -138,6 +138,39 @@ export const PATTERN_CATEGORIES = [
   'principle',
 ] as const;
 
+/**
+ * A Refactor-mode exercise (J18): working code that does not use the pattern yet, to be turned
+ * into it while the behaviour tests stay green. Every test file compiles against the starter
+ * too (goal tests check the new shape with reflection), so the whole suite runs at every step.
+ */
+export const RefactorExerciseSchema = z.object({
+  title: nonEmpty('title'),
+  /** What to do, naming the types the goal tests look for. */
+  prompt: nonEmpty('prompt'),
+  hints: z.array(z.string().min(1)),
+  /** Working code without the pattern. */
+  starter: SourceFilesSchema.refine((f) => f.length > 0, 'A refactor needs starter code'),
+  /** JUnit tests of behaviour: pass on the starter and must stay green. */
+  keepGreen: SourceFilesSchema.refine((f) => f.length > 0, 'A refactor needs keep-green tests'),
+  /** JUnit tests of the target design: at least one fails on the starter; all pass when done. */
+  goal: SourceFilesSchema.refine((f) => f.length > 0, 'A refactor needs goal tests'),
+  /**
+   * Design checks on the refactored CodeModel: a rule id that must report nothing, or
+   * 'pattern:<slug>' (a detected pattern, J14) that must be found.
+   */
+  checks: z.array(
+    z
+      .string()
+      .regex(
+        new RegExp(`^(rule\\.${SLUG}|pattern:${SLUG})$`),
+        'must be a rule id or "pattern:<slug>"',
+      ),
+  ),
+  /** One refactored version that passes everything. */
+  solution: SourceFilesSchema.refine((f) => f.length > 0, 'A refactor needs a solution'),
+});
+export type RefactorExercise = z.infer<typeof RefactorExerciseSchema>;
+
 export const PatternSchema = z.object({
   id: PatternIdSchema,
   name: nonEmpty('name'),
@@ -159,6 +192,8 @@ export const PatternSchema = z.object({
   related: z.array(RegistryIdSchema),
   detect: RuleIdSchema.optional(),
   interviewQs: z.array(z.string().min(1)),
+  /** Refactor-mode exercise (J18); the completeness test requires one per pattern. */
+  refactor: RefactorExerciseSchema.optional(),
 });
 export type Pattern = z.infer<typeof PatternSchema>;
 

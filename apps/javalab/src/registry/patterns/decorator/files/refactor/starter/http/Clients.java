@@ -1,0 +1,11 @@
+package http;
+
+import java.util.List;
+
+public final class Clients {
+    private Clients() {}
+
+    public static HttpClient cachedAndLogged(List<String> log) {
+        return new LoggingCachingClient(log);
+    }
+}

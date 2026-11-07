@@ -1,0 +1,2799 @@
+{
+  "version": 1,
+  "source": "recorded",
+  "files": [
+    {
+      "path": "metrics/Checkout.java",
+      "content": "package metrics;\n\npublic class Checkout {\n    public void pay(String orderId) {\n        MetricsRegistry.getInstance().increment(\"payments\");\n    }\n}\n"
+    },
+    {
+      "path": "metrics/Login.java",
+      "content": "package metrics;\n\npublic class Login {\n    public void signIn(String user) {\n        MetricsRegistry.getInstance().increment(\"logins\");\n    }\n}\n"
+    },
+    {
+      "path": "metrics/Main.java",
+      "content": "package metrics;\n\npublic class Main {\n    public static void main(String[] args) {\n        new Login().signIn(\"asha\");\n        new Checkout().pay(\"order-1\");\n        new Checkout().pay(\"order-2\");\n        MetricsRegistry metrics = MetricsRegistry.getInstance();\n        System.out.println(\"logins=\" + metrics.count(\"logins\") + \" payments=\" + metrics.count(\"payments\"));\n        System.out.println(metrics == MetricsRegistry.getInstance());\n    }\n}\n"
+    },
+    {
+      "path": "metrics/MetricsRegistry.java",
+      "content": "package metrics;\n\nimport java.util.HashMap;\nimport java.util.Map;\n\n/** One registry per JVM, so every part of the app counts into the same place. */\npublic final class MetricsRegistry {\n    private static final MetricsRegistry INSTANCE = new MetricsRegistry();\n\n    private final Map<String, Integer> counters = new HashMap<>();\n\n    private MetricsRegistry() {}\n\n    public static MetricsRegistry getInstance() {\n        return INSTANCE;\n    }\n\n    public void increment(String name) {\n        counters.put(name, count(name) + 1);\n    }\n\n    public int count(String name) {\n        return counters.getOrDefault(name, 0);\n    }\n}\n"
+    }
+  ],
+  "mainClass": "metrics.Main",
+  "steps": [
+    {
+      "i": 0,
+      "threadId": 1,
+      "file": "metrics/Main.java",
+      "line": 5,
+      "event": "thread-start",
+      "snapshot": true,
+      "stacks": [
+        {
+          "threadId": 1,
+          "frames": [
+            {
+              "method": "main",
+              "cls": "metrics.Main",
+              "line": 5,
+              "locals": [
+                {
+                  "name": "args",
+                  "type": "String[]",
+                  "value": {
+                    "k": "ref",
+                    "id": "@1"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@1": {
+          "id": "@1",
+          "cls": "java.lang.String[]",
+          "kind": "array",
+          "elements": []
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 1,
+      "threadId": 1,
+      "file": "metrics/Login.java",
+      "line": 3,
+      "event": "call",
+      "frames": [
+        {
+          "method": "<init>",
+          "cls": "metrics.Login",
+          "line": 3,
+          "locals": [],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "metrics.Main",
+          "line": 5,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "metrics.Login",
+          "kind": "object",
+          "fields": {}
+        }
+      }
+    },
+    {
+      "i": 2,
+      "threadId": 1,
+      "file": "metrics/Login.java",
+      "line": 3,
+      "event": "line"
+    },
+    {
+      "i": 3,
+      "threadId": 1,
+      "file": "metrics/Login.java",
+      "line": 3,
+      "event": "return"
+    },
+    {
+      "i": 4,
+      "threadId": 1,
+      "file": "metrics/Main.java",
+      "line": 5,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "metrics.Main",
+          "line": 5,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 5,
+      "threadId": 1,
+      "file": "metrics/Login.java",
+      "line": 5,
+      "event": "call",
+      "frames": [
+        {
+          "method": "signIn",
+          "cls": "metrics.Login",
+          "line": 5,
+          "locals": [
+            {
+              "name": "user",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            }
+          ],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "metrics.Main",
+          "line": 5,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@3": {
+          "id": "@3",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "asha",
+          "interned": true
+        }
+      }
+    },
+    {
+      "i": 6,
+      "threadId": 1,
+      "file": "metrics/Login.java",
+      "line": 5,
+      "event": "line"
+    },
+    {
+      "i": 7,
+      "threadId": 1,
+      "file": "metrics/MetricsRegistry.java",
+      "line": 8,
+      "event": "call",
+      "frames": [
+        {
+          "method": "<init>",
+          "cls": "metrics.MetricsRegistry",
+          "line": 12,
+          "locals": [],
+          "thisRef": "@4"
+        },
+        {
+          "method": "<clinit>",
+          "cls": "metrics.MetricsRegistry",
+          "line": 8,
+          "locals": []
+        },
+        {
+          "method": "signIn",
+          "cls": "metrics.Login",
+          "line": 5,
+          "locals": [
+            {
+              "name": "user",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            }
+          ],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "metrics.Main",
+          "line": 5,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@4": {
+          "id": "@4",
+          "cls": "metrics.MetricsRegistry",
+          "kind": "object",
+          "fields": {
+            "counters": {
+              "k": "null"
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 8,
+      "threadId": 1,
+      "file": "metrics/MetricsRegistry.java",
+      "line": 12,
+      "event": "call"
+    },
+    {
+      "i": 9,
+      "threadId": 1,
+      "file": "metrics/MetricsRegistry.java",
+      "line": 12,
+      "event": "return",
+      "heapChanges": {
+        "@4": {
+          "id": "@4",
+          "cls": "metrics.MetricsRegistry",
+          "kind": "object",
+          "fields": {
+            "counters": {
+              "k": "ref",
+              "id": "@5"
+            }
+          }
+        },
+        "@5": {
+          "id": "@5",
+          "cls": "java.util.HashMap",
+          "kind": "object",
+          "fields": {
+            "keySet": {
+              "k": "null"
+            },
+            "values": {
+              "k": "null"
+            },
+            "table": {
+              "k": "null"
+            },
+            "entrySet": {
+              "k": "null"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            },
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            },
+            "threshold": {
+              "k": "prim",
+              "type": "int",
+              "v": 0
+            },
+            "loadFactor": {
+              "k": "prim",
+              "type": "float",
+              "v": 0.75
+            }
+          },
+          "renderHint": "java.util.HashMap"
+        }
+      }
+    },
+    {
+      "i": 10,
+      "threadId": 1,
+      "file": "metrics/MetricsRegistry.java",
+      "line": 8,
+      "event": "return",
+      "frames": [
+        {
+          "method": "<clinit>",
+          "cls": "metrics.MetricsRegistry",
+          "line": 8,
+          "locals": []
+        },
+        {
+          "method": "signIn",
+          "cls": "metrics.Login",
+          "line": 5,
+          "locals": [
+            {
+              "name": "user",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            }
+          ],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "metrics.Main",
+          "line": 5,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 11,
+      "threadId": 1,
+      "file": "metrics/MetricsRegistry.java",
+      "line": 15,
+      "event": "call",
+      "frames": [
+        {
+          "method": "getInstance",
+          "cls": "metrics.MetricsRegistry",
+          "line": 15,
+          "locals": []
+        },
+        {
+          "method": "signIn",
+          "cls": "metrics.Login",
+          "line": 5,
+          "locals": [
+            {
+              "name": "user",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            }
+          ],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "metrics.Main",
+          "line": 5,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@static:metrics.MetricsRegistry": {
+          "id": "@static:metrics.MetricsRegistry",
+          "cls": "metrics.MetricsRegistry",
+          "kind": "class-static",
+          "fields": {
+            "INSTANCE": {
+              "k": "ref",
+              "id": "@4"
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 12,
+      "threadId": 1,
+      "file": "metrics/MetricsRegistry.java",
+      "line": 15,
+      "event": "line"
+    },
+    {
+      "i": 13,
+      "threadId": 1,
+      "file": "metrics/MetricsRegistry.java",
+      "line": 15,
+      "event": "return",
+      "returnValue": {
+        "k": "ref",
+        "id": "@4"
+      }
+    },
+    {
+      "i": 14,
+      "threadId": 1,
+      "file": "metrics/Login.java",
+      "line": 5,
+      "event": "line",
+      "frames": [
+        {
+          "method": "signIn",
+          "cls": "metrics.Login",
+          "line": 5,
+          "locals": [
+            {
+              "name": "user",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            }
+          ],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "metrics.Main",
+          "line": 5,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 15,
+      "threadId": 1,
+      "file": "metrics/MetricsRegistry.java",
+      "line": 19,
+      "event": "call",
+      "frames": [
+        {
+          "method": "increment",
+          "cls": "metrics.MetricsRegistry",
+          "line": 19,
+          "locals": [
+            {
+              "name": "name",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@6"
+              }
+            }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "signIn",
+          "cls": "metrics.Login",
+          "line": 5,
+          "locals": [
+            {
+              "name": "user",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            }
+          ],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "metrics.Main",
+          "line": 5,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@6": {
+          "id": "@6",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "logins",
+          "interned": true
+        }
+      }
+    },
+    {
+      "i": 16,
+      "threadId": 1,
+      "file": "metrics/MetricsRegistry.java",
+      "line": 19,
+      "event": "line"
+    },
+    {
+      "i": 17,
+      "threadId": 1,
+      "file": "metrics/MetricsRegistry.java",
+      "line": 23,
+      "event": "call",
+      "frames": [
+        {
+          "method": "count",
+          "cls": "metrics.MetricsRegistry",
+          "line": 23,
+          "locals": [
+            {
+              "name": "name",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@6"
+              }
+            }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "increment",
+          "cls": "metrics.MetricsRegistry",
+          "line": 19,
+          "locals": [
+            {
+              "name": "name",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@6"
+              }
+            }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "signIn",
+          "cls": "metrics.Login",
+          "line": 5,
+          "locals": [
+            {
+              "name": "user",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            }
+          ],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "metrics.Main",
+          "line": 5,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 18,
+      "threadId": 1,
+      "file": "metrics/MetricsRegistry.java",
+      "line": 23,
+      "event": "line"
+    },
+    {
+      "i": 19,
+      "threadId": 1,
+      "file": "metrics/MetricsRegistry.java",
+      "line": 23,
+      "event": "return",
+      "returnValue": {
+        "k": "prim",
+        "type": "int",
+        "v": 0
+      }
+    },
+    {
+      "i": 20,
+      "threadId": 1,
+      "file": "metrics/MetricsRegistry.java",
+      "line": 19,
+      "event": "line",
+      "frames": [
+        {
+          "method": "increment",
+          "cls": "metrics.MetricsRegistry",
+          "line": 19,
+          "locals": [
+            {
+              "name": "name",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@6"
+              }
+            }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "signIn",
+          "cls": "metrics.Login",
+          "line": 5,
+          "locals": [
+            {
+              "name": "user",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            }
+          ],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "metrics.Main",
+          "line": 5,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 21,
+      "threadId": 1,
+      "file": "metrics/MetricsRegistry.java",
+      "line": 20,
+      "event": "line",
+      "frames": [
+        {
+          "method": "increment",
+          "cls": "metrics.MetricsRegistry",
+          "line": 20,
+          "locals": [
+            {
+              "name": "name",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@6"
+              }
+            }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "signIn",
+          "cls": "metrics.Login",
+          "line": 5,
+          "locals": [
+            {
+              "name": "user",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            }
+          ],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "metrics.Main",
+          "line": 5,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@5": {
+          "id": "@5",
+          "cls": "java.util.HashMap",
+          "kind": "object",
+          "fields": {
+            "keySet": {
+              "k": "null"
+            },
+            "values": {
+              "k": "null"
+            },
+            "table": {
+              "k": "ref",
+              "id": "@7"
+            },
+            "entrySet": {
+              "k": "null"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 1
+            },
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 1
+            },
+            "threshold": {
+              "k": "prim",
+              "type": "int",
+              "v": 12
+            },
+            "loadFactor": {
+              "k": "prim",
+              "type": "float",
+              "v": 0.75
+            }
+          },
+          "renderHint": "java.util.HashMap"
+        },
+        "@7": {
+          "id": "@7",
+          "cls": "java.util.HashMap$Node[]",
+          "kind": "array",
+          "elements": [
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "ref",
+              "id": "@8"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            }
+          ]
+        },
+        "@8": {
+          "id": "@8",
+          "cls": "java.util.HashMap$Node",
+          "kind": "object",
+          "fields": {
+            "hash": {
+              "k": "prim",
+              "type": "int",
+              "v": -1097383747
+            },
+            "key": {
+              "k": "ref",
+              "id": "@6"
+            },
+            "value": {
+              "k": "ref",
+              "id": "@9"
+            },
+            "next": {
+              "k": "null"
+            }
+          }
+        },
+        "@9": {
+          "id": "@9",
+          "cls": "java.lang.Integer",
+          "kind": "boxed",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 22,
+      "threadId": 1,
+      "file": "metrics/MetricsRegistry.java",
+      "line": 20,
+      "event": "return"
+    },
+    {
+      "i": 23,
+      "threadId": 1,
+      "file": "metrics/Login.java",
+      "line": 6,
+      "event": "line",
+      "frames": [
+        {
+          "method": "signIn",
+          "cls": "metrics.Login",
+          "line": 6,
+          "locals": [
+            {
+              "name": "user",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            }
+          ],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "metrics.Main",
+          "line": 5,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 24,
+      "threadId": 1,
+      "file": "metrics/Login.java",
+      "line": 6,
+      "event": "return"
+    },
+    {
+      "i": 25,
+      "threadId": 1,
+      "file": "metrics/Main.java",
+      "line": 6,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "metrics.Main",
+          "line": 6,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 26,
+      "threadId": 1,
+      "file": "metrics/Checkout.java",
+      "line": 3,
+      "event": "call",
+      "frames": [
+        {
+          "method": "<init>",
+          "cls": "metrics.Checkout",
+          "line": 3,
+          "locals": [],
+          "thisRef": "@10"
+        },
+        {
+          "method": "main",
+          "cls": "metrics.Main",
+          "line": 6,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@10": {
+          "id": "@10",
+          "cls": "metrics.Checkout",
+          "kind": "object",
+          "fields": {}
+        }
+      }
+    },
+    {
+      "i": 27,
+      "threadId": 1,
+      "file": "metrics/Checkout.java",
+      "line": 3,
+      "event": "line"
+    },
+    {
+      "i": 28,
+      "threadId": 1,
+      "file": "metrics/Checkout.java",
+      "line": 3,
+      "event": "return"
+    },
+    {
+      "i": 29,
+      "threadId": 1,
+      "file": "metrics/Main.java",
+      "line": 6,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "metrics.Main",
+          "line": 6,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 30,
+      "threadId": 1,
+      "file": "metrics/Checkout.java",
+      "line": 5,
+      "event": "call",
+      "frames": [
+        {
+          "method": "pay",
+          "cls": "metrics.Checkout",
+          "line": 5,
+          "locals": [
+            {
+              "name": "orderId",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@11"
+              }
+            }
+          ],
+          "thisRef": "@10"
+        },
+        {
+          "method": "main",
+          "cls": "metrics.Main",
+          "line": 6,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@11": {
+          "id": "@11",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "order-1",
+          "interned": true
+        }
+      }
+    },
+    {
+      "i": 31,
+      "threadId": 1,
+      "file": "metrics/Checkout.java",
+      "line": 5,
+      "event": "line"
+    },
+    {
+      "i": 32,
+      "threadId": 1,
+      "file": "metrics/MetricsRegistry.java",
+      "line": 15,
+      "event": "call",
+      "frames": [
+        {
+          "method": "getInstance",
+          "cls": "metrics.MetricsRegistry",
+          "line": 15,
+          "locals": []
+        },
+        {
+          "method": "pay",
+          "cls": "metrics.Checkout",
+          "line": 5,
+          "locals": [
+            {
+              "name": "orderId",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@11"
+              }
+            }
+          ],
+          "thisRef": "@10"
+        },
+        {
+          "method": "main",
+          "cls": "metrics.Main",
+          "line": 6,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 33,
+      "threadId": 1,
+      "file": "metrics/MetricsRegistry.java",
+      "line": 15,
+      "event": "line"
+    },
+    {
+      "i": 34,
+      "threadId": 1,
+      "file": "metrics/MetricsRegistry.java",
+      "line": 15,
+      "event": "return",
+      "returnValue": {
+        "k": "ref",
+        "id": "@4"
+      }
+    },
+    {
+      "i": 35,
+      "threadId": 1,
+      "file": "metrics/Checkout.java",
+      "line": 5,
+      "event": "line",
+      "frames": [
+        {
+          "method": "pay",
+          "cls": "metrics.Checkout",
+          "line": 5,
+          "locals": [
+            {
+              "name": "orderId",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@11"
+              }
+            }
+          ],
+          "thisRef": "@10"
+        },
+        {
+          "method": "main",
+          "cls": "metrics.Main",
+          "line": 6,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 36,
+      "threadId": 1,
+      "file": "metrics/MetricsRegistry.java",
+      "line": 19,
+      "event": "call",
+      "frames": [
+        {
+          "method": "increment",
+          "cls": "metrics.MetricsRegistry",
+          "line": 19,
+          "locals": [
+            {
+              "name": "name",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@12"
+              }
+            }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "pay",
+          "cls": "metrics.Checkout",
+          "line": 5,
+          "locals": [
+            {
+              "name": "orderId",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@11"
+              }
+            }
+          ],
+          "thisRef": "@10"
+        },
+        {
+          "method": "main",
+          "cls": "metrics.Main",
+          "line": 6,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@12": {
+          "id": "@12",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "payments",
+          "interned": true
+        }
+      }
+    },
+    {
+      "i": 37,
+      "threadId": 1,
+      "file": "metrics/MetricsRegistry.java",
+      "line": 19,
+      "event": "line"
+    },
+    {
+      "i": 38,
+      "threadId": 1,
+      "file": "metrics/MetricsRegistry.java",
+      "line": 23,
+      "event": "call",
+      "frames": [
+        {
+          "method": "count",
+          "cls": "metrics.MetricsRegistry",
+          "line": 23,
+          "locals": [
+            {
+              "name": "name",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@12"
+              }
+            }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "increment",
+          "cls": "metrics.MetricsRegistry",
+          "line": 19,
+          "locals": [
+            {
+              "name": "name",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@12"
+              }
+            }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "pay",
+          "cls": "metrics.Checkout",
+          "line": 5,
+          "locals": [
+            {
+              "name": "orderId",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@11"
+              }
+            }
+          ],
+          "thisRef": "@10"
+        },
+        {
+          "method": "main",
+          "cls": "metrics.Main",
+          "line": 6,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 39,
+      "threadId": 1,
+      "file": "metrics/MetricsRegistry.java",
+      "line": 23,
+      "event": "line"
+    },
+    {
+      "i": 40,
+      "threadId": 1,
+      "file": "metrics/MetricsRegistry.java",
+      "line": 23,
+      "event": "return",
+      "returnValue": {
+        "k": "prim",
+        "type": "int",
+        "v": 0
+      }
+    },
+    {
+      "i": 41,
+      "threadId": 1,
+      "file": "metrics/MetricsRegistry.java",
+      "line": 19,
+      "event": "line",
+      "frames": [
+        {
+          "method": "increment",
+          "cls": "metrics.MetricsRegistry",
+          "line": 19,
+          "locals": [
+            {
+              "name": "name",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@12"
+              }
+            }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "pay",
+          "cls": "metrics.Checkout",
+          "line": 5,
+          "locals": [
+            {
+              "name": "orderId",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@11"
+              }
+            }
+          ],
+          "thisRef": "@10"
+        },
+        {
+          "method": "main",
+          "cls": "metrics.Main",
+          "line": 6,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 42,
+      "threadId": 1,
+      "file": "metrics/MetricsRegistry.java",
+      "line": 20,
+      "event": "line",
+      "frames": [
+        {
+          "method": "increment",
+          "cls": "metrics.MetricsRegistry",
+          "line": 20,
+          "locals": [
+            {
+              "name": "name",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@12"
+              }
+            }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "pay",
+          "cls": "metrics.Checkout",
+          "line": 5,
+          "locals": [
+            {
+              "name": "orderId",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@11"
+              }
+            }
+          ],
+          "thisRef": "@10"
+        },
+        {
+          "method": "main",
+          "cls": "metrics.Main",
+          "line": 6,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@5": {
+          "id": "@5",
+          "cls": "java.util.HashMap",
+          "kind": "object",
+          "fields": {
+            "keySet": {
+              "k": "null"
+            },
+            "values": {
+              "k": "null"
+            },
+            "table": {
+              "k": "ref",
+              "id": "@7"
+            },
+            "entrySet": {
+              "k": "null"
+            },
+            "size": {
+              "k": "prim",
+              "type": "int",
+              "v": 2
+            },
+            "modCount": {
+              "k": "prim",
+              "type": "int",
+              "v": 2
+            },
+            "threshold": {
+              "k": "prim",
+              "type": "int",
+              "v": 12
+            },
+            "loadFactor": {
+              "k": "prim",
+              "type": "float",
+              "v": 0.75
+            }
+          },
+          "renderHint": "java.util.HashMap"
+        },
+        "@7": {
+          "id": "@7",
+          "cls": "java.util.HashMap$Node[]",
+          "kind": "array",
+          "elements": [
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "ref",
+              "id": "@13"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "ref",
+              "id": "@8"
+            },
+            {
+              "k": "null"
+            },
+            {
+              "k": "null"
+            }
+          ]
+        },
+        "@13": {
+          "id": "@13",
+          "cls": "java.util.HashMap$Node",
+          "kind": "object",
+          "fields": {
+            "hash": {
+              "k": "prim",
+              "type": "int",
+              "v": 1382702407
+            },
+            "key": {
+              "k": "ref",
+              "id": "@12"
+            },
+            "value": {
+              "k": "ref",
+              "id": "@9"
+            },
+            "next": {
+              "k": "null"
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 43,
+      "threadId": 1,
+      "file": "metrics/MetricsRegistry.java",
+      "line": 20,
+      "event": "return"
+    },
+    {
+      "i": 44,
+      "threadId": 1,
+      "file": "metrics/Checkout.java",
+      "line": 6,
+      "event": "line",
+      "frames": [
+        {
+          "method": "pay",
+          "cls": "metrics.Checkout",
+          "line": 6,
+          "locals": [
+            {
+              "name": "orderId",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@11"
+              }
+            }
+          ],
+          "thisRef": "@10"
+        },
+        {
+          "method": "main",
+          "cls": "metrics.Main",
+          "line": 6,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 45,
+      "threadId": 1,
+      "file": "metrics/Checkout.java",
+      "line": 6,
+      "event": "return"
+    },
+    {
+      "i": 46,
+      "threadId": 1,
+      "file": "metrics/Main.java",
+      "line": 7,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "metrics.Main",
+          "line": 7,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 47,
+      "threadId": 1,
+      "file": "metrics/Checkout.java",
+      "line": 3,
+      "event": "call",
+      "frames": [
+        {
+          "method": "<init>",
+          "cls": "metrics.Checkout",
+          "line": 3,
+          "locals": [],
+          "thisRef": "@14"
+        },
+        {
+          "method": "main",
+          "cls": "metrics.Main",
+          "line": 7,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@14": {
+          "id": "@14",
+          "cls": "metrics.Checkout",
+          "kind": "object",
+          "fields": {}
+        }
+      }
+    },
+    {
+      "i": 48,
+      "threadId": 1,
+      "file": "metrics/Checkout.java",
+      "line": 3,
+      "event": "line"
+    },
+    {
+      "i": 49,
+      "threadId": 1,
+      "file": "metrics/Checkout.java",
+      "line": 3,
+      "event": "return"
+    },
+    {
+      "i": 50,
+      "threadId": 1,
+      "file": "metrics/Main.java",
+      "line": 7,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "metrics.Main",
+          "line": 7,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 51,
+      "threadId": 1,
+      "file": "metrics/Checkout.java",
+      "line": 5,
+      "event": "call",
+      "frames": [
+        {
+          "method": "pay",
+          "cls": "metrics.Checkout",
+          "line": 5,
+          "locals": [
+            {
+              "name": "orderId",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@15"
+              }
+            }
+          ],
+          "thisRef": "@14"
+        },
+        {
+          "method": "main",
+          "cls": "metrics.Main",
+          "line": 7,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@15": {
+          "id": "@15",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "order-2",
+          "interned": true
+        }
+      }
+    },
+    {
+      "i": 52,
+      "threadId": 1,
+      "file": "metrics/Checkout.java",
+      "line": 5,
+      "event": "line"
+    },
+    {
+      "i": 53,
+      "threadId": 1,
+      "file": "metrics/MetricsRegistry.java",
+      "line": 15,
+      "event": "call",
+      "frames": [
+        {
+          "method": "getInstance",
+          "cls": "metrics.MetricsRegistry",
+          "line": 15,
+          "locals": []
+        },
+        {
+          "method": "pay",
+          "cls": "metrics.Checkout",
+          "line": 5,
+          "locals": [
+            {
+              "name": "orderId",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@15"
+              }
+            }
+          ],
+          "thisRef": "@14"
+        },
+        {
+          "method": "main",
+          "cls": "metrics.Main",
+          "line": 7,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 54,
+      "threadId": 1,
+      "file": "metrics/MetricsRegistry.java",
+      "line": 15,
+      "event": "line"
+    },
+    {
+      "i": 55,
+      "threadId": 1,
+      "file": "metrics/MetricsRegistry.java",
+      "line": 15,
+      "event": "return",
+      "returnValue": {
+        "k": "ref",
+        "id": "@4"
+      }
+    },
+    {
+      "i": 56,
+      "threadId": 1,
+      "file": "metrics/Checkout.java",
+      "line": 5,
+      "event": "line",
+      "frames": [
+        {
+          "method": "pay",
+          "cls": "metrics.Checkout",
+          "line": 5,
+          "locals": [
+            {
+              "name": "orderId",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@15"
+              }
+            }
+          ],
+          "thisRef": "@14"
+        },
+        {
+          "method": "main",
+          "cls": "metrics.Main",
+          "line": 7,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 57,
+      "threadId": 1,
+      "file": "metrics/MetricsRegistry.java",
+      "line": 19,
+      "event": "call",
+      "frames": [
+        {
+          "method": "increment",
+          "cls": "metrics.MetricsRegistry",
+          "line": 19,
+          "locals": [
+            {
+              "name": "name",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@12"
+              }
+            }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "pay",
+          "cls": "metrics.Checkout",
+          "line": 5,
+          "locals": [
+            {
+              "name": "orderId",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@15"
+              }
+            }
+          ],
+          "thisRef": "@14"
+        },
+        {
+          "method": "main",
+          "cls": "metrics.Main",
+          "line": 7,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 58,
+      "threadId": 1,
+      "file": "metrics/MetricsRegistry.java",
+      "line": 19,
+      "event": "line"
+    },
+    {
+      "i": 59,
+      "threadId": 1,
+      "file": "metrics/MetricsRegistry.java",
+      "line": 23,
+      "event": "call",
+      "frames": [
+        {
+          "method": "count",
+          "cls": "metrics.MetricsRegistry",
+          "line": 23,
+          "locals": [
+            {
+              "name": "name",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@12"
+              }
+            }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "increment",
+          "cls": "metrics.MetricsRegistry",
+          "line": 19,
+          "locals": [
+            {
+              "name": "name",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@12"
+              }
+            }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "pay",
+          "cls": "metrics.Checkout",
+          "line": 5,
+          "locals": [
+            {
+              "name": "orderId",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@15"
+              }
+            }
+          ],
+          "thisRef": "@14"
+        },
+        {
+          "method": "main",
+          "cls": "metrics.Main",
+          "line": 7,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 60,
+      "threadId": 1,
+      "file": "metrics/MetricsRegistry.java",
+      "line": 23,
+      "event": "line"
+    },
+    {
+      "i": 61,
+      "threadId": 1,
+      "file": "metrics/MetricsRegistry.java",
+      "line": 23,
+      "event": "return",
+      "returnValue": {
+        "k": "prim",
+        "type": "int",
+        "v": 1
+      }
+    },
+    {
+      "i": 62,
+      "threadId": 1,
+      "file": "metrics/MetricsRegistry.java",
+      "line": 19,
+      "event": "line",
+      "frames": [
+        {
+          "method": "increment",
+          "cls": "metrics.MetricsRegistry",
+          "line": 19,
+          "locals": [
+            {
+              "name": "name",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@12"
+              }
+            }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "pay",
+          "cls": "metrics.Checkout",
+          "line": 5,
+          "locals": [
+            {
+              "name": "orderId",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@15"
+              }
+            }
+          ],
+          "thisRef": "@14"
+        },
+        {
+          "method": "main",
+          "cls": "metrics.Main",
+          "line": 7,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 63,
+      "threadId": 1,
+      "file": "metrics/MetricsRegistry.java",
+      "line": 20,
+      "event": "line",
+      "frames": [
+        {
+          "method": "increment",
+          "cls": "metrics.MetricsRegistry",
+          "line": 20,
+          "locals": [
+            {
+              "name": "name",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@12"
+              }
+            }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "pay",
+          "cls": "metrics.Checkout",
+          "line": 5,
+          "locals": [
+            {
+              "name": "orderId",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@15"
+              }
+            }
+          ],
+          "thisRef": "@14"
+        },
+        {
+          "method": "main",
+          "cls": "metrics.Main",
+          "line": 7,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@13": {
+          "id": "@13",
+          "cls": "java.util.HashMap$Node",
+          "kind": "object",
+          "fields": {
+            "hash": {
+              "k": "prim",
+              "type": "int",
+              "v": 1382702407
+            },
+            "key": {
+              "k": "ref",
+              "id": "@12"
+            },
+            "value": {
+              "k": "ref",
+              "id": "@16"
+            },
+            "next": {
+              "k": "null"
+            }
+          }
+        },
+        "@16": {
+          "id": "@16",
+          "cls": "java.lang.Integer",
+          "kind": "boxed",
+          "fields": {
+            "value": {
+              "k": "prim",
+              "type": "int",
+              "v": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 64,
+      "threadId": 1,
+      "file": "metrics/MetricsRegistry.java",
+      "line": 20,
+      "event": "return"
+    },
+    {
+      "i": 65,
+      "threadId": 1,
+      "file": "metrics/Checkout.java",
+      "line": 6,
+      "event": "line",
+      "frames": [
+        {
+          "method": "pay",
+          "cls": "metrics.Checkout",
+          "line": 6,
+          "locals": [
+            {
+              "name": "orderId",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@15"
+              }
+            }
+          ],
+          "thisRef": "@14"
+        },
+        {
+          "method": "main",
+          "cls": "metrics.Main",
+          "line": 7,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 66,
+      "threadId": 1,
+      "file": "metrics/Checkout.java",
+      "line": 6,
+      "event": "return"
+    },
+    {
+      "i": 67,
+      "threadId": 1,
+      "file": "metrics/Main.java",
+      "line": 8,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "metrics.Main",
+          "line": 8,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 68,
+      "threadId": 1,
+      "file": "metrics/MetricsRegistry.java",
+      "line": 15,
+      "event": "call",
+      "frames": [
+        {
+          "method": "getInstance",
+          "cls": "metrics.MetricsRegistry",
+          "line": 15,
+          "locals": []
+        },
+        {
+          "method": "main",
+          "cls": "metrics.Main",
+          "line": 8,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 69,
+      "threadId": 1,
+      "file": "metrics/MetricsRegistry.java",
+      "line": 15,
+      "event": "line"
+    },
+    {
+      "i": 70,
+      "threadId": 1,
+      "file": "metrics/MetricsRegistry.java",
+      "line": 15,
+      "event": "return",
+      "returnValue": {
+        "k": "ref",
+        "id": "@4"
+      }
+    },
+    {
+      "i": 71,
+      "threadId": 1,
+      "file": "metrics/Main.java",
+      "line": 8,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "metrics.Main",
+          "line": 8,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 72,
+      "threadId": 1,
+      "file": "metrics/Main.java",
+      "line": 9,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "metrics.Main",
+          "line": 9,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "metrics",
+              "type": "MetricsRegistry",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 73,
+      "threadId": 1,
+      "file": "metrics/MetricsRegistry.java",
+      "line": 23,
+      "event": "call",
+      "frames": [
+        {
+          "method": "count",
+          "cls": "metrics.MetricsRegistry",
+          "line": 23,
+          "locals": [
+            {
+              "name": "name",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@6"
+              }
+            }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "main",
+          "cls": "metrics.Main",
+          "line": 9,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "metrics",
+              "type": "MetricsRegistry",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 74,
+      "threadId": 1,
+      "file": "metrics/MetricsRegistry.java",
+      "line": 23,
+      "event": "line"
+    },
+    {
+      "i": 75,
+      "threadId": 1,
+      "file": "metrics/MetricsRegistry.java",
+      "line": 23,
+      "event": "return",
+      "returnValue": {
+        "k": "prim",
+        "type": "int",
+        "v": 1
+      }
+    },
+    {
+      "i": 76,
+      "threadId": 1,
+      "file": "metrics/Main.java",
+      "line": 9,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "metrics.Main",
+          "line": 9,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "metrics",
+              "type": "MetricsRegistry",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 77,
+      "threadId": 1,
+      "file": "metrics/MetricsRegistry.java",
+      "line": 23,
+      "event": "call",
+      "frames": [
+        {
+          "method": "count",
+          "cls": "metrics.MetricsRegistry",
+          "line": 23,
+          "locals": [
+            {
+              "name": "name",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@12"
+              }
+            }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "main",
+          "cls": "metrics.Main",
+          "line": 9,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "metrics",
+              "type": "MetricsRegistry",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 78,
+      "threadId": 1,
+      "file": "metrics/MetricsRegistry.java",
+      "line": 23,
+      "event": "line"
+    },
+    {
+      "i": 79,
+      "threadId": 1,
+      "file": "metrics/MetricsRegistry.java",
+      "line": 23,
+      "event": "return",
+      "returnValue": {
+        "k": "prim",
+        "type": "int",
+        "v": 2
+      }
+    },
+    {
+      "i": 80,
+      "threadId": 1,
+      "file": "metrics/Main.java",
+      "line": 9,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "metrics.Main",
+          "line": 9,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "metrics",
+              "type": "MetricsRegistry",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 81,
+      "threadId": 1,
+      "file": "metrics/Main.java",
+      "line": 10,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "metrics.Main",
+          "line": 10,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "metrics",
+              "type": "MetricsRegistry",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "logins=1 payments=2\n"
+    },
+    {
+      "i": 82,
+      "threadId": 1,
+      "file": "metrics/MetricsRegistry.java",
+      "line": 15,
+      "event": "call",
+      "frames": [
+        {
+          "method": "getInstance",
+          "cls": "metrics.MetricsRegistry",
+          "line": 15,
+          "locals": []
+        },
+        {
+          "method": "main",
+          "cls": "metrics.Main",
+          "line": 10,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "metrics",
+              "type": "MetricsRegistry",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 83,
+      "threadId": 1,
+      "file": "metrics/MetricsRegistry.java",
+      "line": 15,
+      "event": "line"
+    },
+    {
+      "i": 84,
+      "threadId": 1,
+      "file": "metrics/MetricsRegistry.java",
+      "line": 15,
+      "event": "return",
+      "returnValue": {
+        "k": "ref",
+        "id": "@4"
+      }
+    },
+    {
+      "i": 85,
+      "threadId": 1,
+      "file": "metrics/Main.java",
+      "line": 10,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "metrics.Main",
+          "line": 10,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "metrics",
+              "type": "MetricsRegistry",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 86,
+      "threadId": 1,
+      "file": "metrics/Main.java",
+      "line": 11,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "metrics.Main",
+          "line": 11,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "metrics",
+              "type": "MetricsRegistry",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "true\n"
+    },
+    {
+      "i": 87,
+      "threadId": 1,
+      "file": "metrics/Main.java",
+      "line": 11,
+      "event": "return"
+    },
+    {
+      "i": 88,
+      "threadId": 1,
+      "file": "metrics/Main.java",
+      "line": 11,
+      "event": "thread-end",
+      "frames": [],
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "TERMINATED",
+          "holds": []
+        }
+      ]
+    }
+  ],
+  "stdout": "logins=1 payments=2\ntrue\n",
+  "stderr": "",
+  "outcome": "ok"
+}

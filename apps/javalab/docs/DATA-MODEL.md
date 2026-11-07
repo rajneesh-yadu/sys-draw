@@ -196,6 +196,18 @@ interface Pattern {
   related: string[];
   detect?: RuleId;
   interviewQs: string[];
+  refactor?: RefactorExercise; // J18; the completeness test requires one per pattern
+}
+interface RefactorExercise {
+  // Refactor mode: turn working code into the pattern while keeping tests green
+  title: string;
+  prompt: string; // names the types the goal tests look for
+  hints: string[];
+  starter: SourceFile[]; // works, but without the pattern
+  keepGreen: SourceFile[]; // JUnit: pass on the starter, must stay green
+  goal: SourceFile[]; // JUnit (reflection): compile against the starter, ≥1 fails there
+  checks: string[]; // 'rule.<id>' (no findings) or 'pattern:<slug>' (detected), on the solution
+  solution: SourceFile[]; // passes keepGreen + goal + checks
 }
 interface LldProblem {
   id;

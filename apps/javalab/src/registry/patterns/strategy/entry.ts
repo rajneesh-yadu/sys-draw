@@ -67,4 +67,47 @@ export const strategy = definePattern({
     'Who should choose the strategy: the context, the caller, or a factory? What are the trade-offs?',
     'In the parking lot, how would you add a weekend pricing rule without touching existing classes?',
   ],
+  refactor: {
+    title: 'Replace the plan switch with FeeStrategy',
+    prompt:
+      'Checkout.total() switches on the plan name, so every new pricing plan edits Checkout. Add a FeeStrategy interface with one implementation per plan (HourlyFee, FlatFee, FirstHourFree), give Checkout a FeeStrategy field instead of the plan name, and let Checkout.forPlan() look the strategy up. Keep the tests green.',
+    hints: [
+      'Each case of the switch becomes the body of one feeFor(hours) method.',
+      'forPlan() can look plans up in a Map<String, FeeStrategy> instead of switching.',
+      'FirstHourFree can wrap another strategy for the hours after the first.',
+    ],
+    starter: javaFiles(
+      import.meta.glob('./files/refactor/starter/**/*.java', {
+        query: '?raw',
+        import: 'default',
+        eager: true,
+      }),
+      'files/refactor/starter',
+    ),
+    keepGreen: javaFiles(
+      import.meta.glob('./files/refactor/keep-green/**/*.java', {
+        query: '?raw',
+        import: 'default',
+        eager: true,
+      }),
+      'files/refactor/keep-green',
+    ),
+    goal: javaFiles(
+      import.meta.glob('./files/refactor/goal/**/*.java', {
+        query: '?raw',
+        import: 'default',
+        eager: true,
+      }),
+      'files/refactor/goal',
+    ),
+    checks: ['rule.switch-on-type', 'pattern:strategy'],
+    solution: javaFiles(
+      import.meta.glob('./files/refactor/solution/**/*.java', {
+        query: '?raw',
+        import: 'default',
+        eager: true,
+      }),
+      'files/refactor/solution',
+    ),
+  },
 });

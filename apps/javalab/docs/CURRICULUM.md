@@ -24,6 +24,10 @@ labelled "illustration").
 
 **Design patterns**
 
+Status: **creational (5) and structural (7)** shipped in J18a, plus a Refactor exercise for the
+Strategy seed. Next: behavioral (J18b), principles + microservice-java (J18c). Folder layout and
+the completeness tests: `src/registry/patterns/README.md`.
+
 - **Creational (5):** Singleton (incl. thread-safe, Bill Pugh holder, enum variants), Factory Method, Abstract Factory, Builder, Prototype.
 - **Structural (7):** Adapter, Bridge, Composite, Decorator, Facade, Flyweight, Proxy.
 - **Behavioral (11):** Chain of Responsibility, Command, Iterator, Mediator, Memento, Observer, State, Strategy, Template Method, Visitor, Interpreter.

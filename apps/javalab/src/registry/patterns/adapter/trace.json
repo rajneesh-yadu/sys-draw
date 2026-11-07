@@ -1,0 +1,1822 @@
+{
+  "version": 1,
+  "source": "recorded",
+  "files": [
+    {
+      "path": "payments/Checkout.java",
+      "content": "package payments;\n\n/** Depends only on PaymentGateway; never sees the vendor SDK. */\npublic class Checkout {\n    private final PaymentGateway gateway;\n\n    public Checkout(PaymentGateway gateway) {\n        this.gateway = gateway;\n    }\n\n    public String pay(String orderId, long paise) {\n        return gateway.charge(orderId, paise);\n    }\n}\n"
+    },
+    {
+      "path": "payments/LegacyPayAdapter.java",
+      "content": "package payments;\n\n/** Object adapter: implements our interface, translates each call to the vendor SDK. */\npublic class LegacyPayAdapter implements PaymentGateway {\n    private final LegacyPayClient client;\n\n    public LegacyPayAdapter(LegacyPayClient client) {\n        this.client = client;\n    }\n\n    @Override\n    public String charge(String orderId, long paise) {\n        int status = client.makePayment(\"ORD-\" + orderId, paise / 100.0);\n        return status == 200 ? \"paid \" + orderId : \"declined \" + orderId;\n    }\n}\n"
+    },
+    {
+      "path": "payments/LegacyPayClient.java",
+      "content": "package payments;\n\n/** A vendor SDK we cannot change: rupees as a double, answers with a status code. */\npublic class LegacyPayClient {\n    public int makePayment(String reference, double rupees) {\n        return rupees > 0 ? 200 : 402;\n    }\n}\n"
+    },
+    {
+      "path": "payments/Main.java",
+      "content": "package payments;\n\npublic class Main {\n    public static void main(String[] args) {\n        Checkout checkout = new Checkout(new LegacyPayAdapter(new LegacyPayClient()));\n        System.out.println(checkout.pay(\"1001\", 49900));\n        System.out.println(checkout.pay(\"1002\", 0));\n    }\n}\n"
+    },
+    {
+      "path": "payments/PaymentGateway.java",
+      "content": "package payments;\n\n/** What our code wants: amounts in paise, a readable result. */\npublic interface PaymentGateway {\n    String charge(String orderId, long paise);\n}\n"
+    }
+  ],
+  "mainClass": "payments.Main",
+  "steps": [
+    {
+      "i": 0,
+      "threadId": 1,
+      "file": "payments/Main.java",
+      "line": 5,
+      "event": "thread-start",
+      "snapshot": true,
+      "stacks": [
+        {
+          "threadId": 1,
+          "frames": [
+            {
+              "method": "main",
+              "cls": "payments.Main",
+              "line": 5,
+              "locals": [
+                {
+                  "name": "args",
+                  "type": "String[]",
+                  "value": {
+                    "k": "ref",
+                    "id": "@1"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@1": {
+          "id": "@1",
+          "cls": "java.lang.String[]",
+          "kind": "array",
+          "elements": []
+        }
+      },
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "RUNNABLE",
+          "holds": []
+        }
+      ]
+    },
+    {
+      "i": 1,
+      "threadId": 1,
+      "file": "payments/LegacyPayClient.java",
+      "line": 4,
+      "event": "call",
+      "frames": [
+        {
+          "method": "<init>",
+          "cls": "payments.LegacyPayClient",
+          "line": 4,
+          "locals": [],
+          "thisRef": "@2"
+        },
+        {
+          "method": "main",
+          "cls": "payments.Main",
+          "line": 5,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@2": {
+          "id": "@2",
+          "cls": "payments.LegacyPayClient",
+          "kind": "object",
+          "fields": {}
+        }
+      }
+    },
+    {
+      "i": 2,
+      "threadId": 1,
+      "file": "payments/LegacyPayClient.java",
+      "line": 4,
+      "event": "line"
+    },
+    {
+      "i": 3,
+      "threadId": 1,
+      "file": "payments/LegacyPayClient.java",
+      "line": 4,
+      "event": "return"
+    },
+    {
+      "i": 4,
+      "threadId": 1,
+      "file": "payments/Main.java",
+      "line": 5,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "payments.Main",
+          "line": 5,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 5,
+      "threadId": 1,
+      "file": "payments/LegacyPayAdapter.java",
+      "line": 7,
+      "event": "call",
+      "frames": [
+        {
+          "method": "<init>",
+          "cls": "payments.LegacyPayAdapter",
+          "line": 7,
+          "locals": [
+            {
+              "name": "client",
+              "type": "LegacyPayClient",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ],
+          "thisRef": "@3"
+        },
+        {
+          "method": "main",
+          "cls": "payments.Main",
+          "line": 5,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@3": {
+          "id": "@3",
+          "cls": "payments.LegacyPayAdapter",
+          "kind": "object",
+          "fields": {
+            "client": {
+              "k": "null"
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 6,
+      "threadId": 1,
+      "file": "payments/LegacyPayAdapter.java",
+      "line": 7,
+      "event": "line"
+    },
+    {
+      "i": 7,
+      "threadId": 1,
+      "file": "payments/LegacyPayAdapter.java",
+      "line": 8,
+      "event": "line",
+      "frames": [
+        {
+          "method": "<init>",
+          "cls": "payments.LegacyPayAdapter",
+          "line": 8,
+          "locals": [
+            {
+              "name": "client",
+              "type": "LegacyPayClient",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ],
+          "thisRef": "@3"
+        },
+        {
+          "method": "main",
+          "cls": "payments.Main",
+          "line": 5,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 8,
+      "threadId": 1,
+      "file": "payments/LegacyPayAdapter.java",
+      "line": 9,
+      "event": "line",
+      "frames": [
+        {
+          "method": "<init>",
+          "cls": "payments.LegacyPayAdapter",
+          "line": 9,
+          "locals": [
+            {
+              "name": "client",
+              "type": "LegacyPayClient",
+              "value": {
+                "k": "ref",
+                "id": "@2"
+              }
+            }
+          ],
+          "thisRef": "@3"
+        },
+        {
+          "method": "main",
+          "cls": "payments.Main",
+          "line": 5,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@3": {
+          "id": "@3",
+          "cls": "payments.LegacyPayAdapter",
+          "kind": "object",
+          "fields": {
+            "client": {
+              "k": "ref",
+              "id": "@2"
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 9,
+      "threadId": 1,
+      "file": "payments/LegacyPayAdapter.java",
+      "line": 9,
+      "event": "return"
+    },
+    {
+      "i": 10,
+      "threadId": 1,
+      "file": "payments/Main.java",
+      "line": 5,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "payments.Main",
+          "line": 5,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 11,
+      "threadId": 1,
+      "file": "payments/Checkout.java",
+      "line": 7,
+      "event": "call",
+      "frames": [
+        {
+          "method": "<init>",
+          "cls": "payments.Checkout",
+          "line": 7,
+          "locals": [
+            {
+              "name": "gateway",
+              "type": "PaymentGateway",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "main",
+          "cls": "payments.Main",
+          "line": 5,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@4": {
+          "id": "@4",
+          "cls": "payments.Checkout",
+          "kind": "object",
+          "fields": {
+            "gateway": {
+              "k": "null"
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 12,
+      "threadId": 1,
+      "file": "payments/Checkout.java",
+      "line": 7,
+      "event": "line"
+    },
+    {
+      "i": 13,
+      "threadId": 1,
+      "file": "payments/Checkout.java",
+      "line": 8,
+      "event": "line",
+      "frames": [
+        {
+          "method": "<init>",
+          "cls": "payments.Checkout",
+          "line": 8,
+          "locals": [
+            {
+              "name": "gateway",
+              "type": "PaymentGateway",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "main",
+          "cls": "payments.Main",
+          "line": 5,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 14,
+      "threadId": 1,
+      "file": "payments/Checkout.java",
+      "line": 9,
+      "event": "line",
+      "frames": [
+        {
+          "method": "<init>",
+          "cls": "payments.Checkout",
+          "line": 9,
+          "locals": [
+            {
+              "name": "gateway",
+              "type": "PaymentGateway",
+              "value": {
+                "k": "ref",
+                "id": "@3"
+              }
+            }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "main",
+          "cls": "payments.Main",
+          "line": 5,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@4": {
+          "id": "@4",
+          "cls": "payments.Checkout",
+          "kind": "object",
+          "fields": {
+            "gateway": {
+              "k": "ref",
+              "id": "@3"
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 15,
+      "threadId": 1,
+      "file": "payments/Checkout.java",
+      "line": 9,
+      "event": "return"
+    },
+    {
+      "i": 16,
+      "threadId": 1,
+      "file": "payments/Main.java",
+      "line": 5,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "payments.Main",
+          "line": 5,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 17,
+      "threadId": 1,
+      "file": "payments/Main.java",
+      "line": 6,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "payments.Main",
+          "line": 6,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "checkout",
+              "type": "Checkout",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 18,
+      "threadId": 1,
+      "file": "payments/Checkout.java",
+      "line": 12,
+      "event": "call",
+      "frames": [
+        {
+          "method": "pay",
+          "cls": "payments.Checkout",
+          "line": 12,
+          "locals": [
+            {
+              "name": "orderId",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@5"
+              }
+            },
+            {
+              "name": "paise",
+              "type": "long",
+              "value": {
+                "k": "prim",
+                "type": "long",
+                "v": 49900
+              }
+            }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "main",
+          "cls": "payments.Main",
+          "line": 6,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "checkout",
+              "type": "Checkout",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@5": {
+          "id": "@5",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "1001",
+          "interned": true
+        }
+      }
+    },
+    {
+      "i": 19,
+      "threadId": 1,
+      "file": "payments/Checkout.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 20,
+      "threadId": 1,
+      "file": "payments/LegacyPayAdapter.java",
+      "line": 13,
+      "event": "call",
+      "frames": [
+        {
+          "method": "charge",
+          "cls": "payments.LegacyPayAdapter",
+          "line": 13,
+          "locals": [
+            {
+              "name": "orderId",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@5"
+              }
+            },
+            {
+              "name": "paise",
+              "type": "long",
+              "value": {
+                "k": "prim",
+                "type": "long",
+                "v": 49900
+              }
+            }
+          ],
+          "thisRef": "@3"
+        },
+        {
+          "method": "pay",
+          "cls": "payments.Checkout",
+          "line": 12,
+          "locals": [
+            {
+              "name": "orderId",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@5"
+              }
+            },
+            {
+              "name": "paise",
+              "type": "long",
+              "value": {
+                "k": "prim",
+                "type": "long",
+                "v": 49900
+              }
+            }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "main",
+          "cls": "payments.Main",
+          "line": 6,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "checkout",
+              "type": "Checkout",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 21,
+      "threadId": 1,
+      "file": "payments/LegacyPayAdapter.java",
+      "line": 13,
+      "event": "line"
+    },
+    {
+      "i": 22,
+      "threadId": 1,
+      "file": "payments/LegacyPayClient.java",
+      "line": 6,
+      "event": "call",
+      "frames": [
+        {
+          "method": "makePayment",
+          "cls": "payments.LegacyPayClient",
+          "line": 6,
+          "locals": [
+            {
+              "name": "reference",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@6"
+              }
+            },
+            {
+              "name": "rupees",
+              "type": "double",
+              "value": {
+                "k": "prim",
+                "type": "double",
+                "v": 499
+              }
+            }
+          ],
+          "thisRef": "@2"
+        },
+        {
+          "method": "charge",
+          "cls": "payments.LegacyPayAdapter",
+          "line": 13,
+          "locals": [
+            {
+              "name": "orderId",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@5"
+              }
+            },
+            {
+              "name": "paise",
+              "type": "long",
+              "value": {
+                "k": "prim",
+                "type": "long",
+                "v": 49900
+              }
+            }
+          ],
+          "thisRef": "@3"
+        },
+        {
+          "method": "pay",
+          "cls": "payments.Checkout",
+          "line": 12,
+          "locals": [
+            {
+              "name": "orderId",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@5"
+              }
+            },
+            {
+              "name": "paise",
+              "type": "long",
+              "value": {
+                "k": "prim",
+                "type": "long",
+                "v": 49900
+              }
+            }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "main",
+          "cls": "payments.Main",
+          "line": 6,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "checkout",
+              "type": "Checkout",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@6": {
+          "id": "@6",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "ORD-1001",
+          "interned": false
+        }
+      }
+    },
+    {
+      "i": 23,
+      "threadId": 1,
+      "file": "payments/LegacyPayClient.java",
+      "line": 6,
+      "event": "line"
+    },
+    {
+      "i": 24,
+      "threadId": 1,
+      "file": "payments/LegacyPayClient.java",
+      "line": 6,
+      "event": "return",
+      "returnValue": {
+        "k": "prim",
+        "type": "int",
+        "v": 200
+      }
+    },
+    {
+      "i": 25,
+      "threadId": 1,
+      "file": "payments/LegacyPayAdapter.java",
+      "line": 13,
+      "event": "line",
+      "frames": [
+        {
+          "method": "charge",
+          "cls": "payments.LegacyPayAdapter",
+          "line": 13,
+          "locals": [
+            {
+              "name": "orderId",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@5"
+              }
+            },
+            {
+              "name": "paise",
+              "type": "long",
+              "value": {
+                "k": "prim",
+                "type": "long",
+                "v": 49900
+              }
+            }
+          ],
+          "thisRef": "@3"
+        },
+        {
+          "method": "pay",
+          "cls": "payments.Checkout",
+          "line": 12,
+          "locals": [
+            {
+              "name": "orderId",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@5"
+              }
+            },
+            {
+              "name": "paise",
+              "type": "long",
+              "value": {
+                "k": "prim",
+                "type": "long",
+                "v": 49900
+              }
+            }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "main",
+          "cls": "payments.Main",
+          "line": 6,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "checkout",
+              "type": "Checkout",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 26,
+      "threadId": 1,
+      "file": "payments/LegacyPayAdapter.java",
+      "line": 14,
+      "event": "line",
+      "frames": [
+        {
+          "method": "charge",
+          "cls": "payments.LegacyPayAdapter",
+          "line": 14,
+          "locals": [
+            {
+              "name": "orderId",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@5"
+              }
+            },
+            {
+              "name": "paise",
+              "type": "long",
+              "value": {
+                "k": "prim",
+                "type": "long",
+                "v": 49900
+              }
+            },
+            {
+              "name": "status",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 200
+              }
+            }
+          ],
+          "thisRef": "@3"
+        },
+        {
+          "method": "pay",
+          "cls": "payments.Checkout",
+          "line": 12,
+          "locals": [
+            {
+              "name": "orderId",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@5"
+              }
+            },
+            {
+              "name": "paise",
+              "type": "long",
+              "value": {
+                "k": "prim",
+                "type": "long",
+                "v": 49900
+              }
+            }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "main",
+          "cls": "payments.Main",
+          "line": 6,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "checkout",
+              "type": "Checkout",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 27,
+      "threadId": 1,
+      "file": "payments/LegacyPayAdapter.java",
+      "line": 14,
+      "event": "return",
+      "heapChanges": {
+        "@7": {
+          "id": "@7",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "paid 1001",
+          "interned": false
+        }
+      },
+      "returnValue": {
+        "k": "ref",
+        "id": "@7"
+      }
+    },
+    {
+      "i": 28,
+      "threadId": 1,
+      "file": "payments/Checkout.java",
+      "line": 12,
+      "event": "line",
+      "frames": [
+        {
+          "method": "pay",
+          "cls": "payments.Checkout",
+          "line": 12,
+          "locals": [
+            {
+              "name": "orderId",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@5"
+              }
+            },
+            {
+              "name": "paise",
+              "type": "long",
+              "value": {
+                "k": "prim",
+                "type": "long",
+                "v": 49900
+              }
+            }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "main",
+          "cls": "payments.Main",
+          "line": 6,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "checkout",
+              "type": "Checkout",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 29,
+      "threadId": 1,
+      "file": "payments/Checkout.java",
+      "line": 12,
+      "event": "return",
+      "returnValue": {
+        "k": "ref",
+        "id": "@7"
+      }
+    },
+    {
+      "i": 30,
+      "threadId": 1,
+      "file": "payments/Main.java",
+      "line": 6,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "payments.Main",
+          "line": 6,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "checkout",
+              "type": "Checkout",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 31,
+      "threadId": 1,
+      "file": "payments/Main.java",
+      "line": 7,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "payments.Main",
+          "line": 7,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "checkout",
+              "type": "Checkout",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "paid 1001\n"
+    },
+    {
+      "i": 32,
+      "threadId": 1,
+      "file": "payments/Checkout.java",
+      "line": 12,
+      "event": "call",
+      "frames": [
+        {
+          "method": "pay",
+          "cls": "payments.Checkout",
+          "line": 12,
+          "locals": [
+            {
+              "name": "orderId",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@8"
+              }
+            },
+            {
+              "name": "paise",
+              "type": "long",
+              "value": {
+                "k": "prim",
+                "type": "long",
+                "v": 0
+              }
+            }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "main",
+          "cls": "payments.Main",
+          "line": 7,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "checkout",
+              "type": "Checkout",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@8": {
+          "id": "@8",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "1002",
+          "interned": true
+        }
+      }
+    },
+    {
+      "i": 33,
+      "threadId": 1,
+      "file": "payments/Checkout.java",
+      "line": 12,
+      "event": "line"
+    },
+    {
+      "i": 34,
+      "threadId": 1,
+      "file": "payments/LegacyPayAdapter.java",
+      "line": 13,
+      "event": "call",
+      "frames": [
+        {
+          "method": "charge",
+          "cls": "payments.LegacyPayAdapter",
+          "line": 13,
+          "locals": [
+            {
+              "name": "orderId",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@8"
+              }
+            },
+            {
+              "name": "paise",
+              "type": "long",
+              "value": {
+                "k": "prim",
+                "type": "long",
+                "v": 0
+              }
+            }
+          ],
+          "thisRef": "@3"
+        },
+        {
+          "method": "pay",
+          "cls": "payments.Checkout",
+          "line": 12,
+          "locals": [
+            {
+              "name": "orderId",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@8"
+              }
+            },
+            {
+              "name": "paise",
+              "type": "long",
+              "value": {
+                "k": "prim",
+                "type": "long",
+                "v": 0
+              }
+            }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "main",
+          "cls": "payments.Main",
+          "line": 7,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "checkout",
+              "type": "Checkout",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 35,
+      "threadId": 1,
+      "file": "payments/LegacyPayAdapter.java",
+      "line": 13,
+      "event": "line"
+    },
+    {
+      "i": 36,
+      "threadId": 1,
+      "file": "payments/LegacyPayClient.java",
+      "line": 6,
+      "event": "call",
+      "frames": [
+        {
+          "method": "makePayment",
+          "cls": "payments.LegacyPayClient",
+          "line": 6,
+          "locals": [
+            {
+              "name": "reference",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@9"
+              }
+            },
+            {
+              "name": "rupees",
+              "type": "double",
+              "value": {
+                "k": "prim",
+                "type": "double",
+                "v": 0
+              }
+            }
+          ],
+          "thisRef": "@2"
+        },
+        {
+          "method": "charge",
+          "cls": "payments.LegacyPayAdapter",
+          "line": 13,
+          "locals": [
+            {
+              "name": "orderId",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@8"
+              }
+            },
+            {
+              "name": "paise",
+              "type": "long",
+              "value": {
+                "k": "prim",
+                "type": "long",
+                "v": 0
+              }
+            }
+          ],
+          "thisRef": "@3"
+        },
+        {
+          "method": "pay",
+          "cls": "payments.Checkout",
+          "line": 12,
+          "locals": [
+            {
+              "name": "orderId",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@8"
+              }
+            },
+            {
+              "name": "paise",
+              "type": "long",
+              "value": {
+                "k": "prim",
+                "type": "long",
+                "v": 0
+              }
+            }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "main",
+          "cls": "payments.Main",
+          "line": 7,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "checkout",
+              "type": "Checkout",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            }
+          ]
+        }
+      ],
+      "heapChanges": {
+        "@9": {
+          "id": "@9",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "ORD-1002",
+          "interned": false
+        }
+      }
+    },
+    {
+      "i": 37,
+      "threadId": 1,
+      "file": "payments/LegacyPayClient.java",
+      "line": 6,
+      "event": "line"
+    },
+    {
+      "i": 38,
+      "threadId": 1,
+      "file": "payments/LegacyPayClient.java",
+      "line": 6,
+      "event": "return",
+      "returnValue": {
+        "k": "prim",
+        "type": "int",
+        "v": 402
+      }
+    },
+    {
+      "i": 39,
+      "threadId": 1,
+      "file": "payments/LegacyPayAdapter.java",
+      "line": 13,
+      "event": "line",
+      "frames": [
+        {
+          "method": "charge",
+          "cls": "payments.LegacyPayAdapter",
+          "line": 13,
+          "locals": [
+            {
+              "name": "orderId",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@8"
+              }
+            },
+            {
+              "name": "paise",
+              "type": "long",
+              "value": {
+                "k": "prim",
+                "type": "long",
+                "v": 0
+              }
+            }
+          ],
+          "thisRef": "@3"
+        },
+        {
+          "method": "pay",
+          "cls": "payments.Checkout",
+          "line": 12,
+          "locals": [
+            {
+              "name": "orderId",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@8"
+              }
+            },
+            {
+              "name": "paise",
+              "type": "long",
+              "value": {
+                "k": "prim",
+                "type": "long",
+                "v": 0
+              }
+            }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "main",
+          "cls": "payments.Main",
+          "line": 7,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "checkout",
+              "type": "Checkout",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 40,
+      "threadId": 1,
+      "file": "payments/LegacyPayAdapter.java",
+      "line": 14,
+      "event": "line",
+      "frames": [
+        {
+          "method": "charge",
+          "cls": "payments.LegacyPayAdapter",
+          "line": 14,
+          "locals": [
+            {
+              "name": "orderId",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@8"
+              }
+            },
+            {
+              "name": "paise",
+              "type": "long",
+              "value": {
+                "k": "prim",
+                "type": "long",
+                "v": 0
+              }
+            },
+            {
+              "name": "status",
+              "type": "int",
+              "value": {
+                "k": "prim",
+                "type": "int",
+                "v": 402
+              }
+            }
+          ],
+          "thisRef": "@3"
+        },
+        {
+          "method": "pay",
+          "cls": "payments.Checkout",
+          "line": 12,
+          "locals": [
+            {
+              "name": "orderId",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@8"
+              }
+            },
+            {
+              "name": "paise",
+              "type": "long",
+              "value": {
+                "k": "prim",
+                "type": "long",
+                "v": 0
+              }
+            }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "main",
+          "cls": "payments.Main",
+          "line": 7,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "checkout",
+              "type": "Checkout",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 41,
+      "threadId": 1,
+      "file": "payments/LegacyPayAdapter.java",
+      "line": 14,
+      "event": "return",
+      "heapChanges": {
+        "@10": {
+          "id": "@10",
+          "cls": "java.lang.String",
+          "kind": "string",
+          "text": "declined 1002",
+          "interned": false
+        }
+      },
+      "returnValue": {
+        "k": "ref",
+        "id": "@10"
+      }
+    },
+    {
+      "i": 42,
+      "threadId": 1,
+      "file": "payments/Checkout.java",
+      "line": 12,
+      "event": "line",
+      "frames": [
+        {
+          "method": "pay",
+          "cls": "payments.Checkout",
+          "line": 12,
+          "locals": [
+            {
+              "name": "orderId",
+              "type": "String",
+              "value": {
+                "k": "ref",
+                "id": "@8"
+              }
+            },
+            {
+              "name": "paise",
+              "type": "long",
+              "value": {
+                "k": "prim",
+                "type": "long",
+                "v": 0
+              }
+            }
+          ],
+          "thisRef": "@4"
+        },
+        {
+          "method": "main",
+          "cls": "payments.Main",
+          "line": 7,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "checkout",
+              "type": "Checkout",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 43,
+      "threadId": 1,
+      "file": "payments/Checkout.java",
+      "line": 12,
+      "event": "return",
+      "returnValue": {
+        "k": "ref",
+        "id": "@10"
+      }
+    },
+    {
+      "i": 44,
+      "threadId": 1,
+      "file": "payments/Main.java",
+      "line": 7,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "payments.Main",
+          "line": 7,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "checkout",
+              "type": "Checkout",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "i": 45,
+      "threadId": 1,
+      "file": "payments/Main.java",
+      "line": 8,
+      "event": "line",
+      "frames": [
+        {
+          "method": "main",
+          "cls": "payments.Main",
+          "line": 8,
+          "locals": [
+            {
+              "name": "args",
+              "type": "String[]",
+              "value": {
+                "k": "ref",
+                "id": "@1"
+              }
+            },
+            {
+              "name": "checkout",
+              "type": "Checkout",
+              "value": {
+                "k": "ref",
+                "id": "@4"
+              }
+            }
+          ]
+        }
+      ],
+      "stdoutAppend": "declined 1002\n"
+    },
+    {
+      "i": 46,
+      "threadId": 1,
+      "file": "payments/Main.java",
+      "line": 8,
+      "event": "return"
+    },
+    {
+      "i": 47,
+      "threadId": 1,
+      "file": "payments/Main.java",
+      "line": 8,
+      "event": "thread-end",
+      "frames": [],
+      "threads": [
+        {
+          "id": 1,
+          "name": "main",
+          "state": "TERMINATED",
+          "holds": []
+        }
+      ]
+    }
+  ],
+  "stdout": "paid 1001\ndeclined 1002\n",
+  "stderr": "",
+  "outcome": "ok"
+}

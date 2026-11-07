@@ -25,7 +25,8 @@ Inside a folder:
 ```
 entry.ts            exactly one define*(...) export
 files/<pkg>/X.java  Java sources (package folders, lower case); patterns use files/structure/,
-                    files/example/ and files/variants/<name>/
+                    files/example/, files/variants/<name>/ and files/refactor/{starter,
+                    keep-green,goal,solution}/
 trace.json          recorded trace (lessons, patterns, quizzes with a trace); path named by `trace`
 tests/              JUnit tests (LLD problems, J15)
 ```

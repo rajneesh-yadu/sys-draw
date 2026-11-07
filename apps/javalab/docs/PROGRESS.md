@@ -1020,3 +1020,58 @@ Known gaps / follow-ups:
   assigned to a local (e.g. `linkedhashmap-lru` step 7). Narration avoids that step.
 - `generics-type-erasure` uses a raw type on purpose (`@SuppressWarnings`); no rule fires on it.
 - Next suggested session: J16b or J17b
+
+## J18a — Design patterns, creational + structural — 2026-11-07
+
+Status: partial (J18 split as the task asks: creational + structural done here; behavioral is
+J18b, principles + microservice-java is J18c)
+Changed:
+
+- core/schemas/registry.ts: `RefactorExerciseSchema` and an optional `Pattern.refactor`.
+- registry/patterns (new folders, each `entry.ts`, `files/{structure,example,variants/<name>,
+  refactor/{starter,keep-green,goal,solution}}/<pkg>/*.java`, recorded `trace.json`):
+  `singleton`, `factory-method`, `abstract-factory`, `builder`, `prototype`, `adapter`, `bridge`,
+  `composite`, `decorator`, `facade`, `flyweight`, `proxy`.
+- registry/patterns/strategy: Refactor exercise (switch on plan name → FeeStrategy) in
+  `entry.ts` + `files/refactor/`. Its trace is unchanged.
+- app/patterns.catalog.test.ts (new): the registry completeness test (catalog per category;
+  roles, when/when-not, interview Qs, related, variants; structure draws a diagram; realistic
+  example with a trace that ends ok and draws a sequence diagram; J14 detector finds the pattern
+  in its own example; refactor checks hold on the solution and not all on the starter).
+- app/patterns.runner.test.ts (new, needs `JAVALAB_RUNNER_URL`): structure, example and variants
+  compile; refactor starter keeps green with a goal test failing; solution passes all.
+- docs: DATA-MODEL.md (RefactorExercise), CURRICULUM.md (status), registry/README.md (layout),
+  registry/patterns/README.md (status, folder layout, completeness tests), PROGRESS.md.
+
+Public APIs added/changed: `RefactorExerciseSchema`, `type RefactorExercise` (from `@/core`);
+`Pattern.refactor?: RefactorExercise`.
+Registry entries added: `pattern.{singleton, factory-method, abstract-factory, builder,
+prototype, adapter, bridge, composite, decorator, facade, flyweight, proxy}`.
+Tests: +106 (catalog 13 × 6 + 2, runner 13 × 2), all passing with a runner. javalab 578 passing +
+the known `model.test.ts` "2,000 lines in under 300 ms" failure on this (cloud) machine (model
+untouched; re-run on the Mac), sysdraw 1380, platform 18, host 2; lint, typecheck, prettier,
+builds green. Traces recorded with `runner/target/javalab-runner.jar` on JDK 21.0.12 in the cloud
+workspace (the Mac's sandbox VM has JDK 11).
+Done-when: "every pattern passes the registry completeness test": true for all 13 patterns in
+the registry. The completeness test did not exist before; it is the J18a catalog test.
+
+Known gaps / follow-ups:
+
+- **J18b: behavioral** (Chain of Responsibility, Command, Iterator, Mediator, Memento, Observer,
+  State, Template Method, Visitor, Interpreter; Strategy exists). Add `behavioral` to `CATALOG`
+  in patterns.catalog.test.ts. Observer and State have J14 detectors: the catalog test will
+  require high confidence on their examples.
+- **J18c: principles + microservice-java.** Some principles (SOLID, DRY/KISS/YAGNI) are not one
+  structure; their `structure` can be a before/after pair, but the "≥2 types and a relation" and
+  refactor checks still apply. Spring / Resilience4j mappings go in `javaVariants` notes.
+- Refactor mode itself is J20: the exercises are data only. Suggested flow: board starts from
+  `starter`, tests = keep-green (visible) + goal (hidden or a second group), success = all pass
+  and every `checks` entry holds (the catalog test's `checkFails` is the reference logic).
+- Patterns without a J14 detector (abstract factory, prototype, adapter, bridge, composite,
+  facade, flyweight, proxy) get no pattern overlay yet; the "Add a design pattern" template asks
+  for one "if feasible". Proxy examples are detected as Decorator (same structure).
+- No narration on patterns (the Pattern schema has none); the pattern page/player UI is not
+  built yet, so patterns are visible only in the palette. A pattern view is a J20 or later task.
+- The singleton example's `MetricsRegistry` and the flyweight starter's static counter raise
+  only warn/info findings (none at error level).
+- Next suggested session: J18b
