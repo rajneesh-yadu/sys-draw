@@ -1356,3 +1356,78 @@ Known gaps / follow-ups:
 - Ctrl/⌘+Alt+↑/↓: ↑ gives Coding more room, ↓ gives Workflow more.
 - Touch/mobile layout and layout presets are out of scope.
 Next suggested session: J16b (OOP lessons) or J19b.
+
+## DOC — User guide — 2026-11-07
+
+Status: done
+Changed: `apps/javalab/docs/USER-GUIDE.md` (new), `apps/javalab/docs/PROGRESS.md` (this note).
+Public APIs added/changed: none.
+Registry entries added: none.
+Tests: none (docs only).
+Known gaps / follow-ups:
+
+- Written from the docs and source, not from a live walk-through in a browser; check button labels
+  against the running app (player bar speed control, project rename, board delete).
+- Content lists (lessons, patterns, LLD problems) reflect J16–J19a; update when J16b/J17b/J18b/J19b land.
+Next suggested session: J16b (OOP lessons) or J19b.
+
+## J22b — SysDraw-style collapsible docks and drawer icon — 2026-11-07
+
+Status: partial (implemented, type-checked and Prettier-clean; Vitest could not run in the
+authoring sandbox — its `node_modules` has macOS-only native binaries and no disk to reinstall.
+Run `pnpm -r test` and `pnpm -r build` on the Mac.)
+Changed:
+
+- app: `shell/Dock.tsx` (rewritten: panel header with PanelLeftClose/PanelRightClose; collapsed
+  40 px rail with PanelLeftOpen/PanelRightOpen, section icons, vertical title; focus hand-off),
+  `shell/AppShell.tsx` (dock titles, `LEFT_SECTIONS` FolderTree/Shapes, `rightColumnTitle`,
+  shortcut tooltips), `shell/BottomDrawer.tsx` (Hide/Show text → PanelBottomClose/PanelBottomOpen
+  icon button, `aria-controls="drawer-body"`).
+- tests: `shell/Layout.test.tsx` (labels now "Hide/Show left|right panel"; +2 cases: rail icons
+  and vertical title, drawer icon toggle).
+- docs: `docs/JAVALAB-SPEC.md` (J22 rewritten in Goal/Read/Build/Out of scope/Done when shape;
+  J-F13 row), `apps/javalab/docs/VIEWS.md`, `src/app/README.md`, PROGRESS.md.
+
+Public APIs added/changed:
+
+- `Dock` props: `title: string`, `sections?: DockSection[]`, `shortcut?: string` (new);
+  accessible names `Hide <label>` / `Show <label>` (were `Collapse` / `Open`). Test ids
+  `dock-hide-<side>`, `dock-toggle-<side>` (rail show button), `dock-rail-<side>`.
+- `BottomDrawer` toggle: test id `drawer-toggle`, names `Hide bottom drawer` / `Show bottom drawer`.
+
+Registry entries added: none.
+Tests: +2 cases (written, not yet run); `tsc -b` clean.
+Known gaps / follow-ups:
+
+- Left dock is still one unit (Projects + Palette collapse together); SysDraw collapses them
+  separately. The rail's Projects/Palette icons both reopen the whole dock.
+- Dock widths still fixed; drawer has no resize/maximise (SysDraw's metrics drawer has both).
+Next suggested session: J16b (OOP lessons) or J19b.
+
+## J22c — Resizable bottom drawer (drag the top edge, like SysDraw) — 2026-11-07
+
+Status: partial (type-checked and Prettier-clean; Vitest not run here: macOS-only native binaries
+in `node_modules`. Run `pnpm -r test` and `pnpm -r build` on the Mac.)
+Changed:
+
+- app: `shell/drawer-size.ts` (new: `DrawerSize`, clamp, `drawerBodyHeight`, `resizeByKey`; same
+  rules as SysDraw's `metrics-ui/drawer-size.ts`, copied because apps never import each other),
+  `shell/BottomDrawer.tsx` (separator handle on the top edge, `useDrawerResize`, Maximize2 /
+  Minimize2 button, body height from `size`), `shell/AppShell.tsx` (passes prefs size),
+  `prefs.ts` (`drawerHeightPx: number | null`, `drawerMaximized`).
+- tests: `shell/drawer-size.test.ts` (new), `prefs.test.ts` (+1), `shell/Layout.test.tsx` (+1:
+  drag, key, maximise, reload).
+- docs: `docs/JAVALAB-SPEC.md` (J22 Build/Done when, J-F13), `apps/javalab/docs/VIEWS.md`.
+
+Public APIs added/changed: `BottomDrawer` props `size?: DrawerSize`, `onSize?`; test ids
+`drawer-resize` (separator "Resize bottom drawer"), `drawer-maximize`; `UiPrefs.drawerHeightPx`,
+`UiPrefs.drawerMaximized`.
+Registry entries added: none.
+Tests: +3 files' cases (written, not yet run); `tsc -b` clean.
+Known gaps / follow-ups:
+
+- `drawer-size` is duplicated in both apps; a later platform session could move it to
+  `packages/platform/ui` and have both apps import it.
+- Drawer height is per device, not per board (matches SysDraw).
+- Each pointer move saves prefs to localStorage (cheap, but could be debounced).
+Next suggested session: J16b (OOP lessons) or J19b.

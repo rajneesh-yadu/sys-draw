@@ -1,49 +1,154 @@
 /**
- * A collapsible side dock (J22). The collapse control is a thin strip on the dock's inner edge
- * (the side facing the centre); collapsing hides the content (kept mounted, so its state
- * survives) and leaves only that strip, now at the screen edge, as the reopen control.
+ * A collapsible side dock (J22), styled like SysDraw's side panels. Open: a header with the
+ * dock's title and a "hide" icon button, above the content. Collapsed: the content stays mounted
+ * (its state survives) but hidden, and a thin rail at the dock's own screen edge shows a "show"
+ * button, one icon button per section (each reopens the dock) and the title written vertically.
  */
-import { ChevronLeft, ChevronRight } from 'lucide-react';
-import type { ReactNode } from 'react';
+import {
+  PanelLeftClose,
+  PanelLeftOpen,
+  PanelRightClose,
+  PanelRightOpen,
+  type LucideIcon,
+} from 'lucide-react';
+import { useEffect, useRef, type ReactNode, type RefObject } from 'react';
+
+export interface DockSection {
+  /** e.g. "Projects": the rail button reads "Show Projects". */
+  label: string;
+  icon: LucideIcon;
+}
+
+const railBtn =
+  'flex h-8 w-8 items-center justify-center rounded-md text-slate-600 hover:bg-slate-200 focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:outline-none dark:text-slate-300 dark:hover:bg-slate-800';
+
+const headerBtn =
+  'rounded p-1 text-slate-600 hover:bg-slate-200 hover:text-slate-800 focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:outline-none dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-slate-100';
 
 export function Dock({
   side,
   label,
+  title,
+  sections = [],
+  shortcut,
   open,
   onToggle,
   children,
 }: {
   side: 'left' | 'right';
-  /** Names the dock in the control: "Collapse <label>" / "Open <label>". */
+  /** Names the dock in the controls: "Hide <label>" / "Show <label>". */
   label: string;
+  /** Shown in the header and, vertically, on the collapsed rail. */
+  title: string;
+  /** Icon buttons on the collapsed rail (each reopens the dock). */
+  sections?: readonly DockSection[];
+  /** Key label for the tooltips, e.g. "Ctrl/⌘+Alt+←". */
+  shortcut?: string;
   open: boolean;
   onToggle: (open: boolean) => void;
   children: ReactNode;
 }) {
-  // Left dock: [content][strip]. Right dock: [strip][content]. The strip is the inner edge.
-  const pointsToOuterEdge = side === 'left' ? ChevronLeft : ChevronRight;
-  const pointsToCentre = side === 'left' ? ChevronRight : ChevronLeft;
-  const Icon = open ? pointsToOuterEdge : pointsToCentre;
-  const strip = (
-    <button
-      type="button"
-      data-testid={`dock-toggle-${side}`}
-      aria-label={`${open ? 'Collapse' : 'Open'} ${label}`}
-      aria-expanded={open}
-      title={`${open ? 'Collapse' : 'Open'} ${label}`}
-      onClick={() => onToggle(!open)}
-      className={`flex w-4 shrink-0 items-center justify-center text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800 ${
-        side === 'left' ? 'border-r' : 'border-l'
-      } border-slate-200 dark:border-slate-800`}
-    >
-      <Icon size={12} aria-hidden />
-    </button>
-  );
+  const hideRef = useRef<HTMLButtonElement>(null);
+  const showRef = useRef<HTMLButtonElement>(null);
+  useCollapseFocus(open, hideRef, showRef);
+  const regionId = `dock-region-${side}`;
+  const keys = shortcut ? ` (${shortcut})` : '';
+  const HideIcon = side === 'left' ? PanelLeftClose : PanelRightClose;
+  const ShowIcon = side === 'left' ? PanelLeftOpen : PanelRightOpen;
+  const edge = side === 'left' ? 'border-r' : 'border-l';
+
   return (
     <div data-testid={`dock-${side}`} data-open={open} className="flex min-h-0 shrink-0">
-      {side === 'right' && strip}
-      <div className={open ? 'flex min-h-0' : 'hidden'}>{children}</div>
-      {side === 'left' && strip}
+      {!open && (
+        <nav
+          aria-label={`Collapsed ${label}`}
+          data-testid={`dock-rail-${side}`}
+          className={`flex w-10 shrink-0 flex-col items-center gap-1 ${edge} border-slate-200 bg-slate-100 py-2 dark:border-slate-800 dark:bg-slate-950`}
+        >
+          <button
+            ref={showRef}
+            type="button"
+            data-testid={`dock-toggle-${side}`}
+            className={railBtn}
+            onClick={() => onToggle(true)}
+            aria-label={`Show ${label}`}
+            aria-expanded={false}
+            aria-controls={regionId}
+            title={`Show ${title}${keys}`}
+          >
+            <ShowIcon size={16} aria-hidden />
+          </button>
+          {sections.map(({ label: name, icon: Icon }) => (
+            <button
+              key={name}
+              type="button"
+              className={railBtn}
+              onClick={() => onToggle(true)}
+              aria-label={`Show ${name}`}
+              aria-expanded={false}
+              aria-controls={regionId}
+              title={`Show ${name}`}
+            >
+              <Icon size={16} aria-hidden />
+            </button>
+          ))}
+          <span
+            aria-hidden
+            className="mt-1 text-[10px] font-semibold tracking-wide text-slate-500 uppercase [writing-mode:vertical-rl] dark:text-slate-400"
+          >
+            {title}
+          </span>
+        </nav>
+      )}
+      <div
+        id={regionId}
+        hidden={!open}
+        className={
+          open ? `flex min-h-0 flex-col ${edge} border-slate-200 dark:border-slate-800` : 'hidden'
+        }
+      >
+        <div className="flex items-center justify-between gap-2 border-b border-slate-200 px-3 py-1.5 dark:border-slate-800">
+          <h2 className="truncate py-0.5 text-xs font-semibold tracking-wide text-slate-600 uppercase dark:text-slate-400">
+            {title}
+          </h2>
+          <button
+            ref={hideRef}
+            type="button"
+            data-testid={`dock-hide-${side}`}
+            className={headerBtn}
+            onClick={() => onToggle(false)}
+            aria-label={`Hide ${label}`}
+            aria-expanded
+            aria-controls={regionId}
+            title={`Hide ${title}${keys}: gives Coding and Workflow more room`}
+          >
+            <HideIcon size={14} aria-hidden />
+          </button>
+        </div>
+        <div className="flex min-h-0 flex-1">{children}</div>
+      </div>
     </div>
   );
+}
+
+/**
+ * Keeps keyboard focus when the dock collapses or expands: the button that was clicked goes away,
+ * so focus moves to the one that undoes it (only if focus was actually lost).
+ */
+function useCollapseFocus(
+  open: boolean,
+  hideRef: RefObject<HTMLButtonElement | null>,
+  showRef: RefObject<HTMLButtonElement | null>,
+) {
+  const first = useRef(true);
+  useEffect(() => {
+    if (first.current) {
+      first.current = false;
+      return;
+    }
+    const active = document.activeElement;
+    const lost =
+      !active || active === document.body || !active.isConnected || !!active.closest('[hidden]');
+    if (lost) (open ? hideRef : showRef).current?.focus();
+  }, [open, hideRef, showRef]);
 }

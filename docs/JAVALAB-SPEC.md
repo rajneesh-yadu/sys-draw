@@ -111,7 +111,7 @@ Twelve features, each with the module that owns it and a check that proves it wo
 | J-F10 | Learning content: core Java and OOP lessons, 23 GoF patterns, Java-side microservice patterns, Java interview questions (predict the output) | `registry/*` | Every pattern entry has structure diagram, sequence, code, trace and "when not to use" |
 | J-F11 | LLD problems with guided steps, starter code, visible and hidden JUnit tests, extension follow-ups and a rubric | `problems`, `runner` | "Design a parking lot" can be completed from blank to passing all hidden tests |
 | J-F12 | Link with SysDraw: open a service's class design from SysDraw, with generated skeleton and a way back | `platform/links`, bridge | Double-click "Orders API" in SysDraw: JavaLab opens a board with `OrderController`, `OrderService`, `OrderRepository`, `PaymentsClient` |
-| J-F13 | Adjustable workspace: left and right side tabs collapse toward their dock edge; Coding and Workflow panes resize; Memory and Sequence tabs can be reordered by dragging; all layout actions have keyboard shortcuts | `app/shell` | Collapse either dock, resize and restore Coding/Workflow, reorder Memory/Sequence, and perform the same actions from the keyboard; layout is retained when reopening the board |
+| J-F13 | Adjustable workspace: left and right docks collapse to a SysDraw-style icon rail at their own edge; the bottom drawer hides/shows from an icon and resizes by dragging its top edge; Coding and Workflow panes resize; drawer tabs reorder by dragging; all layout actions have keyboard shortcuts | `app/shell` | Collapse either dock to its rail and reopen it, hide/show the drawer, resize and restore Coding/Workflow, reorder Memory/Sequence, and do the same from the keyboard; layout is retained when reopening the board |
 
 **Non-functional**
 
@@ -804,28 +804,40 @@ Done when: Lighthouse accessibility >= 90; perf fixtures pass.
 **J22 · Adjustable workspace layout**
 
 ```markdown
-TASK J22 — Adjustable workspace layout and layout shortcuts.
-Read: apps/javalab/docs/ARCHITECTURE.md (shell layout), apps/javalab/docs/MODES-RULES.md
-(keyboard shortcut conventions), app/shell/README.md, and the current shell implementation.
+TASK J22 — Collapsible side panels and bottom drawer, resizable Coding/Workflow split,
+draggable drawer tabs, and layout shortcuts.
+Goal: give the Coding (editor) and Workflow (diagram) panes more room without losing
+one-click access to the side panels and the bottom drawer. Look and feel match SysDraw.
+Read: apps/javalab/docs/VIEWS.md ("Workspace layout controls"), MODES-RULES.md (shortcut
+conventions), src/app/README.md, src/app/shell/ (AppShell, Dock, BottomDrawer, layout.ts).
+SysDraw's apps/sysdraw/src/app/layout/AppShell.tsx (LeftRail/RightRail) is the visual
+reference only; do not import from it.
 Build:
-- Make left and right side docks independently collapsible. A dock's collapse control sits
-  at its inner edge and collapses that dock toward its own outer edge; show a compact reopen
-  affordance on that edge. Preserve each dock's open/closed state and width per board.
-- Make the Coding and Workflow sections independently resizable with a draggable divider.
-  Enforce usable minimum sizes, allow restoring the default split, and persist the split per
-  board so users can give the main work area more visibility.
-- Make Memory and Sequence drawer tabs draggable to reorder. Preserve the selected tab and
-  tab order per board; dragging must not accidentally activate a tab or start text selection.
-- Add and document shortcuts: Ctrl/⌘+\ to toggle both side docks, Ctrl/⌘+Alt+Left and
-  Ctrl/⌘+Alt+Right to toggle the left and right dock respectively, Ctrl/⌘+Alt+Up/Down to
-  adjust the Coding/Workflow split, Ctrl/⌘+Alt+0 to restore the default split, and
-  Ctrl/⌘+Shift+Left/Right to move the focused Memory/Sequence tab earlier or later in the
-  drawer. Keep existing Ctrl/⌘+J and Alt+1…7 shortcuts;
-  ignore layout shortcuts in text fields and modal dialogs, and expose them in the Shortcuts
-  help alongside the existing key bindings.
-Done when: side docks collapse to their own edges and reopen; the Coding/Workflow divider
-resizes and resets; Memory and Sequence reorder by mouse and keyboard; reopening a board
-restores its layout; all new shortcuts appear in help and do not interfere with editing.
+- Side docks (left: Projects & Palette; right: Inspector / LLD guide / Practice), SysDraw
+  style: a panel header with the title and a PanelLeftClose / PanelRightClose icon button.
+  Collapsed, the dock becomes a 40 px rail at its own screen edge with a PanelLeftOpen /
+  PanelRightOpen button, one icon per section (FolderTree = Projects, Shapes = Palette)
+  and the title written vertically. Content stays mounted; focus moves to the counterpart
+  button. Open/closed persisted per board.
+- Bottom drawer: Hide/Show is a PanelBottomClose / PanelBottomOpen icon button with
+  aria-expanded and a "(Ctrl/⌘+J)" tooltip; the tab strip stays visible when hidden.
+  Like SysDraw's metrics drawer, its top edge is a drag handle: drag up to grow it (the
+  Coding | Workflow panes give up the height), down to shrink; ↑/↓, Page Up/Down, Home/End
+  and Enter on the focused handle; double-click or a Maximize2 / Minimize2 icon maximises.
+  Height capped so the editor always keeps a strip; size persisted per device.
+- Coding | Workflow divider: pointer and arrow-key resize, min pane widths, double-click
+  or Ctrl/⌘+Alt+0 restores 50 %; split persisted per board.
+- Drawer tabs reorder by drag (no accidental activation or text selection) and by
+  Ctrl/⌘+Shift+←/→ on the focused tab; order and selected tab persisted per board.
+- Shortcuts: Ctrl/⌘+\ both docks, Ctrl/⌘+Alt+←/→ left/right dock, Ctrl/⌘+Alt+↑/↓ split,
+  Ctrl/⌘+Alt+0 reset split, Ctrl/⌘+Shift+←/→ move tab; keep Ctrl/⌘+J and Alt+1…7. Ignored
+  in text fields and dialogs; all listed in the Shortcuts help.
+Out of scope: resizable dock widths, per-board drawer height, touch/mobile layout, layout presets, new views,
+runner changes.
+Done when: J-F13 acceptance check passes — each dock collapses to an icon rail at its own
+edge and reopens from it (header and rail icons match SysDraw); the drawer hides and shows
+from its icon and resizes by dragging its top edge; the divider resizes and resets; drawer tabs reorder by mouse and keyboard;
+reopening a board restores its layout; every shortcut works and appears in help.
 ```
 
 ### SysDraw microservices pack (any time after M01)

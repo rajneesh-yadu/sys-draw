@@ -2,6 +2,7 @@
  * The JavaLab shell (platform layout, same as SysDraw):
  * projects | palette | centre (board tabs, code left / diagram right, bottom drawer) | inspector.
  */
+import { FolderTree, Shapes } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { useStore } from 'zustand';
 import {
@@ -129,6 +130,20 @@ function RightColumn({
   return <Inspector onError={onError} />;
 }
 
+/** Title of the right dock: it shows what RightColumn renders. */
+function rightColumnTitle(board: ReturnType<typeof activeBoard>): string {
+  if (board.problem && problemOf(board)) return 'LLD guide';
+  if (board.practice && ['learn', 'predict', 'debug', 'refactor'].includes(board.mode)) {
+    return 'Practice';
+  }
+  return 'Inspector';
+}
+
+const LEFT_SECTIONS = [
+  { label: 'Projects', icon: FolderTree },
+  { label: 'Palette', icon: Shapes },
+] as const;
+
 const NEXT_THEME: Record<ThemePref, ThemePref> = { system: 'light', light: 'dark', dark: 'system' };
 
 const SAVE_LABEL = {
@@ -195,6 +210,7 @@ export function AppShell({
   };
 
   const activeBoardId = useWorkspace((s) => s.activeBoardId);
+  const rightTitle = useWorkspace((s) => rightColumnTitle(activeBoard(s)));
   const activeMode = useWorkspace((s) => s.data.boards[s.activeBoardId]?.mode ?? 'sandbox');
   const workspace = useWorkspaceStore();
   const attempts = useStore(modeServices.progress, (s) => s.attempts);
@@ -301,6 +317,9 @@ export function AppShell({
               <Dock
                 side="left"
                 label="left panel"
+                title="Projects & Palette"
+                sections={LEFT_SECTIONS}
+                shortcut="Ctrl/⌘+Alt+←"
                 open={layout.leftOpen}
                 onToggle={(leftOpen) => layout.set({ leftOpen })}
               >
@@ -356,6 +375,16 @@ export function AppShell({
                         tab={drawerTab}
                         order={layout.order}
                         onReorder={(drawerOrder) => layout.set({ drawerOrder })}
+                        size={{
+                          heightPx: prefs.drawerHeightPx,
+                          maximized: prefs.drawerMaximized,
+                        }}
+                        onSize={(next) =>
+                          setPrefs({
+                            drawerHeightPx: next.heightPx,
+                            drawerMaximized: next.maximized,
+                          })
+                        }
                         onOpen={(drawerOpen) => setPrefs({ drawerOpen })}
                         onTab={showTab}
                         onError={setNotice}
@@ -365,6 +394,8 @@ export function AppShell({
                     <Dock
                       side="right"
                       label="right panel"
+                      title={rightTitle}
+                      shortcut="Ctrl/⌘+Alt+→"
                       open={layout.rightOpen}
                       onToggle={(rightOpen) => layout.set({ rightOpen })}
                     >

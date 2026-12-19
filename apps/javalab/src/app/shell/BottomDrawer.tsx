@@ -4,8 +4,9 @@
  * show the current step (J08). The Threads tab also offers recorded concurrency examples. Tests shows the
  * latest JUnit results (J10). Findings shows the design review of the board's code (J14).
  */
+import { Maximize2, Minimize2, PanelBottomClose, PanelBottomOpen } from 'lucide-react';
 import { SAMPLE_BOARD_NAME, SAMPLE_TRACE } from './sample-trace';
-import { useEffect, useMemo, useRef, useState, type PointerEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import {
   CollectionsView,
   ConsoleView,
@@ -22,6 +23,14 @@ import {
 import { stateAt, type TracePlayer } from '@/trace';
 import type { DrawerTab } from '../prefs';
 import { moveTab } from './layout';
+import {
+  DRAWER_MAX_HEIGHT,
+  DRAWER_MIN_HEIGHT,
+  clampDrawerHeight,
+  drawerBodyHeight,
+  resizeByKey,
+  type DrawerSize,
+} from './drawer-size';
 import { FindingsPanel } from './FindingsPanel';
 import {
   activeBoard,
@@ -63,11 +72,16 @@ export function BottomDrawer({
   tab,
   order,
   onReorder,
+  size = AUTO_SIZE,
+  onSize,
   onOpen,
   onTab,
   onError,
 }: {
   open: boolean;
+  /** Body height (drag the top edge up to grow it; J22b). Automatic until first resized. */
+  size?: DrawerSize;
+  onSize?: (size: DrawerSize) => void;
   tab: DrawerTab;
   /** Tab order (every tab once); dragging a tab or Mod+Shift+Left/Right changes it. */
   order: readonly DrawerTab[];
@@ -96,6 +110,12 @@ export function BottomDrawer({
   const worst = review.findings[0]?.severity;
 
   const tabs = useTabDrag(order, onReorder);
+  const resize = useDrawerResize(size, (next) => onSize?.(next));
+  const toggleMaximized = () => {
+    if (!open) onOpen(true);
+    onSize?.({ ...size, maximized: !size.maximized });
+  };
+  const maximized = open && size.maximized;
 
   const traceTab =
     tab === 'memory' ||
@@ -140,6 +160,30 @@ export function BottomDrawer({
       data-open={open}
       className="flex shrink-0 flex-col border-t border-slate-200 dark:border-slate-800"
     >
+      {open && (
+        <div
+          role="separator"
+          aria-orientation="horizontal"
+          aria-label="Resize bottom drawer"
+          aria-controls="drawer-body"
+          aria-valuemin={DRAWER_MIN_HEIGHT}
+          aria-valuemax={DRAWER_MAX_HEIGHT}
+          aria-valuenow={resize.valueNow()}
+          aria-valuetext={size.maximized ? 'Maximised' : `${resize.valueNow()} pixels`}
+          tabIndex={0}
+          data-testid="drawer-resize"
+          onPointerDown={resize.onPointerDown}
+          onPointerMove={resize.onPointerMove}
+          onPointerUp={resize.onPointerUp}
+          onPointerCancel={resize.onPointerUp}
+          onDoubleClick={toggleMaximized}
+          onKeyDown={resize.onKeyDown}
+          title="Drag up or down to resize (double-click to maximise)"
+          className="group -mt-1 flex h-2 cursor-row-resize touch-none select-none items-center justify-center focus-visible:outline-none"
+        >
+          <span className="h-1 w-10 rounded-full bg-slate-300 group-hover:bg-sky-400 group-focus-visible:bg-sky-500 dark:bg-slate-700" />
+        </div>
+      )}
       <div className="flex items-center gap-1 px-2 py-1">
         <div
           role="tablist"
@@ -189,11 +233,30 @@ export function BottomDrawer({
         </div>
         <button
           type="button"
-          className="ml-auto rounded px-2 py-0.5 text-xs text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-900"
+          data-testid="drawer-maximize"
+          onClick={toggleMaximized}
+          aria-pressed={maximized}
+          aria-label={maximized ? 'Restore bottom drawer size' : 'Maximise bottom drawer'}
+          title={maximized ? 'Restore size' : 'Maximise (more room for memory and sequence)'}
+          className="ml-auto rounded p-1 text-slate-600 hover:bg-slate-200 hover:text-slate-800 focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:outline-none dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-slate-100"
+        >
+          {maximized ? <Minimize2 size={14} aria-hidden /> : <Maximize2 size={14} aria-hidden />}
+        </button>
+        <button
+          type="button"
+          data-testid="drawer-toggle"
+          className=" rounded p-1 text-slate-600 hover:bg-slate-200 hover:text-slate-800 focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:outline-none dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-slate-100"
           aria-expanded={open}
+          aria-controls="drawer-body"
+          aria-label={open ? 'Hide bottom drawer' : 'Show bottom drawer'}
+          title={`${open ? 'Hide' : 'Show'} bottom drawer (Ctrl/⌘+J)`}
           onClick={() => onOpen(!open)}
         >
-          {open ? 'Hide' : 'Show'}
+          {open ? (
+            <PanelBottomClose size={14} aria-hidden />
+          ) : (
+            <PanelBottomOpen size={14} aria-hidden />
+          )}
         </button>
       </div>
       {open && player && (
@@ -206,8 +269,12 @@ export function BottomDrawer({
       {open && (
         <div
           role="tabpanel"
+          id="drawer-body"
+          ref={resize.body}
+          data-maximized={size.maximized ? 'true' : undefined}
+          style={{ height: drawerBodyHeight(size) }}
           aria-label={TABS[tab].label}
-          className={`${(player && (tab === 'memory' || tab === 'sequence' || tab === 'collections' || tab === 'threads')) || (!player && tab === 'threads') || tab === 'findings' ? 'h-72' : 'h-36'} overflow-auto px-3 py-2 text-xs text-slate-500`}
+          className={`${size.maximized || size.heightPx !== null ? '' : (player && (tab === 'memory' || tab === 'sequence' || tab === 'collections' || tab === 'threads')) || (!player && tab === 'threads') || tab === 'findings' ? 'h-72' : 'h-36'} min-h-0 overflow-auto px-3 py-2 text-xs text-slate-500`}
         >
           {player && traceTab ? (
             <TraceTab player={player} tab={tab} />
@@ -380,6 +447,47 @@ function useTabDrag(order: readonly DrawerTab[], onReorder: (order: DrawerTab[])
       swallowClick.current = false;
       e.preventDefault();
       e.stopPropagation();
+    },
+  };
+}
+
+const AUTO_SIZE: DrawerSize = { heightPx: null, maximized: false };
+
+/**
+ * Drag-to-resize for the drawer body (J22b, same as SysDraw's metrics drawer): dragging the top
+ * edge up grows the drawer and pushes the Coding | Workflow panes up; dragging down shrinks it.
+ * Focused, the edge takes ↑/↓, Page Up/Down, Home/End and Enter. The first resize starts from the
+ * body's measured (automatic) height.
+ */
+function useDrawerResize(size: DrawerSize, onSize: (size: DrawerSize) => void) {
+  const body = useRef<HTMLDivElement>(null);
+  const drag = useRef<{ startY: number; startH: number } | null>(null);
+  const measured = () =>
+    body.current?.getBoundingClientRect().height || size.heightPx || DRAWER_MIN_HEIGHT;
+  return {
+    body,
+    valueNow: () => Math.round(size.heightPx ?? measured()),
+    onPointerDown: (e: PointerEvent<HTMLDivElement>) => {
+      if (e.button !== 0) return;
+      e.preventDefault();
+      e.currentTarget.setPointerCapture?.(e.pointerId);
+      drag.current = { startY: e.clientY, startH: measured() };
+    },
+    onPointerMove: (e: PointerEvent<HTMLDivElement>) => {
+      const d = drag.current;
+      if (!d) return;
+      // Dragging up (smaller clientY) grows the drawer.
+      onSize({ heightPx: clampDrawerHeight(d.startH + (d.startY - e.clientY)), maximized: false });
+    },
+    onPointerUp: (e: PointerEvent<HTMLDivElement>) => {
+      drag.current = null;
+      e.currentTarget.releasePointerCapture?.(e.pointerId);
+    },
+    onKeyDown: (e: KeyboardEvent<HTMLDivElement>) => {
+      const next = resizeByKey(e.key, size, measured());
+      if (!next) return;
+      e.preventDefault();
+      onSize(next);
     },
   };
 }

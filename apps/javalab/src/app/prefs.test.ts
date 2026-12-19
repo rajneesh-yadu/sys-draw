@@ -11,6 +11,17 @@ describe('UI prefs', () => {
       }),
     ).toEqual({ ...DEFAULT_PREFS, theme: 'dark', drawerOpen: false });
   });
+  it('keeps a valid drawer size and drops a broken one', () => {
+    const load = (v: object) => loadPrefs({ getItem: () => JSON.stringify(v) });
+    expect(load({ drawerHeightPx: 320, drawerMaximized: true })).toMatchObject({
+      drawerHeightPx: 320,
+      drawerMaximized: true,
+    });
+    expect(load({ drawerHeightPx: 'tall', drawerMaximized: 1 })).toMatchObject({
+      drawerHeightPx: null,
+      drawerMaximized: false,
+    });
+  });
   it('saves under javalab.ui', () => {
     const saved: Record<string, string> = {};
     savePrefs({ ...DEFAULT_PREFS, palette: 'lld' }, { setItem: (k, v) => (saved[k] = v) });

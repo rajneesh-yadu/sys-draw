@@ -28,7 +28,7 @@ Composition root: wires every module into the running app. May import any module
 - `routes.ts` — `/javalab/board/<id>` URLs (`basePath`, `boardIdFromPath`, `boardPath`).
 - Layout (J22): board field `shell` + store action `setShellLayout(boardId, patch)`;
   `shell/layout.ts` (`useShellLayout`, `clampSplit`, `moveTab`, `normalizeOrder`),
-  `shell/Dock.tsx` (collapsible side dock), `shell/SplitPane.tsx` (Coding | Workflow divider),
+  `shell/Dock.tsx` (collapsible side dock: SysDraw-style header + icon rail), `shell/SplitPane.tsx` (Coding | Workflow divider),
   drag-to-reorder tabs in `shell/BottomDrawer.tsx`; layout shortcuts in `shell/shortcuts.ts` /
   `GlobalShortcuts.tsx`.
 - `prefs.ts` — per-device UI prefs in localStorage `javalab.ui` (theme, drawer, palette section).

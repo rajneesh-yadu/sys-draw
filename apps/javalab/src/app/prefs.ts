@@ -11,6 +11,9 @@ export interface UiPrefs {
   theme: ThemePref;
   drawerOpen: boolean;
   drawerTab: DrawerTab;
+  /** Drawer body height after a resize (px); null = automatic per-tab height (J22b). */
+  drawerHeightPx: number | null;
+  drawerMaximized: boolean;
   palette: PaletteSection;
 }
 
@@ -19,6 +22,8 @@ export const DEFAULT_PREFS: UiPrefs = {
   theme: 'system',
   drawerOpen: true,
   drawerTab: 'console',
+  drawerHeightPx: null,
+  drawerMaximized: false,
   palette: 'sandbox',
 };
 
@@ -39,6 +44,14 @@ export function loadPrefs(
     theme: oneOf(['system', 'light', 'dark'], raw.theme, DEFAULT_PREFS.theme),
     drawerOpen: typeof raw.drawerOpen === 'boolean' ? raw.drawerOpen : DEFAULT_PREFS.drawerOpen,
     drawerTab: oneOf(DRAWER_TABS, raw.drawerTab, DEFAULT_PREFS.drawerTab),
+    drawerHeightPx:
+      typeof raw.drawerHeightPx === 'number' && Number.isFinite(raw.drawerHeightPx)
+        ? raw.drawerHeightPx
+        : DEFAULT_PREFS.drawerHeightPx,
+    drawerMaximized:
+      typeof raw.drawerMaximized === 'boolean'
+        ? raw.drawerMaximized
+        : DEFAULT_PREFS.drawerMaximized,
     palette: oneOf(PALETTE_SECTIONS, raw.palette, DEFAULT_PREFS.palette),
   };
 }

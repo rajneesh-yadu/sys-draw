@@ -34,10 +34,12 @@ Saved **per board** in the board's optional `shell` field (`ShellLayoutSchema`, 
 bad value falls back to its default). Not undoable; autosaved with the board. Code:
 `app/shell/layout.ts` (rules + `useShellLayout`), `Dock.tsx`, `SplitPane.tsx`, `BottomDrawer.tsx`.
 
-- **Side docks.** Left = projects + palette, right = inspector / LLD guide / practice panel. Each
-  has a thin strip on its inner edge (chevron) that collapses it toward its own screen edge; the
-  centre takes the freed width and the same strip, now at the edge, reopens it. Collapsed content
-  stays mounted, so panel state is kept. Fields `leftOpen` / `rightOpen` (default open). Dock
+- **Side docks.** Left = projects + palette, right = inspector / LLD guide / practice panel. Same
+  design as SysDraw: open, a panel header shows the title and a hide icon (PanelLeftClose /
+  PanelRightClose); collapsed, the dock becomes a 40 px rail at its own screen edge with a show icon
+  (PanelLeftOpen / PanelRightOpen), one icon per section (FolderTree = Projects, Shapes = Palette,
+  each reopens the dock) and the title written vertically. The centre takes the freed width.
+  Collapsed content stays mounted, so panel state is kept; focus moves to the counterpart button. Fields `leftOpen` / `rightOpen` (default open). Dock
   widths are fixed (no dock resizing in J22), so reopening restores the same width.
 - **Coding | Workflow split.** `role="separator"` divider: drag with the mouse (live, saved on
   release), arrow keys (5% steps) or double-click / Home to restore 50%. Field `split` = Coding
@@ -45,7 +47,14 @@ bad value falls back to its default). Not undoable; autosaved with the board. Co
 - **Drawer tabs.** All seven tabs reorder by dragging (5 px threshold; the click that ends a drag
   is swallowed so the tab is not activated; text selection is suppressed) or with the keyboard.
   Fields `drawerOrder` (completed with missing tabs when read) and `drawerTab` (the tab shown on
-  this board; the device pref is the fallback). Open/closed state of the drawer stays per device.
+  this board; the device pref is the fallback). Open/closed state of the drawer stays per device; it is toggled by a PanelBottomClose /
+  PanelBottomOpen icon button at the right of the tab strip (or Ctrl/⌘+J).
+- **Drawer height (J22b).** Same as SysDraw's metrics drawer: the drawer's top edge is a
+  `role="separator"` handle. Drag up to grow it (the Coding | Workflow panes shrink), down to
+  shrink it; focused, ↑/↓ (24 px), Page Up/Down (120 px), Home (minimum), End (maximise) and Enter
+  (toggle). Double-click or the Maximize2 / Minimize2 button maximises (the body takes all but
+  `16rem` of the window). Until first resized the height is automatic per tab. Stored per device
+  in the UI prefs (`drawerHeightPx`, `drawerMaximized`); helpers in `app/shell/drawer-size.ts`.
 - **Shortcuts** (all ignored in text fields and dialogs, listed in the Shortcuts help): Ctrl/⌘+\
   both docks (closes both if either is open, else opens both), Ctrl/⌘+Alt+←/→ left / right dock,
   Ctrl/⌘+Alt+↑/↓ give Coding / Workflow 5% more, Ctrl/⌘+Alt+0 default split, Ctrl/⌘+Shift+←/→

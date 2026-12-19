@@ -79,22 +79,52 @@ function fakeGeometry() {
 }
 
 describe('side docks', () => {
-  it('collapse toward their own edge and reopen from the same strip', async () => {
+  it('collapse to an icon rail at their own edge and reopen from it', async () => {
     await start('layout-docks');
     expect(dock('left')).toHaveAttribute('data-open', 'true');
-    fireEvent.click(screen.getByRole('button', { name: 'Collapse left panel' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Hide left panel' }));
     expect(dock('left')).toHaveAttribute('data-open', 'false');
     expect(dock('right')).toHaveAttribute('data-open', 'true'); // independent
-    // content stays mounted (state survives); the strip becomes the reopen control
+    // content stays mounted (state survives); the rail at the edge reopens it
     expect(within(dock('left')).getByTestId('projects-panel')).toBeInTheDocument();
-    const reopen = screen.getByRole('button', { name: 'Open left panel' });
+    const reopen = screen.getByRole('button', { name: 'Show left panel' });
     expect(reopen).toHaveAttribute('aria-expanded', 'false');
     fireEvent.click(reopen);
     expect(dock('left')).toHaveAttribute('data-open', 'true');
 
-    fireEvent.click(screen.getByRole('button', { name: 'Collapse right panel' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Hide right panel' }));
     expect(dock('right')).toHaveAttribute('data-open', 'false');
     expect(dock('left')).toHaveAttribute('data-open', 'true');
+  });
+
+  it('collapsed docks show a SysDraw-style rail with section icons and a vertical title', async () => {
+    await start('layout-rail');
+    expect(screen.queryByTestId('dock-rail-left')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Hide left panel' }));
+    const rail = within(screen.getByTestId('dock-rail-left'));
+    expect(rail.getByText('Projects & Palette')).toBeInTheDocument();
+    fireEvent.click(rail.getByRole('button', { name: 'Show Palette' }));
+    expect(dock('left')).toHaveAttribute('data-open', 'true');
+    expect(screen.queryByTestId('dock-rail-left')).toBeNull();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Hide right panel' }));
+    expect(
+      within(screen.getByTestId('dock-rail-right')).getByText('Inspector'),
+    ).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Show right panel' }));
+    expect(dock('right')).toHaveAttribute('data-open', 'true');
+  });
+
+  it('the bottom drawer hides and shows from an icon button', async () => {
+    await start('layout-drawer-icon');
+    const drawer = screen.getByTestId('bottom-drawer');
+    const wasOpen = drawer.getAttribute('data-open') === 'true';
+    const toggle = screen.getByTestId('drawer-toggle');
+    expect(toggle).toHaveAccessibleName(wasOpen ? 'Hide bottom drawer' : 'Show bottom drawer');
+    fireEvent.click(toggle);
+    expect(drawer).toHaveAttribute('data-open', String(!wasOpen));
+    expect(toggle).toHaveAccessibleName(wasOpen ? 'Show bottom drawer' : 'Hide bottom drawer');
+    expect(toggle).toHaveAttribute('aria-expanded', String(!wasOpen));
   });
 
   it('shortcuts: Ctrl+Alt+Left / Right per dock, Ctrl+\\ for both', async () => {
@@ -234,11 +264,38 @@ describe('drawer tabs', () => {
   });
 });
 
+describe('bottom drawer resize', () => {
+  it('drags up to grow, takes keys, maximises, and keeps its size after a reload', async () => {
+    const stop = await start('layout-drawer-resize');
+    const handle = () => screen.getByRole('separator', { name: 'Resize bottom drawer' });
+    const body = () => document.getElementById('drawer-body')!;
+    // jsdom has no layout: the automatic body is "96 px" tall when the drag starts
+    fireEvent.pointerDown(handle(), { button: 0, clientY: 500, pointerId: 1 });
+    fireEvent.pointerMove(handle(), { clientY: 300, pointerId: 1 }); // 200 px up
+    fireEvent.pointerUp(handle(), { pointerId: 1 });
+    expect(handle()).toHaveAttribute('aria-valuenow', '296');
+    expect(body().style.height).toBe('min(296px, calc(100dvh - 16rem))');
+
+    fireEvent.keyDown(handle(), { key: 'ArrowDown' });
+    expect(handle()).toHaveAttribute('aria-valuenow', '272');
+
+    fireEvent.doubleClick(handle());
+    expect(body()).toHaveAttribute('data-maximized', 'true');
+    expect(screen.getByTestId('drawer-maximize')).toHaveAttribute('aria-pressed', 'true');
+    fireEvent.click(screen.getByRole('button', { name: 'Restore bottom drawer size' }));
+    expect(body()).not.toHaveAttribute('data-maximized');
+
+    stop();
+    await start('layout-drawer-resize'); // drawer size is a device pref (localStorage)
+    expect(handle()).toHaveAttribute('aria-valuenow', '272');
+  });
+});
+
 describe('persistence', () => {
   it('reopening the board restores docks, split, tab order and the selected tab', async () => {
     const stop = await start('layout-persist');
     fakeGeometry();
-    fireEvent.click(screen.getByRole('button', { name: 'Collapse right panel' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Hide right panel' }));
     await press('ArrowUp', ctrlAlt, document.body);
     await press('ArrowUp', ctrlAlt, document.body); // 60
     act(() => drawerTab('Findings').focus());
@@ -259,7 +316,7 @@ describe('persistence', () => {
 
   it('another board keeps its own layout', async () => {
     await start('layout-per-board');
-    fireEvent.click(screen.getByRole('button', { name: 'Collapse left panel' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Hide left panel' }));
     await press('ArrowUp', ctrlAlt, document.body);
     expect(percent()).toBe(55);
     fireEvent.click(screen.getByRole('button', { name: /new code board/i }));
