@@ -7,19 +7,39 @@
 /* The theme is a class on <html> (platform ui theme), not only the OS setting. */
 @custom-variant dark (&:where(.dark, .dark *));
 
-html,
-body,
-#root {
-  height: 100%;
+/* Shared Algokram Architectural Studio tokens (palette, typography, scrollbars, motion). */
+@import '../../../../packages/platform/src/ui/tokens.css';
+
+/* Refined React Flow controls inside the UML diagram pane (matching SysDraw). */
+.react-flow {
+  background-color: var(--bg-page);
 }
 
-body {
-  margin: 0;
-  font-family:
-    ui-sans-serif,
-    system-ui,
-    -apple-system,
-    sans-serif;
+.react-flow__controls {
+  border-radius: 0.75rem;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.react-flow__controls-button {
+  background: var(--bg-elevated) !important;
+  color: var(--text-secondary) !important;
+  border-bottom-color: var(--border-hairline) !important;
+  transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out);
+}
+
+.react-flow__controls-button:hover {
+  background: var(--bg-surface) !important;
+  color: var(--text-primary) !important;
+}
+
+.react-flow__attribution {
+  background: transparent !important;
+}
+.react-flow__attribution a {
+  color: var(--text-muted);
 }
 
 /* Collection renderers (views/collections): one-shot highlight of a value that changed this step. */

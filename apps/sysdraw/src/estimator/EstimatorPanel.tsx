@@ -35,9 +35,9 @@ export interface EstimatorProps {
 // ---------- UI ----------
 
 const inputClass =
-  'w-full rounded border border-slate-300 bg-white px-2 py-1 text-sm tabular-nums aria-[invalid=true]:border-red-500 dark:border-slate-700 dark:bg-slate-950';
+  'w-full rounded-md border border-[var(--border-strong)] bg-[var(--bg-page)] px-2.5 py-1 text-sm text-[var(--text-primary)] tabular-nums aria-[invalid=true]:border-[var(--status-danger)] focus-visible:border-[var(--accent)] focus-visible:outline-none';
 const buttonClass =
-  'inline-flex items-center gap-1 rounded border border-slate-300 px-2 py-1 text-xs text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800';
+  'inline-flex h-8 items-center gap-1.5 rounded-md px-2 text-xs font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-surface)] hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-[var(--accent)] transition-[background-color,color] duration-150 cursor-pointer';
 
 function Field({
   label,

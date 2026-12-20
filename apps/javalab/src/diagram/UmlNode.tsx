@@ -34,9 +34,9 @@ const HIDDEN_HANDLE = '!pointer-events-none !h-px !w-px !min-h-0 !min-w-0 !borde
 
 /** Shown while a relationship drag is in progress: covers the box so a drop anywhere connects. */
 const DROP_HANDLE =
-  '!left-0 !top-0 !h-full !w-full !min-h-0 !min-w-0 !translate-x-0 !translate-y-0 !transform-none !rounded !border-2 !border-dashed !border-indigo-400 !bg-indigo-200/20';
+  '!left-0 !top-0 !h-full !w-full !min-h-0 !min-w-0 !translate-x-0 !translate-y-0 !transform-none !rounded-xl !border-2 !border-dashed !border-[var(--accent)] !bg-[var(--accent-tint)]/50';
 const DRAW_HANDLE =
-  '!h-3 !w-3 !border-2 !border-white !bg-indigo-500 opacity-0 transition-opacity group-hover/box:opacity-100 focus:opacity-100 dark:!border-slate-900';
+  '!h-3 !w-3 !border-2 !border-[var(--bg-elevated)] !bg-[var(--accent)] opacity-0 transition-opacity group-hover/box:opacity-100 focus:opacity-100';
 
 function Row({
   m,
@@ -63,11 +63,11 @@ function Row({
           e.stopPropagation();
           onReveal(file, m.range);
         }}
-        className={`flex w-full gap-1 truncate px-2 text-left leading-[17px] hover:bg-slate-100 dark:hover:bg-slate-800 ${
-          active ? 'bg-amber-100 dark:bg-amber-900/50' : ''
+        className={`flex w-full gap-1 truncate px-2.5 text-left leading-[18px] hover:bg-[var(--bg-surface)] cursor-pointer ${
+          active ? 'bg-[var(--status-warn-bg)] font-medium text-[var(--text-primary)]' : ''
         }`}
       >
-        <span aria-hidden className="w-2.5 shrink-0 text-slate-500 dark:text-slate-400">
+        <span aria-hidden className="w-2.5 shrink-0 text-[var(--text-muted)]">
           {m.symbol}
         </span>
         <span
@@ -114,7 +114,7 @@ function Section({
   return (
     <ul
       aria-label={`${box.name} ${name}`}
-      className="min-h-[25px] border-t border-slate-300 py-1 dark:border-slate-600"
+      className="min-h-[25px] border-t border-[var(--border-hairline)] py-1"
     >
       {members.map((m) => (
         <Row
@@ -152,14 +152,14 @@ function UmlNodeView({ data, selected }: NodeProps<UmlFlowNode>) {
       data-highlight={lit || undefined}
       data-role={role?.role}
       style={{ minWidth: BOX_MIN_WIDTH, maxWidth: BOX_MAX_WIDTH }}
-      className={`group/box relative rounded border bg-white font-mono text-[11px] text-slate-800 shadow-sm dark:bg-slate-900 dark:text-slate-100 ${
+      className={`group/box relative rounded-xl border bg-[var(--bg-elevated)] font-mono text-[11px] text-[var(--text-primary)] shadow-[var(--shadow-sm)] transition-[box-shadow,border-color] duration-150 ${
         lit
-          ? 'border-amber-500 ring-2 ring-amber-300 dark:ring-amber-700'
+          ? 'border-[var(--status-warn)] ring-2 ring-[var(--status-warn)]/40'
           : tone
             ? tone.box
             : selected
-              ? 'border-indigo-500 ring-2 ring-indigo-300 dark:ring-indigo-700'
-              : 'border-slate-400 dark:border-slate-600'
+              ? 'border-[var(--accent)] ring-2 ring-[var(--accent)]/35'
+              : 'border-[var(--border-strong)]'
       } ${role === null ? 'opacity-50' : ''}`}
     >
       {role && tone && (
@@ -205,14 +205,14 @@ function UmlNodeView({ data, selected }: NodeProps<UmlFlowNode>) {
         <Handle type="target" id="drop" position={Position.Top} className={DROP_HANDLE} />
       )}
       <div
-        className={`relative flex flex-col items-center px-6 py-1.5 ${
+        className={`relative flex flex-col items-center px-6 py-2 ${
           box.kind === 'interface'
-            ? 'bg-sky-50 dark:bg-sky-950/40'
-            : 'bg-slate-50 dark:bg-slate-800/60'
-        } rounded-t`}
+            ? 'bg-[var(--accent-tint)]'
+            : 'bg-[var(--bg-surface)]'
+        } rounded-t-[11px]`}
       >
         {box.stereotype && (
-          <span data-testid="uml-stereotype" className="text-[10px] leading-[13px] text-slate-500">
+          <span data-testid="uml-stereotype" className="text-[10px] leading-[13px] text-[var(--text-muted)]">
             «{box.stereotype}»
           </span>
         )}
@@ -297,9 +297,9 @@ function PackageNodeView({ data, width, height }: NodeProps<PackageFlowNode>) {
     <div
       data-testid={`uml-package-${data.pkg}`}
       style={{ width, height }}
-      className="pointer-events-none rounded-md border border-dashed border-slate-400 bg-slate-100/40 dark:border-slate-600 dark:bg-slate-800/20"
+      className="pointer-events-none rounded-xl border border-dashed border-[var(--border-strong)] bg-[var(--bg-surface)]/45"
     >
-      <span className="absolute -top-px left-2 -translate-y-full rounded-t border border-b-0 border-dashed border-slate-400 bg-slate-100 px-2 font-mono text-[10px] text-slate-600 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-300">
+      <span className="absolute -top-px left-2.5 -translate-y-full rounded-t-md border border-b-0 border-dashed border-[var(--border-strong)] bg-[var(--bg-surface)] px-2 py-0.5 font-mono text-[10px] text-[var(--text-muted)]">
         {data.pkg}
       </span>
     </div>

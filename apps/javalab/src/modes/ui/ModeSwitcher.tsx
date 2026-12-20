@@ -13,14 +13,14 @@ export function ModeSwitcher({
 }) {
   const active = modes.find((m) => m.id === current);
   return (
-    <label className="flex items-center gap-1.5 text-xs" title={active?.description}>
-      <span className="text-slate-500">Mode</span>
+    <label className="flex items-center gap-1.5 text-xs text-[var(--text-muted)]" title={active?.description}>
+      <span className="hidden xl:inline">Mode</span>
       <select
         aria-label="Mode"
         data-testid="mode-switcher"
         value={current}
         onChange={(e) => onPick(e.target.value as ModeId)}
-        className="rounded border border-slate-300 bg-white px-1.5 py-0.5 dark:border-slate-700 dark:bg-slate-900"
+        className="h-8 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-page)] px-2 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)] focus-visible:border-[var(--accent)] focus-visible:outline-none transition-[border-color] duration-150 cursor-pointer"
       >
         {modes.map((m) => (
           <option key={m.id} value={m.id} title={m.description}>

@@ -1,13 +1,13 @@
-/** UI kit: shared Tailwind class strings for buttons, fields, titles and banners. */
+/** UI kit: shared Tailwind class strings bound to Algokram Architectural Studio tokens. */
 export const button =
-  'inline-flex items-center gap-1 rounded border border-slate-300 px-2 py-1 text-xs text-slate-700 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800';
+  'inline-flex items-center gap-1.5 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-elevated)] px-2.5 py-1 text-xs font-medium text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface)] hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-45 transition-[background-color,border-color,color] duration-150 cursor-pointer';
 export const primary =
-  'inline-flex items-center gap-1 rounded bg-indigo-600 px-2 py-1 text-xs font-medium text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50';
+  'inline-flex items-center gap-1.5 rounded-md bg-[var(--accent)] px-2.5 py-1 text-xs font-medium text-white hover:bg-[var(--accent-hover)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-45 transition-[background-color,opacity] duration-150 cursor-pointer';
 export const sectionTitle =
-  'text-xs font-semibold tracking-wide text-slate-500 dark:text-slate-400 uppercase';
+  'text-xs font-semibold tracking-[-0.01em] text-[var(--text-primary)]';
 export const field =
-  'w-full rounded border border-slate-300 bg-white px-2 py-1 text-xs dark:border-slate-700 dark:bg-slate-900';
-export const okText = 'text-emerald-700 dark:text-emerald-400';
-export const badText = 'text-red-700 dark:text-red-400';
+  'w-full rounded-md border border-[var(--border-strong)] bg-[var(--bg-page)] px-2.5 py-1 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus-visible:border-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-[var(--accent)]/30 transition-[border-color] duration-150';
+export const okText = 'text-[var(--status-ok)]';
+export const badText = 'text-[var(--status-danger)]';
 export const banner =
-  'rounded border border-emerald-300 bg-emerald-50 px-2 py-1.5 text-xs text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950 dark:text-emerald-100';
+  'rounded-lg border border-[var(--status-ok-border)] bg-[var(--status-ok-bg)] px-2.5 py-1.5 text-xs text-[var(--status-ok)]';

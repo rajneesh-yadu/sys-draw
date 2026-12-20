@@ -96,8 +96,8 @@ export function SchemaForm({
       >
         {sections.includes('basic') && model.basic.map((f) => <Field key={f.key} field={f} />)}
         {sections.includes('advanced') && model.advanced.length > 0 && (
-          <details className="group rounded border border-slate-200 dark:border-slate-700">
-            <summary className="cursor-pointer px-2 py-1.5 text-xs font-semibold tracking-wide text-slate-500 dark:text-slate-400 uppercase select-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:outline-none">
+          <details className="group rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)]/40">
+            <summary className="cursor-pointer px-2.5 py-1.5 text-xs font-semibold text-[var(--text-secondary)] select-none focus-visible:outline-2 focus-visible:outline-[var(--accent)]">
               Advanced ({model.advanced.length})
             </summary>
             <div className="space-y-3 px-2 pt-1 pb-2">
@@ -115,9 +115,9 @@ export function SchemaForm({
 // ---------- Field widgets ----------
 
 const inputCls =
-  'w-full rounded border border-slate-300 bg-white px-2 py-1 text-sm text-slate-900 focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:outline-none aria-[invalid=true]:border-red-500 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100';
+  'w-full rounded-md border border-[var(--border-strong)] bg-[var(--bg-page)] px-2.5 py-1 text-xs text-[var(--text-primary)] tabular-nums focus-visible:border-[var(--accent)] focus-visible:outline-2 focus-visible:outline-[var(--accent)]/30 aria-[invalid=true]:border-[var(--status-danger)] transition-[border-color] duration-150';
 const smallBtn =
-  'rounded px-1.5 py-0.5 text-xs text-slate-600 hover:bg-slate-100 focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:outline-none dark:text-slate-300 dark:hover:bg-slate-800';
+  'rounded-md px-1.5 py-0.5 text-xs text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-[var(--accent)] transition-colors duration-150 cursor-pointer';
 
 function useFieldIds(path: (string | number)[]) {
   const { idBase } = useForm();

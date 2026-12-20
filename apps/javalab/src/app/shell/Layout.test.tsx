@@ -142,6 +142,16 @@ describe('side docks', () => {
     await press('\\', { ctrlKey: true }, document.body);
     expect(dock('left')).toHaveAttribute('data-open', 'false');
     expect(dock('right')).toHaveAttribute('data-open', 'false');
+
+    // unified sidebar shortcuts: Ctrl+B / [ for left, Ctrl+. / ] for right
+    await press('b', { ctrlKey: true, code: 'KeyB' }, document.body);
+    expect(dock('left')).toHaveAttribute('data-open', 'true');
+    await press('[', { code: 'BracketLeft' }, document.body);
+    expect(dock('left')).toHaveAttribute('data-open', 'false');
+    await press('.', { ctrlKey: true, code: 'Period' }, document.body);
+    expect(dock('right')).toHaveAttribute('data-open', 'true');
+    await press(']', { code: 'BracketRight' }, document.body);
+    expect(dock('right')).toHaveAttribute('data-open', 'false');
   });
 
   it('layout shortcuts are ignored in text fields and dialogs', async () => {

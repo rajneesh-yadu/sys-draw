@@ -17,7 +17,7 @@ import {
 } from '../workspace';
 
 const BUTTON =
-  'rounded border px-2 py-0.5 text-xs font-medium disabled:cursor-not-allowed disabled:opacity-40';
+  'rounded-md border px-2.5 py-1 text-xs font-medium disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-[var(--accent)] transition-[background-color,border-color,color] duration-150 cursor-pointer';
 
 function Elapsed({ since }: { since: number }) {
   const [now, setNow] = useState(() => Date.now());
@@ -39,22 +39,22 @@ export function RunBar({ onResult }: { onResult: (tab: DrawerTab) => void }) {
   const mains = run?.mainClasses ?? [];
   const tone =
     run?.phase === 'compile-error' || run?.phase === 'failed'
-      ? 'text-red-700 dark:text-red-400'
+      ? 'text-[var(--status-danger)]'
       : run?.phase === 'offline'
-        ? 'text-amber-700 dark:text-amber-400'
-        : 'text-slate-500';
+        ? 'text-[var(--status-warn)]'
+        : 'text-[var(--text-muted)]';
 
   return (
     <div
       data-testid="run-bar"
-      className="flex shrink-0 items-center gap-2 border-b border-slate-200 px-2 py-1 dark:border-slate-800"
+      className="flex shrink-0 items-center gap-1.5 border-b border-[var(--border-hairline)] bg-[var(--bg-elevated)] px-3 py-1.5"
     >
       <button
         type="button"
         disabled={busy}
         onClick={() => start(board.id, 'run')}
-        title="Run main and show the output (Console)"
-        className={`${BUTTON} border-emerald-700 bg-emerald-700 text-white hover:bg-emerald-800`}
+        title="Run main and show the output (Console · Ctrl/⌘+Enter)"
+        className={`${BUTTON} border-[var(--accent)] bg-[var(--accent)] text-white hover:bg-[var(--accent-hover)]`}
       >
         ▶ Run
       </button>
@@ -62,8 +62,8 @@ export function RunBar({ onResult }: { onResult: (tab: DrawerTab) => void }) {
         type="button"
         disabled={busy}
         onClick={() => start(board.id, 'trace')}
-        title="Run main and record every step to replay it (Memory)"
-        className={`${BUTTON} border-slate-300 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800`}
+        title="Run main and record every step to replay it (Memory · Ctrl/⌘+Shift+Enter)"
+        className={`${BUTTON} border-[var(--border-hairline)] bg-[var(--bg-page)] text-[var(--text-primary)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface)]`}
       >
         Trace
       </button>
@@ -73,10 +73,10 @@ export function RunBar({ onResult }: { onResult: (tab: DrawerTab) => void }) {
         onClick={() => start(board.id, 'test')}
         title={
           hasTests
-            ? 'Run the JUnit 5 tests on this board'
+            ? 'Run the JUnit 5 tests on this board (Ctrl/⌘+Alt+Enter)'
             : 'Add a JUnit test (a file ending in Test.java)'
         }
-        className={`${BUTTON} border-slate-300 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800`}
+        className={`${BUTTON} border-[var(--border-hairline)] bg-[var(--bg-page)] text-[var(--text-primary)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface)]`}
       >
         Test
       </button>
@@ -84,13 +84,13 @@ export function RunBar({ onResult }: { onResult: (tab: DrawerTab) => void }) {
         <button
           type="button"
           onClick={() => services.runs.getState().cancel(board.id, Date.now())}
-          className={`${BUTTON} border-red-300 text-red-700 hover:bg-red-50 dark:border-red-800 dark:text-red-400 dark:hover:bg-red-950`}
+          className={`${BUTTON} border-[var(--status-danger-border)] bg-[var(--status-danger-bg)] text-[var(--status-danger)]`}
         >
           Cancel
         </button>
       )}
       {mains.length > 1 && (
-        <label className="flex items-center gap-1 text-xs text-slate-500">
+        <label className="flex items-center gap-1.5 text-xs text-[var(--text-muted)]">
           main
           <select
             aria-label="Main class"
@@ -99,7 +99,7 @@ export function RunBar({ onResult }: { onResult: (tab: DrawerTab) => void }) {
             }
             disabled={busy}
             onChange={(e) => services.runs.getState().chooseMain(board.id, e.target.value)}
-            className="rounded border border-slate-300 bg-transparent px-1 text-xs dark:border-slate-700"
+            className="rounded-md border border-[var(--border-strong)] bg-[var(--bg-page)] px-1.5 py-0.5 text-xs text-[var(--text-primary)]"
           >
             {mains.map((m) => (
               <option key={m} value={m}>

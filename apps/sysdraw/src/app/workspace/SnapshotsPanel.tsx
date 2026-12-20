@@ -32,9 +32,9 @@ export function SnapshotsButton() {
         aria-expanded={open}
         aria-haspopup="dialog"
         onClick={() => setOpen((o) => !o)}
-        className="flex items-center gap-1 rounded px-2 py-0.5 text-xs text-slate-600 hover:bg-slate-200 focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:outline-none dark:text-slate-300 dark:hover:bg-slate-700"
+        className="flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-[var(--accent)] transition-[background-color,color] duration-150 cursor-pointer"
       >
-        <History size={14} aria-hidden />
+        <History size={13} aria-hidden />
         Snapshots{count > 0 ? ` (${count})` : ''}
       </button>
       {open && (
@@ -47,7 +47,7 @@ export function SnapshotsButton() {
               setOpen(false);
             }
           }}
-          className="absolute top-full right-0 z-50 mt-1 w-80 rounded-md border border-slate-200 bg-white p-2 text-sm shadow-lg dark:border-slate-700 dark:bg-slate-800"
+          className="absolute top-full right-0 z-50 mt-1.5 w-80 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] p-2.5 text-xs shadow-[var(--shadow-md)]"
         >
           <SnapshotsPanel />
         </div>
@@ -89,11 +89,11 @@ export function SnapshotsPanel() {
           autoFocus
           onChange={(e) => setLabel(e.target.value)}
           onKeyDown={(e) => e.stopPropagation()}
-          className="min-w-0 flex-1 rounded border border-slate-300 bg-white px-2 py-0.5 text-sm dark:border-slate-600 dark:bg-slate-900"
+          className="min-w-0 flex-1 rounded-md border border-[var(--border-strong)] bg-[var(--bg-page)] px-2 py-1 text-xs text-[var(--text-primary)]"
         />
         <button
           type="submit"
-          className="rounded bg-sky-600 px-2 py-0.5 text-xs font-medium text-white hover:bg-sky-700"
+          className="rounded-md bg-[var(--accent)] px-2.5 py-1 text-xs font-medium text-white hover:bg-[var(--accent-hover)] cursor-pointer"
         >
           Save snapshot
         </button>

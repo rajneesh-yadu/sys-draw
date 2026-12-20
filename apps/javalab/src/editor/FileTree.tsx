@@ -101,10 +101,10 @@ export function FileTree(props: FileTreeProps) {
             role="treeitem"
             aria-selected={file.path === activePath}
             aria-label={file.path}
-            className={`group flex items-center gap-1 rounded ${
+            className={`group flex items-center gap-1 rounded-md px-1 transition-colors duration-150 ${
               file.path === activePath
-                ? 'bg-slate-200 dark:bg-slate-800'
-                : 'hover:bg-slate-100 dark:hover:bg-slate-900'
+                ? 'bg-[var(--accent-tint)] font-medium text-[var(--accent)]'
+                : 'text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]'
             }`}
             style={{ paddingLeft: depth * 10 }}
           >
@@ -152,13 +152,13 @@ export function FileTree(props: FileTreeProps) {
   return (
     <nav
       aria-label="Files"
-      className="flex w-40 shrink-0 flex-col overflow-auto border-r border-slate-200 p-1 text-[11px] dark:border-slate-800"
+      className="flex w-44 shrink-0 flex-col overflow-auto border-r border-[var(--border-hairline)] bg-[var(--bg-surface)] p-2 text-[11px]"
     >
-      <div className="mb-1 flex items-center justify-between">
+      <div className="mb-1.5 flex items-center justify-between px-1">
         <span className={uiClasses.sectionTitle}>Files</span>
         <button
           type="button"
-          className="rounded px-1 text-slate-500 hover:bg-slate-200 dark:hover:bg-slate-800"
+          className="inline-flex h-5 w-5 items-center justify-center rounded-md text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] cursor-pointer"
           aria-label="New file"
           title='New file — type "Name" or "pkg/Name" (packages become folders)'
           onClick={() => setEditing({ kind: 'add', folder: '' })}

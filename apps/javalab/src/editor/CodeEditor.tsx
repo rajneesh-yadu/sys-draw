@@ -150,8 +150,8 @@ export function CodeEditor(props: CodeEditorProps) {
         }}
         onError={props.onError}
       />
-      <div className="flex min-h-0 min-w-0 flex-1 flex-col">
-        <div className="flex items-center border-b border-slate-200 dark:border-slate-800">
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col bg-[var(--bg-elevated)]">
+        <div className="flex items-center border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]">
           <div
             role="tablist"
             aria-label="Open files"
@@ -167,10 +167,10 @@ export function CodeEditor(props: CodeEditorProps) {
             {open.map((p) => (
               <div
                 key={p}
-                className={`group flex items-center gap-1 px-2 py-0.5 font-mono text-[11px] ${
+                className={`group flex items-center gap-1.5 border-r border-[var(--border-hairline)] px-2.5 py-1.5 font-mono text-[11px] transition-colors duration-150 ${
                   p === active
-                    ? 'bg-slate-200 dark:bg-slate-800'
-                    : 'text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-900'
+                    ? 'bg-[var(--bg-elevated)] font-medium text-[var(--text-primary)] shadow-[inset_0_-2px_0_var(--accent)]'
+                    : 'text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]'
                 }`}
               >
                 <button
@@ -181,9 +181,9 @@ export function CodeEditor(props: CodeEditorProps) {
                   aria-keyshortcuts="Delete"
                   data-path={p}
                   onClick={() => openTab(p)}
-                  className={
-                    (counts[p] ?? 0) > 0 ? 'underline decoration-red-500 decoration-wavy' : ''
-                  }
+                  className={`cursor-pointer ${
+                    (counts[p] ?? 0) > 0 ? 'underline decoration-[var(--status-danger)] decoration-wavy' : ''
+                  }`}
                 >
                   {p.slice(p.lastIndexOf('/') + 1)}
                 </button>
@@ -193,7 +193,7 @@ export function CodeEditor(props: CodeEditorProps) {
                   aria-hidden="true"
                   title={`Close ${p}`}
                   data-testid={`close-tab-${p}`}
-                  className="cursor-pointer text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200"
+                  className="cursor-pointer rounded px-0.5 text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
                   onClick={() => closeTab(p)}
                 >
                   ×
@@ -202,7 +202,7 @@ export function CodeEditor(props: CodeEditorProps) {
             ))}
           </div>
           {props.onUndo && (
-            <div className="flex shrink-0 gap-1 px-1">
+            <div className="flex shrink-0 gap-1 px-1.5">
               <button
                 type="button"
                 className={uiClasses.button}
@@ -258,7 +258,7 @@ export function CodeEditor(props: CodeEditorProps) {
         )}
         <p
           data-testid="editor-status"
-          className="flex gap-3 border-t border-slate-200 px-2 py-0.5 text-[10px] text-slate-500 dark:border-slate-800"
+          className="flex gap-3 border-t border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1 text-[11px] text-[var(--text-muted)]"
         >
           <span className={totalErrors > 0 ? uiClasses.badText : uiClasses.okText}>
             {totalErrors === 0

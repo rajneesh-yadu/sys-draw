@@ -4,7 +4,7 @@ import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'rea
 export function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="space-y-2">
-      <h3 className="text-xs font-semibold tracking-wide text-slate-500 dark:text-slate-400 uppercase">
+      <h3 className="text-xs font-semibold tracking-[-0.01em] text-[var(--text-primary)]">
         {title}
       </h3>
       {children}
@@ -15,9 +15,9 @@ export function Section({ title, children }: { title: string; children: ReactNod
 export function PanelTitle({ title, subtitle }: { title: string; subtitle?: string }) {
   return (
     <div className="mb-3">
-      <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">{title}</p>
+      <p className="text-sm font-semibold tracking-[-0.01em] text-[var(--text-primary)]">{title}</p>
       {subtitle !== undefined && (
-        <p className="text-xs text-slate-500 dark:text-slate-400">{subtitle}</p>
+        <p className="mt-0.5 text-xs text-[var(--text-muted)]">{subtitle}</p>
       )}
     </div>
   );
@@ -39,7 +39,7 @@ export function Tabs({ tabs }: { tabs: { id: string; label: string; content: Rea
   };
   return (
     <div>
-      <div role="tablist" className="flex border-b border-slate-200 px-3 dark:border-slate-800">
+      <div role="tablist" className="flex border-b border-[var(--border-hairline)] px-3">
         {tabs.map((t, i) => {
           const selected = t.id === current?.id;
           return (
@@ -56,10 +56,10 @@ export function Tabs({ tabs }: { tabs: { id: string; label: string; content: Rea
               tabIndex={selected ? 0 : -1}
               onClick={() => setActive(t.id)}
               onKeyDown={(e) => onKey(e, i)}
-              className={`-mb-px border-b-2 px-3 py-1.5 text-xs font-medium focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:outline-none ${
+              className={`-mb-px border-b-2 px-3 py-1.5 text-xs font-medium focus-visible:outline-2 focus-visible:outline-[var(--accent)] transition-colors duration-150 cursor-pointer ${
                 selected
-                  ? 'border-sky-600 text-sky-700 dark:text-sky-400'
-                  : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300'
+                  ? 'border-[var(--accent)] font-semibold text-[var(--accent)]'
+                  : 'border-transparent text-[var(--text-muted)] hover:text-[var(--text-primary)]'
               }`}
             >
               {t.label}

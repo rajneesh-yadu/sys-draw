@@ -200,10 +200,26 @@ describe('app shortcuts (S21)', () => {
     expect(appShortcutFor(key('k', { ctrlKey: true }))).toBe('commandPalette');
     expect(appShortcutFor(key('K', { metaKey: true }))).toBe('commandPalette');
     expect(appShortcutFor(key('b', { ctrlKey: true }))).toBe('toggleLeftPanels');
+    expect(appShortcutFor(key('['))).toBe('toggleLeftPanels');
+    expect(appShortcutFor(key('.', { ctrlKey: true }))).toBe('toggleRightPanel');
+    expect(appShortcutFor(key(']'))).toBe('toggleRightPanel');
+    expect(appShortcutFor(key('\\', { ctrlKey: true }))).toBe('toggleBothSidebars');
+    expect(appShortcutFor(key('j', { ctrlKey: true }))).toBe('toggleMetrics');
+    expect(appShortcutFor(key('ArrowLeft', { ctrlKey: true, altKey: true }))).toBe(
+      'toggleLeftPanels',
+    );
+    expect(appShortcutFor(key('ArrowRight', { ctrlKey: true, altKey: true }))).toBe(
+      'toggleRightPanel',
+    );
     expect(appShortcutFor(key('s', { metaKey: true }))).toBe('save');
     expect(appShortcutFor(key('?', { shiftKey: true }))).toBe('shortcuts');
     expect(appShortcutFor(key('?', { shiftKey: true }), true)).toBeNull();
     expect(appShortcutFor(key('b', { ctrlKey: true }), true)).toBeNull();
+    expect(appShortcutFor(key('['), true)).toBeNull();
+    expect(appShortcutFor(key(']'), true)).toBeNull();
+    expect(appShortcutFor(key('.', { ctrlKey: true }), true)).toBeNull();
+    expect(appShortcutFor(key('\\', { ctrlKey: true }), true)).toBeNull();
+    expect(appShortcutFor(key('j', { ctrlKey: true }), true)).toBe('toggleMetrics');
     expect(appShortcutFor(key('k', { ctrlKey: true }), true)).toBe('commandPalette');
     expect(appShortcutFor(key('k', { ctrlKey: true, altKey: true }))).toBeNull();
     expect(appShortcutFor(key('z', { ctrlKey: true }))).toBeNull();

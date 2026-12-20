@@ -25,7 +25,7 @@ function portTop(i: number, n: number) {
 }
 
 const handleClass =
-  '!h-2.5 !w-2.5 !border-2 !border-white !bg-sky-500 dark:!border-slate-900 hover:!bg-sky-400';
+  '!h-2.5 !w-2.5 !border-2 !border-[var(--bg-elevated)] !bg-[var(--accent)] hover:!bg-[var(--accent-hover)]';
 
 function PortHandles({ ports, hidden = false }: { ports: readonly PortView[]; hidden?: boolean }) {
   // S21: in low detail the handles stay in the layout (React Flow keeps their measured anchors)
@@ -184,10 +184,10 @@ export const ComponentNode = memo(function ComponentNode({
         data-lod="low"
         data-level={level}
         data-state={tick?.state}
-        className={`relative flex h-full w-full items-center rounded-lg border bg-white px-3 dark:bg-slate-900 ${border}`}
+        className={`relative flex h-full w-full items-center rounded-xl border bg-[var(--bg-elevated)] px-3 ${border}`}
       >
         <PortHandles ports={data.ports} hidden />
-        <div className="truncate text-lg font-semibold text-slate-900 dark:text-slate-100">
+        <div className="truncate text-lg font-semibold text-[var(--text-primary)]">
           {data.label}
         </div>
       </div>
@@ -200,28 +200,28 @@ export const ComponentNode = memo(function ComponentNode({
       data-state={tick?.state}
       data-trace={traceHere}
       data-exposure={sec?.exposure}
-      className={`relative flex h-full w-full items-center gap-2.5 rounded-lg border bg-white px-3 shadow-sm dark:bg-slate-900 ${border} ${
+      className={`relative flex h-full w-full items-center gap-2.5 rounded-xl border bg-[var(--bg-elevated)] px-3 shadow-[var(--shadow-sm)] transition-[box-shadow,border-color] duration-150 ${border} ${
         selected
-          ? 'ring-2 ring-sky-500/60 ring-offset-1 dark:ring-offset-slate-950'
+          ? 'ring-2 ring-[var(--accent)]/60 ring-offset-1 ring-offset-[var(--bg-page)]'
           : traceHere === 'queue' || traceHere === 'service'
-            ? 'ring-4 ring-sky-500/70 ring-offset-1 dark:ring-offset-slate-950'
+            ? 'ring-4 ring-[var(--accent)]/70 ring-offset-1 ring-offset-[var(--bg-page)]'
             : ''
       }`}
     >
       <PortHandles ports={data.ports} />
-      <div className="grid h-9 w-9 shrink-0 place-items-center rounded-md bg-sky-50 text-sky-700 dark:bg-sky-950 dark:text-sky-300">
+      <div className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-[var(--accent-tint)] text-[var(--accent)]">
         <RegistryIcon name={data.icon} />
       </div>
       <div className="min-w-0 flex-1">
-        <div className="truncate text-sm font-medium text-slate-900 dark:text-slate-100">
+        <div className="truncate text-sm font-semibold tracking-[-0.01em] text-[var(--text-primary)]">
           {data.label}
         </div>
-        <div className="truncate text-xs text-slate-500 dark:text-slate-400" title={data.name}>
+        <div className="truncate text-xs text-[var(--text-muted)]" title={data.name}>
           {data.name}
         </div>
       </div>
       <span
-        className="absolute -top-2 -right-2 rounded-full bg-slate-800 px-1.5 py-0.5 text-[10px] leading-none font-semibold text-white tabular-nums dark:bg-slate-200 dark:text-slate-900"
+        className="absolute -top-2 -right-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-1.5 py-0.5 text-[10px] leading-none font-semibold text-[var(--text-primary)] shadow-[var(--shadow-xs)] tabular-nums"
         title={`${replicas} replica${replicas === 1 ? '' : 's'}${replicas !== data.replicas ? ` (autoscaled; ${data.replicas} configured)` : ''}`}
         aria-label={`${replicas} replicas`}
       >

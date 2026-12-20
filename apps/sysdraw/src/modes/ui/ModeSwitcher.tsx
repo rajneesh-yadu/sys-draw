@@ -10,14 +10,14 @@ export function ModeSwitcher() {
   const list = modes.list();
   const current = list.find((m) => m.id === mode);
   return (
-    <label className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
-      Mode
+    <label className="flex items-center gap-1.5 text-xs text-[var(--text-muted)]">
+      <span className="hidden 2xl:inline">Mode</span>
       <select
         data-testid="board-mode"
         value={mode}
         title={current?.description}
         onChange={(e) => setBoardMode(ws, e.target.value as ModeId)}
-        className="rounded border border-slate-300 bg-white px-1.5 py-1 text-xs text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+        className="h-8 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-page)] px-2 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)] focus-visible:border-[var(--accent)] focus-visible:outline-none transition-[border-color] duration-150 cursor-pointer"
       >
         {list.map((m) => (
           <option key={m.id} value={m.id} title={m.description}>

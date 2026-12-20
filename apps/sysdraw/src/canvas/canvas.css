@@ -9,10 +9,43 @@
   will-change: transform;
 }
 
-/* S21 accessibility: React Flow's attribution link at AA contrast in both themes. */
-.react-flow__attribution a {
-  color: #45556c;
+/* Algokram Studio drafting canvas surface + refined React Flow controls & minimap */
+.react-flow {
+  background-color: var(--bg-page);
 }
-.dark .react-flow__attribution a {
-  color: #cad5e2;
+
+.react-flow__controls {
+  border-radius: 0.75rem;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.react-flow__controls-button {
+  background: var(--bg-elevated) !important;
+  color: var(--text-secondary) !important;
+  border-bottom-color: var(--border-hairline) !important;
+  transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out);
+}
+
+.react-flow__controls-button:hover {
+  background: var(--bg-surface) !important;
+  color: var(--text-primary) !important;
+}
+
+.react-flow__minimap {
+  border-radius: 0.75rem;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-elevated) !important;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+/* S21 accessibility: React Flow's attribution link at AA contrast in both themes. */
+.react-flow__attribution {
+  background: transparent !important;
+}
+.react-flow__attribution a {
+  color: var(--text-muted);
 }

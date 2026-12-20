@@ -20,7 +20,7 @@ export function SharedBoardBanner({
   return (
     <div
       data-testid="shared-board-banner"
-      className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-indigo-200 bg-indigo-50 px-4 py-1.5 text-xs text-indigo-950 dark:border-indigo-900 dark:bg-indigo-950/60 dark:text-indigo-100"
+      className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-[var(--accent-border)] bg-[var(--accent-tint)] px-4 py-1.5 text-xs text-[var(--text-primary)]"
     >
       <div className="flex items-center gap-2">
         <Eye size={14} aria-hidden />

@@ -14,7 +14,7 @@ const ShortcutSchema = z.object({
   id: z.string().regex(/^[a-z]+(\.[a-z0-9-]+)+$/),
   keys: z
     .string()
-    .regex(/^((Mod|Ctrl|Alt|Shift)\+)*([A-Z0-9/?\\]|Enter|F[0-9]{1,2}|Arrow(Left|Right|Up|Down))$/),
+    .regex(/^((Mod|Ctrl|Alt|Shift)\+)*([A-Z0-9/?\\.[\]]|Enter|F[0-9]{1,2}|Arrow(Left|Right|Up|Down))$/),
   label: z.string().min(1),
   group: z.enum(['Run', 'Trace player', 'Layout', 'Predict', 'Help']),
   whileTyping: z.boolean(),
@@ -71,7 +71,11 @@ describe('shortcuts', () => {
     const ids = [
       'layout.docks',
       'layout.dock.left',
+      'layout.dock.left.mod',
+      'layout.dock.left.bracket',
       'layout.dock.right',
+      'layout.dock.right.mod',
+      'layout.dock.right.bracket',
       'layout.split.coding',
       'layout.split.workflow',
       'layout.split.reset',
@@ -110,6 +114,14 @@ describe('shortcuts', () => {
     expect(formatKeys('Mod+Alt+ArrowLeft', false)).toBe('Ctrl+Alt+Left');
     expect(formatKeys('Mod+Alt+ArrowLeft', true)).toBe('⌘ ⌥ ←');
     expect(formatKeys('Mod+\\', true)).toBe('⌘ \\');
+    expect(matchesCombo(parseKeys('Mod+B'), key('b', { metaKey: true, code: 'KeyB' }), true)).toBe(
+      true,
+    );
+    expect(matchesCombo(parseKeys('['), key('[', { code: 'BracketLeft' }), false)).toBe(true);
+    expect(
+      matchesCombo(parseKeys('Mod+.'), key('.', { ctrlKey: true, code: 'Period' }), false),
+    ).toBe(true);
+    expect(matchesCombo(parseKeys(']'), key(']', { code: 'BracketRight' }), false)).toBe(true);
 
     const reg = createShortcutRegistry();
     const handler = vi.fn(() => true);

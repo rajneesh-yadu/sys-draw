@@ -109,9 +109,37 @@ export const SHORTCUTS: readonly ShortcutDef[] = [
     whileTyping: false,
   },
   {
+    id: 'layout.dock.left.mod',
+    keys: 'Mod+B',
+    label: 'Show / hide the left panel (Mod+B)',
+    group: 'Layout',
+    whileTyping: false,
+  },
+  {
+    id: 'layout.dock.left.bracket',
+    keys: '[',
+    label: 'Show / hide the left panel (quick key)',
+    group: 'Layout',
+    whileTyping: false,
+  },
+  {
     id: 'layout.dock.right',
     keys: 'Mod+Alt+ArrowRight',
     label: 'Show / hide the right panel',
+    group: 'Layout',
+    whileTyping: false,
+  },
+  {
+    id: 'layout.dock.right.mod',
+    keys: 'Mod+.',
+    label: 'Show / hide the right panel (Mod+.)',
+    group: 'Layout',
+    whileTyping: false,
+  },
+  {
+    id: 'layout.dock.right.bracket',
+    keys: ']',
+    label: 'Show / hide the right panel (quick key)',
     group: 'Layout',
     whileTyping: false,
   },
@@ -205,6 +233,9 @@ export function parseKeys(keys: string): Combo {
 /** The key a KeyboardEvent stands for, independent of Alt / Shift changing `e.key`. */
 function eventKey(e: Pick<KeyboardEvent, 'key' | 'code'>): string {
   if (e.key === '?') return '?';
+  if (e.code === 'BracketLeft') return '[';
+  if (e.code === 'BracketRight') return ']';
+  if (e.code === 'Period') return '.';
   if (/^Digit[0-9]$/.test(e.code ?? '')) return e.code.slice(5);
   if (/^Key[A-Z]$/.test(e.code ?? '')) return e.code.slice(3);
   return normKey(e.key);

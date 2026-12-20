@@ -13,7 +13,7 @@ export function ProgressButton() {
     <>
       <button
         type="button"
-        className={button}
+        className="inline-flex h-8 items-center gap-1.5 rounded-md px-2 text-xs font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-surface)] hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-[var(--accent)] transition-[background-color,color] duration-150 cursor-pointer"
         onClick={() => setOpen(true)}
         data-testid="open-progress"
       >

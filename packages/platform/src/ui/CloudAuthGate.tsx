@@ -34,7 +34,7 @@ export function CloudAuthGate({ auth, appTitle, subtitle, children }: CloudAuthG
     return (
       <div
         data-testid="cloud-auth-loading"
-        className="flex h-screen items-center justify-center bg-slate-50 text-sm text-slate-600 dark:bg-slate-950 dark:text-slate-300"
+        className="flex h-screen items-center justify-center bg-[var(--bg-page)] text-sm text-[var(--text-muted)]"
       >
         Checking access…
       </div>
@@ -54,22 +54,22 @@ export function CloudAuthGate({ auth, appTitle, subtitle, children }: CloudAuthG
     return (
       <div
         data-testid="cloud-auth-denied"
-        className="flex h-screen items-center justify-center bg-slate-50 p-4 dark:bg-slate-950"
+        className="flex h-screen items-center justify-center bg-[var(--bg-page)] p-4"
       >
-        <div className="w-full max-w-md rounded-xl border border-slate-200 bg-white p-6 text-slate-900 shadow-lg dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100">
-          <div className="mb-3 flex items-center gap-2 text-amber-600 dark:text-amber-400">
+        <div className="w-full max-w-md rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-6 text-[var(--text-primary)] shadow-[var(--shadow-md)]">
+          <div className="mb-3 flex items-center gap-2 text-[var(--status-warn)]">
             <ShieldAlert size={20} aria-hidden />
             <h1 className="text-base font-semibold">Private access only</h1>
           </div>
-          <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+          <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
             Signed in as{' '}
-            <span className="font-medium text-slate-900 dark:text-slate-100">
+            <span className="font-medium text-[var(--text-primary)]">
               {state.user?.email ?? 'an account'}
             </span>
             . {appTitle} is currently in invite-only mode and this email is not on the allowlist yet.
           </p>
           {state.error && (
-            <p role="alert" className="mt-2 text-xs text-red-600 dark:text-red-400">
+            <p role="alert" className="mt-2 text-xs text-[var(--status-danger)]">
               {state.error}
             </p>
           )}
@@ -107,14 +107,14 @@ export function CloudAuthGate({ auth, appTitle, subtitle, children }: CloudAuthG
   return (
     <div
       data-testid="cloud-auth-gate"
-      className="flex h-screen items-center justify-center bg-slate-50 p-4 dark:bg-slate-950"
+      className="flex h-screen items-center justify-center bg-[var(--bg-page)] p-4"
     >
-      <div className="w-full max-w-md rounded-xl border border-slate-200 bg-white p-6 text-slate-900 shadow-lg dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100">
+      <div className="w-full max-w-md rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-6 text-[var(--text-primary)] shadow-[var(--shadow-md)]">
         <div className="mb-2 flex items-center gap-2">
-          <Lock size={18} className="text-indigo-600 dark:text-indigo-400" aria-hidden />
-          <h1 className="text-base font-semibold">{appTitle}</h1>
+          <Lock size={18} className="text-[var(--accent)]" aria-hidden />
+          <h1 className="text-base font-semibold tracking-[-0.02em]">{appTitle}</h1>
         </div>
-        <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+        <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
           {subtitle ??
             'Sign in with an invited account to access your synced boards, traces, and labs.'}
         </p>
@@ -127,7 +127,7 @@ export function CloudAuthGate({ auth, appTitle, subtitle, children }: CloudAuthG
               data-testid={`auth-provider-${provider}`}
               disabled={busyProvider !== null}
               onClick={() => void handleSignIn(provider)}
-              className="flex w-full items-center justify-center gap-2 rounded-md border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-800 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
+              className="flex w-full items-center justify-center gap-2 rounded-md border border-[var(--border-strong)] bg-[var(--bg-page)] px-3 py-2 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-50 transition-[border-color,color] duration-150 cursor-pointer"
             >
               <span>
                 {busyProvider === provider
@@ -139,7 +139,7 @@ export function CloudAuthGate({ auth, appTitle, subtitle, children }: CloudAuthG
         </div>
 
         {state.error && (
-          <p role="alert" className="mt-3 text-xs text-red-600 dark:text-red-400">
+          <p role="alert" className="mt-3 text-xs text-[var(--status-danger)]">
             {state.error}
           </p>
         )}

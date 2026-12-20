@@ -58,7 +58,9 @@ import { useLowDetail } from './lod';
 /** Dot grid; skipped in low detail (S21: at 0.25× it is thousands of dots repainted per pan frame). */
 function CanvasBackground() {
   const lowDetail = useLowDetail();
-  return lowDetail ? null : <Background variant={BackgroundVariant.Dots} gap={GRID * 2} size={1} />;
+  return lowDetail ? null : (
+    <Background variant={BackgroundVariant.Dots} gap={GRID * 2} size={1.25} color="var(--canvas-dot)" />
+  );
 }
 
 // S21: React Flow copies these props into its store whenever their identity changes; inline
@@ -401,8 +403,8 @@ export function BoardCanvas({
             pannable
             zoomable
             ariaLabel="Minimap"
-            nodeColor={(n) => (n.type === 'sdGroup' ? 'rgba(148,163,184,0.25)' : '#0ea5e9')}
-            nodeStrokeColor={(n) => (n.type === 'sdGroup' ? '#94a3b8' : '#0369a1')}
+            nodeColor={(n) => (n.type === 'sdGroup' ? 'rgba(148,163,184,0.22)' : '#1d4ed8')}
+            nodeStrokeColor={(n) => (n.type === 'sdGroup' ? '#94a3b8' : '#1e40af')}
           />
         ) : (
           <Panel position="bottom-right">
@@ -418,7 +420,7 @@ export function BoardCanvas({
               }}
               data-testid="minimap-show"
               title="Show the minimap (also in the zoom controls, bottom-left)"
-              className="flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-2 py-1 text-xs font-medium text-slate-700 shadow-sm hover:bg-slate-100 focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+              className="flex items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-elevated)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-secondary)] shadow-[var(--shadow-sm)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-[var(--accent)] transition-[border-color,color] duration-150 cursor-pointer"
             >
               <MapIcon size={14} aria-hidden />
               Show minimap
@@ -457,18 +459,18 @@ export function BoardCanvas({
           <Panel position="top-center" className="!pointer-events-none !mt-24">
             <div
               data-testid="canvas-empty"
-              className="max-w-sm rounded-lg border border-dashed border-slate-300 bg-white/90 px-5 py-4 text-center shadow-sm dark:border-slate-700 dark:bg-slate-900/90"
+              className="max-w-sm rounded-xl border border-dashed border-[var(--border-strong)] bg-[var(--bg-elevated)]/95 px-5 py-4 text-center shadow-[var(--shadow-sm)] backdrop-blur-sm"
             >
-              <p className="text-sm font-medium text-slate-700 dark:text-slate-200">
+              <p className="text-sm font-semibold text-[var(--text-primary)]">
                 This board is empty
               </p>
-              <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+              <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
                 Drag components here from the palette, or press{' '}
-                <kbd className="rounded border border-slate-300 px-1 font-mono text-xs dark:border-slate-600">
+                <kbd className="rounded border border-[var(--border-strong)] bg-[var(--bg-surface)] px-1.5 py-0.5 font-mono text-[11px] text-[var(--text-primary)]">
                   Ctrl/⌘ K
                 </kbd>{' '}
                 and type a component name. Start from a practice problem with{' '}
-                <span className="font-medium">Problems</span> in the top bar.
+                <span className="font-medium text-[var(--text-primary)]">Problems</span> in the top bar.
               </p>
             </div>
           </Panel>
@@ -479,7 +481,7 @@ export function BoardCanvas({
 }
 
 const btn =
-  'rounded px-2 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100 disabled:opacity-40 disabled:hover:bg-transparent focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:outline-none dark:text-slate-200 dark:hover:bg-slate-800';
+  'rounded-md px-2 py-1 text-xs font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-surface)] hover:text-[var(--text-primary)] disabled:opacity-40 disabled:hover:bg-transparent focus-visible:outline-2 focus-visible:outline-[var(--accent)] transition-[background-color,color] duration-150 cursor-pointer';
 
 function Toolbar(props: {
   canUndo: boolean;
@@ -495,7 +497,7 @@ function Toolbar(props: {
     <div
       role="toolbar"
       aria-label="Canvas tools"
-      className="flex items-center gap-0.5 rounded-lg border border-slate-200 bg-white/95 p-1 shadow-sm dark:border-slate-700 dark:bg-slate-900/95"
+      className="flex items-center gap-0.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-elevated)]/95 p-1 shadow-[var(--shadow-sm)] backdrop-blur-md"
     >
       <button
         type="button"
@@ -515,7 +517,7 @@ function Toolbar(props: {
       >
         Redo
       </button>
-      <span className="mx-1 h-4 w-px bg-slate-200 dark:bg-slate-700" />
+      <span className="mx-1 h-4 w-px bg-[var(--border-hairline)]" />
       <button
         type="button"
         className={btn}
@@ -531,7 +533,7 @@ function Toolbar(props: {
         id="sd-group-kind"
         value={ui.groupKind}
         onChange={(e) => ui.setGroupKind(e.target.value as GroupKind)}
-        className="rounded border border-slate-200 bg-transparent px-1 py-0.5 text-xs dark:border-slate-700"
+        className="rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-1.5 py-0.5 text-xs font-medium text-[var(--text-primary)] focus-visible:border-[var(--accent)] focus-visible:outline-none cursor-pointer"
       >
         {GROUP_KINDS.map((k) => (
           <option key={k} value={k}>
@@ -556,7 +558,7 @@ function Toolbar(props: {
       >
         Delete
       </button>
-      <span className="mx-1 h-4 w-px bg-slate-200 dark:bg-slate-700" />
+      <span className="mx-1 h-4 w-px bg-[var(--border-hairline)]" />
       <button
         type="button"
         className={btn}
@@ -565,11 +567,16 @@ function Toolbar(props: {
       >
         Auto-layout
       </button>
-      <label className="flex items-center gap-1 px-2 text-xs text-slate-600 dark:text-slate-300">
-        <input type="checkbox" checked={ui.snap} onChange={(e) => ui.setSnap(e.target.checked)} />
+      <label className="flex items-center gap-1.5 px-2 text-xs font-medium text-[var(--text-secondary)] cursor-pointer select-none">
+        <input
+          type="checkbox"
+          checked={ui.snap}
+          onChange={(e) => ui.setSnap(e.target.checked)}
+          className="h-3.5 w-3.5 accent-[var(--accent)] cursor-pointer"
+        />
         Snap
       </label>
-      <span className="mx-1 h-4 w-px bg-slate-200 dark:bg-slate-700" />
+      <span className="mx-1 h-4 w-px bg-[var(--border-hairline)]" />
       <TraceToggle />
       <SecurityToggle />
       <ReviewToggle />
@@ -589,7 +596,7 @@ function SecurityToggle() {
   return (
     <button
       type="button"
-      className={`${btn} ${open ? 'bg-red-50 text-red-800 dark:bg-red-950 dark:text-red-200' : ''}`}
+      className={`${btn} ${open ? 'bg-[var(--status-danger-bg)] text-[var(--status-danger)]' : ''}`}
       aria-pressed={open}
       onClick={() => sec.getState().setOpen(!open)}
       title="Security overlay: edges by encryption, components by exposure, and the threat review"
@@ -598,7 +605,7 @@ function SecurityToggle() {
       {serious > 0 && (
         <span
           data-testid="security-badge"
-          className="ml-1 rounded-full bg-red-600 px-1.5 text-[10px] font-semibold text-white"
+          className="ml-1 rounded-full bg-[var(--status-danger)] px-1.5 text-[10px] font-semibold text-white tabular-nums"
           aria-label={`${serious} critical or error findings`}
         >
           {serious}
@@ -620,7 +627,7 @@ function ReviewToggle() {
   return (
     <button
       type="button"
-      className={`${btn} ${open ? 'bg-sky-50 text-sky-800 dark:bg-sky-950 dark:text-sky-200' : ''}`}
+      className={`${btn} ${open ? 'bg-[var(--accent-tint)] text-[var(--accent)]' : ''}`}
       aria-pressed={open}
       onClick={() => review.getState().setOpen(!open)}
       title="Design review: single points of failure, bottlenecks, missing caches/queues, retries, cost…"
@@ -629,7 +636,7 @@ function ReviewToggle() {
       {serious > 0 && (
         <span
           data-testid="review-badge"
-          className="ml-1 rounded-full bg-red-600 px-1.5 text-[10px] font-semibold text-white"
+          className="ml-1 rounded-full bg-[var(--status-danger)] px-1.5 text-[10px] font-semibold text-white tabular-nums"
           aria-label={`${serious} critical or error findings`}
         >
           {serious}
@@ -646,7 +653,7 @@ function TraceToggle() {
   return (
     <button
       type="button"
-      className={`${btn} ${open ? 'bg-sky-50 text-sky-800 dark:bg-sky-950 dark:text-sky-200' : ''}`}
+      className={`${btn} ${open ? 'bg-[var(--accent-tint)] text-[var(--accent)]' : ''}`}
       aria-pressed={open}
       onClick={() => trace.getState().setOpen(!open)}
       title="Follow one request end to end: DNS, handshakes, every hop and where the time goes"

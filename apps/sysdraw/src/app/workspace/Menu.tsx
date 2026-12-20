@@ -93,8 +93,8 @@ export function Menu({
   };
 
   const itemClass = (danger?: boolean) =>
-    `block w-full px-3 py-1 text-left whitespace-nowrap hover:bg-slate-100 focus:bg-slate-100 focus:outline-none disabled:opacity-40 dark:hover:bg-slate-700 dark:focus:bg-slate-700 ${
-      danger ? 'text-red-600 dark:text-red-400' : ''
+    `block w-full px-3 py-1.5 text-left text-xs whitespace-nowrap hover:bg-[var(--bg-surface)] focus:bg-[var(--bg-surface)] focus:outline-none disabled:opacity-40 cursor-pointer ${
+      danger ? 'text-[var(--status-danger)]' : 'text-[var(--text-primary)]'
     }`;
 
   const popupEl = (
@@ -105,7 +105,7 @@ export function Menu({
       aria-label={label}
       onKeyDown={owner ? onKeyDown : undefined}
       style={owner ? ownerPosition(owner()) : undefined}
-      className="absolute top-full right-0 z-50 mt-1 min-w-40 rounded-md border border-slate-200 bg-white py-1 text-sm shadow-lg dark:border-slate-700 dark:bg-slate-800"
+      className="absolute top-full right-0 z-50 mt-1 min-w-40 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-elevated)] py-1 shadow-[var(--shadow-md)]"
     >
       {confirming ? (
         <>
@@ -166,7 +166,7 @@ export function Menu({
             if (open) close();
             else setOpen(true);
           }}
-          className="block cursor-pointer rounded p-0.5 text-slate-500 hover:bg-slate-200 hover:text-slate-700 dark:text-slate-400 dark:hover:bg-slate-700 dark:hover:text-slate-200"
+          className="block cursor-pointer rounded-md p-0.5 text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
         >
           <MoreHorizontal size={14} aria-hidden />
         </span>
@@ -183,7 +183,7 @@ export function Menu({
             if (open) close();
             else setOpen(true);
           }}
-          className="inline-flex h-6 w-6 items-center justify-center rounded text-slate-500 hover:bg-slate-200 hover:text-slate-700 focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:outline-none dark:text-slate-400 dark:hover:bg-slate-700 dark:hover:text-slate-200"
+          className="inline-flex h-6 w-6 items-center justify-center rounded-md text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-[var(--accent)] cursor-pointer"
         >
           <MoreHorizontal size={14} aria-hidden />
         </button>
@@ -258,7 +258,7 @@ export function IconButton({
       aria-label={label}
       title={label}
       onClick={onClick}
-      className="inline-flex h-6 w-6 items-center justify-center rounded text-slate-600 hover:bg-slate-200 hover:text-slate-800 focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:outline-none dark:hover:bg-slate-700 dark:hover:text-slate-100"
+      className="inline-flex h-6 w-6 items-center justify-center rounded-md text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-[var(--accent)] transition-[background-color,color] duration-150 cursor-pointer"
     >
       {children}
     </button>

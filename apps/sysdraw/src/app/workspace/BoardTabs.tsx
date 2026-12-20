@@ -33,7 +33,7 @@ export function BoardTabs() {
   return (
     <div
       data-testid="board-tabs"
-      className="flex h-9 shrink-0 items-end gap-1 border-b border-slate-200 bg-slate-100 px-2 dark:border-slate-800 dark:bg-slate-900"
+      className="flex h-9 shrink-0 items-end gap-1 border-b border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2"
     >
       <div
         ref={list}
@@ -65,11 +65,11 @@ export function BoardTabs() {
                 setDropIndex(null);
                 if (from) report(api.getState().moveBoard(from, i));
               }}
-              className={`group flex max-w-52 items-center gap-1 rounded-t-md border border-b-0 px-2 py-1 text-sm ${
+              className={`group flex max-w-52 items-center gap-1 rounded-t-md border border-b-0 px-2.5 py-1 text-xs transition-colors duration-150 ${
                 selected
-                  ? 'border-slate-200 bg-white text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100'
-                  : 'border-transparent text-slate-600 hover:bg-slate-200 dark:text-slate-400 dark:hover:bg-slate-800'
-              } ${dropIndex === i ? 'ring-2 ring-sky-400' : ''}`}
+                  ? 'border-[var(--border-hairline)] border-t-2 border-t-[var(--accent)] bg-[var(--bg-elevated)] font-medium text-[var(--text-primary)]'
+                  : 'border-transparent text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]'
+              } ${dropIndex === i ? 'ring-2 ring-[var(--accent)]' : ''}`}
             >
               {renaming === id ? (
                 <InlineEdit

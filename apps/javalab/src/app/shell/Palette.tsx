@@ -60,9 +60,13 @@ export function Palette({
     <aside
       aria-label="Palette"
       data-testid="palette"
-      className="flex w-56 shrink-0 flex-col gap-2 border-r border-slate-200 p-2 dark:border-slate-800"
+      className="flex w-60 shrink-0 flex-col gap-2.5 overflow-y-auto bg-[var(--bg-elevated)] p-2.5"
     >
-      <div role="tablist" aria-label="Palette sections" className="grid grid-cols-4 gap-0.5">
+      <div
+        role="tablist"
+        aria-label="Palette sections"
+        className="grid grid-cols-4 gap-0.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-0.5"
+      >
         {SECTIONS.map((s) => (
           <button
             key={s.id}
@@ -70,10 +74,10 @@ export function Palette({
             role="tab"
             aria-selected={s.id === section}
             onClick={() => onSection(s.id)}
-            className={`rounded px-1 py-1 text-[11px] ${
+            className={`rounded-md px-1 py-1 text-[11px] transition-[background-color,color] duration-150 cursor-pointer ${
               s.id === section
-                ? 'bg-slate-200 font-medium dark:bg-slate-800'
-                : 'text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-900'
+                ? 'bg-[var(--bg-elevated)] font-semibold text-[var(--text-primary)] shadow-[var(--shadow-xs)]'
+                : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
             }`}
           >
             {s.label}
@@ -82,13 +86,13 @@ export function Palette({
       </div>
       <div role="tabpanel" aria-label={current.label} className="text-xs">
         {current.id === 'sandbox' ? (
-          <div className="flex flex-col gap-2">
-            <p className="text-slate-600 dark:text-slate-300">
+          <div className="flex flex-col gap-2.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)]/60 p-3">
+            <p className="leading-relaxed text-[var(--text-secondary)]">
               Write any Java 21 code, see its class diagram, then run and trace it.
             </p>
             <button
               type="button"
-              className={uiClasses.primary}
+              className={`${uiClasses.primary} justify-center py-1.5`}
               onClick={() => {
                 const r = createBoard();
                 if (!r.ok) onError(r.reason);
@@ -160,32 +164,32 @@ function RegistryList({
         ))}
       </select>
       {items.length === 0 ? (
-        <p className="text-slate-500 dark:text-slate-400">Nothing matches.</p>
+        <p className="px-1 text-[var(--text-muted)]">Nothing matches.</p>
       ) : (
-        <ul aria-label="Items" className="flex flex-col gap-0.5">
+        <ul aria-label="Items" className="flex flex-col gap-1">
           {items.map((item) => (
             <li
               key={item.id}
               data-id={item.id}
               title={item.id}
-              className="rounded px-1.5 py-1 hover:bg-slate-100 dark:hover:bg-slate-900"
+              className="rounded-lg border border-transparent px-2 py-1.5 hover:border-[var(--border-hairline)] hover:bg-[var(--bg-surface)] transition-[background-color,border-color] duration-150"
             >
               {onOpen ? (
                 <button
                   type="button"
-                  className="w-full text-left"
+                  className="w-full text-left cursor-pointer"
                   onClick={() => onOpen(item.id)}
                   title={`Open ${item.title}`}
                 >
-                  <div className="font-medium text-slate-800 dark:text-slate-100">{item.title}</div>
-                  <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                  <div className="font-medium text-[var(--text-primary)]">{item.title}</div>
+                  <div className="mt-0.5 text-[11px] text-[var(--text-muted)]">
                     {item.subtitle}
                   </div>
                 </button>
               ) : (
                 <>
-                  <div className="font-medium text-slate-800 dark:text-slate-100">{item.title}</div>
-                  <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                  <div className="font-medium text-[var(--text-primary)]">{item.title}</div>
+                  <div className="mt-0.5 text-[11px] text-[var(--text-muted)]">
                     {item.subtitle}
                   </div>
                 </>

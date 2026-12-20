@@ -13,10 +13,10 @@ export function RunnerStatusDot() {
         : `Browser mode — UML diagrams, patterns, quizzes and recorded traces work in your browser. Optional local Java runner: ${RUNNER_START_COMMAND}. Click to check again.`;
   const dot =
     status.state === 'online'
-      ? 'bg-emerald-500'
+      ? 'bg-[var(--status-ok)]'
       : status.state === 'checking'
-        ? 'animate-pulse bg-amber-400'
-        : 'bg-sky-500';
+        ? 'animate-pulse bg-[var(--status-warn)]'
+        : 'bg-[var(--accent)]';
   const label =
     status.state === 'online'
       ? 'Runner'
@@ -28,7 +28,7 @@ export function RunnerStatusDot() {
       type="button"
       data-testid="runner-status"
       data-state={status.state}
-      className="flex items-center gap-1 rounded px-1.5 py-0.5 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
+      className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 text-xs font-medium text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] transition-[border-color,color] duration-150 cursor-pointer"
       title={title}
       aria-label={`Runner ${status.state}`}
       onClick={() => void monitor.check()}

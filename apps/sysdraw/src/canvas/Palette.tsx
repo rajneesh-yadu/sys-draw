@@ -12,7 +12,7 @@ function onDragStart(e: DragEvent, item: PaletteItem) {
 }
 
 const itemClass =
-  'flex w-full cursor-grab items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm text-slate-700 hover:bg-slate-100 focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:outline-none active:cursor-grabbing dark:text-slate-200 dark:hover:bg-slate-800';
+  'flex w-full cursor-grab items-center gap-2 rounded-lg px-2 py-1.5 text-left text-xs font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-surface)] hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-[var(--accent)] active:cursor-grabbing transition-[background-color,color] duration-150';
 
 /**
  * Component palette from the registry (filtered by the board's provider). Drag an item onto the
@@ -36,21 +36,21 @@ export function Palette() {
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         placeholder="Search components…"
-        className="w-full rounded-md border border-slate-300 bg-white px-2 py-1.5 text-sm placeholder:text-slate-400 focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:outline-none dark:border-slate-700 dark:bg-slate-950"
+        className="w-full rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus-visible:border-[var(--accent)] focus-visible:bg-[var(--bg-page)] focus-visible:outline-2 focus-visible:outline-[var(--accent)]/30 transition-[background-color,border-color] duration-150"
       />
 
       {sections.length === 0 && (
-        <p className="px-2 text-sm text-slate-500 dark:text-slate-400">
+        <p className="px-2 text-xs text-[var(--text-muted)]">
           No components match “{query}”.
         </p>
       )}
 
       {sections.map((sec) => (
         <section key={sec.category} aria-label={sec.category}>
-          <h3 className="px-2 pt-1 pb-0.5 text-[11px] font-semibold tracking-wide text-slate-500 dark:text-slate-400 uppercase">
+          <h3 className="px-2 pt-2 pb-1 text-[11px] font-semibold capitalize text-[var(--text-muted)]">
             {sec.category}
           </h3>
-          <ul>
+          <ul className="space-y-0.5">
             {sec.items.map(({ def, name, icon }) => (
               <li key={def.id}>
                 <button
@@ -62,7 +62,7 @@ export function Palette() {
                   className={itemClass}
                   data-def-id={def.id}
                 >
-                  <RegistryIcon name={icon} className="shrink-0 text-sky-600 dark:text-sky-400" />
+                  <RegistryIcon name={icon} className="shrink-0 text-[var(--accent)]" />
                   <span className="truncate">{name}</span>
                 </button>
               </li>
@@ -73,10 +73,10 @@ export function Palette() {
 
       {!query && (
         <section aria-label="containers">
-          <h3 className="px-2 pt-1 pb-0.5 text-[11px] font-semibold tracking-wide text-slate-500 dark:text-slate-400 uppercase">
+          <h3 className="px-2 pt-2 pb-1 text-[11px] font-semibold text-[var(--text-muted)]">
             Containers
           </h3>
-          <ul>
+          <ul className="space-y-0.5">
             {GROUP_KINDS.map((kind) => (
               <li key={kind}>
                 <button
@@ -88,7 +88,7 @@ export function Palette() {
                   className={itemClass}
                   data-group-kind={kind}
                 >
-                  <span className="grid h-[18px] w-[18px] shrink-0 place-items-center rounded border-2 border-dashed border-slate-400" />
+                  <span className="grid h-[18px] w-[18px] shrink-0 place-items-center rounded border border-dashed border-[var(--border-strong)]" />
                   <span>{groupKindLabel(kind)}</span>
                 </button>
               </li>

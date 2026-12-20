@@ -87,8 +87,8 @@ export function ProviderSwitcher() {
   const renames = plan ? renameLines(plan) : [];
 
   return (
-    <div ref={root} className="relative flex items-center gap-1.5">
-      <Cloud size={14} aria-hidden className="text-slate-500 dark:text-slate-400" />
+    <div ref={root} className="relative flex items-center gap-1">
+      <Cloud size={13} aria-hidden className="text-[var(--text-muted)]" />
       <label className="sr-only" htmlFor="board-provider">
         Cloud provider
       </label>
@@ -97,7 +97,7 @@ export function ProviderSwitcher() {
         data-testid="provider-select"
         value={target ?? current}
         onChange={(e) => choose(e.target.value as ProviderId)}
-        className="rounded border border-slate-300 bg-white px-1.5 py-0.5 text-xs text-slate-700 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-200"
+        className="h-8 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-page)] px-2 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)] focus-visible:border-[var(--accent)] focus-visible:outline-none transition-[border-color] duration-150 cursor-pointer"
       >
         {providers.map((id) => (
           <option key={id} value={id}>
@@ -115,9 +115,9 @@ export function ProviderSwitcher() {
               setTarget(null);
             }
           }}
-          className="absolute top-full right-0 z-50 mt-1 w-96 space-y-2 rounded-md border border-slate-200 bg-white p-3 text-xs text-slate-700 shadow-lg dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+          className="absolute top-full right-0 z-50 mt-1.5 w-96 space-y-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] p-3.5 text-xs text-[var(--text-secondary)] shadow-[var(--shadow-md)]"
         >
-          <p className="text-sm font-semibold">Switch this board to {toEntry?.name ?? toName}?</p>
+          <p className="text-sm font-semibold text-[var(--text-primary)]">Switch this board to {toEntry?.name ?? toName}?</p>
           {renames.length > 0 && (
             <div>
               <p className="font-medium">Renamed</p>
@@ -182,7 +182,7 @@ export function ProviderSwitcher() {
             <button
               type="button"
               onClick={() => setTarget(null)}
-              className="rounded px-2 py-0.5 text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-700"
+              className="rounded-md px-2.5 py-1 text-[var(--text-secondary)] hover:bg-[var(--bg-surface)] cursor-pointer"
             >
               Cancel
             </button>
@@ -190,7 +190,7 @@ export function ProviderSwitcher() {
               type="button"
               autoFocus
               onClick={() => apply(target, plan)}
-              className="rounded bg-sky-600 px-2 py-0.5 font-medium text-white hover:bg-sky-700"
+              className="rounded-md bg-[var(--accent)] px-2.5 py-1 font-medium text-white hover:bg-[var(--accent-hover)] cursor-pointer"
             >
               Switch to {toName}
             </button>

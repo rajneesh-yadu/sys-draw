@@ -18,12 +18,12 @@ export function BoardTabs({ onError }: { onError: (message: string) => void }) {
   };
 
   return (
-    <div className="flex items-center gap-1 border-b border-slate-200 px-2 py-1 dark:border-slate-800">
+    <div className="flex h-9 shrink-0 items-end gap-1 border-b border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2">
       <div
         role="tablist"
         aria-label="Boards"
         data-testid="board-tabs"
-        className="flex gap-1 overflow-x-auto"
+        className="flex min-w-0 items-end gap-0.5 overflow-x-auto"
       >
         {boards.map((b) => (
           <div
@@ -35,10 +35,10 @@ export function BoardTabs({ onError }: { onError: (message: string) => void }) {
             onKeyDown={(e) => {
               if (e.key === 'Enter' && e.target === e.currentTarget) selectBoard(b.id);
             }}
-            className={`flex min-h-6 cursor-pointer items-center gap-1 rounded px-2 py-0.5 text-xs ${
+            className={`flex min-h-7 cursor-pointer items-center gap-1 rounded-t-md border border-b-0 px-2.5 py-1 text-xs transition-colors duration-150 ${
               b.id === activeBoardId
-                ? 'bg-slate-200 font-medium dark:bg-slate-800'
-                : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-900'
+                ? 'border-[var(--border-hairline)] border-t-2 border-t-[var(--accent)] bg-[var(--bg-elevated)] font-medium text-[var(--text-primary)]'
+                : 'border-transparent text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]'
             }`}
           >
             <InlineName
@@ -51,7 +51,7 @@ export function BoardTabs({ onError }: { onError: (message: string) => void }) {
               <button
                 type="button"
                 aria-label={`Delete ${b.name}`}
-                className="flex min-h-6 min-w-6 items-center justify-center rounded text-slate-500 hover:text-red-600 dark:text-slate-400"
+                className="flex min-h-5 min-w-5 items-center justify-center rounded text-[var(--text-muted)] hover:text-[var(--status-danger)] cursor-pointer"
                 onClick={(e) => {
                   e.stopPropagation();
                   report(deleteBoard(b.id));
@@ -66,10 +66,10 @@ export function BoardTabs({ onError }: { onError: (message: string) => void }) {
       <button
         type="button"
         aria-label="New code board"
-        className="rounded p-1 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
+        className="mb-1 inline-flex h-6 w-6 items-center justify-center rounded-md text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] transition-[background-color,color] duration-150 cursor-pointer"
         onClick={() => report(createBoard(projectId))}
       >
-        <Plus size={12} />
+        <Plus size={13} />
       </button>
     </div>
   );

@@ -20,10 +20,10 @@ export interface DockSection {
 }
 
 const railBtn =
-  'flex h-8 w-8 items-center justify-center rounded-md text-slate-600 hover:bg-slate-200 focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:outline-none dark:text-slate-300 dark:hover:bg-slate-800';
+  'flex h-8 w-8 items-center justify-center rounded-md text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-[var(--accent)] transition-[background-color,color] duration-150 cursor-pointer';
 
 const headerBtn =
-  'rounded p-1 text-slate-600 hover:bg-slate-200 hover:text-slate-800 focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:outline-none dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-slate-100';
+  'inline-flex h-6 w-6 items-center justify-center rounded-md text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-[var(--accent)] transition-[background-color,color] duration-150 cursor-pointer';
 
 export function Dock({
   side,
@@ -63,7 +63,7 @@ export function Dock({
         <nav
           aria-label={`Collapsed ${label}`}
           data-testid={`dock-rail-${side}`}
-          className={`flex w-10 shrink-0 flex-col items-center gap-1 ${edge} border-slate-200 bg-slate-100 py-2 dark:border-slate-800 dark:bg-slate-950`}
+          className={`flex w-10 shrink-0 flex-col items-center gap-1 ${edge} border-[var(--border-hairline)] bg-[var(--bg-surface)] py-2`}
         >
           <button
             ref={showRef}
@@ -76,7 +76,7 @@ export function Dock({
             aria-controls={regionId}
             title={`Show ${title}${keys}`}
           >
-            <ShowIcon size={16} aria-hidden />
+            <ShowIcon size={15} aria-hidden />
           </button>
           {sections.map(({ label: name, icon: Icon }) => (
             <button
@@ -87,14 +87,14 @@ export function Dock({
               aria-label={`Show ${name}`}
               aria-expanded={false}
               aria-controls={regionId}
-              title={`Show ${name}`}
+              title={`Show ${name}${keys}`}
             >
-              <Icon size={16} aria-hidden />
+              <Icon size={15} aria-hidden />
             </button>
           ))}
           <span
             aria-hidden
-            className="mt-1 text-[10px] font-semibold tracking-wide text-slate-500 uppercase [writing-mode:vertical-rl] dark:text-slate-400"
+            className="mt-1.5 text-[11px] font-medium text-[var(--text-muted)] [writing-mode:vertical-rl]"
           >
             {title}
           </span>
@@ -104,11 +104,13 @@ export function Dock({
         id={regionId}
         hidden={!open}
         className={
-          open ? `flex min-h-0 flex-col ${edge} border-slate-200 dark:border-slate-800` : 'hidden'
+          open
+            ? `flex min-h-0 flex-col ${edge} border-[var(--border-hairline)] bg-[var(--bg-elevated)]`
+            : 'hidden'
         }
       >
-        <div className="flex items-center justify-between gap-2 border-b border-slate-200 px-3 py-1.5 dark:border-slate-800">
-          <h2 className="truncate py-0.5 text-xs font-semibold tracking-wide text-slate-600 uppercase dark:text-slate-400">
+        <div className="flex h-9 items-center justify-between gap-2 border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]/50 px-3">
+          <h2 className="truncate text-xs font-semibold tracking-[-0.01em] text-[var(--text-primary)]">
             {title}
           </h2>
           <button

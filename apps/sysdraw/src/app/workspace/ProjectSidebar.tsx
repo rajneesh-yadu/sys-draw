@@ -54,11 +54,11 @@ export function ProjectSidebar({ onCollapse }: { onCollapse?: () => void } = {})
 
   return (
     <nav aria-label="Projects" className="flex h-full flex-col">
-      <div className="flex items-center justify-between border-b border-slate-200 px-3 py-1.5 dark:border-slate-800">
-        <h2 className="text-xs font-semibold tracking-wide text-slate-500 dark:text-slate-400 uppercase">
+      <div className="flex h-9 items-center justify-between border-b border-[var(--border-hairline)] px-3">
+        <h2 className="text-xs font-semibold tracking-[-0.01em] text-[var(--text-primary)]">
           Projects
         </h2>
-        <div className="flex">
+        <div className="flex items-center gap-0.5">
           <IconButton label="Import JSON" onClick={() => fileInput.current?.click()}>
             <Upload size={14} aria-hidden />
           </IconButton>
@@ -114,11 +114,11 @@ export function ProjectSidebar({ onCollapse }: { onCollapse?: () => void } = {})
                 setDropIndex(null);
                 if (id) report(api.getState().moveProject(id, i));
               }}
-              className={`group mx-1 flex items-center gap-1 rounded px-2 py-1 text-sm ${
+              className={`group mx-1.5 flex items-center gap-1 rounded-md px-2 py-1.5 text-xs transition-colors duration-150 ${
                 active
-                  ? 'bg-sky-100 font-medium text-sky-900 dark:bg-sky-900/40 dark:text-sky-100'
-                  : 'hover:bg-slate-100 dark:hover:bg-slate-800'
-              } ${dropIndex === i ? 'ring-2 ring-sky-400' : ''}`}
+                  ? 'bg-[var(--accent-tint)] font-semibold text-[var(--accent)]'
+                  : 'text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]'
+              } ${dropIndex === i ? 'ring-2 ring-[var(--accent)]' : ''}`}
             >
               {renaming === p.id ? (
                 <InlineEdit
@@ -142,7 +142,7 @@ export function ProjectSidebar({ onCollapse }: { onCollapse?: () => void } = {})
                   {p.name}
                 </button>
               )}
-              <span className="text-xs text-slate-500 dark:text-slate-400">
+              <span className="text-[11px] tabular-nums text-[var(--text-muted)]">
                 {p.boardIds.length}
               </span>
               <Menu
@@ -182,7 +182,7 @@ export function ProjectSidebar({ onCollapse }: { onCollapse?: () => void } = {})
           );
         })}
       </ul>
-      <p className="px-3 pb-1 text-[11px] text-slate-500 dark:text-slate-400">
+      <p className="border-t border-[var(--border-hairline)] px-3 py-1.5 text-[11px] tabular-nums text-[var(--text-muted)]">
         {Object.keys(boards).length} boards in {projects.length} projects
       </p>
       <NoticeLine />

@@ -89,7 +89,11 @@ export function GlobalShortcuts({
       return true;
     },
     'layout.dock.left': () => (layout.set({ leftOpen: !layout.leftOpen }), true),
+    'layout.dock.left.mod': () => (layout.set({ leftOpen: !layout.leftOpen }), true),
+    'layout.dock.left.bracket': () => (layout.set({ leftOpen: !layout.leftOpen }), true),
     'layout.dock.right': () => (layout.set({ rightOpen: !layout.rightOpen }), true),
+    'layout.dock.right.mod': () => (layout.set({ rightOpen: !layout.rightOpen }), true),
+    'layout.dock.right.bracket': () => (layout.set({ rightOpen: !layout.rightOpen }), true),
     'layout.split.coding': () => nudge(SPLIT_STEP),
     'layout.split.workflow': () => nudge(-SPLIT_STEP),
     'layout.split.reset': () => (layout.set({ split: undefined }), true),

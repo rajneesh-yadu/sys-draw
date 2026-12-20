@@ -58,7 +58,7 @@ export function CodePane({
     <section
       aria-label="Code"
       data-testid="code-pane"
-      className="flex min-h-0 min-w-0 flex-col border-r border-slate-200 dark:border-slate-800"
+      className="flex min-h-0 min-w-0 flex-col bg-[var(--bg-elevated)]"
     >
       <CodeEditor
         boardId={id}

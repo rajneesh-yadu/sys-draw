@@ -7,45 +7,29 @@
 /* S21: the theme is a class on <html> (app/ui/theme.ts), not only the OS setting. */
 @custom-variant dark (&:where(.dark, .dark *));
 
-html,
-body,
-#root {
-  height: 100%;
-}
-
-body {
-  font-family:
-    ui-sans-serif,
-    system-ui,
-    -apple-system,
-    'Segoe UI',
-    Roboto,
-    'Helvetica Neue',
-    Arial,
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-}
+/* Shared Algokram Architectural Studio tokens (palette, typography, scrollbars, motion). */
+@import '../../../../packages/platform/src/ui/tokens.css';
 
 /* S15: request-trace category colours (canvas/trace/colors.ts): reference categorical palette,
    light steps; dark mode uses the same hues stepped for the dark surface. */
 :root {
-  --trace-dns: #2a78d6;
+  --trace-dns: #1d4ed8;
   --trace-tcp: #eb6834;
-  --trace-tls: #1baf7a;
-  --trace-handshake: #eda100;
-  --trace-network: #e87ba4;
-  --trace-queue: #008300;
-  --trace-service: #6250d6;
-  --trace-db: #e34948;
+  --trace-tls: #15803d;
+  --trace-handshake: #d97706;
+  --trace-network: #db2777;
+  --trace-queue: #059669;
+  --trace-service: #4f46e5;
+  --trace-db: #dc2626;
 }
 /* Dark steps follow the app theme (S21: class on <html>, was the OS media query). */
 :root.dark {
-  --trace-dns: #3987e5;
-  --trace-tcp: #d95926;
-  --trace-tls: #199e70;
-  --trace-handshake: #c98500;
-  --trace-network: #d55181;
-  --trace-queue: #008300;
-  --trace-service: #9085e9;
-  --trace-db: #e66767;
+  --trace-dns: #60a5fa;
+  --trace-tcp: #fb923c;
+  --trace-tls: #34d399;
+  --trace-handshake: #fbbf24;
+  --trace-network: #f472b6;
+  --trace-queue: #4ade80;
+  --trace-service: #818cf8;
+  --trace-db: #f87171;
 }

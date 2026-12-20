@@ -124,14 +124,14 @@ export function ShareBoardDialog({
     <Dialog title={`Share “${boardName}”`} onClose={onClose} testId="share-board-dialog">
       <div className="space-y-4 p-4 text-xs">
         {!backend || !userId ? (
-          <p className="text-slate-600 dark:text-slate-300">
+          <p className="text-[var(--text-secondary)]">
             Sign in with cloud sync enabled to publish a read-only share link for this board.
           </p>
         ) : loading ? (
-          <p className="text-slate-500">Checking share status…</p>
+          <p className="text-[var(--text-muted)]">Checking share status…</p>
         ) : shareUrl ? (
           <>
-            <div className="flex items-start gap-2 rounded-md border border-emerald-300 bg-emerald-50 p-3 text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950 dark:text-emerald-100">
+            <div className="flex items-start gap-2 rounded-lg border border-[var(--status-ok-border)] bg-[var(--status-ok-bg)] p-3 text-[var(--status-ok)]">
               <Globe size={16} className="mt-0.5 shrink-0" aria-hidden />
               <div>
                 <div className="font-medium">Read-only link is active</div>
@@ -159,7 +159,7 @@ export function ShareBoardDialog({
               </button>
             </div>
 
-            <div className="flex justify-between border-t border-slate-200 pt-3 dark:border-slate-800">
+            <div className="flex justify-between border-t border-[var(--border-hairline)] pt-3">
               <button
                 type="button"
                 data-testid="share-revoke-btn"
@@ -177,7 +177,7 @@ export function ShareBoardDialog({
           </>
         ) : (
           <>
-            <p className="text-slate-600 dark:text-slate-300">
+            <p className="text-[var(--text-secondary)]">
               Create a read-only link for this board. Viewers cannot edit your copy, and they can
               clone it into their own workspace.
             </p>
@@ -200,7 +200,7 @@ export function ShareBoardDialog({
         )}
 
         {error && (
-          <p role="alert" className="text-red-600 dark:text-red-400">
+          <p role="alert" className="text-[var(--status-danger)]">
             {error}
           </p>
         )}

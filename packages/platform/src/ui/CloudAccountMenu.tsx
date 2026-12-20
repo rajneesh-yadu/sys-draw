@@ -21,12 +21,12 @@ export interface CloudAccountMenuProps {
 }
 
 const SYNC_DOT: Record<CloudSyncSnapshot['status'], string> = {
-  guest: 'bg-slate-400',
-  idle: 'bg-slate-400',
-  syncing: 'animate-pulse bg-amber-400',
-  synced: 'bg-emerald-500',
-  offline: 'bg-slate-400',
-  error: 'bg-red-500',
+  guest: 'bg-[var(--text-muted)]',
+  idle: 'bg-[var(--text-muted)]',
+  syncing: 'animate-pulse bg-[var(--status-warn)]',
+  synced: 'bg-[var(--status-ok)]',
+  offline: 'bg-[var(--text-muted)]',
+  error: 'bg-[var(--status-danger)]',
 };
 
 const SYNC_LABEL: Record<CloudSyncSnapshot['status'], string> = {
@@ -60,9 +60,9 @@ function SyncDetails({
 }) {
   const snap = useStore(sync.status);
   return (
-    <div className="rounded-md border border-slate-200 bg-slate-50 p-3 text-xs dark:border-slate-800 dark:bg-slate-950">
+    <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3 text-xs">
       <div className="flex items-center justify-between gap-2">
-        <span className="flex items-center gap-1.5 font-medium text-slate-800 dark:text-slate-100">
+        <span className="flex items-center gap-1.5 font-medium text-[var(--text-primary)]">
           {snap.status === 'offline' || snap.status === 'error' ? (
             <CloudOff size={14} aria-hidden />
           ) : (
@@ -81,12 +81,12 @@ function SyncDetails({
         </button>
       </div>
       {snap.lastSyncedAt && (
-        <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
+        <p className="mt-1 text-[11px] text-[var(--text-muted)] tabular-nums">
           Last synced {new Date(snap.lastSyncedAt).toLocaleTimeString()}
         </p>
       )}
       {snap.error && (
-        <p role="alert" className="mt-1 text-[11px] text-red-600 dark:text-red-400">
+        <p role="alert" className="mt-1 text-[11px] text-[var(--status-danger)]">
           {snap.error}
         </p>
       )}
@@ -129,7 +129,7 @@ export function CloudAccountMenu({ auth, sync }: CloudAccountMenuProps) {
         {open && (
           <Dialog title="Sign in to cloud sync" onClose={() => setOpen(false)} testId="cloud-signin-dialog">
             <div className="space-y-3 p-4 text-xs">
-              <p className="text-slate-600 dark:text-slate-300">
+              <p className="text-[var(--text-secondary)]">
                 Your local boards work offline right away. Sign in to sync workspaces across devices
                 and create read-only share links.
               </p>
@@ -141,7 +141,7 @@ export function CloudAccountMenu({ auth, sync }: CloudAccountMenuProps) {
                     data-testid={`dialog-auth-provider-${provider}`}
                     disabled={busyProvider !== null}
                     onClick={() => void handleSignIn(provider)}
-                    className="flex w-full items-center justify-center rounded-md border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-800 hover:bg-slate-50 disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
+                    className="flex w-full items-center justify-center rounded-md border border-[var(--border-strong)] bg-[var(--bg-page)] px-3 py-2 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)] disabled:opacity-50 transition-[border-color,color] duration-150 cursor-pointer"
                   >
                     {busyProvider === provider
                       ? `Redirecting to ${AUTH_PROVIDER_LABELS[provider]}…`
@@ -150,7 +150,7 @@ export function CloudAccountMenu({ auth, sync }: CloudAccountMenuProps) {
                 ))}
               </div>
               {state.error && (
-                <p role="alert" className="text-red-600 dark:text-red-400">
+                <p role="alert" className="text-[var(--status-danger)]">
                   {state.error}
                 </p>
               )}
@@ -168,11 +168,11 @@ export function CloudAccountMenu({ auth, sync }: CloudAccountMenuProps) {
       <button
         type="button"
         data-testid="cloud-account-btn"
-        className={ui.button}
+        className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-page)] px-2.5 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent)] transition-[background-color,border-color] duration-150 cursor-pointer"
         onClick={() => setOpen(true)}
         title={`Signed in as ${state.user.email ?? label}`}
       >
-        {sync ? <SyncDot sync={sync} /> : <User size={13} aria-hidden />}
+        {sync ? <SyncDot sync={sync} /> : <User size={13} aria-hidden className="text-[var(--text-muted)]" />}
         <span className="max-w-28 truncate">{label}</span>
       </button>
       {open && (
@@ -183,19 +183,19 @@ export function CloudAccountMenu({ auth, sync }: CloudAccountMenuProps) {
                 <img
                   src={state.user.avatarUrl}
                   alt=""
-                  className="h-9 w-9 rounded-full border border-slate-200 dark:border-slate-700"
+                  className="h-9 w-9 rounded-full border border-[var(--border-hairline)]"
                 />
               ) : (
-                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
+                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--accent-tint)] text-[var(--accent)]">
                   <User size={16} aria-hidden />
                 </div>
               )}
               <div className="min-w-0">
-                <div className="truncate font-semibold text-slate-900 dark:text-slate-100">
+                <div className="truncate font-semibold text-[var(--text-primary)]">
                   {state.user.displayName ?? 'Signed in'}
                 </div>
                 {state.user.email && (
-                  <div className="truncate text-slate-500 dark:text-slate-400">
+                  <div className="truncate text-[var(--text-muted)]">
                     {state.user.email}
                   </div>
                 )}
@@ -213,7 +213,7 @@ export function CloudAccountMenu({ auth, sync }: CloudAccountMenuProps) {
               />
             )}
 
-            <div className="flex justify-end gap-2 border-t border-slate-200 pt-3 dark:border-slate-800">
+            <div className="flex justify-end gap-2 border-t border-[var(--border-hairline)] pt-3">
               <button type="button" className={ui.button} onClick={() => setOpen(false)}>
                 Close
               </button>

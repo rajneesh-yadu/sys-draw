@@ -158,7 +158,7 @@ export function BottomDrawer({
       aria-label="Bottom drawer"
       data-testid="bottom-drawer"
       data-open={open}
-      className="flex shrink-0 flex-col border-t border-slate-200 dark:border-slate-800"
+      className="flex shrink-0 flex-col border-t border-[var(--border-hairline)] bg-[var(--bg-elevated)]"
     >
       {open && (
         <div
@@ -181,10 +181,10 @@ export function BottomDrawer({
           title="Drag up or down to resize (double-click to maximise)"
           className="group -mt-1 flex h-2 cursor-row-resize touch-none select-none items-center justify-center focus-visible:outline-none"
         >
-          <span className="h-1 w-10 rounded-full bg-slate-300 group-hover:bg-sky-400 group-focus-visible:bg-sky-500 dark:bg-slate-700" />
+          <span className="h-1 w-10 rounded-full bg-[var(--border-strong)] group-hover:bg-[var(--accent)] group-focus-visible:bg-[var(--accent)] transition-colors duration-150" />
         </div>
       )}
-      <div className="flex items-center gap-1 px-2 py-1">
+      <div className="flex h-9 items-center gap-1 border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]/50 px-2.5">
         <div
           role="tablist"
           aria-label="Views"
@@ -211,19 +211,19 @@ export function BottomDrawer({
                 onTab(t);
                 onOpen(true);
               }}
-              className={`min-h-6 touch-none rounded px-2 py-0.5 text-xs ${
-                tabs.dragging === t ? 'cursor-grabbing opacity-70 ring-1 ring-indigo-400' : ''
+              className={`min-h-6 touch-none rounded-md px-2 py-1 text-xs transition-[background-color,color] duration-150 cursor-pointer ${
+                tabs.dragging === t ? 'cursor-grabbing opacity-70 ring-1 ring-[var(--accent)]' : ''
               } ${
                 open && t === tab
-                  ? 'bg-slate-200 font-medium dark:bg-slate-800'
-                  : 'text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-900'
+                  ? 'bg-[var(--accent-tint)] font-semibold text-[var(--accent)]'
+                  : 'text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]'
               }`}
             >
               {TABS[t].label}
               {t === 'findings' && review.findings.length > 0 && (
                 <span
                   data-testid="findings-count"
-                  className={`ml-1 rounded-full px-1 text-[10px] text-white ${worst === 'error' ? 'bg-red-600' : worst === 'warn' ? 'bg-amber-500' : 'bg-sky-500'}`}
+                  className={`ml-1 rounded-full px-1 text-[10px] font-semibold text-white tabular-nums ${worst === 'error' ? 'bg-[var(--status-danger)]' : worst === 'warn' ? 'bg-[var(--status-warn)]' : 'bg-[var(--accent)]'}`}
                 >
                   {review.findings.length}
                 </span>
@@ -238,14 +238,14 @@ export function BottomDrawer({
           aria-pressed={maximized}
           aria-label={maximized ? 'Restore bottom drawer size' : 'Maximise bottom drawer'}
           title={maximized ? 'Restore size' : 'Maximise (more room for memory and sequence)'}
-          className="ml-auto rounded p-1 text-slate-600 hover:bg-slate-200 hover:text-slate-800 focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:outline-none dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-slate-100"
+          className="ml-auto inline-flex h-6 w-6 items-center justify-center rounded-md text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-[var(--accent)] transition-[background-color,color] duration-150 cursor-pointer"
         >
           {maximized ? <Minimize2 size={14} aria-hidden /> : <Maximize2 size={14} aria-hidden />}
         </button>
         <button
           type="button"
           data-testid="drawer-toggle"
-          className=" rounded p-1 text-slate-600 hover:bg-slate-200 hover:text-slate-800 focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:outline-none dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-slate-100"
+          className="inline-flex h-6 w-6 items-center justify-center rounded-md text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-[var(--accent)] transition-[background-color,color] duration-150 cursor-pointer"
           aria-expanded={open}
           aria-controls="drawer-body"
           aria-label={open ? 'Hide bottom drawer' : 'Show bottom drawer'}
@@ -302,7 +302,7 @@ export function BottomDrawer({
                   <button
                     type="button"
                     onClick={openSample}
-                    className="rounded border border-slate-300 px-2 py-0.5 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+                    className="rounded-md border border-[var(--border-strong)] bg-[var(--bg-page)] px-2.5 py-1 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-[border-color,color] duration-150 cursor-pointer"
                   >
                     Open sample trace
                   </button>

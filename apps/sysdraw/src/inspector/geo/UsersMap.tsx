@@ -53,7 +53,7 @@ export function UsersMap({
     <div className="space-y-2" data-testid="users-map">
       <svg
         viewBox={MAP_VIEWBOX}
-        className="w-full rounded border border-slate-200 bg-sky-50/60 dark:border-slate-700 dark:bg-slate-950"
+        className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)]"
         role="group"
         aria-label={`World map: ${compactCount(total)} users${placed.length > 0 ? `; servers in ${placed.map((p) => p.id).join(', ')}` : ''}`}
       >
@@ -121,7 +121,7 @@ export function UsersMap({
             );
           })}
       </svg>
-      <p className="text-[11px] text-slate-500 dark:text-slate-400">
+      <p className="text-[11px] text-[var(--text-muted)] tabular-nums">
         Concurrent users at each region’s local peak. Total {total.toLocaleString('en-US')}.
         {placed.length === 0 && ' Put servers in a Region group to simulate distance.'}
       </p>
@@ -185,13 +185,13 @@ function UserRowInput({
       <div className="flex items-center gap-2 text-xs">
         <label
           htmlFor={id}
-          className="min-w-0 flex-1 truncate"
+          className="min-w-0 flex-1 truncate text-[var(--text-secondary)]"
           title={row.known ? row.name : `Unknown region id "${row.id}": no location`}
         >
           {row.name}
-          {!row.known && <span className="text-amber-700 dark:text-amber-300"> (unknown)</span>}
+          {!row.known && <span className="text-[var(--status-warn)]"> (unknown)</span>}
         </label>
-        <span className="w-9 text-right text-[10px] text-slate-500 dark:text-slate-400 tabular-nums">
+        <span className="w-9 text-right text-[11px] text-[var(--text-muted)] tabular-nums">
           {row.users > 0 ? `${Math.round(row.share * 100)}%` : ''}
         </span>
         <input
@@ -209,8 +209,8 @@ function UserRowInput({
           onChange={(e) => setDraft(e.target.value)}
           onBlur={apply}
           onKeyDown={onKey}
-          className={`w-24 rounded border px-1.5 py-0.5 text-right tabular-nums dark:bg-slate-900 ${
-            error ? 'border-red-500' : 'border-slate-300 dark:border-slate-700'
+          className={`w-24 rounded-md border bg-[var(--bg-page)] px-2 py-0.5 text-right text-xs text-[var(--text-primary)] tabular-nums focus-visible:border-[var(--accent)] focus-visible:outline-none ${
+            error ? 'border-[var(--status-danger)]' : 'border-[var(--border-strong)]'
           }`}
         />
       </div>

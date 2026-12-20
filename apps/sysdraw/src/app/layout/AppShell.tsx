@@ -1,5 +1,4 @@
 import {
-  ArrowLeft,
   FolderTree,
   Keyboard,
   Monitor,
@@ -14,7 +13,7 @@ import {
   Sun,
 } from 'lucide-react';
 import { parseLearningReturn } from '@repo/platform';
-import { CloudAccountMenu, ShareBoardDialog } from '@repo/platform/ui';
+import { CloudAccountMenu, LabsAppSwitcher, ShareBoardDialog } from '@repo/platform/ui';
 import { useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { useStore } from 'zustand';
 import {
@@ -119,7 +118,8 @@ export function AppShell({
   const [progressStore] = useState(() => createProgressStore());
   useModeRunner(modeStore, progressStore);
 
-  useAppShortcuts(ui, autosave);
+  const [metricsOpen, setMetricsOpen] = useState(true);
+  useAppShortcuts(ui, autosave, () => setMetricsOpen((o) => !o));
   const activeBoardId = useWorkspaceStore((s) => s.activeBoardId);
   const prefs = useStore(ui, (s) => s.prefs);
   const metricsSize = useMemo(
@@ -143,7 +143,7 @@ export function AppShell({
             securityStore={securityStore}
             reviewStore={reviewStore}
           >
-            <div className="flex h-screen flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+            <div className="flex h-screen flex-col bg-[var(--bg-page)] text-[var(--text-primary)]">
               {topBanner}
               <ErrorBoundary name="Top bar" compact>
                 <TopBar autosave={autosave} cloud={cloud} />
@@ -157,7 +157,7 @@ export function AppShell({
                   data-testid="region-projects"
                   data-collapsed={prefs.projectsCollapsed ? 'true' : undefined}
                   hidden={prefs.projectsCollapsed}
-                  className="w-52 shrink-0 border-r border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-900"
+                  className="w-52 shrink-0 border-r border-[var(--border-hairline)] bg-[var(--bg-surface)]"
                 >
                   <ErrorBoundary name="Projects" compact>
                     <ProjectSidebar onCollapse={() => ui.getState().setProjectsCollapsed(true)} />
@@ -170,7 +170,7 @@ export function AppShell({
                   data-testid="region-palette"
                   data-collapsed={prefs.paletteCollapsed ? 'true' : undefined}
                   hidden={prefs.paletteCollapsed}
-                  className="w-60 shrink-0 overflow-y-auto border-r border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900"
+                  className="w-60 shrink-0 overflow-y-auto border-r border-[var(--border-hairline)] bg-[var(--bg-elevated)]"
                 >
                   <PanelHeader title="Palette">
                     <button
@@ -178,7 +178,7 @@ export function AppShell({
                       className={headerBtn}
                       onClick={() => ui.getState().setPaletteCollapsed(true)}
                       aria-label="Hide Palette"
-                      title={`Hide Palette (${APP_SHORTCUT_KEYS.toggleLeftPanels} hides both side panels)`}
+                      title={`Hide Palette (${APP_SHORTCUT_KEYS.toggleLeftPanels} toggles left sidebars)`}
                     >
                       <PanelLeftClose size={14} aria-hidden />
                     </button>
@@ -199,7 +199,7 @@ export function AppShell({
                       id="board-canvas-region"
                       aria-label="Design canvas"
                       data-testid="region-canvas"
-                      className="relative min-h-0 min-w-0 flex-1"
+                      className="relative min-h-0 min-w-0 flex-1 bg-[var(--bg-page)]"
                     >
                       <ErrorBoundary name="Canvas" resetKey={activeBoardId}>
                         <BoardCanvas
@@ -226,10 +226,12 @@ export function AppShell({
                   <section
                     aria-label="Metrics"
                     data-testid="region-metrics"
-                    className="shrink-0 border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900"
+                    className="shrink-0 border-t border-[var(--border-hairline)] bg-[var(--bg-elevated)]"
                   >
                     <ErrorBoundary name="Metrics" resetKey={activeBoardId}>
                       <MetricsDrawer
+                        open={metricsOpen}
+                        onOpenChange={setMetricsOpen}
                         size={metricsSize}
                         onSizeChange={(next) => {
                           const st = ui.getState();
@@ -247,7 +249,7 @@ export function AppShell({
                   data-testid="region-inspector"
                   data-collapsed={prefs.inspectorCollapsed ? 'true' : undefined}
                   hidden={prefs.inspectorCollapsed}
-                  className="w-72 shrink-0 overflow-y-auto border-l border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900"
+                  className="w-72 shrink-0 overflow-y-auto border-l border-[var(--border-hairline)] bg-[var(--bg-elevated)]"
                 >
                   <PanelHeader title="Inspector">
                     <button
@@ -258,7 +260,7 @@ export function AppShell({
                       aria-label="Hide Inspector"
                       aria-expanded
                       aria-controls="region-inspector"
-                      title="Hide Inspector (gives the canvas more room; bring it back from the right edge)"
+                      title={`Hide Inspector (${APP_SHORTCUT_KEYS.toggleRightPanel})`}
                       data-testid="inspector-hide"
                     >
                       <PanelRightClose size={14} aria-hidden />
@@ -284,8 +286,17 @@ export function AppShell({
   );
 }
 
-/** App-level keys (Ctrl/⌘+K, ?, Ctrl/⌘+B, Ctrl/⌘+S); the canvas handles its own. */
-function useAppShortcuts(ui: UiStore, autosave: Autosave | undefined) {
+/** App-level keys (Ctrl/⌘+K, ?, sidebar & drawer toggles, Ctrl/⌘+S); canvas handles its own. */
+function useAppShortcuts(
+  ui: UiStore,
+  autosave: Autosave | undefined,
+  onToggleMetrics: () => void,
+) {
+  const toggleMetricsRef = useRef(onToggleMetrics);
+  useEffect(() => {
+    toggleMetricsRef.current = onToggleMetrics;
+  });
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const hit = appShortcutFor(e, isTextField(e.target));
@@ -305,6 +316,18 @@ function useAppShortcuts(ui: UiStore, autosave: Autosave | undefined) {
         case 'toggleLeftPanels':
           e.preventDefault();
           st.toggleLeftPanels();
+          break;
+        case 'toggleRightPanel':
+          e.preventDefault();
+          st.toggleInspector();
+          break;
+        case 'toggleBothSidebars':
+          e.preventDefault();
+          st.toggleBothSidebars();
+          break;
+        case 'toggleMetrics':
+          e.preventDefault();
+          toggleMetricsRef.current();
           break;
         case 'save':
           if (!autosave) return;
@@ -371,10 +394,10 @@ function CommandPaletteHost(props: {
 }
 
 const railBtn =
-  'flex h-8 w-8 items-center justify-center rounded-md text-slate-600 hover:bg-slate-200 focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:outline-none dark:text-slate-300 dark:hover:bg-slate-800';
+  'flex h-8 w-8 items-center justify-center rounded-md text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-[var(--accent)] transition-[background-color,color] duration-150 cursor-pointer';
 
 const headerBtn =
-  'rounded p-1 text-slate-600 hover:bg-slate-200 hover:text-slate-800 focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:outline-none dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-slate-100';
+  'inline-flex h-6 w-6 items-center justify-center rounded-md text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-[var(--accent)] transition-[background-color,color] duration-150 cursor-pointer';
 
 /**
  * S21: the rail the side panels collapse into (shown only while one is collapsed, so collapsing
@@ -389,7 +412,7 @@ function LeftRail() {
     <nav
       aria-label="Collapsed panels"
       data-testid="left-rail"
-      className="flex w-10 shrink-0 flex-col items-center gap-1 border-r border-slate-200 bg-slate-100 py-2 dark:border-slate-800 dark:bg-slate-950"
+      className="flex w-10 shrink-0 flex-col items-center gap-1 border-r border-[var(--border-hairline)] bg-[var(--bg-surface)] py-2"
     >
       {projectsCollapsed && (
         <RailButton
@@ -397,7 +420,7 @@ function LeftRail() {
           controls="region-projects"
           onClick={() => ui.getState().setProjectsCollapsed(false)}
         >
-          <FolderTree size={16} aria-hidden />
+          <FolderTree size={15} aria-hidden />
         </RailButton>
       )}
       {paletteCollapsed && (
@@ -406,7 +429,7 @@ function LeftRail() {
           controls="region-palette"
           onClick={() => ui.getState().setPaletteCollapsed(false)}
         >
-          <Shapes size={16} aria-hidden />
+          <Shapes size={15} aria-hidden />
         </RailButton>
       )}
       {projectsCollapsed && paletteCollapsed && (
@@ -417,7 +440,7 @@ function LeftRail() {
           aria-label="Show both side panels"
           title={`Show both side panels (${APP_SHORTCUT_KEYS.toggleLeftPanels})`}
         >
-          <PanelLeftOpen size={16} aria-hidden />
+          <PanelLeftOpen size={15} aria-hidden />
         </button>
       )}
     </nav>
@@ -457,7 +480,7 @@ function RightRail({ showRef }: { showRef: RefObject<HTMLButtonElement | null> }
     <nav
       aria-label="Collapsed right panel"
       data-testid="right-rail"
-      className="flex w-10 shrink-0 flex-col items-center gap-1 border-l border-slate-200 bg-slate-100 py-2 dark:border-slate-800 dark:bg-slate-950"
+      className="flex w-10 shrink-0 flex-col items-center gap-1 border-l border-[var(--border-hairline)] bg-[var(--bg-surface)] py-2"
     >
       <button
         ref={showRef}
@@ -467,14 +490,14 @@ function RightRail({ showRef }: { showRef: RefObject<HTMLButtonElement | null> }
         aria-label="Show Inspector"
         aria-expanded={false}
         aria-controls="region-inspector"
-        title="Show Inspector"
+        title={`Show Inspector (${APP_SHORTCUT_KEYS.toggleRightPanel})`}
         data-testid="inspector-show"
       >
-        <PanelRightOpen size={16} aria-hidden />
+        <PanelRightOpen size={15} aria-hidden />
       </button>
       <span
         aria-hidden
-        className="mt-1 text-[10px] font-semibold tracking-wide text-slate-500 uppercase [writing-mode:vertical-rl] dark:text-slate-400"
+        className="mt-1.5 text-[11px] font-medium text-[var(--text-muted)] [writing-mode:vertical-rl]"
       >
         Inspector
       </span>
@@ -520,11 +543,11 @@ function CommandButtons() {
         data-testid="open-command-palette"
         onClick={() => ui.getState().setCommandPaletteOpen(true)}
         title={`Search commands and components (${APP_SHORTCUT_KEYS.commandPalette})`}
-        className="flex items-center gap-2 rounded-md border border-slate-300 px-2 py-1 text-xs text-slate-600 hover:bg-slate-100 focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:outline-none dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+        className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 text-xs text-[var(--text-muted)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent)] transition-[border-color,color] duration-150 cursor-pointer"
       >
-        <Search size={14} aria-hidden />
-        <span>Search</span>
-        <kbd className="rounded border border-slate-300 px-1 font-mono text-[10px] dark:border-slate-600">
+        <Search size={13} aria-hidden />
+        <span className="hidden 2xl:inline">Search</span>
+        <kbd className="rounded border border-[var(--border-hairline)] bg-[var(--bg-page)] px-1 py-0.5 font-mono text-[10px] leading-none text-[var(--text-muted)]">
           {isMac() ? '⌘K' : 'Ctrl K'}
         </kbd>
       </button>
@@ -533,9 +556,9 @@ function CommandButtons() {
         onClick={() => ui.getState().setShortcutsOpen(true)}
         aria-label="Keyboard shortcuts"
         title={`Keyboard shortcuts (${APP_SHORTCUT_KEYS.shortcuts})`}
-        className="rounded-md p-1.5 text-slate-600 hover:bg-slate-100 focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:outline-none dark:text-slate-300 dark:hover:bg-slate-800"
+        className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border-hairline)] bg-[var(--bg-page)] text-[var(--text-muted)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent)] transition-[border-color,color] duration-150 cursor-pointer"
       >
-        <Keyboard size={16} aria-hidden />
+        <Keyboard size={15} aria-hidden />
       </button>
     </>
   );
@@ -556,9 +579,9 @@ function ThemeToggle() {
       onClick={() => ui.getState().cycleTheme()}
       aria-label={`Theme: ${THEME_LABEL[theme]}. Switch to ${THEME_LABEL[next]}`}
       title={`Theme: ${THEME_LABEL[theme]} (click for ${THEME_LABEL[next]})`}
-      className="rounded-md p-1.5 text-slate-600 hover:bg-slate-100 focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:outline-none dark:text-slate-300 dark:hover:bg-slate-800"
+      className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border-hairline)] bg-[var(--bg-page)] text-[var(--text-muted)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent)] transition-[border-color,color] duration-150 cursor-pointer"
     >
-      <Icon size={16} aria-hidden />
+      <Icon size={15} aria-hidden />
     </button>
   );
 }
@@ -590,43 +613,36 @@ function TopBar({
   return (
     <header
       data-testid="region-topbar"
-      className="flex h-12 shrink-0 items-center gap-4 border-b border-slate-200 bg-white px-4 dark:border-slate-800 dark:bg-slate-900"
+      className="flex h-12 shrink-0 items-center gap-2 border-b border-[var(--border-hairline)] bg-[var(--bg-elevated)] px-3"
     >
-      {learningReturn && (
-        <a
-          href={learningReturn.href}
-          data-testid="back-to-learning-link"
-          className="inline-flex shrink-0 items-center gap-1 rounded-md border border-indigo-200 bg-indigo-50 px-2 py-1 text-xs font-medium text-indigo-700 no-underline hover:bg-indigo-100 dark:border-indigo-900 dark:bg-indigo-950/60 dark:text-indigo-300 dark:hover:bg-indigo-950"
-        >
-          <ArrowLeft size={12} aria-hidden />
-          <span>{learningReturn.label}</span>
-        </a>
-      )}
-      <h1 className="text-base font-semibold tracking-tight">SysDraw</h1>
-      {javalabHref && (
-        <a
-          href={javalabHref}
-          className="rounded px-2 py-0.5 text-xs text-slate-500 no-underline hover:bg-slate-100 hover:text-slate-800 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100"
-        >
-          JavaLab
-        </a>
-      )}
+      <LabsAppSwitcher
+        active="sysdraw"
+        siblingHref={javalabHref}
+        learningReturn={learningReturn}
+      />
+
+      <span className="hidden h-4 w-px shrink-0 bg-[var(--border-hairline)] xl:block" aria-hidden />
+
       <span
-        className="truncate text-sm text-slate-600 dark:text-slate-400"
+        className="hidden min-w-0 max-w-44 truncate text-xs text-[var(--text-muted)] xl:inline 2xl:max-w-60"
         data-testid="board-title"
+        title={projectName && boardName ? `${projectName} / ${boardName}` : boardName}
       >
-        {projectName} / <span className="text-slate-600 dark:text-slate-300">{boardName}</span>
+        {projectName} / <span className="font-medium text-[var(--text-primary)]">{boardName}</span>
       </span>
-      <div className="flex items-center gap-2">
+
+      <div className="flex shrink-0 items-center gap-1">
         <ProblemsButton onNotice={show} />
         <ProblemBriefButton onNotice={show} />
         <ProgressButton />
         <EstimatorTopBarButton />
       </div>
-      <div className="ml-auto flex items-center gap-3 text-xs text-slate-600 dark:text-slate-400">
+
+      <div className="ml-auto flex shrink-0 items-center gap-1.5 text-xs text-[var(--text-muted)]">
         <ProviderSwitcher />
-        {autosave && <SaveStatus autosave={autosave} />}
         <ModeSwitcher />
+        {autosave && <SaveStatus autosave={autosave} />}
+        <span className="mx-0.5 h-4 w-px bg-[var(--border-hairline)]" aria-hidden />
         <CommandButtons />
         {cloud?.backend && (
           <button
@@ -634,10 +650,10 @@ function TopBar({
             data-testid="open-share-dialog"
             onClick={() => setShareOpen(true)}
             title="Share read-only link"
-            className="flex items-center gap-1 rounded-md border border-slate-300 px-2 py-1 text-xs text-slate-700 hover:bg-slate-100 focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:outline-none dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+            className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-page)] px-2.5 text-xs font-medium text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent)] transition-[border-color,color] duration-150 cursor-pointer"
           >
             <Share2 size={13} aria-hidden />
-            <span>Share</span>
+            <span className="hidden xl:inline">Share</span>
           </button>
         )}
         {cloud && <CloudAccountMenu auth={cloud.auth} sync={cloud.sync} />}
@@ -670,8 +686,8 @@ function ModePanelWithNotices() {
 
 function PanelHeader({ title, children }: { title: string; children?: ReactNode }) {
   return (
-    <div className="flex items-center justify-between border-b border-slate-200 px-3 py-1.5 dark:border-slate-800">
-      <h2 className="py-0.5 text-xs font-semibold tracking-wide text-slate-600 uppercase dark:text-slate-400">
+    <div className="flex h-9 items-center justify-between border-b border-[var(--border-hairline)] px-3">
+      <h2 className="text-xs font-semibold tracking-[-0.01em] text-[var(--text-primary)]">
         {title}
       </h2>
       {children}

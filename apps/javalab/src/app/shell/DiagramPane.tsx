@@ -57,31 +57,37 @@ export function DiagramPane({ theme }: { theme: 'light' | 'dark' }) {
     <section
       aria-label="Class diagram"
       data-testid="diagram-pane"
-      className="flex min-h-0 min-w-0 flex-col"
+      className="flex min-h-0 min-w-0 flex-col bg-[var(--bg-page)]"
     >
       <div
         role="tablist"
         aria-label="Diagram"
-        className="flex gap-1 border-b border-slate-200 px-2 py-1 text-xs dark:border-slate-800"
+        className="flex items-center gap-1 border-b border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1 text-xs"
       >
-        {(['class', 'objects'] as const).map((v) => (
-          <button
-            key={v}
-            type="button"
-            role="tab"
-            aria-selected={view === v}
-            onClick={() => setView(v)}
-            className={`rounded px-2 py-0.5 ${view === v ? 'bg-slate-200 font-medium dark:bg-slate-800' : 'text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-900'}`}
-          >
-            {v === 'class' ? 'Classes' : 'Objects'}
-          </button>
-        ))}
+        <div className="inline-flex rounded-md border border-[var(--border-hairline)] bg-[var(--bg-page)] p-0.5">
+          {(['class', 'objects'] as const).map((v) => (
+            <button
+              key={v}
+              type="button"
+              role="tab"
+              aria-selected={view === v}
+              onClick={() => setView(v)}
+              className={`rounded px-2 py-0.5 text-xs transition-[background-color,color] duration-150 cursor-pointer ${
+                view === v
+                  ? 'bg-[var(--accent-tint)] font-semibold text-[var(--accent)]'
+                  : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+              }`}
+            >
+              {v === 'class' ? 'Classes' : 'Objects'}
+            </button>
+          ))}
+        </div>
         {view === 'class' && review.patterns.length > 0 && (
-          <label className="ml-auto flex items-center gap-1 text-slate-500">
+          <label className="ml-auto flex items-center gap-1.5 text-[var(--text-muted)]">
             Patterns
             <select
               aria-label="Pattern overlay"
-              className="max-w-56 rounded border border-slate-300 bg-white px-1 py-0.5 text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+              className="max-w-56 rounded-md border border-[var(--border-strong)] bg-[var(--bg-page)] px-1.5 py-0.5 text-xs text-[var(--text-primary)]"
               value={shown?.key ?? ''}
               onChange={(e) => setOverlay(boardId, e.target.value || null)}
             >

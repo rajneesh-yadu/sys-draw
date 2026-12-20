@@ -88,8 +88,8 @@ export function SplitPane({
         onPointerCancel={() => setDrag(null)}
         onDoubleClick={() => onSplit(undefined)}
         onKeyDown={onKey}
-        className={`w-1 shrink-0 cursor-col-resize touch-none select-none bg-slate-200 hover:bg-indigo-400 focus-visible:bg-indigo-500 dark:bg-slate-800 ${
-          drag !== null ? 'bg-indigo-500 dark:bg-indigo-500' : ''
+        className={`w-1 shrink-0 cursor-col-resize touch-none select-none bg-[var(--border-hairline)] hover:bg-[var(--accent)] focus-visible:bg-[var(--accent)] transition-colors duration-150 ${
+          drag !== null ? 'bg-[var(--accent)]' : ''
         }`}
       />
       <div data-testid="split-right" className="flex min-h-0 min-w-0 flex-1 flex-col [&>*]:flex-1">

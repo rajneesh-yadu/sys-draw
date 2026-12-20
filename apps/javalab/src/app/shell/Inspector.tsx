@@ -11,19 +11,19 @@ export function Inspector({ onError }: { onError: (message: string) => void }) {
     <aside
       aria-label="Inspector"
       data-testid="inspector"
-      className="flex w-60 shrink-0 flex-col gap-3 border-l border-slate-200 p-3 text-xs dark:border-slate-800"
+      className="flex w-64 shrink-0 flex-col gap-3.5 bg-[var(--bg-elevated)] p-3.5 text-xs"
     >
       <h2 className={uiClasses.sectionTitle}>Board</h2>
-      <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1.5">
-        <dt className="text-slate-500">Name</dt>
-        <dd className="truncate font-medium">{board.name}</dd>
-        <dt className="text-slate-500">Kind</dt>
-        <dd>code</dd>
-        <dt className="text-slate-500">Mode</dt>
-        <dd>{board.mode}</dd>
-        <dt className="text-slate-500">Files</dt>
-        <dd>{board.files.length}</dd>
-        <dt className="text-slate-500">
+      <dl className="grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-2 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)]/50 p-3">
+        <dt className="text-[var(--text-muted)]">Name</dt>
+        <dd className="truncate font-medium text-[var(--text-primary)]">{board.name}</dd>
+        <dt className="text-[var(--text-muted)]">Kind</dt>
+        <dd className="text-[var(--text-secondary)]">code</dd>
+        <dt className="text-[var(--text-muted)]">Mode</dt>
+        <dd className="text-[var(--text-secondary)]">{board.mode}</dd>
+        <dt className="text-[var(--text-muted)]">Files</dt>
+        <dd className="tabular-nums text-[var(--text-secondary)]">{board.files.length}</dd>
+        <dt className="text-[var(--text-muted)]">
           <label htmlFor="java-version">Java</label>
         </dt>
         <dd>
@@ -46,7 +46,7 @@ export function Inspector({ onError }: { onError: (message: string) => void }) {
           </select>
         </dd>
       </dl>
-      <p className="text-slate-500 dark:text-slate-400">
+      <p className="leading-relaxed text-[var(--text-muted)]">
         Selecting a class or object will show its details here (J06).
       </p>
     </aside>

@@ -58,4 +58,38 @@ describe('AppShell — S24 workspace space', () => {
     expect(store.getState().prefs.traceExpanded).toBe(true);
     expect(screen.getByTestId('trace-panel').style.width).toBe('70%');
   });
+
+  it('sidebar and drawer keyboard shortcuts toggle Inspector, all sidebars, and Metrics', () => {
+    const store = ui();
+    render(<AppShell simulate={false} uiStore={store} />);
+
+    // ] toggles right sidebar (Inspector)
+    fireEvent.keyDown(window, { key: ']' });
+    expect(screen.getByTestId('region-inspector')).not.toBeVisible();
+    fireEvent.keyDown(window, { key: '.', ctrlKey: true });
+    expect(screen.getByTestId('region-inspector')).toBeVisible();
+
+    // [ toggles left sidebars
+    fireEvent.keyDown(window, { key: '[' });
+    expect(screen.getByTestId('region-projects')).not.toBeVisible();
+    expect(screen.getByTestId('region-palette')).not.toBeVisible();
+    fireEvent.keyDown(window, { key: '[' });
+    expect(screen.getByTestId('region-projects')).toBeVisible();
+
+    // Ctrl+\ toggles all sidebars (focus mode)
+    fireEvent.keyDown(window, { key: '\\', ctrlKey: true });
+    expect(screen.getByTestId('region-projects')).not.toBeVisible();
+    expect(screen.getByTestId('region-palette')).not.toBeVisible();
+    expect(screen.getByTestId('region-inspector')).not.toBeVisible();
+    fireEvent.keyDown(window, { key: '\\', ctrlKey: true });
+    expect(screen.getByTestId('region-projects')).toBeVisible();
+    expect(screen.getByTestId('region-inspector')).toBeVisible();
+
+    // Ctrl+J toggles Metrics drawer
+    expect(screen.getByTestId('metrics-body')).toBeVisible();
+    fireEvent.keyDown(window, { key: 'j', ctrlKey: true });
+    expect(screen.queryByTestId('metrics-body')).toBeNull();
+    fireEvent.keyDown(window, { key: 'j', ctrlKey: true });
+    expect(screen.getByTestId('metrics-body')).toBeVisible();
+  });
 });

@@ -86,7 +86,7 @@ export function CommandPalette({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-slate-900/40 p-4 pt-[12vh]"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-[#0b101b]/55 p-4 pt-[12vh] backdrop-blur-[2px]"
       onPointerDown={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -96,10 +96,10 @@ export function CommandPalette({
         aria-modal="true"
         aria-label="Command palette"
         data-testid="command-palette"
-        className="flex max-h-[70vh] w-full max-w-xl flex-col overflow-hidden rounded-lg border border-slate-200 bg-white text-slate-900 shadow-xl dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+        className="flex max-h-[70vh] w-full max-w-xl flex-col overflow-hidden rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--text-primary)] shadow-[var(--shadow-dialog)]"
       >
-        <div className="flex items-center gap-2 border-b border-slate-200 px-3 dark:border-slate-700">
-          <Search size={16} aria-hidden className="text-slate-500 dark:text-slate-400" />
+        <div className="flex items-center gap-2.5 border-b border-[var(--border-hairline)] px-3.5">
+          <Search size={15} aria-hidden className="text-[var(--text-muted)]" />
           <input
             ref={input}
             role="combobox"
@@ -115,9 +115,9 @@ export function CommandPalette({
               setActive(0);
             }}
             onKeyDown={onKeyDown}
-            className="h-11 min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-slate-500 dark:placeholder:text-slate-400"
+            className="h-11 min-w-0 flex-1 bg-transparent text-sm text-[var(--text-primary)] outline-none placeholder:text-[var(--text-muted)]"
           />
-          <kbd className="rounded border border-slate-300 px-1 text-[10px] text-slate-600 dark:border-slate-600 dark:text-slate-300">
+          <kbd className="rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--text-muted)]">
             Esc
           </kbd>
         </div>
@@ -126,7 +126,7 @@ export function CommandPalette({
           id={listId}
           role="listbox"
           aria-label="Commands"
-          className="min-h-0 flex-1 overflow-y-auto py-1"
+          className="min-h-0 flex-1 overflow-y-auto p-1.5"
         >
           {visible.map((c, i) => (
             <li
@@ -139,21 +139,21 @@ export function CommandPalette({
               data-command-id={c.id}
               onPointerMove={() => i !== current && setActive(i)}
               onClick={() => runAt(i)}
-              className={`mx-1 flex cursor-pointer items-center gap-3 rounded-md px-2 py-1.5 text-sm ${
-                i === current ? 'bg-sky-100 dark:bg-sky-900/60' : ''
-              } ${c.disabledReason ? 'cursor-not-allowed text-slate-500 dark:text-slate-400' : ''}`}
+              className={`flex cursor-pointer items-center gap-3 rounded-lg px-2.5 py-1.5 text-xs transition-colors duration-100 ${
+                i === current ? 'bg-[var(--accent-tint)] text-[var(--text-primary)]' : 'text-[var(--text-secondary)]'
+              } ${c.disabledReason ? 'cursor-not-allowed text-[var(--text-muted)] opacity-60' : ''}`}
             >
-              <span className="min-w-0 flex-1 truncate">
+              <span className="min-w-0 flex-1 truncate font-medium">
                 {c.title}
                 {c.disabledReason && (
-                  <span className="ml-2 text-xs text-slate-500 dark:text-slate-400">
+                  <span className="ml-2 font-normal text-[var(--text-muted)]">
                     — {c.disabledReason}
                   </span>
                 )}
               </span>
-              <span className="shrink-0 text-xs text-slate-600 dark:text-slate-400">{c.group}</span>
+              <span className="shrink-0 text-[11px] text-[var(--text-muted)]">{c.group}</span>
               {c.shortcut && (
-                <kbd className="shrink-0 rounded border border-slate-300 px-1 font-mono text-[10px] text-slate-600 dark:border-slate-600 dark:text-slate-300">
+                <kbd className="shrink-0 rounded border border-[var(--border-hairline)] bg-[var(--bg-page)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--text-muted)]">
                   {c.shortcut}
                 </kbd>
               )}
@@ -161,7 +161,7 @@ export function CommandPalette({
           ))}
           {visible.length === 0 && (
             <li
-              className="px-3 py-6 text-center text-sm text-slate-600 dark:text-slate-400"
+              className="px-3 py-6 text-center text-xs text-[var(--text-muted)]"
               role="presentation"
             >
               No commands match “{query}”.
@@ -169,7 +169,7 @@ export function CommandPalette({
           )}
         </ul>
         {results.length > visible.length && (
-          <p className="border-t border-slate-200 px-3 py-1 text-xs text-slate-600 dark:border-slate-700 dark:text-slate-400">
+          <p className="border-t border-[var(--border-hairline)] bg-[var(--bg-surface)]/50 px-3.5 py-1.5 text-xs text-[var(--text-muted)]">
             {results.length - visible.length} more — keep typing to narrow down.
           </p>
         )}

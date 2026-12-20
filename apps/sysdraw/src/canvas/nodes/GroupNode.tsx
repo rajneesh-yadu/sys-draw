@@ -63,25 +63,25 @@ export const GroupNode = memo(function GroupNode({
   return (
     <div
       data-testid="group-node"
-      className={`h-full w-full rounded-xl border-2 border-dashed ${KIND_STYLE[data.kind]} ${
-        selected ? 'ring-2 ring-sky-500/50' : ''
+      className={`h-full w-full rounded-2xl border-[1.5px] border-dashed ${KIND_STYLE[data.kind]} ${
+        selected ? 'ring-2 ring-[var(--accent)]/50' : ''
       }`}
     >
       <NodeResizer
         isVisible={selected ?? false}
         minWidth={160}
         minHeight={100}
-        color="#0ea5e9"
+        color="#1d4ed8"
         onResizeEnd={onResizeEnd}
       />
       <div
         className="sd-group-header flex cursor-move items-center gap-2 px-3 text-xs"
         style={{ height: GROUP_HEADER }}
       >
-        <span className="rounded bg-white/80 px-1.5 py-0.5 font-semibold tracking-wide text-slate-600 uppercase dark:bg-slate-900/80 dark:text-slate-300">
+        <span className="rounded-md border border-[var(--border-hairline)] bg-[var(--bg-elevated)]/90 px-1.5 py-0.5 text-[11px] font-semibold text-[var(--text-secondary)] shadow-[var(--shadow-xs)]">
           {data.kindLabel}
         </span>
-        <span className="truncate font-medium text-slate-700 dark:text-slate-200">
+        <span className="truncate font-medium text-[var(--text-primary)]">
           {data.label}
         </span>
         {data.zone !== undefined && (

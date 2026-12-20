@@ -18,10 +18,10 @@ export function SaveStatus({ autosave }: { autosave: Autosave }) {
       data-state={s.state}
       title={s.error ?? (s.lastSavedAt ? `Last saved ${s.lastSavedAt}` : 'Saved in this browser')}
       onClick={() => void autosave.flush()}
-      className={`rounded px-2 py-0.5 text-xs ${
+      className={`rounded-md px-1.5 py-1 text-xs transition-colors duration-150 cursor-pointer ${
         s.state === 'error'
-          ? 'bg-red-50 text-red-700 dark:bg-red-950 dark:text-red-300'
-          : 'text-slate-500 dark:text-slate-400'
+          ? 'bg-[var(--status-danger-bg)] font-medium text-[var(--status-danger)]'
+          : 'text-[var(--text-muted)] hover:bg-[var(--bg-surface)] hover:text-[var(--text-primary)]'
       }`}
     >
       {TEXT[s.state]}

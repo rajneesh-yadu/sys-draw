@@ -53,7 +53,7 @@ export function Dialog({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0b101b]/55 p-4 backdrop-blur-[2px]"
       onPointerDown={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -66,19 +66,19 @@ export function Dialog({
         tabIndex={-1}
         data-testid={testId}
         onKeyDown={onKeyDown}
-        className={`flex max-h-[90vh] w-full flex-col overflow-hidden rounded-lg border border-slate-200 bg-white text-slate-900 shadow-xl dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 ${wide ? 'max-w-5xl' : 'max-w-2xl'}`}
+        className={`flex max-h-[90vh] w-full flex-col overflow-hidden rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--text-primary)] shadow-[var(--shadow-dialog)] ${wide ? 'max-w-5xl' : 'max-w-2xl'}`}
       >
-        <div className="flex items-center gap-2 border-b border-slate-200 px-4 py-2 dark:border-slate-800">
-          <h2 id={titleId} className="text-sm font-semibold">
+        <div className="flex items-center gap-2 border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]/50 px-4 py-2.5">
+          <h2 id={titleId} className="text-sm font-semibold tracking-[-0.01em] text-[var(--text-primary)]">
             {title}
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="ml-auto rounded p-1 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
+            className="ml-auto inline-flex h-7 w-7 items-center justify-center rounded-md text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] transition-[background-color,color] duration-150 cursor-pointer"
           >
-            <X size={16} aria-hidden />
+            <X size={15} aria-hidden />
           </button>
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto">{children}</div>

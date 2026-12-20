@@ -220,6 +220,14 @@ export function buildCommands(deps: CommandDeps): AppCommand[] {
       run: () => ui.getState().toggleLeftPanels(),
     },
     {
+      id: 'panels.both',
+      title: 'Toggle all sidebars (focus mode)',
+      group: 'Panels',
+      keywords: 'sidebar collapse expand hide show zen focus all',
+      shortcut: APP_SHORTCUT_KEYS.toggleBothSidebars,
+      run: () => ui.getState().toggleBothSidebars(),
+    },
+    {
       id: 'panels.projects',
       title: u.prefs.projectsCollapsed ? 'Expand Projects panel' : 'Collapse Projects panel',
       group: 'Panels',
@@ -245,6 +253,7 @@ export function buildCommands(deps: CommandDeps): AppCommand[] {
       title: u.prefs.inspectorCollapsed ? 'Expand Inspector panel' : 'Collapse Inspector panel',
       group: 'Panels',
       keywords: 'properties config sidebar hide show right',
+      shortcut: APP_SHORTCUT_KEYS.toggleRightPanel,
       run: () => ui.getState().setInspectorCollapsed(!ui.getState().prefs.inspectorCollapsed),
     },
     {

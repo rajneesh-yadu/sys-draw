@@ -345,13 +345,13 @@ function Diagram({
         minZoom={0.2}
         maxZoom={2}
       >
-        <Background gap={16} size={1} />
+        <Background gap={20} size={1.25} color="var(--canvas-dot)" />
         <Controls showInteractive={false} />
         <Panel position="top-left">
           <div
             role="toolbar"
             aria-label="Diagram"
-            className="flex flex-wrap items-center gap-2 rounded border border-slate-200 bg-white/90 px-2 py-1 text-xs shadow-sm dark:border-slate-700 dark:bg-slate-900/90"
+            className="flex flex-wrap items-center gap-1.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-elevated)]/95 px-2 py-1 text-xs shadow-[var(--shadow-sm)] backdrop-blur-md"
           >
             {editable && (
               <>
@@ -389,11 +389,11 @@ function Diagram({
                 )}
               </>
             )}
-            <label className="flex items-center gap-1">
-              <span className="text-slate-500">Package</span>
+            <label className="flex items-center gap-1.5 text-[var(--text-muted)]">
+              <span>Package</span>
               <select
                 aria-label="Show package"
-                className="rounded border border-slate-300 bg-white px-1 py-0.5 dark:border-slate-700 dark:bg-slate-900"
+                className="rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-1.5 py-0.5 text-xs font-medium text-[var(--text-primary)]"
                 value={filter.pkg === undefined ? '*' : `p:${filter.pkg}`}
                 onChange={(e) => {
                   const v = e.target.value;
@@ -408,11 +408,12 @@ function Diagram({
                 ))}
               </select>
             </label>
-            <label className="flex items-center gap-1">
+            <label className="flex items-center gap-1.5 text-[var(--text-secondary)] cursor-pointer select-none">
               <input
                 type="checkbox"
                 checked={!filter.hideDependencies}
                 onChange={(e) => setFilter({ ...filter, hideDependencies: !e.target.checked })}
+                className="h-3.5 w-3.5 accent-[var(--accent)] cursor-pointer"
               />
               Dependencies
             </label>
@@ -445,7 +446,7 @@ function Diagram({
           <Panel position="bottom-right" className="!mb-6">
             <div
               data-testid="pattern-legend"
-              className="rounded border border-slate-200 bg-white/90 px-2 py-1 text-xs shadow-sm dark:border-slate-700 dark:bg-slate-900/90"
+              className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-elevated)]/95 px-2.5 py-2 text-xs shadow-[var(--shadow-sm)] backdrop-blur-md"
             >
               <p className="font-medium">{overlay.title}</p>
               <ul className="mt-0.5 flex flex-col gap-0.5">

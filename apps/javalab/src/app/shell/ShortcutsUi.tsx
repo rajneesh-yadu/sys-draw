@@ -34,27 +34,30 @@ export function ShortcutsHelp({ mac = isMacPlatform() }: { mac?: boolean }) {
     groups.set(d.group, [...(groups.get(d.group) ?? []), d]);
   }
   return (
-    <div data-testid="shortcuts-help" className="grid gap-4 text-xs sm:grid-cols-2">
+    <div data-testid="shortcuts-help" className="grid gap-5 p-4 text-xs sm:grid-cols-2">
       {[...groups].map(([group, defs]) => (
         <section key={group} aria-labelledby={`shortcuts-${group}`}>
-          <h3 id={`shortcuts-${group}`} className="mb-1 font-semibold">
+          <h3
+            id={`shortcuts-${group}`}
+            className="mb-2 text-xs font-semibold tracking-[-0.01em] text-[var(--text-primary)]"
+          >
             {group}
           </h3>
-          <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
+          <dl className="grid grid-cols-[auto_1fr] items-baseline gap-x-3 gap-y-1.5">
             {defs.map((d) => (
               <div key={d.id} className="contents">
                 <dt>
-                  <kbd className="rounded border border-slate-300 bg-slate-50 px-1 font-mono text-[11px] dark:border-slate-600 dark:bg-slate-800">
+                  <kbd className="rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface)] px-1.5 py-0.5 font-mono text-[11px] font-medium text-[var(--text-primary)] shadow-[var(--shadow-xs)]">
                     {d.id === 'predict.option.1' ? '1 … 9' : formatKeys(d.keys, mac)}
                   </kbd>
                 </dt>
-                <dd className="text-slate-700 dark:text-slate-200">{d.label}</dd>
+                <dd className="text-[var(--text-secondary)]">{d.label}</dd>
               </div>
             ))}
           </dl>
         </section>
       ))}
-      <p className="text-slate-500 sm:col-span-2">
+      <p className="border-t border-[var(--border-hairline)] pt-3 text-[var(--text-muted)] sm:col-span-2">
         Run and player keys, Ctrl/⌘+J and Alt+1…7 also work while typing in the editor; the panel,
         split and tab-order keys and the others only when the focus is outside a text field or
         dialog.

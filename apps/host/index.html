@@ -5,15 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="SysDraw and JavaLab — learning labs for system and code design."
+      content="Algokram Labs — interactive SysDraw and JavaLab studios for system and code design."
     />
-    <title>SysDraw</title>
+    <title>Algokram Labs · SysDraw</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <script>
-      // SysDraw S21: apply the saved theme before first paint (no light flash); the app owns it after.
+      // Apply the saved theme before first paint (no flash); the active lab owns it after mount.
       (function () {
         var t = 'system';
         try {
-          t = JSON.parse(localStorage.getItem('sysdraw.ui') || '{}').theme || 'system';
+          var key = location.pathname.indexOf('/javalab') === 0 ? 'javalab.ui' : 'sysdraw.ui';
+          t = JSON.parse(localStorage.getItem(key) || '{}').theme || 'system';
         } catch (e) {}
         var dark =
           t === 'dark' || (t === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);

@@ -102,6 +102,10 @@ export interface UiState {
   setPaletteCollapsed(collapsed: boolean): void;
   /** Collapse both left panels if either is open, else expand both. */
   toggleLeftPanels(): void;
+  /** Toggle the right-hand Inspector sidebar. */
+  toggleInspector(): void;
+  /** Collapse all sidebars (Projects, Palette, Inspector) if any is open, else expand all. */
+  toggleBothSidebars(): void;
   setMetricsHeight(px: number): void;
   setMetricsMaximized(maximized: boolean): void;
   setInspectorCollapsed(collapsed: boolean): void;
@@ -143,6 +147,16 @@ export function createUiStore(
         const { projectsCollapsed, paletteCollapsed } = get().prefs;
         const collapse = !projectsCollapsed || !paletteCollapsed;
         patch({ projectsCollapsed: collapse, paletteCollapsed: collapse });
+      },
+      toggleInspector: () => patch({ inspectorCollapsed: !get().prefs.inspectorCollapsed }),
+      toggleBothSidebars: () => {
+        const { projectsCollapsed, paletteCollapsed, inspectorCollapsed } = get().prefs;
+        const collapse = !projectsCollapsed || !paletteCollapsed || !inspectorCollapsed;
+        patch({
+          projectsCollapsed: collapse,
+          paletteCollapsed: collapse,
+          inspectorCollapsed: collapse,
+        });
       },
       setMetricsHeight: (px) => patch({ metricsHeightPx: clampDrawerHeight(px) }),
       setMetricsMaximized: (metricsMaximized) => patch({ metricsMaximized }),

@@ -5,7 +5,14 @@
  */
 import { SHORTCUT_HELP, type ShortcutAction } from '@/canvas';
 
-export type AppShortcut = 'commandPalette' | 'shortcuts' | 'toggleLeftPanels' | 'save';
+export type AppShortcut =
+  | 'commandPalette'
+  | 'shortcuts'
+  | 'toggleLeftPanels'
+  | 'toggleRightPanel'
+  | 'toggleBothSidebars'
+  | 'toggleMetrics'
+  | 'save';
 
 export interface KeyEventLike {
   key: string;
@@ -18,29 +25,60 @@ export interface KeyEventLike {
 export const APP_SHORTCUT_KEYS: Record<AppShortcut, string> = {
   commandPalette: 'Ctrl/⌘+K',
   shortcuts: '?',
-  toggleLeftPanels: 'Ctrl/⌘+B',
+  toggleLeftPanels: 'Ctrl/⌘+B or [',
+  toggleRightPanel: 'Ctrl/⌘+. or ]',
+  toggleBothSidebars: 'Ctrl/⌘+\\',
+  toggleMetrics: 'Ctrl/⌘+J',
   save: 'Ctrl/⌘+S',
 };
 
 export const APP_SHORTCUT_LABEL: Record<AppShortcut, string> = {
   commandPalette: 'Command palette (search every action and component)',
   shortcuts: 'Keyboard shortcuts (this sheet)',
-  toggleLeftPanels: 'Collapse / expand Projects and Palette',
+  toggleLeftPanels: 'Collapse / expand left sidebars (Projects & Palette)',
+  toggleRightPanel: 'Collapse / expand right sidebar (Inspector)',
+  toggleBothSidebars: 'Collapse / expand all sidebars (focus mode)',
+  toggleMetrics: 'Collapse / expand Metrics drawer',
   save: 'Save now',
 };
 
 /** Shortcuts that also fire while typing in a text field. */
-const WORKS_IN_FIELDS: ReadonlySet<AppShortcut> = new Set(['commandPalette', 'save']);
+const WORKS_IN_FIELDS: ReadonlySet<AppShortcut> = new Set([
+  'commandPalette',
+  'save',
+  'toggleMetrics',
+]);
 
 export function appShortcutFor(e: KeyEventLike, inTextField = false): AppShortcut | null {
-  if (e.altKey) return null;
   const mod = e.ctrlKey || e.metaKey;
   const k = e.key.toLowerCase();
   let hit: AppShortcut | null = null;
-  if (mod && !e.shiftKey && k === 'k') hit = 'commandPalette';
-  else if (mod && !e.shiftKey && k === 's') hit = 'save';
-  else if (mod && !e.shiftKey && k === 'b') hit = 'toggleLeftPanels';
-  else if (!mod && e.key === '?') hit = 'shortcuts';
+
+  if (e.altKey) {
+    // Keep JavaLab-parity Mod+Alt+Left/Right sidebar aliases; ignore all other Alt chords.
+    if (mod && !e.shiftKey && e.key === 'ArrowLeft') hit = 'toggleLeftPanels';
+    else if (mod && !e.shiftKey && e.key === 'ArrowRight') hit = 'toggleRightPanel';
+    else return null;
+  } else if (mod && !e.shiftKey && k === 'k') {
+    hit = 'commandPalette';
+  } else if (mod && !e.shiftKey && k === 's') {
+    hit = 'save';
+  } else if (mod && !e.shiftKey && k === 'b') {
+    hit = 'toggleLeftPanels';
+  } else if (mod && !e.shiftKey && k === '.') {
+    hit = 'toggleRightPanel';
+  } else if (mod && !e.shiftKey && k === '\\') {
+    hit = 'toggleBothSidebars';
+  } else if (mod && !e.shiftKey && k === 'j') {
+    hit = 'toggleMetrics';
+  } else if (!mod && !e.shiftKey && e.key === '[') {
+    hit = 'toggleLeftPanels';
+  } else if (!mod && !e.shiftKey && e.key === ']') {
+    hit = 'toggleRightPanel';
+  } else if (!mod && e.key === '?') {
+    hit = 'shortcuts';
+  }
+
   if (hit && inTextField && !WORKS_IN_FIELDS.has(hit)) return null;
   return hit;
 }

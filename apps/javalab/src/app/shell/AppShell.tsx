@@ -2,7 +2,16 @@
  * The JavaLab shell (platform layout, same as SysDraw):
  * projects | palette | centre (board tabs, code left / diagram right, bottom drawer) | inspector.
  */
-import { ArrowLeft, FolderTree, Shapes, Share2 } from 'lucide-react';
+import {
+  BarChart3,
+  FolderTree,
+  Keyboard,
+  Monitor,
+  Moon,
+  Shapes,
+  Share2,
+  Sun,
+} from 'lucide-react';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useStore } from 'zustand';
 import { parseLearningReturn } from '@repo/platform';
@@ -10,6 +19,7 @@ import {
   CloudAccountMenu,
   Dialog,
   ErrorBoundary,
+  LabsAppSwitcher,
   ShareBoardDialog,
   THEME_LABEL,
   useThemePreference,
@@ -149,6 +159,7 @@ const LEFT_SECTIONS = [
 ] as const;
 
 const NEXT_THEME: Record<ThemePref, ThemePref> = { system: 'light', light: 'dark', dark: 'system' };
+const THEME_ICON = { light: Sun, dark: Moon, system: Monitor } as const;
 
 const SAVE_LABEL = {
   saved: 'Saved',
@@ -274,86 +285,86 @@ export function AppShell({
         )
       : null;
 
+  const ThemeIcon = THEME_ICON[prefs.theme];
+  const nextTheme = NEXT_THEME[prefs.theme];
+
   return (
     <ModeServicesContext.Provider value={modeServices}>
       <RunnerContext.Provider value={services}>
         <ShortcutsProvider registry={shortcuts}>
           <div
             data-testid="javalab-shell"
-            className="flex h-full flex-col bg-white text-slate-800 dark:bg-slate-950 dark:text-slate-100"
+            className="flex h-full flex-col bg-[var(--bg-page)] text-[var(--text-primary)]"
           >
             {topBanner}
-            <header className="flex h-10 shrink-0 items-center gap-3 border-b border-slate-200 px-3 dark:border-slate-800">
-              {learningReturn && (
-                <a
-                  href={learningReturn.href}
-                  data-testid="back-to-learning-link"
-                  className="inline-flex shrink-0 items-center gap-1 rounded border border-indigo-200 bg-indigo-50 px-2 py-0.5 text-xs font-medium text-indigo-700 no-underline hover:bg-indigo-100 dark:border-indigo-900 dark:bg-indigo-950/60 dark:text-indigo-300 dark:hover:bg-indigo-950"
-                >
-                  <ArrowLeft size={12} aria-hidden />
-                  <span>{learningReturn.label}</span>
-                </a>
-              )}
-              <h1 className="text-sm font-semibold">JavaLab</h1>
-              <a
-                href="/sysdraw"
-                className="text-xs text-indigo-600 hover:underline dark:text-indigo-400"
-              >
-                SysDraw
-              </a>
+            <header className="flex h-12 shrink-0 items-center gap-2 border-b border-[var(--border-hairline)] bg-[var(--bg-elevated)] px-3">
+              <LabsAppSwitcher
+                active="javalab"
+                siblingHref="/sysdraw"
+                learningReturn={learningReturn}
+              />
               {notice !== null && (
-                <p role="alert" className="text-xs text-red-700 dark:text-red-400">
+                <p
+                  role="alert"
+                  className="truncate rounded-md border border-[var(--status-danger-border)] bg-[var(--status-danger-bg)] px-2 py-0.5 text-xs text-[var(--status-danger)]"
+                >
                   {notice}
                 </p>
               )}
-              <div className="ml-auto flex items-center gap-3 text-xs">
+              <div className="ml-auto flex shrink-0 items-center gap-1.5 text-xs text-[var(--text-muted)]">
                 <ModeSwitcher modes={modeRegistry.list()} current={activeMode} onPick={pickMode} />
                 <button
                   type="button"
-                  className="rounded px-2 py-0.5 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
+                  className="inline-flex h-8 items-center gap-1.5 rounded-md px-2 text-xs font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-surface)] hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-[var(--accent)] transition-[background-color,color] duration-150 cursor-pointer"
                   onClick={() => setModeDialog({ kind: 'progress' })}
                 >
-                  Progress
+                  <BarChart3 size={14} aria-hidden />
+                  <span>Progress</span>
                 </button>
                 <RunnerStatusDot />
                 <span
                   data-testid="save-status"
                   data-state={saveState}
                   title={saveError}
-                  className={saveState === 'error' ? 'text-red-600' : 'text-slate-500'}
+                  className={`px-1.5 text-xs ${saveState === 'error' ? 'font-medium text-[var(--status-danger)]' : 'text-[var(--text-muted)]'}`}
                 >
                   {SAVE_LABEL[saveState]}
                 </span>
+                <span className="mx-0.5 h-4 w-px bg-[var(--border-hairline)]" aria-hidden />
                 <button
                   type="button"
-                  className="rounded px-2 py-0.5 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border-hairline)] bg-[var(--bg-page)] text-[var(--text-muted)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent)] transition-[border-color,color] duration-150 cursor-pointer"
                   onClick={() => setShowShortcuts(true)}
+                  aria-label="Shortcuts"
                   aria-keyshortcuts="Shift+?"
                   title="Keyboard shortcuts (?)"
                 >
-                  Shortcuts
-                </button>
-                <button
-                  type="button"
-                  className="rounded px-2 py-0.5 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
-                  onClick={() => setPrefs({ theme: NEXT_THEME[prefs.theme] })}
-                  title="Change theme"
-                >
-                  Theme: {THEME_LABEL[prefs.theme]}
+                  <Keyboard size={15} aria-hidden />
                 </button>
                 {cloud?.backend && (
                   <button
                     type="button"
                     data-testid="open-share-dialog"
-                    className="flex items-center gap-1 rounded border border-slate-300 px-2 py-0.5 text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+                    className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-page)] px-2.5 text-xs font-medium text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent)] transition-[border-color,color] duration-150 cursor-pointer"
                     onClick={() => setShareOpen(true)}
                     title="Share read-only link"
                   >
-                    <Share2 size={12} aria-hidden />
+                    <Share2 size={13} aria-hidden />
                     <span>Share</span>
                   </button>
                 )}
                 {cloud && <CloudAccountMenu auth={cloud.auth} sync={cloud.sync} />}
+                <button
+                  type="button"
+                  data-testid="theme-toggle"
+                  data-theme-pref={prefs.theme}
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border-hairline)] bg-[var(--bg-page)] text-[var(--text-muted)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent)] transition-[border-color,color] duration-150 cursor-pointer"
+                  onClick={() => setPrefs({ theme: nextTheme })}
+                  aria-label={`Theme: ${THEME_LABEL[prefs.theme]}. Switch to ${THEME_LABEL[nextTheme]}`}
+                  title={`Theme: ${THEME_LABEL[prefs.theme]} (click for ${THEME_LABEL[nextTheme]})`}
+                >
+                  <ThemeIcon size={15} aria-hidden />
+                </button>
               </div>
             </header>
 
@@ -363,7 +374,7 @@ export function AppShell({
                 label="left panel"
                 title="Projects & Palette"
                 sections={LEFT_SECTIONS}
-                shortcut="Ctrl/⌘+Alt+←"
+                shortcut="Ctrl/⌘+B or ["
                 open={layout.leftOpen}
                 onToggle={(leftOpen) => layout.set({ leftOpen })}
               >
@@ -439,7 +450,7 @@ export function AppShell({
                       side="right"
                       label="right panel"
                       title={rightTitle}
-                      shortcut="Ctrl/⌘+Alt+→"
+                      shortcut="Ctrl/⌘+. or ]"
                       open={layout.rightOpen}
                       onToggle={(rightOpen) => layout.set({ rightOpen })}
                     >
