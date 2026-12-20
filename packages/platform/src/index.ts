@@ -13,3 +13,4 @@ export * from './links';
 export * from './modes';
 export * from './progress';
 export * from './problems';
+export * from './cloud';
