@@ -56,6 +56,23 @@ const M02_COMPONENTS = [
   'microservices.strangler-facade',
 ];
 
+const AI_COMPONENTS = [
+  'ai.agent-orchestrator',
+  'ai.embedding-service',
+  'ai.gpu-inference',
+  'ai.guardrails',
+  'ai.hitl-gate',
+  'ai.hybrid-search',
+  'ai.ingestion-pipeline',
+  'ai.llm-api',
+  'ai.llm-gateway',
+  'ai.llm-observability',
+  'ai.mcp-server',
+  'ai.reranker',
+  'ai.semantic-cache',
+  'ai.vector-db',
+];
+
 const PROVIDER_ONLY_COMPONENTS = ['database.aurora', 'database.spanner'];
 const SEEDED_PROTOCOLS = ['tcp', 'tls13', 'http1', 'http2', 'grpc', 'websocket'];
 /** S14: the full catalog from NETWORK-SECURITY.md (+ the wire protocols components already named). */
@@ -65,6 +82,7 @@ const S14_PROTOCOLS = [
   ...['tls12', 'mtls', 'json', 'protobuf', 'avro'],
   ...['udp', 'quic', 'ipv4', 'ipv6', 'icmp', 'anycast', 'ethernet', 'fibre'],
 ];
+const AI_PROTOCOLS = ['mcp'];
 
 const S16_COMPONENTS = [
   'security.waf',
@@ -132,6 +150,7 @@ describe('seeded registry', () => {
         ...S13_COMPONENTS,
         ...S16_COMPONENTS,
         ...M02_COMPONENTS,
+        ...AI_COMPONENTS,
         ...PROVIDER_ONLY_COMPONENTS,
       ].sort(),
     );
@@ -146,7 +165,7 @@ describe('seeded registry', () => {
         .list({ kind: 'protocol' })
         .map((p) => p.id)
         .sort(),
-    ).toEqual([...SEEDED_PROTOCOLS, ...S14_PROTOCOLS].sort());
+    ).toEqual([...SEEDED_PROTOCOLS, ...S14_PROTOCOLS, ...AI_PROTOCOLS].sort());
     expect(registry.list({ kind: 'provider' }).map((p) => p.id)).toEqual([
       'aws',
       'azure',
@@ -154,7 +173,7 @@ describe('seeded registry', () => {
       'generic',
     ]);
     expect(registry.list({ kind: 'problem' })).toHaveLength(18); // S17 + S22, S23, S24, S25 sample boards + 4 M04 problems
-    expect(registry.size).toBe(145);
+    expect(registry.size).toBe(160);
   });
 
   it('has unique ids across all kinds', () => {
@@ -234,6 +253,7 @@ describe('registry API', () => {
 
   it('list filters by tag', () => {
     expect(registry.list({ tag: 'cache' }).map((e) => e.id)).toEqual([
+      'ai.semantic-cache',
       'cache.in-memory',
       'cache.memcached',
       'cache.redis',
@@ -245,7 +265,7 @@ describe('registry API', () => {
     const onAws = registry.list({ kind: 'component', provider: 'aws' }).map((c) => c.id);
     expect(onAws).toContain('storage.object');
     expect(onAws).toContain('client.app'); // provider-neutral
-    expect(registry.list({ kind: 'component', provider: 'generic' })).toHaveLength(48);
+    expect(registry.list({ kind: 'component', provider: 'generic' })).toHaveLength(62);
     expect(onAws).toContain('database.aurora');
     expect(onAws).not.toContain('database.spanner');
     expect(registry.list({ kind: 'provider', provider: 'aws' }).map((p) => p.id)).toEqual(['aws']);

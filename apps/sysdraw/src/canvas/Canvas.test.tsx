@@ -39,6 +39,7 @@ describe('Palette + BoardCanvas', () => {
     expect(items.map((b) => b.getAttribute('data-def-id'))).toEqual([
       'cache.in-memory',
       'cache.redis',
+      'ai.semantic-cache',
     ]);
   });
 

@@ -38,6 +38,10 @@ export const STACK = {
   kafka: ['tcp', 'tls13', 'kafka-wire'],
   /** Publisher → RabbitMQ (AMQPS). */
   amqp: ['tcp', 'tls13', 'amqp'],
+  /** Token-streaming LLM responses over Server-Sent Events. */
+  sse: ['tcp', 'tls13', 'http2', 'sse'],
+  /** Agent orchestrator → MCP tool server (JSON-RPC over Streamable HTTP/TLS). */
+  mcp: ['tcp', 'tls13', 'http2', 'mcp'],
 } as const satisfies Record<string, readonly string[]>;
 
 export type Stack = readonly string[];

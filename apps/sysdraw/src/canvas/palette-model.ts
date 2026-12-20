@@ -20,6 +20,7 @@ const CATEGORY_ORDER = [
   'storage',
   'messaging',
   'microservices',
+  'ai',
   'security',
   'observability',
 ];

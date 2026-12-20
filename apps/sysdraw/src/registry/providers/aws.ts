@@ -457,6 +457,48 @@ export default defineProvider({
         },
       ],
     },
+    'ai.llm-api': {
+      requestsUsdPerMillion: 4500, // approx blended ~2k in + 400 out tokens per request
+      limits: [
+        {
+          id: 'bedrock-rpm',
+          label: 'On-demand requests per minute (default per model)',
+          value: 2000,
+          unit: 'req/min',
+          adjustable: true,
+          check: { kind: 'config', field: 'rpmLimit' },
+          note: 'Use Provisioned Throughput or Cross-Region Inference profiles to avoid HTTP 429 spikes.',
+        },
+      ],
+      note: 'Amazon Bedrock hosts Claude, Nova, and Llama behind PrivateLink with zero model-training data retention.',
+    },
+    'ai.gpu-inference': {
+      instancePrices: {
+        'gpu-a10g': { name: 'ml.g5.2xlarge (1× A10G)', costUsdPerHour: 1.515 },
+        'gpu-a100': { name: 'ml.p4d.24xlarge slice (A100)', costUsdPerHour: 4.1 },
+        'gpu-h100': { name: 'ml.p5.48xlarge slice (H100)', costUsdPerHour: 7.45 },
+      },
+      note: 'Run vLLM or LMI containers on SageMaker Real-Time Endpoints or EKS GPU node groups.',
+    },
+    'ai.guardrails': {
+      requestsUsdPerMillion: 750,
+      note: 'Bedrock Guardrails applies PII redaction, denied topics, prompt attack filters, and contextual grounding.',
+    },
+    'ai.vector-db': {
+      instanceNamePrefix: 'db.',
+      instancePriceMultiplier: 1.7,
+      note: 'Aurora PostgreSQL with pgvector HNSW (or OpenSearch Serverless Vector) keeps vectors and relational ACLs together.',
+    },
+    'ai.hybrid-search': {
+      instanceNamePrefix: 'r7g.',
+      instancePriceMultiplier: 1.5,
+      note: 'OpenSearch Service combines BM25 inverted indexes with k-NN HNSW vector search via search pipelines.',
+    },
+    'ai.semantic-cache': {
+      instanceNamePrefix: 'cache.',
+      instancePriceMultiplier: 1.4,
+      note: 'ElastiCache for Valkey / Redis with vector search module caches similar prompt embeddings in-memory.',
+    },
   },
   docs: {
     summary:

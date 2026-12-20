@@ -355,6 +355,45 @@ export default defineProvider({
         },
       ],
     },
+    'ai.llm-api': {
+      requestsUsdPerMillion: 3800,
+      limits: [
+        {
+          id: 'vertex-rpm',
+          label: 'Dynamic shared quota / provisioned RPM',
+          value: 3000,
+          unit: 'req/min',
+          adjustable: true,
+          check: { kind: 'config', field: 'rpmLimit' },
+          note: 'Use Provisioned Throughput on Vertex AI for guaranteed latency under sustained enterprise traffic.',
+        },
+      ],
+      note: 'Vertex AI serves Gemini and Model Garden models over Private Service Connect with context caching.',
+    },
+    'ai.gpu-inference': {
+      instancePrices: {
+        'gpu-a10g': { name: 'g2-standard-8 (1× L4)', costUsdPerHour: 1.05 },
+        'gpu-a100': { name: 'a2-highgpu-1g (1× A100 40GB)', costUsdPerHour: 3.67 },
+        'gpu-h100': { name: 'a3-highgpu-1g (1× H100 80GB)', costUsdPerHour: 6.85 },
+      },
+      note: 'Serve vLLM on GKE Autopilot GPU or Vertex AI Prediction with GCS model streaming.',
+    },
+    'ai.guardrails': {
+      requestsUsdPerMillion: 650,
+      note: 'Google Cloud Model Armor screens prompts and responses for injection, Sensitive Data Protection PII, and policy violations.',
+    },
+    'ai.vector-db': {
+      instancePriceMultiplier: 1.65,
+      note: 'AlloyDB ScaNN / pgvector delivers high-recall filtered vector search inside PostgreSQL.',
+    },
+    'ai.hybrid-search': {
+      instancePriceMultiplier: 1.45,
+      note: 'Vertex AI Search combines enterprise keyword matching, semantic retrieval, and built-in document ACL checks.',
+    },
+    'ai.semantic-cache': {
+      instancePriceMultiplier: 1.35,
+      note: 'Memorystore for Redis Cluster caches prompt embeddings and responses inside the VPC.',
+    },
   },
   docs: {
     summary:

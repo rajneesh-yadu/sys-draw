@@ -353,6 +353,45 @@ export default defineProvider({
         },
       ],
     },
+    'ai.llm-api': {
+      requestsUsdPerMillion: 4400,
+      limits: [
+        {
+          id: 'aoai-rpm',
+          label: 'Requests per minute per regional deployment',
+          value: 2500,
+          unit: 'req/min',
+          adjustable: true,
+          check: { kind: 'config', field: 'rpmLimit' },
+          note: 'Pair Azure OpenAI Provisioned Throughput Units (PTU) with APIM AI Gateway failover across regions.',
+        },
+      ],
+      note: 'Azure OpenAI Service provides Private Link isolation, Entra ID auth, and regional data residency.',
+    },
+    'ai.gpu-inference': {
+      instancePrices: {
+        'gpu-a10g': { name: 'Standard_NV36ads_A10_v5 (A10)', costUsdPerHour: 1.45 },
+        'gpu-a100': { name: 'Standard_NC24ads_A100_v4 (A100)', costUsdPerHour: 3.67 },
+        'gpu-h100': { name: 'Standard_NC40ads_H100_v5 (H100)', costUsdPerHour: 6.98 },
+      },
+      note: 'Run vLLM on AKS GPU node pools or Azure ML Managed Online Endpoints.',
+    },
+    'ai.guardrails': {
+      requestsUsdPerMillion: 700,
+      note: 'Azure AI Content Safety Prompt Shields detect direct/indirect prompt injections alongside PII filters.',
+    },
+    'ai.vector-db': {
+      instancePriceMultiplier: 1.65,
+      note: 'Azure Database for PostgreSQL (pgvector + DiskANN) or Cosmos DB vector indexing.',
+    },
+    'ai.hybrid-search': {
+      instancePriceMultiplier: 1.5,
+      note: 'Azure AI Search fuses BM25 + HNSW vector search with RRF and optional Semantic Ranker.',
+    },
+    'ai.semantic-cache': {
+      instancePriceMultiplier: 1.4,
+      note: 'Azure Managed Redis with RediSearch vector similarity provides low-latency semantic caching.',
+    },
   },
   docs: {
     summary:
