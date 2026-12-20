@@ -2,9 +2,10 @@
  * The JavaLab shell (platform layout, same as SysDraw):
  * projects | palette | centre (board tabs, code left / diagram right, bottom drawer) | inspector.
  */
-import { FolderTree, Shapes, Share2 } from 'lucide-react';
+import { ArrowLeft, FolderTree, Shapes, Share2 } from 'lucide-react';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useStore } from 'zustand';
+import { parseLearningReturn } from '@repo/platform';
 import {
   CloudAccountMenu,
   Dialog,
@@ -265,6 +266,14 @@ export function AppShell({
     return () => clearTimeout(t);
   }, [notice]);
 
+  const learningReturn =
+    typeof window !== 'undefined'
+      ? parseLearningReturn(
+          window.location.search,
+          (import.meta.env as Record<string, string | undefined>).VITE_LEARNING_APP_URL,
+        )
+      : null;
+
   return (
     <ModeServicesContext.Provider value={modeServices}>
       <RunnerContext.Provider value={services}>
@@ -275,6 +284,16 @@ export function AppShell({
           >
             {topBanner}
             <header className="flex h-10 shrink-0 items-center gap-3 border-b border-slate-200 px-3 dark:border-slate-800">
+              {learningReturn && (
+                <a
+                  href={learningReturn.href}
+                  data-testid="back-to-learning-link"
+                  className="inline-flex shrink-0 items-center gap-1 rounded border border-indigo-200 bg-indigo-50 px-2 py-0.5 text-xs font-medium text-indigo-700 no-underline hover:bg-indigo-100 dark:border-indigo-900 dark:bg-indigo-950/60 dark:text-indigo-300 dark:hover:bg-indigo-950"
+                >
+                  <ArrowLeft size={12} aria-hidden />
+                  <span>{learningReturn.label}</span>
+                </a>
+              )}
               <h1 className="text-sm font-semibold">JavaLab</h1>
               <a
                 href="/sysdraw"

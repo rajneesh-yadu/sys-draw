@@ -15,6 +15,7 @@ import {
 import { CloudAuthGate, ErrorBoundary } from '@repo/platform/ui';
 import { decodeWorkspace, STORAGE_SCOPE } from '@/core';
 import { initJavaLabCloud } from './cloud';
+import { applyJavaLabDeepLink } from './deep-link';
 import { loadPrefs } from './prefs';
 import { basePath, boardIdFromPath, shareSlugFromPath } from './routes';
 import { SharedJavaLabView } from './SharedJavaLabView';
@@ -157,6 +158,9 @@ export async function mount(el: HTMLElement, options: MountOptions = {}): Promis
     const session = await openWorkspace(adapter, { preferBoardId, delayMs: options.delayMs });
     store = session.store;
     autosave = session.autosave;
+    if (!preferBoardId && window.location.search) {
+      applyJavaLabDeepLink(window.location.search, store);
+    }
     if (session.warnings.length > 0) {
       console.warn('[javalab] Loaded with warnings (originals backed up):', session.warnings);
     }

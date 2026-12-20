@@ -1,4 +1,5 @@
 import {
+  ArrowLeft,
   FolderTree,
   Keyboard,
   Monitor,
@@ -12,6 +13,7 @@ import {
   Share2,
   Sun,
 } from 'lucide-react';
+import { parseLearningReturn } from '@repo/platform';
 import { CloudAccountMenu, ShareBoardDialog } from '@repo/platform/ui';
 import { useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { useStore } from 'zustand';
@@ -577,12 +579,29 @@ function TopBar({
     sysdrawBasePath(typeof window !== 'undefined' ? window.location.pathname : '') === '/sysdraw'
       ? '/javalab'
       : null;
+  const learningReturn =
+    typeof window !== 'undefined'
+      ? parseLearningReturn(
+          window.location.search,
+          (import.meta.env as Record<string, string | undefined>).VITE_LEARNING_APP_URL,
+        )
+      : null;
 
   return (
     <header
       data-testid="region-topbar"
       className="flex h-12 shrink-0 items-center gap-4 border-b border-slate-200 bg-white px-4 dark:border-slate-800 dark:bg-slate-900"
     >
+      {learningReturn && (
+        <a
+          href={learningReturn.href}
+          data-testid="back-to-learning-link"
+          className="inline-flex shrink-0 items-center gap-1 rounded-md border border-indigo-200 bg-indigo-50 px-2 py-1 text-xs font-medium text-indigo-700 no-underline hover:bg-indigo-100 dark:border-indigo-900 dark:bg-indigo-950/60 dark:text-indigo-300 dark:hover:bg-indigo-950"
+        >
+          <ArrowLeft size={12} aria-hidden />
+          <span>{learningReturn.label}</span>
+        </a>
+      )}
       <h1 className="text-base font-semibold tracking-tight">SysDraw</h1>
       {javalabHref && (
         <a

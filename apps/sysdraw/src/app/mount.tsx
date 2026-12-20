@@ -22,6 +22,7 @@ import {
 import { boardStore, workspaceStore } from '@/store';
 import { initSysDrawCloud, shareSlugFromPath, sysdrawBasePath } from './auth/cloud';
 import { SharedSysDrawView } from './auth/SharedSysDrawView';
+import { applySysDrawDeepLink } from './deep-link';
 import { AppShell } from './index';
 import { ErrorBoundary } from './layout/ErrorBoundary';
 
@@ -159,6 +160,8 @@ export async function mount(el: HTMLElement): Promise<() => void> {
     const { loadPerfFixture } = await import('./perf/fixture');
     const r = loadPerfFixture(workspaceStore, boardStore);
     if (!r.ok) console.error('[sysdraw] Could not load the perf fixture:', r.reason);
+  } else if (window.location.search) {
+    applySysDrawDeepLink(window.location.search, workspaceStore, boardStore);
   }
 
   const root = createRoot(el);
