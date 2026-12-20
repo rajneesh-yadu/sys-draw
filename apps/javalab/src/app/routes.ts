@@ -24,3 +24,14 @@ export function boardIdFromPath(pathname: string): string | undefined {
 export function boardPath(base: string, boardId: string): string {
   return `${base}/board/${encodeURIComponent(boardId)}`;
 }
+
+export function shareSlugFromPath(pathname: string): string | undefined {
+  const rest = pathname.slice(basePath(pathname).length);
+  const m = /^\/share\/([^/]+)\/?$/.exec(rest);
+  if (!m?.[1]) return undefined;
+  try {
+    return decodeURIComponent(m[1]).trim().toLowerCase() || undefined;
+  } catch {
+    return undefined;
+  }
+}

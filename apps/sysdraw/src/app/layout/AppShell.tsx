@@ -9,8 +9,10 @@ import {
   PanelRightOpen,
   Search,
   Shapes,
+  Share2,
   Sun,
 } from 'lucide-react';
+import { CloudAccountMenu, ShareBoardDialog } from '@repo/platform/ui';
 import { useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { useStore } from 'zustand';
 import {
@@ -66,6 +68,7 @@ import { APP_SHORTCUT_KEYS, appShortcutFor, isTextField } from '../commands/shor
 import { UiStoreContext, useUiStore, useUiStoreApi } from '../ui/context';
 import { THEME_LABEL, useThemeEffect } from '../ui/theme';
 import { createUiStore, type UiStore } from '../ui/ui-store';
+import { sysdrawBasePath, type SysDrawCloudServices } from '../auth/cloud';
 import { ErrorBoundary } from './ErrorBoundary';
 
 /**
@@ -88,7 +91,15 @@ export function AppShell({
   autosave,
   simulate = true,
   uiStore,
-}: { autosave?: Autosave; simulate?: boolean; uiStore?: UiStore } = {}) {
+  cloud,
+  topBanner,
+}: {
+  autosave?: Autosave;
+  simulate?: boolean;
+  uiStore?: UiStore;
+  cloud?: SysDrawCloudServices;
+  topBanner?: ReactNode;
+} = {}) {
   const [ui] = useState(() => uiStore ?? createUiStore());
   useThemeEffect(ui);
   useSimulationRunner(simulate);
@@ -131,8 +142,9 @@ export function AppShell({
             reviewStore={reviewStore}
           >
             <div className="flex h-screen flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+              {topBanner}
               <ErrorBoundary name="Top bar" compact>
-                <TopBar autosave={autosave} />
+                <TopBar autosave={autosave} cloud={cloud} />
               </ErrorBoundary>
 
               <div className="flex min-h-0 flex-1">
@@ -549,16 +561,37 @@ function ThemeToggle() {
   );
 }
 
-function TopBar({ autosave }: { autosave?: Autosave | undefined }) {
+function TopBar({
+  autosave,
+  cloud,
+}: {
+  autosave?: Autosave | undefined;
+  cloud?: SysDrawCloudServices | undefined;
+}) {
+  const activeBoardId = useWorkspaceStore((s) => s.activeBoardId);
   const projectName = useWorkspaceStore((s) => projectOfBoard(s.data, s.activeBoardId)?.name);
   const boardName = useWorkspaceStore((s) => s.data.boards[s.activeBoardId]?.name);
+  const [shareOpen, setShareOpen] = useState(false);
   const { show } = useNotice();
+  const javalabHref =
+    sysdrawBasePath(typeof window !== 'undefined' ? window.location.pathname : '') === '/sysdraw'
+      ? '/javalab'
+      : null;
+
   return (
     <header
       data-testid="region-topbar"
       className="flex h-12 shrink-0 items-center gap-4 border-b border-slate-200 bg-white px-4 dark:border-slate-800 dark:bg-slate-900"
     >
       <h1 className="text-base font-semibold tracking-tight">SysDraw</h1>
+      {javalabHref && (
+        <a
+          href={javalabHref}
+          className="rounded px-2 py-0.5 text-xs text-slate-500 no-underline hover:bg-slate-100 hover:text-slate-800 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100"
+        >
+          JavaLab
+        </a>
+      )}
       <span
         className="truncate text-sm text-slate-600 dark:text-slate-400"
         data-testid="board-title"
@@ -576,8 +609,37 @@ function TopBar({ autosave }: { autosave?: Autosave | undefined }) {
         {autosave && <SaveStatus autosave={autosave} />}
         <ModeSwitcher />
         <CommandButtons />
+        {cloud?.backend && (
+          <button
+            type="button"
+            data-testid="open-share-dialog"
+            onClick={() => setShareOpen(true)}
+            title="Share read-only link"
+            className="flex items-center gap-1 rounded-md border border-slate-300 px-2 py-1 text-xs text-slate-700 hover:bg-slate-100 focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:outline-none dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+          >
+            <Share2 size={13} aria-hidden />
+            <span>Share</span>
+          </button>
+        )}
+        {cloud && <CloudAccountMenu auth={cloud.auth} sync={cloud.sync} />}
         <ThemeToggle />
       </div>
+      {cloud && (
+        <ShareBoardDialog
+          open={shareOpen}
+          onClose={() => setShareOpen(false)}
+          auth={cloud.auth}
+          backend={cloud.backend}
+          scope="sysdraw"
+          appPrefix="/sysdraw"
+          boardId={activeBoardId}
+          boardName={boardName ?? 'Untitled'}
+          onBeforePublish={async () => {
+            await autosave?.flush();
+            await cloud.sync?.flush();
+          }}
+        />
+      )}
     </header>
   );
 }

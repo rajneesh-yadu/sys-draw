@@ -1,0 +1,17 @@
+{
+  "$schema": "https://unpkg.com/wrangler@latest/config-schema.json",
+  "name": "algokram-labs",
+  "compatibility_date": "2026-12-20",
+  // Keep workers.dev disabled so traffic goes through labs.algokram.com (and Cloudflare Access while private)
+  "workers_dev": false,
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  },
+  "routes": [
+    {
+      "pattern": "labs.algokram.com",
+      "custom_domain": true
+    }
+  ]
+}

@@ -2,16 +2,19 @@
  * The JavaLab shell (platform layout, same as SysDraw):
  * projects | palette | centre (board tabs, code left / diagram right, bottom drawer) | inspector.
  */
-import { FolderTree, Shapes } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { FolderTree, Shapes, Share2 } from 'lucide-react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useStore } from 'zustand';
 import {
+  CloudAccountMenu,
   Dialog,
   ErrorBoundary,
+  ShareBoardDialog,
   THEME_LABEL,
   useThemePreference,
   type ThemePref,
 } from '@repo/platform/ui';
+import type { JavaLabCloudServices } from '../cloud';
 import type { ModeId } from '@/core';
 import {
   modeItems,
@@ -160,6 +163,9 @@ export function AppShell({
   syncUrl = true,
   runner,
   modes,
+  cloud,
+  topBanner,
+  onBeforeShare,
 }: {
   /** '/javalab' in the host, '' standalone. */
   base: string;
@@ -169,9 +175,13 @@ export function AppShell({
   runner?: ShellRunner;
   /** Mode and progress services (tests pass their own progress store and clock). */
   modes?: ModeServices;
+  cloud?: JavaLabCloudServices;
+  topBanner?: ReactNode;
+  onBeforeShare?: () => Promise<void>;
 }) {
   const [prefs, setPrefsState] = useState(initialPrefs);
   const [notice, setNotice] = useState<string | null>(null);
+  const [shareOpen, setShareOpen] = useState(false);
   /** LLD problem whose start screen is open (J15), and in which mode (J20). */
   const [startProblem, setStartProblem] = useState<{
     id: string;
@@ -210,6 +220,7 @@ export function AppShell({
   };
 
   const activeBoardId = useWorkspace((s) => s.activeBoardId);
+  const activeBoardName = useWorkspace((s) => s.data.boards[s.activeBoardId]?.name ?? 'Untitled');
   const rightTitle = useWorkspace((s) => rightColumnTitle(activeBoard(s)));
   const activeMode = useWorkspace((s) => s.data.boards[s.activeBoardId]?.mode ?? 'sandbox');
   const workspace = useWorkspaceStore();
@@ -262,6 +273,7 @@ export function AppShell({
             data-testid="javalab-shell"
             className="flex h-full flex-col bg-white text-slate-800 dark:bg-slate-950 dark:text-slate-100"
           >
+            {topBanner}
             <header className="flex h-10 shrink-0 items-center gap-3 border-b border-slate-200 px-3 dark:border-slate-800">
               <h1 className="text-sm font-semibold">JavaLab</h1>
               <a
@@ -310,6 +322,19 @@ export function AppShell({
                 >
                   Theme: {THEME_LABEL[prefs.theme]}
                 </button>
+                {cloud?.backend && (
+                  <button
+                    type="button"
+                    data-testid="open-share-dialog"
+                    className="flex items-center gap-1 rounded border border-slate-300 px-2 py-0.5 text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+                    onClick={() => setShareOpen(true)}
+                    title="Share read-only link"
+                  >
+                    <Share2 size={12} aria-hidden />
+                    <span>Share</span>
+                  </button>
+                )}
+                {cloud && <CloudAccountMenu auth={cloud.auth} sync={cloud.sync} />}
               </div>
             </header>
 
@@ -412,6 +437,19 @@ export function AppShell({
                 </CodeLinksContext.Provider>
               </TraceSessionsContext.Provider>
             </div>
+            {cloud && (
+              <ShareBoardDialog
+                open={shareOpen}
+                onClose={() => setShareOpen(false)}
+                auth={cloud.auth}
+                backend={cloud.backend}
+                scope="javalab"
+                appPrefix="/javalab"
+                boardId={activeBoardId}
+                boardName={activeBoardName}
+                {...(onBeforeShare ? { onBeforePublish: onBeforeShare } : {})}
+              />
+            )}
             {startingProblem && startProblem && (
               <ProblemStartDialog
                 problem={startingProblem}

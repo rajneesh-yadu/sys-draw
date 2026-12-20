@@ -9,5 +9,6 @@ blob-report
 *.log
 .env*
 !.env.example
+.wrangler
 .*tmp
 *.tgz
