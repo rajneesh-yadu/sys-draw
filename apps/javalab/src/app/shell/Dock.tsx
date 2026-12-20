@@ -5,9 +5,9 @@
  * button, one icon button per section (each reopens the dock) and the title written vertically.
  */
 import {
-  PanelLeftClose,
+  ChevronLeft,
+  ChevronRight,
   PanelLeftOpen,
-  PanelRightClose,
   PanelRightOpen,
   type LucideIcon,
 } from 'lucide-react';
@@ -53,7 +53,7 @@ export function Dock({
   useCollapseFocus(open, hideRef, showRef);
   const regionId = `dock-region-${side}`;
   const keys = shortcut ? ` (${shortcut})` : '';
-  const HideIcon = side === 'left' ? PanelLeftClose : PanelRightClose;
+  const HideIcon = side === 'left' ? ChevronLeft : ChevronRight;
   const ShowIcon = side === 'left' ? PanelLeftOpen : PanelRightOpen;
   const edge = side === 'left' ? 'border-r' : 'border-l';
 

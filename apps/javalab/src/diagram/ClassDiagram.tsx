@@ -368,7 +368,7 @@ function Diagram({
                 {onUndo && (
                   <button
                     type="button"
-                    className={uiClasses.button}
+                    className={uiClasses.toolbarButton}
                     onClick={onUndo}
                     disabled={!canUndo}
                     title="Undo the last code change"
@@ -379,7 +379,7 @@ function Diagram({
                 {onRedo && (
                   <button
                     type="button"
-                    className={uiClasses.button}
+                    className={uiClasses.toolbarButton}
                     onClick={onRedo}
                     disabled={!canRedo}
                     title="Redo"
@@ -387,13 +387,14 @@ function Diagram({
                     Redo
                   </button>
                 )}
+                <span className="mx-0.5 h-4 w-px bg-[var(--border-hairline)]" aria-hidden />
               </>
             )}
             <label className="flex items-center gap-1.5 text-[var(--text-muted)]">
               <span>Package</span>
               <select
                 aria-label="Show package"
-                className="rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-1.5 py-0.5 text-xs font-medium text-[var(--text-primary)]"
+                className="rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-1.5 py-0.5 text-xs font-medium text-[var(--text-primary)] cursor-pointer"
                 value={filter.pkg === undefined ? '*' : `p:${filter.pkg}`}
                 onChange={(e) => {
                   const v = e.target.value;
@@ -417,23 +418,24 @@ function Diagram({
               />
               Dependencies
             </label>
+            <span className="mx-0.5 h-4 w-px bg-[var(--border-hairline)]" aria-hidden />
             <button
               type="button"
-              className={uiClasses.button}
+              className={uiClasses.toolbarButton}
               onClick={() => setAllCollapsed(true)}
             >
               Collapse all
             </button>
             <button
               type="button"
-              className={uiClasses.button}
+              className={uiClasses.toolbarButton}
               onClick={() => setAllCollapsed(false)}
             >
               Expand all
             </button>
             <button
               type="button"
-              className={uiClasses.button}
+              className={uiClasses.toolbarButton}
               onClick={relayout}
               title="Lay out every box again"
             >

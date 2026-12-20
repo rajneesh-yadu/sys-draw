@@ -63,7 +63,7 @@ export function RunBar({ onResult }: { onResult: (tab: DrawerTab) => void }) {
         disabled={busy}
         onClick={() => start(board.id, 'trace')}
         title="Run main and record every step to replay it (Memory · Ctrl/⌘+Shift+Enter)"
-        className={`${BUTTON} border-[var(--border-hairline)] bg-[var(--bg-page)] text-[var(--text-primary)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface)]`}
+        className="inline-flex h-7 items-center rounded-md px-2.5 text-xs font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-surface)] hover:text-[var(--text-primary)] disabled:cursor-not-allowed disabled:opacity-40 transition-[background-color,color] duration-150 cursor-pointer"
       >
         Trace
       </button>
@@ -76,7 +76,7 @@ export function RunBar({ onResult }: { onResult: (tab: DrawerTab) => void }) {
             ? 'Run the JUnit 5 tests on this board (Ctrl/⌘+Alt+Enter)'
             : 'Add a JUnit test (a file ending in Test.java)'
         }
-        className={`${BUTTON} border-[var(--border-hairline)] bg-[var(--bg-page)] text-[var(--text-primary)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface)]`}
+        className="inline-flex h-7 items-center rounded-md px-2.5 text-xs font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-surface)] hover:text-[var(--text-primary)] disabled:cursor-not-allowed disabled:opacity-40 transition-[background-color,color] duration-150 cursor-pointer"
       >
         Test
       </button>

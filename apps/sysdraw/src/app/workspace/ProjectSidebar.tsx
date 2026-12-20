@@ -1,5 +1,5 @@
 /** Project list: open, create, rename, duplicate, reorder (drag or menu), delete, export, import. */
-import { FolderPlus, PanelLeftClose, Upload } from 'lucide-react';
+import { ChevronLeft, FolderPlus, Upload } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { importSaveFile, projectFile } from '@/persistence';
 import { useWorkspaceStore, useWorkspaceStoreApi } from '@/store';
@@ -73,9 +73,12 @@ export function ProjectSidebar({ onCollapse }: { onCollapse?: () => void } = {})
             <FolderPlus size={14} aria-hidden />
           </IconButton>
           {onCollapse && (
-            <IconButton label="Hide Projects" onClick={onCollapse}>
-              <PanelLeftClose size={14} aria-hidden />
-            </IconButton>
+            <>
+              <span className="mx-0.5 h-3.5 w-px bg-[var(--border-hairline)]" aria-hidden />
+              <IconButton label="Hide Projects" onClick={onCollapse}>
+                <ChevronLeft size={14} aria-hidden />
+              </IconButton>
+            </>
           )}
         </div>
         <input

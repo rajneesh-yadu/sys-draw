@@ -20,6 +20,7 @@ import {
   Dialog,
   ErrorBoundary,
   LabsAppSwitcher,
+  PanelLayoutToggles,
   ShareBoardDialog,
   THEME_LABEL,
   useThemePreference,
@@ -331,6 +332,14 @@ export function AppShell({
                   {SAVE_LABEL[saveState]}
                 </span>
                 <span className="mx-0.5 h-4 w-px bg-[var(--border-hairline)]" aria-hidden />
+                <PanelLayoutToggles
+                  leftOpen={layout.leftOpen}
+                  bottomOpen={prefs.drawerOpen}
+                  rightOpen={layout.rightOpen}
+                  onToggleLeft={() => layout.set({ leftOpen: !layout.leftOpen })}
+                  onToggleBottom={() => setPrefs({ drawerOpen: !prefs.drawerOpen })}
+                  onToggleRight={() => layout.set({ rightOpen: !layout.rightOpen })}
+                />
                 <button
                   type="button"
                   className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border-hairline)] bg-[var(--bg-page)] text-[var(--text-muted)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent)] transition-[border-color,color] duration-150 cursor-pointer"

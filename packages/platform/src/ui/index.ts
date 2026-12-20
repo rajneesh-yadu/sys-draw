@@ -6,4 +6,5 @@ export * from './CloudAccountMenu';
 export * from './ShareBoardDialog';
 export * from './SharedBoardBanner';
 export * from './LabsAppSwitcher';
+export * from './PanelLayoutToggles';
 export * as uiClasses from './styles';

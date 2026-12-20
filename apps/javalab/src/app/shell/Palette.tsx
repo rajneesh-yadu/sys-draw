@@ -60,7 +60,7 @@ export function Palette({
     <aside
       aria-label="Palette"
       data-testid="palette"
-      className="flex w-60 shrink-0 flex-col gap-2.5 overflow-y-auto bg-[var(--bg-elevated)] p-2.5"
+      className="flex w-52 shrink-0 flex-col gap-2 overflow-y-auto bg-[var(--bg-elevated)] p-2"
     >
       <div
         role="tablist"

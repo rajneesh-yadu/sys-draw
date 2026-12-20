@@ -202,10 +202,10 @@ export function CodeEditor(props: CodeEditorProps) {
             ))}
           </div>
           {props.onUndo && (
-            <div className="flex shrink-0 gap-1 px-1.5">
+            <div className="flex shrink-0 items-center gap-0.5 px-1.5">
               <button
                 type="button"
-                className={uiClasses.button}
+                className={uiClasses.toolbarButton}
                 disabled={!props.canUndo}
                 onClick={props.onUndo}
                 title="Undo board change"
@@ -214,7 +214,7 @@ export function CodeEditor(props: CodeEditorProps) {
               </button>
               <button
                 type="button"
-                className={uiClasses.button}
+                className={uiClasses.toolbarButton}
                 disabled={!props.canRedo}
                 onClick={props.onRedo}
                 title="Redo board change"

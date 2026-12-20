@@ -14,7 +14,7 @@ export function ModeSwitcher({
   const active = modes.find((m) => m.id === current);
   return (
     <label className="flex items-center gap-1.5 text-xs text-[var(--text-muted)]" title={active?.description}>
-      <span className="hidden xl:inline">Mode</span>
+      <span className="hidden 2xl:inline">Mode</span>
       <select
         aria-label="Mode"
         data-testid="mode-switcher"

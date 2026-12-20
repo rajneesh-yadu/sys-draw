@@ -15,7 +15,7 @@ export function ProjectsPanel({ onError }: { onError: (message: string) => void 
     <nav
       aria-label="Projects"
       data-testid="projects-panel"
-      className="flex w-48 shrink-0 flex-col gap-2 border-r border-[var(--border-hairline)] bg-[var(--bg-surface)] p-2.5"
+      className="flex w-40 shrink-0 flex-col gap-2 border-r border-[var(--border-hairline)] bg-[var(--bg-surface)] p-2"
     >
       <div className="flex items-center justify-between">
         <h2 className={uiClasses.sectionTitle}>Projects</h2>

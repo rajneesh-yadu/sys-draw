@@ -1,11 +1,11 @@
 import {
+  ChevronLeft,
+  ChevronRight,
   FolderTree,
   Keyboard,
   Monitor,
   Moon,
-  PanelLeftClose,
   PanelLeftOpen,
-  PanelRightClose,
   PanelRightOpen,
   Search,
   Shapes,
@@ -13,7 +13,12 @@ import {
   Sun,
 } from 'lucide-react';
 import { parseLearningReturn } from '@repo/platform';
-import { CloudAccountMenu, LabsAppSwitcher, ShareBoardDialog } from '@repo/platform/ui';
+import {
+  CloudAccountMenu,
+  LabsAppSwitcher,
+  PanelLayoutToggles,
+  ShareBoardDialog,
+} from '@repo/platform/ui';
 import { useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { useStore } from 'zustand';
 import {
@@ -146,7 +151,12 @@ export function AppShell({
             <div className="flex h-screen flex-col bg-[var(--bg-page)] text-[var(--text-primary)]">
               {topBanner}
               <ErrorBoundary name="Top bar" compact>
-                <TopBar autosave={autosave} cloud={cloud} />
+                <TopBar
+                  autosave={autosave}
+                  cloud={cloud}
+                  metricsOpen={metricsOpen}
+                  onToggleMetrics={() => setMetricsOpen((o) => !o)}
+                />
               </ErrorBoundary>
 
               <div className="flex min-h-0 flex-1">
@@ -180,7 +190,7 @@ export function AppShell({
                       aria-label="Hide Palette"
                       title={`Hide Palette (${APP_SHORTCUT_KEYS.toggleLeftPanels} toggles left sidebars)`}
                     >
-                      <PanelLeftClose size={14} aria-hidden />
+                      <ChevronLeft size={14} aria-hidden />
                     </button>
                   </PanelHeader>
                   <ErrorBoundary name="Palette" compact>
@@ -263,7 +273,7 @@ export function AppShell({
                       title={`Hide Inspector (${APP_SHORTCUT_KEYS.toggleRightPanel})`}
                       data-testid="inspector-hide"
                     >
-                      <PanelRightClose size={14} aria-hidden />
+                      <ChevronRight size={14} aria-hidden />
                     </button>
                   </PanelHeader>
                   <ErrorBoundary name="Inspector" resetKey={activeBoardId}>
@@ -412,26 +422,8 @@ function LeftRail() {
     <nav
       aria-label="Collapsed panels"
       data-testid="left-rail"
-      className="flex w-10 shrink-0 flex-col items-center gap-1 border-r border-[var(--border-hairline)] bg-[var(--bg-surface)] py-2"
+      className="flex w-10 shrink-0 flex-col items-center gap-2 border-r border-[var(--border-hairline)] bg-[var(--bg-surface)] py-2"
     >
-      {projectsCollapsed && (
-        <RailButton
-          label="Show Projects"
-          controls="region-projects"
-          onClick={() => ui.getState().setProjectsCollapsed(false)}
-        >
-          <FolderTree size={15} aria-hidden />
-        </RailButton>
-      )}
-      {paletteCollapsed && (
-        <RailButton
-          label="Show Palette"
-          controls="region-palette"
-          onClick={() => ui.getState().setPaletteCollapsed(false)}
-        >
-          <Shapes size={15} aria-hidden />
-        </RailButton>
-      )}
       {projectsCollapsed && paletteCollapsed && (
         <button
           type="button"
@@ -442,6 +434,26 @@ function LeftRail() {
         >
           <PanelLeftOpen size={15} aria-hidden />
         </button>
+      )}
+      {projectsCollapsed && (
+        <RailButton
+          label="Show Projects"
+          shortLabel="Projects"
+          controls="region-projects"
+          onClick={() => ui.getState().setProjectsCollapsed(false)}
+        >
+          <FolderTree size={14} aria-hidden />
+        </RailButton>
+      )}
+      {paletteCollapsed && (
+        <RailButton
+          label="Show Palette"
+          shortLabel="Palette"
+          controls="region-palette"
+          onClick={() => ui.getState().setPaletteCollapsed(false)}
+        >
+          <Shapes size={14} aria-hidden />
+        </RailButton>
       )}
     </nav>
   );
@@ -507,6 +519,7 @@ function RightRail({ showRef }: { showRef: RefObject<HTMLButtonElement | null> }
 
 function RailButton(props: {
   label: string;
+  shortLabel?: string;
   controls: string;
   onClick: () => void;
   children: ReactNode;
@@ -514,7 +527,7 @@ function RailButton(props: {
   return (
     <button
       type="button"
-      className={railBtn}
+      className="flex w-8 flex-col items-center gap-1 rounded-md py-1.5 text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-[var(--accent)] transition-[background-color,color] duration-150 cursor-pointer"
       onClick={props.onClick}
       aria-label={props.label}
       aria-expanded={false}
@@ -522,6 +535,11 @@ function RailButton(props: {
       title={props.label}
     >
       {props.children}
+      {props.shortLabel && (
+        <span aria-hidden className="text-[10px] font-medium [writing-mode:vertical-rl]">
+          {props.shortLabel}
+        </span>
+      )}
     </button>
   );
 }
@@ -589,10 +607,19 @@ function ThemeToggle() {
 function TopBar({
   autosave,
   cloud,
+  metricsOpen,
+  onToggleMetrics,
 }: {
   autosave?: Autosave | undefined;
   cloud?: SysDrawCloudServices | undefined;
+  metricsOpen: boolean;
+  onToggleMetrics: () => void;
 }) {
+  const ui = useUiStoreApi();
+  const projectsCollapsed = useUiStore((s) => s.prefs.projectsCollapsed);
+  const paletteCollapsed = useUiStore((s) => s.prefs.paletteCollapsed);
+  const inspectorCollapsed = useUiStore((s) => s.prefs.inspectorCollapsed);
+  const leftOpen = !projectsCollapsed || !paletteCollapsed;
   const activeBoardId = useWorkspaceStore((s) => s.activeBoardId);
   const projectName = useWorkspaceStore((s) => projectOfBoard(s.data, s.activeBoardId)?.name);
   const boardName = useWorkspaceStore((s) => s.data.boards[s.activeBoardId]?.name);
@@ -643,6 +670,14 @@ function TopBar({
         <ModeSwitcher />
         {autosave && <SaveStatus autosave={autosave} />}
         <span className="mx-0.5 h-4 w-px bg-[var(--border-hairline)]" aria-hidden />
+        <PanelLayoutToggles
+          leftOpen={leftOpen}
+          bottomOpen={metricsOpen}
+          rightOpen={!inspectorCollapsed}
+          onToggleLeft={() => ui.getState().toggleLeftPanels()}
+          onToggleBottom={onToggleMetrics}
+          onToggleRight={() => ui.getState().toggleInspector()}
+        />
         <CommandButtons />
         {cloud?.backend && (
           <button
