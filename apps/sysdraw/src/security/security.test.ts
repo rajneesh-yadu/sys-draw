@@ -317,7 +317,7 @@ describe('S16 done-when: a DB in a public zone raises a critical finding with a 
 describe('threat review rules', () => {
   it('every security rule has a severity, an explanation and a fix text', () => {
     const rules = securityRules(registry);
-    expect(rules).toHaveLength(8);
+    expect(rules).toHaveLength(10);
     for (const r of rules) {
       expect(r.docs.why.length).toBeGreaterThan(20);
       expect(r.docs.howToFix.length).toBeGreaterThan(20);

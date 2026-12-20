@@ -12,7 +12,7 @@ export default defineComponent({
     {
       id: 'out',
       direction: 'out',
-      protocols: ['http1', 'http2', 'http3', 'websocket', 'grpc', 'dns'],
+      protocols: ['http1', 'http2', 'http3', 'websocket', 'sse', 'grpc', 'dns'],
     },
   ],
   configSchema: z

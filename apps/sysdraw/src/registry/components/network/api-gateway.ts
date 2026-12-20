@@ -18,8 +18,8 @@ export default defineComponent({
   icon: 'door-open',
   providerNames: { aws: 'API Gateway', gcp: 'API Gateway', azure: 'API Management' },
   ports: [
-    { id: 'in', direction: 'in', protocols: ['http1', 'http2', 'websocket'] },
-    { id: 'backends', direction: 'out', protocols: ['http1', 'http2', 'grpc'] },
+    { id: 'in', direction: 'in', protocols: ['http1', 'http2', 'websocket', 'sse'] },
+    { id: 'backends', direction: 'out', protocols: ['http1', 'http2', 'grpc', 'sse'] },
   ],
   configSchema: z
     .object({

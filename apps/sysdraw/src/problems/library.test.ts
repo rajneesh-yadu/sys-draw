@@ -37,7 +37,7 @@ beforeEach(() => {
 
 describe('listing and filtering', () => {
   it('lists every registry problem, easiest first', () => {
-    expect(all).toHaveLength(18); // 10 problems + S22–S25 sample boards + 4 M04 microservice problems
+    expect(all).toHaveLength(22); // 10 problems + S22–S25 sample boards + 4 M04 + 4 AI problems
     expect(all.map((p) => p.level)).toEqual([...all.map((p) => p.level)].sort((a, b) => a - b));
     expect(all[0]?.level).toBe(1);
     expect(findProblem(registry, undefined)).toBeUndefined();
@@ -77,9 +77,9 @@ describe('listing and filtering', () => {
       filterProblems(all, { query: 'stripe' })
         .map((p) => p.id)
         .sort(),
-    ).toEqual(['problem.payment-system', 'problem.rate-limiter']);
+    ).toEqual(['problem.ai-llm-gateway', 'problem.payment-system', 'problem.rate-limiter']);
     expect(filterProblems(all, { level: 1, tag: 'video' })).toEqual([]);
-    expect(filterProblems(all, {})).toHaveLength(18);
+    expect(filterProblems(all, {})).toHaveLength(22);
   });
 
   it('computes facets with counts', () => {

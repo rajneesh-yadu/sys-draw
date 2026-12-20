@@ -25,6 +25,10 @@ const EXPECTED = [
   'problem.food-delivery',
   'problem.payments-outbox',
   'problem.monolith-strangler',
+  'problem.ai-enterprise-rag', // Phase 4 AI HLD problems
+  'problem.ai-agentic-copilot',
+  'problem.ai-llm-gateway',
+  'problem.ai-doc-eval-pipeline',
 ];
 
 describe('problem library content (S17)', () => {

@@ -75,8 +75,8 @@ describe('learn', () => {
   const lessons = listLessons(registry);
   const l = lessons[0]!;
 
-  it('lists five lessons, easiest first, each with a mini-board command', () => {
-    expect(lessons).toHaveLength(5);
+  it('lists nine lessons (5 core + 4 AI), easiest first, each with a mini-board command', () => {
+    expect(lessons).toHaveLength(9);
     expect(lessons.map((x) => x.level)).toEqual([...lessons.map((x) => x.level)].sort());
     expect(lessonBoardCommand(l)).toMatchObject({ type: 'replaceGraph' });
   });

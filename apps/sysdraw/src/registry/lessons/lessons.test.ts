@@ -6,8 +6,12 @@ import { registry } from '../index';
 const lessons = registry.list({ kind: 'lesson' });
 
 describe('lessons (S18)', () => {
-  it('ships five lessons', () => {
+  it('ships nine lessons (five core + four AI)', () => {
     expect(lessons.map((l) => l.id).sort()).toEqual([
+      'lesson.ai-agentic-langgraph-hitl',
+      'lesson.ai-mcp-architecture',
+      'lesson.ai-rag-hybrid-search',
+      'lesson.ai-semantic-caching',
       'lesson.cache-aside',
       'lesson.cap-theorem',
       'lesson.consistent-hashing',

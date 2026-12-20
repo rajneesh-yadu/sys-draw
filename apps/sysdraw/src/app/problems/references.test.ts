@@ -33,8 +33,8 @@ const holds = (v: number, op: SloTarget['op'], t: number) =>
   op === 'lt' ? v < t : op === 'lte' ? v <= t : op === 'gt' ? v > t : v >= t;
 
 describe('F3 — practice problems', () => {
-  it('ships 10 problems plus the S22, S23, S24 and S25 sample boards and 4 M04 microservice problems', () => {
-    expect(problems).toHaveLength(18);
+  it('ships 10 problems plus S22-S25 samples, 4 M04 microservice problems, and 4 AI HLD problems', () => {
+    expect(problems).toHaveLength(22);
   });
 
   describe.each(problems.map((p) => [p.title, p] as const))('%s', (_t, p) => {

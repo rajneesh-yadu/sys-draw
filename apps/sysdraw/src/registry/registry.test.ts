@@ -134,6 +134,14 @@ const M04_RULES = [
   'rule.missing-timeouts',
   'rule.cyclic-service-dependencies',
 ];
+const AI_RULES = [
+  'rule.ai-missing-guardrails',
+  'rule.ai-unbounded-agent',
+  'rule.ai-rag-no-rbac',
+  'rule.ai-rag-no-rerank-or-hybrid',
+  'rule.ai-hot-path-no-cache-or-stream',
+  'rule.ai-single-provider-spof',
+];
 
 describe('seeded registry', () => {
   const all = registry.list();
@@ -159,7 +167,7 @@ describe('seeded registry', () => {
         .list({ kind: 'rule' })
         .map((r) => r.id)
         .sort(),
-    ).toEqual([...S16_RULES, ...S19_RULES, ...M04_RULES].sort());
+    ).toEqual([...S16_RULES, ...S19_RULES, ...M04_RULES, ...AI_RULES].sort());
     expect(
       registry
         .list({ kind: 'protocol' })
@@ -172,8 +180,8 @@ describe('seeded registry', () => {
       'gcp',
       'generic',
     ]);
-    expect(registry.list({ kind: 'problem' })).toHaveLength(18); // S17 + S22, S23, S24, S25 sample boards + 4 M04 problems
-    expect(registry.size).toBe(160);
+    expect(registry.list({ kind: 'problem' })).toHaveLength(22); // S17 + S22-S25 + 4 M04 + 4 AI problems
+    expect(registry.size).toBe(174);
   });
 
   it('has unique ids across all kinds', () => {

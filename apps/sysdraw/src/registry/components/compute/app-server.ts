@@ -11,13 +11,14 @@ export default defineComponent({
   icon: 'server',
   providerNames: { aws: 'EC2', gcp: 'Compute Engine', azure: 'Virtual Machines' },
   ports: [
-    { id: 'in', direction: 'in', protocols: ['http1', 'http2', 'grpc', 'websocket'] },
+    { id: 'in', direction: 'in', protocols: ['http1', 'http2', 'grpc', 'websocket', 'sse'] },
     {
       id: 'out',
       direction: 'out',
       protocols: [
         'http1',
         'http2',
+        'sse',
         'grpc',
         'tcp',
         'postgres-wire',
